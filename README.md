@@ -70,7 +70,7 @@ krewire/
 - [Getting Started Guide](docs/getting-started.md) — Monorepo setup, Go workspace synchronization, and local testing.
 - [Contributing Guidelines](CONTRIBUTING.md) — Code quality gates, pure-Go invariant, and commit standards.
 
-## Role in the 11-Repository Ecosystem & Battery Architecture
+## Role in the 12-Repository Ecosystem & Battery Architecture
 
 All workloads, libraries, and platforms advance along the **Ecosystem Architectural Battery**, fully driven by the `krew` unified toolchain CLI and declarative `krewire.yaml` configuration:
 
@@ -79,17 +79,18 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewi
                                                                                                  (Unified Workspace)
 ```
 
-1. **krewire** (this repository): Foundational pure-Go monorepo (35 domain modules without root `go.mod`).
-2. **hub**: Port & Adapter repository for third-party integrations, external database drivers, and frontend compilers.
-3. **krew**: Unified developer toolchain & CLI driver (`cli`, `core`, `conformance`, `version`).
-4. **tui**: Lightweight, pure-Go Terminal User Interface (TUI) framework and terminal design primitives (`core`, `term`).
-5. **ui**: clean, modern `.kiw` design system (10 modular packages: `components`, `core`, `styles`, etc.).
-6. **cloud**: Private enterprise hybrid PaaS engine and control plane (13 modules).
-7. **auth**: Private enterprise identity, SSO, MFA, and RBAC platform (12 modules).
-8. **dash**: AI-native virtual workspace, execution sandboxes, and collaboration console (13 modules).
-9. **internal**: Private engineering governance hub: ADRs, roadmaps, technical specifications.
-10. **krewire.com**: Official production website and documentation portal (`mcp`, `examples/todo-app`).
-11. **krewire.github.io**: Community launchpad, release hub, and open-source sponsorship portal.
+1. **agent**: Autonomous AI agent engine, multi-provider LLM integrations (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance runtime.
+2. **krewire** (this repository): Foundational pure-Go monorepo (35 domain modules without root `go.mod`, 100% Go Standard Library, CGO-free).
+3. **hub**: Port & Adapter repository for third-party integrations, external database drivers, and frontend compilers.
+4. **krew**: Unified developer toolchain & CLI driver (`cli`, `core`, `conformance`, `version`).
+5. **tui**: Lightweight, pure-Go Terminal User Interface (TUI) framework and terminal design primitives (`core`, `term`).
+6. **ui**: Clean, modern `.kiw` design system (10 modular packages: `components`, `core`, `styles`, etc.).
+7. **cloud**: Private enterprise hybrid PaaS engine and control plane (13 modules).
+8. **auth**: Private enterprise identity, SSO, MFA, and RBAC platform (12 modules).
+9. **dash**: AI-native virtual workspace, execution sandboxes, and collaboration console (13 modules).
+10. **internal**: Private engineering governance hub: ADRs, roadmaps, technical specifications.
+11. **krewire.com**: Official production website and documentation portal (`mcp`, `examples/todo-app`).
+12. **krewire.github.io**: Community launchpad, release hub, and open-source sponsorship portal.
 
 ## The Three Pillars (Secure, Sustainable, and Scalable)
 
