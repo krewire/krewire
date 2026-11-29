@@ -58,6 +58,128 @@ func (v Version) String() string {
 	return s
 }
 
+// Tag returns the canonical SemVer Git tag with leading "v" prefix (e.g. "v1.2.3-rc.1").
+func (v Version) Tag() string {
+	return "v" + v.String()
+}
+
+// Canonical release track constants.
+const (
+	TrackStable  = "stable"
+	TrackLTS     = "lts"
+	TrackRC      = "rc"
+	TrackBeta    = "beta"
+	TrackAlpha   = "alpha"
+	TrackCanary  = "canary"
+	TrackNightly = "nightly"
+	TrackDev     = "dev"
+)
+
+// Track returns the release track name derived from the prerelease identifier.
+// If PreRelease is empty, it returns TrackStable.
+func (v Version) Track() string {
+	if v.PreRelease == "" {
+		return TrackStable
+	}
+	pr := strings.ToLower(v.PreRelease)
+	switch {
+	case strings.HasPrefix(pr, "lts"):
+		return TrackLTS
+	case strings.HasPrefix(pr, "rc"):
+		return TrackRC
+	case strings.HasPrefix(pr, "beta"):
+		return TrackBeta
+	case strings.HasPrefix(pr, "alpha"):
+		return TrackAlpha
+	case strings.HasPrefix(pr, "canary"):
+		return TrackCanary
+	case strings.HasPrefix(pr, "nightly"):
+		return TrackNightly
+	case strings.HasPrefix(pr, "dev"):
+		return TrackDev
+	default:
+		return "prerelease"
+	}
+}
+
+// IsStable reports whether the version represents a stable release (no prerelease identifier).
+func (v Version) IsStable() bool {
+	return v.PreRelease == ""
+}
+
+// IsLTS reports whether the version represents a Long-Term Support release (-lts).
+func (v Version) IsLTS() bool {
+	return strings.HasPrefix(strings.ToLower(v.PreRelease), "lts")
+}
+
+// IsPreRelease reports whether the version is a formal qualification build (alpha, beta, rc).
+func (v Version) IsPreRelease() bool {
+	t := v.Track()
+	return t == TrackAlpha || t == TrackBeta || t == TrackRC
+}
+
+// IsCanary reports whether the version is a per-phase canary build (-canary.*).
+func (v Version) IsCanary() bool {
+	return strings.HasPrefix(strings.ToLower(v.PreRelease), "canary")
+}
+
+// IsNightly reports whether the version is a daily automated build (-nightly.*).
+func (v Version) IsNightly() bool {
+	return strings.HasPrefix(strings.ToLower(v.PreRelease), "nightly")
+}
+
+// FormatVersion constructs a Version struct with normalized PreRelease identifier according to the chosen track.
+func FormatVersion(major, minor, patch int, track string, iteration ...int) Version {
+	iter := 0
+	if len(iteration) > 0 {
+		iter = iteration[0]
+	}
+	var pr string
+	switch strings.ToLower(strings.TrimSpace(track)) {
+	case TrackLTS:
+		if iter > 0 {
+			pr = fmt.Sprintf("lts.%d", iter)
+		} else {
+			pr = "lts"
+		}
+	case TrackStable, "":
+		pr = ""
+	case TrackRC:
+		if iter <= 0 {
+			iter = 1
+		}
+		pr = fmt.Sprintf("rc.%d", iter)
+	case TrackBeta:
+		if iter <= 0 {
+			iter = 1
+		}
+		pr = fmt.Sprintf("beta.%d", iter)
+	case TrackAlpha:
+		if iter <= 0 {
+			iter = 1
+		}
+		pr = fmt.Sprintf("alpha.%d", iter)
+	case TrackCanary:
+		pr = fmt.Sprintf("canary.%d", iter)
+	case TrackNightly:
+		if iter > 20000000 {
+			pr = fmt.Sprintf("nightly.%d", iter)
+		} else {
+			pr = "nightly"
+		}
+	case TrackDev:
+		pr = "dev"
+	default:
+		pr = track
+	}
+	return Version{
+		Major:      major,
+		Minor:      minor,
+		Patch:      patch,
+		PreRelease: pr,
+	}
+}
+
 // Compare returns -1 if v < other, 0 if equal, 1 if v > other per semver precedence.
 // Build metadata is ignored.
 func (v Version) Compare(other Version) int {

@@ -216,3 +216,72 @@ func TestVersion_LessAndEqual(t *testing.T) {
 		t.Errorf("expected 1.0.1 < 1.0.2")
 	}
 }
+
+func TestVersion_TracksAndTags(t *testing.T) {
+	cases := []struct {
+		str          string
+		wantTag      string
+		wantTrack    string
+		isStable     bool
+		isLTS        bool
+		isPreRelease bool
+		isCanary     bool
+		isNightly    bool
+	}{
+		{"1.0.0", "v1.0.0", TrackStable, true, false, false, false, false},
+		{"0.1.0-lts", "v0.1.0-lts", TrackLTS, false, true, false, false, false},
+		{"0.1.0-lts.1", "v0.1.0-lts.1", TrackLTS, false, true, false, false, false},
+		{"0.2.0-rc.1", "v0.2.0-rc.1", TrackRC, false, false, true, false, false},
+		{"0.2.0-beta.2", "v0.2.0-beta.2", TrackBeta, false, false, true, false, false},
+		{"0.2.0-alpha.1", "v0.2.0-alpha.1", TrackAlpha, false, false, true, false, false},
+		{"0.2.0-canary.0", "v0.2.0-canary.0", TrackCanary, false, false, false, true, false},
+		{"0.2.0-nightly.20261129", "v0.2.0-nightly.20261129", TrackNightly, false, false, false, false, true},
+		{"0.2.0-dev", "v0.2.0-dev", TrackDev, false, false, false, false, false},
+	}
+
+	for _, c := range cases {
+		v := MustParseVersion(c.str)
+		if got := v.Tag(); got != c.wantTag {
+			t.Errorf("%s: Tag() = %q, want %q", c.str, got, c.wantTag)
+		}
+		if got := v.Track(); got != c.wantTrack {
+			t.Errorf("%s: Track() = %q, want %q", c.str, got, c.wantTrack)
+		}
+		if got := v.IsStable(); got != c.isStable {
+			t.Errorf("%s: IsStable() = %v, want %v", c.str, got, c.isStable)
+		}
+		if got := v.IsLTS(); got != c.isLTS {
+			t.Errorf("%s: IsLTS() = %v, want %v", c.str, got, c.isLTS)
+		}
+		if got := v.IsPreRelease(); got != c.isPreRelease {
+			t.Errorf("%s: IsPreRelease() = %v, want %v", c.str, got, c.isPreRelease)
+		}
+		if got := v.IsCanary(); got != c.isCanary {
+			t.Errorf("%s: IsCanary() = %v, want %v", c.str, got, c.isCanary)
+		}
+		if got := v.IsNightly(); got != c.isNightly {
+			t.Errorf("%s: IsNightly() = %v, want %v", c.str, got, c.isNightly)
+		}
+	}
+
+	// Test FormatVersion
+	fStable := FormatVersion(1, 2, 3, TrackStable)
+	if fStable.String() != "1.2.3" || !fStable.IsStable() {
+		t.Errorf("FormatVersion(stable) = %s", fStable)
+	}
+
+	fLTS := FormatVersion(2, 0, 0, TrackLTS)
+	if fLTS.Tag() != "v2.0.0-lts" || !fLTS.IsLTS() {
+		t.Errorf("FormatVersion(lts) = %s", fLTS.Tag())
+	}
+
+	fCanary := FormatVersion(0, 2, 0, TrackCanary, 3)
+	if fCanary.Tag() != "v0.2.0-canary.3" || !fCanary.IsCanary() {
+		t.Errorf("FormatVersion(canary) = %s", fCanary.Tag())
+	}
+
+	fNightly := FormatVersion(0, 3, 0, TrackNightly, 20261129)
+	if fNightly.Tag() != "v0.3.0-nightly.20261129" || !fNightly.IsNightly() {
+		t.Errorf("FormatVersion(nightly) = %s", fNightly.Tag())
+	}
+}

@@ -20,6 +20,8 @@ on:
       - 'v[0-9]+.[0-9]+.[0-9]+-rc.*'        # rc
       - 'v[0-9]+.[0-9]+.[0-9]+-beta.*'      # beta
       - 'v[0-9]+.[0-9]+.[0-9]+-alpha.*'     # alpha
+      - 'v[0-9]+.[0-9]+.[0-9]+-canary.*'    # canary
+      - 'v[0-9]+.[0-9]+.[0-9]+-nightly.*'   # nightly
       - 'v[0-9]+.[0-9]+.[0-9]+-exp.*'       # experimental tag
       - 'v[0-9]+.[0-9]+.[0-9]+-dev.*'       # dev tag
   workflow_dispatch:
@@ -35,6 +37,8 @@ on:
           - 'rc'
           - 'beta'
           - 'alpha'
+          - 'canary'
+          - 'nightly'
           - 'experimental'
           - 'dev'
 
@@ -72,13 +76,15 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             VER="${GITHUB_REF#refs/tags/}"
             case "${VER}" in
-              *-lts*)   TRACK="lts";          PRERELEASE="false" ;;
-              *-rc*)    TRACK="rc";           PRERELEASE="true" ;;
-              *-beta*)  TRACK="beta";         PRERELEASE="true" ;;
-              *-alpha*) TRACK="alpha";        PRERELEASE="true" ;;
-              *-exp*)   TRACK="experimental"; PRERELEASE="true" ;;
-              *-dev*)   TRACK="dev";          PRERELEASE="true" ;;
-              *)        TRACK="stable";       PRERELEASE="false" ;;
+              *-lts*)     TRACK="lts";          PRERELEASE="false" ;;
+              *-rc*)      TRACK="rc";           PRERELEASE="true" ;;
+              *-beta*)    TRACK="beta";         PRERELEASE="true" ;;
+              *-alpha*)   TRACK="alpha";        PRERELEASE="true" ;;
+              *-canary*)  TRACK="canary";       PRERELEASE="true" ;;
+              *-nightly*) TRACK="nightly";      PRERELEASE="true" ;;
+              *-exp*)     TRACK="experimental"; PRERELEASE="true" ;;
+              *-dev*)     TRACK="dev";          PRERELEASE="true" ;;
+              *)          TRACK="stable";       PRERELEASE="false" ;;
             esac
             TAG_BASE="${VER#v}"; TAG_BASE="${TAG_BASE%%-*}"
             if [ "${TAG_BASE}" != "${BASE}" ]; then
