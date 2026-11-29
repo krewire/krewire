@@ -37,9 +37,9 @@ Every module in the ecosystem releases across six designated tracks strictly adh
    - **Quarterly Stable Releases** (`vX.Y.0`): Minor version increments tagged from `main` at the conclusion of each quarter once all quarterly engineering phases pass 100% of quality gates, advancing additively based on the authentic scope of backwards-compatible capabilities delivered.
    - **Annual Stable Releases** (`vX.0.0`): Authoritative major version increments tagged at the close of Q4 (December).
 3. **`pre-release` (Alpha, Beta, RC)**: Formal qualification builds published during the pre-release window preceding stable GA releases (`vX.Y.0-alpha.N`, `vX.Y.0-beta.N`, `vX.Y.0-rc.N`).
-4. **`canary` (`vX.Y.Z-canary.N`)**: Automated canary checkpoint builds published **immediately upon completing each individual quarterly engineering phase** (`vX.Y.0-canary.0` for Phase 0, `vX.Y.0-canary.1` for Phase 1, ..., `vX.Y.0-canary.N`) for automated canary deployment and immediate workspace validation.
-5. **`nightly` (Daily Automated Builds)**: Bleeding-edge automated builds (`vX.Y.Z-nightly.YYYYMMDD`), published daily from `main`.
-6. **`development` (`dev`)**: Local, in-progress workspace builds (`vX.Y.Z-dev.<sha>`).
+4. **`canary` (`vX.Y.Z-canary.N`)**: Automated canary checkpoint builds published **immediately upon completing each individual quarterly engineering phase** (`vX.Y.0-canary.0` for Phase 0, `vX.Y.0-canary.1` for Phase 1, ..., `vX.Y.0-canary.N`) for automated canary deployment and immediate workspace validation (superseding legacy `vX.Y.Z-dev.N` notation).
+5. **`nightly` (Daily Automated Builds)**: Bleeding-edge automated builds (`vX.Y.Z-nightly.YYYYMMDD`), published daily at **18:00 UTC (01:00 UTC+7)** from `main`.
+6. **`development` (`canary`)**: Continuous integration verification and active developmental builds (`vX.Y.Z-canary.N`).
 
 > **Out-of-Band Release Freedom**: The scheduled cadence provides predictable planning windows, but never precludes out-of-band releases. Emergency security hotfixes (CVE patches), urgent production regression fixes, and off-cycle minor capability additions are published ad-hoc whenever required.
 

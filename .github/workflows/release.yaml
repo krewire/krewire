@@ -30,7 +30,7 @@ on:
         description: 'Release track to build and publish'
         required: true
         type: choice
-        default: 'dev'
+        default: 'canary'
         options:
           - 'lts'
           - 'stable'
@@ -91,7 +91,7 @@ jobs:
               echo "::warning::tag ${VER} does not match pkg/version CurrentVersion ${BASE}"
             fi
           else
-            TRACK="${INPUT_TRACK:-dev}"
+            TRACK="${INPUT_TRACK:-canary}"
             VER="v${BASE}-${TRACK}.$(date -u +%Y%m%d).${GITHUB_SHA::7}"
             if [ "${TRACK}" = "stable" ] || [ "${TRACK}" = "lts" ]; then
               PRERELEASE="false"
