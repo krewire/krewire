@@ -28,18 +28,19 @@ Krewire adheres strictly to [Semantic Versioning 2.0.0](https://semver.org/):
 
 ---
 
-## 3. The Six Version Release Tracks & Cadence Model (SemVer 2.0.0)
+## 3. The Seven Version Release Tracks & Cadence Model (SemVer 2.0.0)
 
-Every module in the ecosystem releases across six designated tracks strictly adhering to **Semantic Versioning 2.0.0** (`vMAJOR.MINOR.PATCH[-PRERELEASE]`) ([ADR-007](../../../internal/docs/adr/ADR-007-versioning-release-and-deployment-pipelines.md), [Release Cadence Roadmap](../../../internal/docs/roadmap/release-and-deployment-cadence.md)):
+Every module in the ecosystem releases across seven designated tracks strictly adhering to **Semantic Versioning 2.0.0** (`vMAJOR.MINOR.PATCH[-PRERELEASE]`) ([ADR-007](../../../internal/docs/adr/ADR-007-versioning-release-and-deployment-pipelines.md), [Release Cadence Roadmap](../../../internal/docs/roadmap/release-and-deployment-cadence.md)):
 
 1. **`lts` (Long-Term Support)**: Extended enterprise lifecycle published once every two years on **even-numbered calendar years** (e.g., `v2.0.0-lts` in 2028, `v4.0.0-lts` in 2030) with a 5-year active support window (`vX.0.0-lts` or `lts/vX.0` branch). Strict bug fixes and security patches only; zero breaking API changes.
 2. **`stable` (General Availability)**: Production baseline published on two synchronized cadences:
    - **Quarterly Stable Releases** (`vX.Y.0`): Minor version increments tagged from `main` at the conclusion of each quarter once all quarterly engineering phases pass 100% of quality gates, advancing additively based on the authentic scope of backwards-compatible capabilities delivered.
    - **Annual Stable Releases** (`vX.0.0`): Authoritative major version increments tagged at the close of Q4 (December).
 3. **`pre-release` (Alpha, Beta, RC)**: Formal qualification builds published during the pre-release window preceding stable GA releases (`vX.Y.0-alpha.N`, `vX.Y.0-beta.N`, `vX.Y.0-rc.N`).
-4. **`canary` (`vX.Y.Z-canary.N`)**: Automated canary checkpoint builds published **immediately upon completing each individual quarterly engineering phase** (`vX.Y.0-canary.0` for Phase 0, `vX.Y.0-canary.1` for Phase 1, ..., `vX.Y.0-canary.N`) for automated canary deployment and immediate workspace validation (superseding legacy `vX.Y.Z-dev.N` notation).
+4. **`canary` (`vX.Y.Z-canary.N`)**: Automated canary checkpoint builds published **immediately upon completing each individual quarterly engineering phase or standalone feature** (`vX.Y.0-canary.0` for Phase 0, `vX.Y.0-canary.1` for Phase 1, ..., `vX.Y.0-canary.N`) for automated canary deployment and immediate workspace validation (superseding legacy `vX.Y.Z-dev.N` completion checkpoints).
 5. **`nightly` (Daily Automated Builds)**: Bleeding-edge automated builds (`vX.Y.Z-nightly.YYYYMMDD`), published daily at **18:00 UTC (01:00 UTC+7)** from `main`.
-6. **`development` (`canary`)**: Continuous integration verification and active developmental builds (`vX.Y.Z-canary.N`).
+6. **`experimental` (`vX.Y.Z-exp.<feature>` / `vX.Y.Z-exp.N`)**: Exploration and prototype track for dark launches, unadvertised features, and experimental spikes not yet broadly announced or indexed in stable registries.
+7. **`dev` (`vX.Y.Z-dev.N` / `vX.Y.Z-dev`)**: Developer-specific baseline track tagged as the **official start point** before beginning new development cycles (`vX.Y.Z-dev.0`). Unlike `canary`, which marks the immediate completion of a feature/phase, `dev` establishes the starting baseline for local development and branch isolation.
 
 > **Out-of-Band Release Freedom**: The scheduled cadence provides predictable planning windows, but never precludes out-of-band releases. Emergency security hotfixes (CVE patches), urgent production regression fixes, and off-cycle minor capability additions are published ad-hoc whenever required.
 

@@ -227,16 +227,21 @@ func TestVersion_TracksAndTags(t *testing.T) {
 		isPreRelease bool
 		isCanary     bool
 		isNightly    bool
+		isExp        bool
+		isDev        bool
 	}{
-		{"1.0.0", "v1.0.0", TrackStable, true, false, false, false, false},
-		{"0.1.0-lts", "v0.1.0-lts", TrackLTS, false, true, false, false, false},
-		{"0.1.0-lts.1", "v0.1.0-lts.1", TrackLTS, false, true, false, false, false},
-		{"0.2.0-rc.1", "v0.2.0-rc.1", TrackRC, false, false, true, false, false},
-		{"0.2.0-beta.2", "v0.2.0-beta.2", TrackBeta, false, false, true, false, false},
-		{"0.2.0-alpha.1", "v0.2.0-alpha.1", TrackAlpha, false, false, true, false, false},
-		{"0.2.0-canary.0", "v0.2.0-canary.0", TrackCanary, false, false, false, true, false},
-		{"0.2.0-nightly.20261129", "v0.2.0-nightly.20261129", TrackNightly, false, false, false, false, true},
-		{"0.2.0-dev", "v0.2.0-dev", TrackDev, false, false, false, false, false},
+		{"1.0.0", "v1.0.0", TrackStable, true, false, false, false, false, false, false},
+		{"0.1.0-lts", "v0.1.0-lts", TrackLTS, false, true, false, false, false, false, false},
+		{"0.1.0-lts.1", "v0.1.0-lts.1", TrackLTS, false, true, false, false, false, false, false},
+		{"0.2.0-rc.1", "v0.2.0-rc.1", TrackRC, false, false, true, false, false, false, false},
+		{"0.2.0-beta.2", "v0.2.0-beta.2", TrackBeta, false, false, true, false, false, false, false},
+		{"0.2.0-alpha.1", "v0.2.0-alpha.1", TrackAlpha, false, false, true, false, false, false, false},
+		{"0.2.0-canary.0", "v0.2.0-canary.0", TrackCanary, false, false, false, true, false, false, false},
+		{"0.2.0-nightly.20261129", "v0.2.0-nightly.20261129", TrackNightly, false, false, false, false, true, false, false},
+		{"0.2.0-exp.1", "v0.2.0-exp.1", TrackExperimental, false, false, false, false, false, true, false},
+		{"0.2.0-experimental", "v0.2.0-experimental", TrackExperimental, false, false, false, false, false, true, false},
+		{"0.2.0-dev.0", "v0.2.0-dev.0", TrackDev, false, false, false, false, false, false, true},
+		{"0.2.0-dev", "v0.2.0-dev", TrackDev, false, false, false, false, false, false, true},
 	}
 
 	for _, c := range cases {
@@ -262,6 +267,12 @@ func TestVersion_TracksAndTags(t *testing.T) {
 		if got := v.IsNightly(); got != c.isNightly {
 			t.Errorf("%s: IsNightly() = %v, want %v", c.str, got, c.isNightly)
 		}
+		if got := v.IsExperimental(); got != c.isExp {
+			t.Errorf("%s: IsExperimental() = %v, want %v", c.str, got, c.isExp)
+		}
+		if got := v.IsDev(); got != c.isDev {
+			t.Errorf("%s: IsDev() = %v, want %v", c.str, got, c.isDev)
+		}
 	}
 
 	// Test FormatVersion
@@ -283,5 +294,15 @@ func TestVersion_TracksAndTags(t *testing.T) {
 	fNightly := FormatVersion(0, 3, 0, TrackNightly, 20261129)
 	if fNightly.Tag() != "v0.3.0-nightly.20261129" || !fNightly.IsNightly() {
 		t.Errorf("FormatVersion(nightly) = %s", fNightly.Tag())
+	}
+
+	fExp := FormatVersion(0, 2, 0, TrackExperimental, 1)
+	if fExp.Tag() != "v0.2.0-exp.1" || !fExp.IsExperimental() {
+		t.Errorf("FormatVersion(exp) = %s", fExp.Tag())
+	}
+
+	fDev := FormatVersion(0, 2, 0, TrackDev, 0)
+	if fDev.Tag() != "v0.2.0-dev.0" || !fDev.IsDev() {
+		t.Errorf("FormatVersion(dev) = %s", fDev.Tag())
 	}
 }

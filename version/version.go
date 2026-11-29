@@ -65,14 +65,15 @@ func (v Version) Tag() string {
 
 // Canonical release track constants.
 const (
-	TrackStable  = "stable"
-	TrackLTS     = "lts"
-	TrackRC      = "rc"
-	TrackBeta    = "beta"
-	TrackAlpha   = "alpha"
-	TrackCanary  = "canary"
-	TrackNightly = "nightly"
-	TrackDev     = "dev"
+	TrackStable       = "stable"
+	TrackLTS          = "lts"
+	TrackRC           = "rc"
+	TrackBeta         = "beta"
+	TrackAlpha        = "alpha"
+	TrackCanary       = "canary"
+	TrackNightly      = "nightly"
+	TrackExperimental = "experimental"
+	TrackDev          = "dev"
 )
 
 // Track returns the release track name derived from the prerelease identifier.
@@ -95,6 +96,8 @@ func (v Version) Track() string {
 		return TrackCanary
 	case strings.HasPrefix(pr, "nightly"):
 		return TrackNightly
+	case strings.HasPrefix(pr, "exp"), strings.HasPrefix(pr, "experimental"):
+		return TrackExperimental
 	case strings.HasPrefix(pr, "dev"):
 		return TrackDev
 	default:
@@ -118,7 +121,7 @@ func (v Version) IsPreRelease() bool {
 	return t == TrackAlpha || t == TrackBeta || t == TrackRC
 }
 
-// IsCanary reports whether the version is a per-phase canary build (-canary.*).
+// IsCanary reports whether the version is a post-feature or post-phase completion canary checkpoint (-canary.*).
 func (v Version) IsCanary() bool {
 	return strings.HasPrefix(strings.ToLower(v.PreRelease), "canary")
 }
@@ -126,6 +129,17 @@ func (v Version) IsCanary() bool {
 // IsNightly reports whether the version is a daily automated build (-nightly.*).
 func (v Version) IsNightly() bool {
 	return strings.HasPrefix(strings.ToLower(v.PreRelease), "nightly")
+}
+
+// IsExperimental reports whether the version is an unadvertised or hidden experimental feature build (-exp.*).
+func (v Version) IsExperimental() bool {
+	pr := strings.ToLower(v.PreRelease)
+	return strings.HasPrefix(pr, "exp") || strings.HasPrefix(pr, "experimental")
+}
+
+// IsDev reports whether the version is a developer start point build (-dev.*).
+func (v Version) IsDev() bool {
+	return strings.HasPrefix(strings.ToLower(v.PreRelease), "dev")
 }
 
 // FormatVersion constructs a Version struct with normalized PreRelease identifier according to the chosen track.
@@ -167,8 +181,18 @@ func FormatVersion(major, minor, patch int, track string, iteration ...int) Vers
 		} else {
 			pr = "nightly"
 		}
+	case TrackExperimental, "exp":
+		if len(iteration) > 0 {
+			pr = fmt.Sprintf("exp.%d", iter)
+		} else {
+			pr = "exp"
+		}
 	case TrackDev:
-		pr = "dev"
+		if len(iteration) > 0 {
+			pr = fmt.Sprintf("dev.%d", iter)
+		} else {
+			pr = "dev"
+		}
 	default:
 		pr = track
 	}
