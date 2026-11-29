@@ -1,7 +1,7 @@
 /* =============================================================================
    krewire — Modern Reader & Documentation Stylesheet
    Designed for Krewire Book & Documentation Workload
-   Harmonized with Krewire Pop-Art / Neo-Brutalist Design System
+   Harmonized with Krewire Code Garden / Modern Design System
    ============================================================================= */
 
 /* ── Light & Dark Theme Design Tokens ─────────────────────────────────────── */
@@ -38,14 +38,17 @@
   --ink: #0B1F3B;
   --muted: #57677d;
   --paper: #FAF8F4;
-  --border: #0B1F3B;
-  --border-subtle: rgba(11, 31, 59, 0.15);
+  --border: #e2ded4;
+  --border-subtle: #ede9e0;
 
-  --pop-border: 2px solid #0B1F3B;
-  --pop-border-thin: 1.5px solid #0B1F3B;
-  --pop-shadow-sm: 2px 2px 0px #0B1F3B;
-  --pop-shadow: 4px 4px 0px #0B1F3B;
-  --pop-shadow-lg: 6px 6px 0px #0B1F3B;
+  --pop-border: 1px solid var(--border);
+  --pop-border-thin: 1px solid var(--border-subtle);
+  --pop-shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.05);
+  --pop-shadow: 0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05);
+  --pop-shadow-lg: 0 10px 15px -3px rgba(11, 31, 59, 0.08), 0 4px 6px -4px rgba(11, 31, 59, 0.03);
+
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border-glass: rgba(226, 222, 212, 0.75);
 
   --code-bg: #0B1F3B;
   --code-fg: #FAF8F4;
@@ -88,14 +91,17 @@
   --ink: #FAF8F4;
   --muted: #9ab0ce;
   --paper: #0B1F3B;
-  --border: #FAF8F4;
-  --border-subtle: rgba(250, 248, 244, 0.18);
+  --border: #1c3a63;
+  --border-subtle: #132c4d;
 
-  --pop-border: 2px solid #FAF8F4;
-  --pop-border-thin: 1.5px solid #FAF8F4;
-  --pop-shadow-sm: 2px 2px 0px #39D353;
-  --pop-shadow: 4px 4px 0px #39D353;
-  --pop-shadow-lg: 6px 6px 0px #39D353;
+  --pop-border: 1px solid var(--border);
+  --pop-border-thin: 1px solid var(--border-subtle);
+  --pop-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --pop-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --pop-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+
+  --surface-glass: rgba(17, 38, 70, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.08);
 
   --code-bg: #071426;
   --code-fg: #FAF8F4;
@@ -127,13 +133,15 @@
     --ink: #FAF8F4;
     --muted: #9ab0ce;
     --paper: #0B1F3B;
-    --border: #FAF8F4;
-    --border-subtle: rgba(250, 248, 244, 0.18);
-    --pop-border: 2px solid #FAF8F4;
-    --pop-border-thin: 1.5px solid #FAF8F4;
-    --pop-shadow-sm: 2px 2px 0px #39D353;
-    --pop-shadow: 4px 4px 0px #39D353;
-    --pop-shadow-lg: 6px 6px 0px #39D353;
+    --border: #1c3a63;
+    --border-subtle: #132c4d;
+    --pop-border: 1px solid var(--border);
+    --pop-border-thin: 1px solid var(--border-subtle);
+    --pop-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+    --pop-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --pop-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+    --surface-glass: rgba(17, 38, 70, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.08);
     --code-bg: #071426;
     --code-fg: #FAF8F4;
     --code-bar: #040d1a;

@@ -8,7 +8,7 @@ The `ui` and `tui` libraries provide user interface authoring surfaces across tw
 
 ```text
 ├── ui/ (github.com/krewire/ui) # clean, modern Web UI & Component Architecture
-│   ├── tokens.go       # CSS design tokens, palettes, brutalist borders & hard drop-shadows
+│   ├── tokens.go       # CSS design tokens, palettes, modern borders & soft elevation shadows
 │   ├── theme.go        # Theme management & dark/light mode toggle contracts
 │   ├── app_builder.go  # Fluent web layout and application assembler
 │   ├── widget/         # Strongly typed HTML widget primitives (Button, Card, Modal, Table, Alert)

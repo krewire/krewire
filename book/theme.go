@@ -13,9 +13,9 @@ const ThemeModeVarsCSS = `:root { --show-sun: block; --show-moon: none; }
 :root[data-theme="dark"] { --show-sun: none; --show-moon: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --show-sun: none; --show-moon: block; } }`
 
-const ThemeToggleCSS = `.theme-toggle { border: var(--pop-border-thin, 2px solid #0B1F3B); box-shadow: var(--pop-shadow-sm, 2px 2px 0px #0B1F3B); border-radius: 8px; background: var(--base-2, #f0ede5); color: var(--ink, #0B1F3B); width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s ease; }
-.theme-toggle:hover { background: var(--base-3, #e3dfd5); transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--border, #0B1F3B); }
-.theme-toggle:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0px var(--border, #0B1F3B); }
+const ThemeToggleCSS = `.theme-toggle { border: 1px solid var(--border-subtle, rgba(226, 222, 212, 0.7)); box-shadow: 0 1px 2px 0 rgba(11, 31, 59, 0.05); border-radius: 8px; background: var(--base-2, #f0ede5); color: var(--ink, #0B1F3B); width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+.theme-toggle:hover { background: var(--base-3, #e3dfd5); transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgba(11, 31, 59, 0.08); border-color: rgba(57, 211, 83, 0.4); }
+.theme-toggle:active { transform: translateY(0); box-shadow: 0 1px 2px 0 rgba(11, 31, 59, 0.05); }
 .theme-toggle svg { width: 17px; height: 17px; display: block; }
 .theme-toggle .icon-sun { display: var(--show-sun); }
 .theme-toggle .icon-moon { display: var(--show-moon); }`
