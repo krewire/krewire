@@ -29,7 +29,7 @@ This document records the official, reproducible performance baseline for Krewir
 ## 2. Canonical Measured Baseline (v0.2.0)
 
 **Environment:** Linux amd64 (AMD EPYC 9754, 2 vCPUs) · Go 1.27.3  
-**JSON Baseline Artifact:** [`docs/benchmarks/baseline-v0.2.0.json`](krewire/docs/benchmarks/baseline-v0.2.0.json)
+**JSON Baseline Artifact:** [`benchmarks/baseline-v0.2.0.json`](../../benchmarks/baseline-v0.2.0.json)
 
 | ID | Operation | Category | Measured Latency | Memory / Op | Allocs / Op | Target Budget | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ krew bench --workflow
 krew bench --json
 
 # Compare against canonical baseline to detect regressions
-krew bench --compare docs/benchmarks/baseline-v0.2.0.json
+krew bench --compare benchmarks/baseline-v0.2.0.json
 ```
 
 ### Running via Go Toolchain
