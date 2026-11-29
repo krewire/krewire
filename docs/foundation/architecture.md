@@ -144,7 +144,7 @@ The monorepo enforces six non-negotiable architectural invariants via automated 
 #### Invariant 2: Base Floor Invariant
 - **Rule:** `errs` is the floor of the ecosystem dependency graph: it imports the standard library only. `model` and `version` sit directly above it and may import `errs` and nothing else from the ecosystem. No base package may import a domain package.
 - **Rationale:** If base packages depended on a domain package (such as `web` or `config`), every package in the ecosystem would transitively drag those dependencies along, destroying modularity.
-- **Enforcement:** [`errs/dependency_test.go`](../../modules/errs/dependency_test.go) (`TestImportBoundary`) and [`model/dependency_test.go`](../../modules/model/dependency_test.go) (`TestModel_StdlibBoundary`) assert the per-package boundaries; [`layering_test.go`](../../conformance/layering_test.go) (`TestFoundationLayering`) keeps the rest of the foundation ladder ranked and acyclic.
+- **Enforcement:** [`errs/dependency_test.go`](../../errs/dependency_test.go) (`TestImportBoundary`) and [`model/dependency_test.go`](../../model/dependency_test.go) (`TestModel_StdlibBoundary`) assert the per-package boundaries; [`layering_test.go`](../../conformance/layering_test.go) (`TestFoundationLayering`) keeps the rest of the foundation ladder ranked and acyclic.
 
 #### Invariant 3: Zero-Ecosystem Coupling in Base Foundation
 - **Rule:** Base foundation packages must contain **zero** references, string literals, or constants naming higher-layer modules or packages (`github.com/krewire/*`).
@@ -154,7 +154,7 @@ The monorepo enforces six non-negotiable architectural invariants via automated 
 #### Invariant 4: Hermetic Core Boundary
 - **Rule:** `model` may import **only** the Go standard library and its internal `errs` sibling. It must never import external third-party dependencies or other Krewire packages.
 - **Rationale:** Ensures that business models, workload definitions, and scope hierarchies are 100% portable, pure, and immune to third-party vulnerability churn.
-- **Enforcement:** Verified in [`model/dependency_test.go`](../../modules/model/dependency_test.go) (`TestModel_StdlibBoundary`) and [`errs/dependency_test.go`](../../modules/errs/dependency_test.go) (`TestImportBoundary`).
+- **Enforcement:** Verified in [`model/dependency_test.go`](../../model/dependency_test.go) (`TestModel_StdlibBoundary`) and [`errs/dependency_test.go`](../../errs/dependency_test.go) (`TestImportBoundary`).
 
 #### Invariant 5: Complete Tooling Isolation (No `krew` Imports)
 - **Rule:** No foundational domain module or template may ever import `krew` or `github.com/krewire/kiw`.
