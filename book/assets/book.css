@@ -1580,6 +1580,11 @@ html[lang="id"] nav.pager a.next::before {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.lg-heading-row .lg-heading {
+  margin: 0;
 }
 
 .lg-section-counter {
@@ -1587,16 +1592,6 @@ html[lang="id"] nav.pager a.next::before {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--fg-muted);
-}
-
-.lg-section-link.is-read {
-  color: var(--fg);
-}
-
-.lg-section-link.is-read::after {
-  content: " ✓";
-  color: var(--accent, #16a34a);
-  font-weight: 700;
 }
 
 .lp-badges {
@@ -1626,24 +1621,66 @@ html[lang="id"] nav.pager a.next::before {
 }
 
 .lg-sections {
-  margin: 0.35rem 0 0;
-  padding-left: 1.25rem;
+  list-style: none;
+  counter-reset: lg-sec;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.3rem 1rem;
-  font-size: 0.84rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  font-size: 0.83rem;
+}
+
+@media (max-width: 38rem) {
+  .lg-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lg-sections li {
+  counter-increment: lg-sec;
+  min-width: 0;
 }
 
 .lg-section-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 6px;
   color: var(--fg-muted);
   text-decoration: none;
-  transition: color 0.15s ease;
+  line-height: 1.35;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lg-section-link::before {
+  content: counter(lg-sec) ".";
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+  flex-shrink: 0;
 }
 
 .lg-section-link:hover,
 .lg-section-link.is-active {
+  background: var(--bg);
   color: var(--accent, #16a34a);
   font-weight: 600;
+}
+
+.lg-section-link.is-read {
+  color: var(--fg);
+}
+
+.lg-section-link.is-read::after {
+  content: "✓";
+  margin-left: auto;
+  padding-left: 0.35rem;
+  color: var(--accent, #16a34a);
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .lcf-actions {
