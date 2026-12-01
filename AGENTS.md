@@ -13,7 +13,7 @@ This repository is structured as a **Pure Multi-Module Monorepo** comprising **3
 
 Strict downward-only dependencies (Pyramid Architecture ADR-001):
 ```text
-templates/boost ──► krew ──► <module> (web, orm, sec, ai) ──► model, errs ──► Go Stdlib
+templates/boost ──► krew ──► <module> (web, orm, sec, router) ──► model, errs ──► Go Stdlib
 ```
 - `model` (Layer 1) may depend only on standard library packages and `errs`.
 - No module or library under `krewire/` may **ever** import `krew` or CLI tooling.

@@ -14,9 +14,8 @@ The monorepo contains foundational and reusable domain modules organized at the 
 
 ```text
 krewire/
-├── go.work       # Workspace linking 37 internal modules and sibling ecosystem checkouts
+├── go.work       # Workspace linking 35 internal modules and 7 sibling modules (hub/*, ui/*)
 ├── docs/         # Ecosystem documentation (foundation, modules, tools, templates, guides)
-├── ai/           # Native AI SDK: providers, streaming, tools, schema, object generation, ReAct agent
 ├── apicontract/  # Declarative API contracts, schema validation, and client generation
 ├── app/          # Dependency injection container & application assembly
 ├── assets/       # Asset management, pipeline, bundling, and hash busting
@@ -24,7 +23,6 @@ krewire/
 ├── book/         # Markdown content compiler (chapters, TOC, search, book sites)
 ├── cache/        # Multi-driver cache interfaces (memory, file)
 ├── cloud/        # Runner, service, worker, storage, infra, deploy targets
-├── cmd/ai/       # Autonomous AI agent CLI entrypoint
 ├── collab/       # Team roles and per-environment collaboration policies
 ├── commerce/     # Payment gateway integration with constant-time webhook verification
 ├── config/       # Declarative configuration loader (krewire.yaml)
@@ -101,7 +99,7 @@ Every module, tool, and service in Krewire is engineered to pass the **Three Pil
 
 ## Prerequisites
 
-- [Go](https://go.dev/) 1.27.1 or higher
+- [Go](https://go.dev/) 1.27.3 or higher
 - [Git](https://git-scm.com/)
 
 ## Getting Started
@@ -117,6 +115,7 @@ Every module, tool, and service in Krewire is engineered to pass the **Three Pil
    gofmt -l .
    go vet ./...
    go test ./...
+   CGO_ENABLED=0 go build ./...
    ```
 
 ## License
