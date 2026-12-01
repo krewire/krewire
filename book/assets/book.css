@@ -1575,11 +1575,54 @@ html[lang="id"] nav.pager a.next::before {
   font-weight: 700;
 }
 
-.lg-motivation {
-  margin: 0.65rem 0 0;
-  font-size: 0.84rem;
-  font-weight: 600;
+.lg-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lg-section-counter {
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--fg-muted);
+}
+
+.lg-section-link.is-read {
+  color: var(--fg);
+}
+
+.lg-section-link.is-read::after {
+  content: " ✓";
+  color: var(--accent, #16a34a);
+  font-weight: 700;
+}
+
+.lp-badges {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lp-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle, var(--border));
+  color: var(--fg-muted);
+}
+
+.toc-group-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+  margin-left: 0.35rem;
+  flex-shrink: 0;
 }
 
 .lg-sections {

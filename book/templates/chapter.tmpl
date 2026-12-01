@@ -36,14 +36,14 @@
         </button>
         {{end}}
       </div>
-      {{if gt .StepIndex 0}}
-      <p class="lg-motivation" id="lg-motivation" data-kui-motivation>{{if eq .Locale "id"}}Mulai belajar — tandai selesai setiap bab yang Anda kuasai.{{else}}Start your journey — mark lessons complete as you learn.{{end}}</p>
-      {{end}}
       {{if or .Chapter.Sections .Chapter.Objectives .Chapter.Prerequisites}}
       <div class="learning-guide-body">
         {{with .Chapter.Sections}}
         <div class="lg-block">
-          <p class="lg-heading">{{if eq $.Locale "id"}}Di pelajaran ini{{else}}In this lesson{{end}}</p>
+          <div class="lg-heading-row">
+            <p class="lg-heading">{{if eq $.Locale "id"}}Peta bagian pelajaran ini{{else}}Lesson sections{{end}}</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/{{len .}}</span>
+          </div>
           <ol class="lg-sections">
             {{range $i, $s := .}}<li><a href="#{{$s.ID}}" class="lg-section-link" data-section-id="{{$s.ID}}">{{$s.Title}}</a></li>{{end}}
           </ol>
