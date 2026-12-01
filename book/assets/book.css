@@ -1,4 +1,17 @@
 
+:root {
+  --code-bg: #0B1F3B;
+  --code-fg: #FAF8F4;
+  --code-bar: #071527;
+}
+[data-theme="dark"],
+html.dark,
+.dark {
+  --code-bg: #071527;
+  --code-fg: #FAF8F4;
+  --code-bar: #050f1d;
+}
+
 /* ── Topbar (Navbar) ──────────────────────────────────────────────────────── */
 .topbar {
   background: var(--bg);
