@@ -15,7 +15,7 @@ Scaffolding has two distinct layers:
 ## 2. Fresh Project Scaffold (`krew new`)
 
 `krew new <name> [flags]` runs two layers in one command:
-1. Writes the minimal bootstrap files (`go.mod`, `krewire.yaml`, starter `main.go`, `.gitignore`, `git init`).
+1. Writes the minimal bootstrap files (`go.mod`, zero-configuration conventions, starter `main.go`, `.gitignore`, `git init`).
 2. Equips the chosen workload variant (fullstack `app` by default) into the directory.
 
 ```bash
@@ -41,15 +41,15 @@ The minimal bootstrap files alone represent a `pre-init` state:
 
 | Variant Flag | Primary Files & Structure | Bootstrap `main.go` | Use Case |
 | :--- | :--- | :--- | :--- |
-| *(bare)* | `krewire.yaml`, `.gitignore`, `git init` | Untouched | Minimal repository setup |
+| *(bare)* | zero-configuration conventions, `.gitignore`, `git init` | Untouched | Minimal repository setup |
 | **`--app`** | `main.go`, `internal/app`, `internal/http`, `web/`, `assets/` | Replaced with fullstack SSR router | Dynamic fullstack web applications |
 | **`--site`** | `pages/index.kiw`, `layouts/Base.kiw`, `components/Hero.kiw` | Removed | Static marketing sites & portfolios |
 | **`--book`** | `content/docs/01-introduction.md`, `content/docs/02-getting-started.md` | Removed | Technical documentation manuals |
 | **`--cli`** | `main.go`, `internal/commands/`, `internal/config/` | Replaced with `tui.App` command tree | Terminal utilities & CLI tools |
-| **`--worker`**| `main.go`, `internal/jobs/`, `worker:` block in `krewire.yaml` | Replaced with queue supervisor | Background workers & cron daemons |
-| **`--service`**| `main.go`, `internal/handler/`, `service:` block in `krewire.yaml` | Replaced with HTTP microservice | Headless backend REST/RPC APIs |
-| **`--gateway`**| `main.go`, `internal/config/`, `gateway:` block in `krewire.yaml` | Replaced with reverse proxy engine | API gateways & ingress routing |
-| **`--infra`** | `infra/blueprint.go`, `infra:` block in `krewire.yaml` | Removed | Declarative cloud resource topologies |
+| **`--worker`**| `main.go`, `internal/jobs/`, `worker:` block via directory conventions or CLI flags | Replaced with queue supervisor | Background workers & cron daemons |
+| **`--service`**| `main.go`, `internal/handler/`, `service:` block via directory conventions or CLI flags | Replaced with HTTP microservice | Headless backend REST/RPC APIs |
+| **`--gateway`**| `main.go`, `internal/config/`, `gateway:` block via directory conventions or CLI flags | Replaced with reverse proxy engine | API gateways & ingress routing |
+| **`--infra`** | `infra/blueprint.go`, `infra:` block via directory conventions or CLI flags | Removed | Declarative cloud resource topologies |
 
 ---
 
@@ -58,7 +58,6 @@ The minimal bootstrap files alone represent a `pre-init` state:
 ### Fullstack Monolith (`--app`)
 ```text
 my-app/
-├── krewire.yaml
 ├── go.mod
 ├── main.go
 ├── internal/
@@ -76,7 +75,6 @@ my-app/
 ### Static Website (`--site`)
 ```text
 my-site/
-├── krewire.yaml
 ├── layouts/
 │   └── Base.kiw
 ├── components/
@@ -90,7 +88,6 @@ my-site/
 ### Documentation Book (`--book`)
 ```text
 my-book/
-├── krewire.yaml
 └── content/
     └── docs/
         ├── 01-introduction.md
@@ -100,7 +97,6 @@ my-book/
 ### Command-Line Utility (`--cli`)
 ```text
 my-cli/
-├── krewire.yaml
 ├── go.mod
 ├── main.go
 └── internal/
@@ -120,4 +116,4 @@ krew init --template https://github.com/example/starter-saas.git
 
 - Target directory must be empty.
 - Clones repository with `--depth 1` and cleans internal `.git` tracking history.
-- The remote repository must provide its own valid `krewire.yaml`.
+- The remote repository must provide its own valid zero-configuration conventions.

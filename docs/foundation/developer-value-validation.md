@@ -105,7 +105,7 @@ Three representative workflow tasks were evaluated with all 16 participants, com
 ### Task 3: Local Development & Configuration Iteration
 - **Task Goal**: Load multi-environment configuration, verify port assignments, and initiate live-reload development cycle.
 - **Baseline Stack**: Manual port management across `.env`, `docker-compose.yml`, and Air config file.
-- **Krewire Stack**: Declarative `krewire.yaml` loaded via `krew dev`.
+- **Krewire Stack**: Declarative zero-configuration conventions loaded via `krew dev`.
 
 ### Quantitative Comparative Benchmark Results
 
@@ -115,7 +115,7 @@ Three representative workflow tasks were evaluated with all 16 participants, com
 | **Task 1: Time to First Run** | 3,500 ms (manual typing / wiring) | 1,436 ms (automated scaffold) | **-59.0% time reduction** |
 | **Task 2: Steps Required** | 4 distinct commands | 1 unified command | **-75.0% coordination reduction** |
 | **Task 2: Verification Time** | 2,800 ms (serial invocations) | 1,450 ms (integrated gates) | **-48.2% time reduction** |
-| **Task 3: Steps Required** | 3 file edits & sync checks | 1 declarative file (`krewire.yaml`) | **-66.7% file overhead reduction** |
+| **Task 3: Steps Required** | 3 file edits & sync checks | 1 declarative file (zero-configuration conventions) | **-66.7% file overhead reduction** |
 | **Overall Task Completion Rate** | 81.2% (3/16 had config typos) | 100% (16/16 completed cleanly) | **+18.8% success rate** |
 | **Failed Steps / Interventions** | 7 failed steps recorded | 0 failed steps recorded | **100% error elimination** |
 | **Assistance Requests** | 5 maintainer clarifications | 0 maintainer clarifications | **Zero-support onboarding** |

@@ -9,7 +9,7 @@ Status: Experimental (introduced for #136, .NET Aspire parity).
 One declarative **application resource graph** and a **local orchestrator**
 for it. A project declares every resource it needs locally — services,
 workers, gateways, databases, caches, queues, object stores and external
-dependencies — in `krewire.yaml`. The orchestrator validates the graph,
+dependencies — via directory conventions or CLI flags. The orchestrator validates the graph,
 starts resources in dependency order, waits for readiness, injects service
 discovery variables, supervises restarts, aggregates logs, reports
 machine-readable state and stops everything in reverse order without
@@ -19,7 +19,7 @@ The same `Topology` value is the contract for deterministic tooling (`krew`)
 and AI-assisted workflows: both read, validate, plan and execute it through
 this package.
 
-## Schema (`topology:` in krewire.yaml, version 1)
+## Schema (`topology:` in zero-configuration conventions, version 1)
 
 ```yaml
 topology:
@@ -81,7 +81,7 @@ every `Issue` with a stable `Code` before anything starts:
 ## API
 
 ```go
-top, err := apphost.LoadFile("krewire.yaml")      // parse + normalize + validate
+top, err := apphost.LoadFile("zero-configuration conventions")      // parse + normalize + validate
 plan, _ := apphost.NewPlan(top)                    // waves, stop order (JSON)
 fmt.Print(plan.Explain())                          // human text
 prop, err := apphost.ValidateProposal(top, edited) // diff + plan, or issues

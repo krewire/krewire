@@ -14,7 +14,7 @@ This document records the official, reproducible performance baseline for Krewir
 
 | Operation ID | Category | Operation Name | Fixture Description | Target Budget | Rationale |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CORE-CFG-001` | Core | Project Config Loading | `krewire.yaml` (standard site) | < 500 µs, < 50 KB | Dispatched on every CLI command to determine root config & active plugins. |
+| `CORE-CFG-001` | Core | Project Config Loading | zero-configuration conventions (standard site) | < 500 µs, < 50 KB | Dispatched on every CLI command to determine root config & active plugins. |
 | `CORE-MOD-001` | Core | Model & Kind Resolution | Multi-workload dependency graph | < 1 ms, < 100 KB | Validates project graph topology, downward rules, and battery opt-ins. |
 | `CORE-KIW-001` | Core | `.kiw` Component Parsing | Landing SFC (frontmatter, styles, script) | < 350 µs, < 40 KB | High-frequency leaf concern executed on every build, dev edit, and test. |
 | `CORE-DSG-001` | Core | Template Desugaring | Nested loops, conditionals, slots & props | < 200 µs, < 30 KB | Converts authoring DSL into pure Go `html/template` trees with 0 npm. |

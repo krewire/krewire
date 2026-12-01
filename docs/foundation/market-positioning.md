@@ -21,7 +21,7 @@ While slogans like *"The Go-First Software Engineering Ecosystem"* and *"One Eco
 
 ## 2. Positioning Statement
 
-For independent developers and small engineering teams who face severe toolchain fragmentation and escalating cloud hosting costs, **Krewire** is an end-to-end, Go-first digital SDLC ecosystem that unifies eight software workload kinds under a single developer CLI (`krew`) and declarative configuration (`krewire.yaml`). Unlike disconnected multi-language stacks and bloated framework ecosystems, Krewire engineers near-zero cost software ownership with 10–30 MB RAM footprints, single static binaries, and a permanent MIT-licensed open-core foundation governed by three immutable pillars: **Secure**, **Sustain**, and **Scalable**.
+For independent developers and small engineering teams who face severe toolchain fragmentation and escalating cloud hosting costs, **Krewire** is an end-to-end, Go-first digital SDLC ecosystem that unifies eight software workload kinds under a single developer CLI (`krew`) and declarative configuration (zero-configuration conventions). Unlike disconnected multi-language stacks and bloated framework ecosystems, Krewire engineers near-zero cost software ownership with 10–30 MB RAM footprints, single static binaries, and a permanent MIT-licensed open-core foundation governed by three immutable pillars: **Secure**, **Sustain**, and **Scalable**.
 
 ---
 
@@ -34,7 +34,7 @@ For independent developers and small engineering teams who face severe toolchain
 > **One Ecosystem. Every Workload.**
 
 ### Descriptive Sub-Headline
-> **One compiled Go toolchain (`krew`) and declarative configuration (`krewire.yaml`) spanning sites, books, apps, workers, microservices, gateways, and infrastructure.**
+> **One compiled Go toolchain (`krew`) and declarative configuration (zero-configuration conventions) spanning sites, books, apps, workers, microservices, gateways, and infrastructure.**
 
 ---
 
@@ -103,7 +103,7 @@ The friction manifests in four dimensions:
 | Differentiator | The Promise | Verifiable Proof Points (Implementation Evidence) |
 |---|---|---|
 | **Go-First & Pure Go** | Single compiled runtime across all software concerns. Zero CGO dependencies. | Compiles cleanly with `CGO_ENABLED=0`. Enforced by `layering_test.go` and release qualification pipeline (`krew release --qualify`). |
-| **8 Unified Workloads** | One declarative configuration file (`krewire.yaml`) drives sites, books, apps, workers, services, gateways, and infrastructure. | Canonical matrix in `model/workload.go`. Single CLI `krew dev` and `krew build` automatically dispatches appropriate workload pipeline via `lifecycle`. |
+| **8 Unified Workloads** | One declarative configuration file (zero-configuration conventions) drives sites, books, apps, workers, services, gateways, and infrastructure. | Canonical matrix in `model/workload.go`. Single CLI `krew dev` and `krew build` automatically dispatches appropriate workload pipeline via `lifecycle`. |
 | **Near-Zero Cost (Sustain)** | Production software engineered to run on a minimal $5/month VPS indefinitely. | Memory benchmarks demonstrate 10–30 MB resident set size (RSS). Sub-millisecond cold starts verified by `krew bench` baselines (`baseline-report.md`). |
 | **Pure-Go Web Runtime** | Web components, server-side rendering, and client WebAssembly islands compile purely in Go without `node_modules` or webpack. | The `.kiw` component compiler in `ui/kiw` desugars clean, modern components into standard Go `html/template` and WASM VDOM. 18 conformance tests pass in `runtime/conformance/`. |
 | **Safety by Default (Secure)** | Security is an architectural invariant, never an expensive commercial tier. | Built-in `SafePath` path traversal guards in `sec`, contextual auto-escaping, automated OWASP security headers (CSP, HSTS), and static secret leak prevention. |

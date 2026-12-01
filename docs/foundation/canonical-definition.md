@@ -72,7 +72,7 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
 - **Rule**: Krewire is distributed as modular, composable libraries, not an inflexible mega-framework. Projects import only what they need; unreferenced packages add zero bytes and zero runtime cost.
 
 ### 3.4 Toolchain
-- **Definition**: The unified developer CLI `krew` (`krew`), declarative configuration engine (`krewire.yaml`), code generators, formatters, and release qualification runners.
+- **Definition**: The unified developer CLI `krew` (`krew`), declarative configuration engine (zero-configuration conventions), code generators, formatters, and release qualification runners.
 - **Rule**: `krew` drives all eight workload kinds (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`).
 
 ### 3.5 Platform Products & Design Primitives

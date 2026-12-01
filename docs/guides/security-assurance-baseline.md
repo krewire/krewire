@@ -52,7 +52,7 @@ Security assurance is divided across three distinct ownership layers:
 │                          │ • AI agent filesystem workspace sandbox     │
 ├──────────────────────────┼─────────────────────────────────────────────┤
 │ Developer Configuration  │ • Parameterized SQL queries (Anti-SQLi)     │
-│ (krewire.yaml & Code)    │ • Domain-level RBAC and policy definitions  │
+│ (zero-configuration conventions & Code)    │ • Domain-level RBAC and policy definitions  │
 │                          │ • Origin CORS allowlist specification       │
 │                          │ • Rate limiting thresholds                  │
 │                          │ • Secret injection via ${env:NAME}          │
@@ -100,7 +100,7 @@ Autonomous AI agents (such as Krewire Agent and developer assistants) must be st
    - Any agent file read, write, or modification is evaluated against `sec.SafePath(workspaceRoot, targetPath)`.
    - Access attempts outside the workspace boundary immediately abort and return `ErrPathTraversal`.
 2. **Deterministic Tool Authorization**:
-   - Tools that modify project configuration (`krewire.yaml`), update dependencies (`go.mod`), or execute shell commands are mediated by explicit permission checks.
+   - Tools that modify project configuration (zero-configuration conventions), update dependencies (`go.mod`), or execute shell commands are mediated by explicit permission checks.
 3. **Structured Audit Trail**:
    - Every agent action generates an append-only JSON audit record capturing `who`, `when`, `where`, `what`, and `status`:
      ```json

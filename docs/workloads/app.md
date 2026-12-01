@@ -34,7 +34,6 @@ The `krew init --app` scaffold writes:
 
 ```text
 my-app/
-├── krewire.yaml
 ├── main.go
 ├── internal/
 │   ├── app/              # Application assembly & lifecycle
@@ -55,7 +54,7 @@ my-app/
 
 ---
 
-## 3. Configuration (`krewire.yaml`)
+## 3. Configuration (zero-configuration conventions)
 
 ```yaml
 project:

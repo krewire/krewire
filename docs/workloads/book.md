@@ -22,7 +22,6 @@ Scaffolded via `krew new <book-name> --book` or `krew init --book`:
 
 ```text
 my-handbook/
-├── krewire.yaml          # Project configuration manifest
 ├── layouts/              # (Optional) Custom .kiw layout overrides
 │   └── Book.kiw
 └── content/              # Documentation source tree
@@ -38,7 +37,7 @@ my-handbook/
 
 ---
 
-## 3. Configuration Contract (`krewire.yaml`)
+## 3. Configuration Contract (zero-configuration conventions)
 
 ```yaml
 project:

@@ -24,7 +24,7 @@ Serves pre-built static content from `.krewire/build` and injects a lightweight 
 
 ```text
 krew build
-  ├── 1. Run Pre-Build Dependencies (build.depends_on in krewire.yaml)
+  ├── 1. Run Pre-Build Dependencies (build.depends_on in zero-configuration conventions)
   ├── 2. Shape & Invariant Validation (model)
   └── 3. Workload Pipeline Execution:
         ├── site:    SSG Template Compiler -> Markdown -> Minification -> .krewire/build

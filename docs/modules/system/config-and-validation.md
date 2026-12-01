@@ -80,7 +80,6 @@ func main() {
         },
     }
 
-    // 2. Load from krewire.yaml (or custom config file)
     if err := config.Load("config.yaml", &cfg); err != nil {
         panic(err)
     }

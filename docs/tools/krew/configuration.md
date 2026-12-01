@@ -1,20 +1,20 @@
-# Configuration Reference — `krewire.yaml` Specification
+# Configuration Reference — zero-configuration conventions Specification
 
 ## Description
-The `krewire.yaml` file is the Single Source of Truth (SSOT) for configuring project metadata, workload kind, multi-runtime coexistence, port assignments, server settings, custom scripts, and build dependencies across all Krewire projects. The schema is owned by [`krew/internal/config/config.go`](../../../../krew/core/config/config.go) and published as a JSON Schema (see below).
+The zero-configuration layout is the Single Source of Truth (SSOT) for configuring project metadata, workload kind, multi-runtime coexistence, port assignments, server settings, custom scripts, and build dependencies across all Krewire projects. The schema is owned by [`krew/internal/config/config.go`](../../../../krew/core/config/config.go) and published as a JSON Schema (see below).
 
 ---
 
 ## JSON Schema and Editor Validation
 
-The canonical JSON Schema (Draft-07) for `krewire.yaml` is
+The canonical JSON Schema (Draft-07) for zero-configuration conventions is
 [`krew/internal/config/krewire.schema.json`](../../../../krew/core/config/krewire.schema.json),
 published at `https://krewire.com/schemas/krewire.json` (its `$id`). It
 documents every key with descriptions, allowed values (`project.kind`, `env`,
 `theme.default`, `auto_assets.js_placement`), defaults, port ranges, and
 deprecations. `krew config schema` prints it.
 
-`krew new` and `krew init` start every generated `krewire.yaml` with a modeline
+`krew new` and `krew init` start every generated zero-configuration conventions with a modeline
 that the YAML language server (VS Code YAML extension, Neovim, JetBrains,
 Helix, Zed) uses for completion, hover docs and instant validation:
 
@@ -32,10 +32,10 @@ point the modeline at the file.
 Validate from the command line:
 
 ```bash
-krew config                 # validate ./krewire.yaml (same as: krew config validate)
+krew config                 # validate ./zero-configuration conventions (same as: krew config validate)
 krew config --strict        # also fail on warnings
 krew config --json          # machine-readable issues
-krew vet                    # go vet + krewire.yaml + .kiw templates
+krew vet                    # go vet + zero-configuration conventions + .kiw templates
 krew doctor                 # reports schema issues in the Project section
 ```
 
@@ -44,22 +44,18 @@ and pattern mismatches are **errors**; unknown and deprecated keys are
 **warnings** (they are ignored by `krew`), with a suggestion when one is likely:
 
 ```text
-krewire.yaml:6:3: warning: unknown key "outdir" in build; did you mean "build.output"? (ignored)
-krewire.yaml:10:1: warning: unknown key "port"; did you mean "dev.port"? (ignored)
-krewire.yaml:11:1: warning: base is deprecated. Use build.base instead.
-krewire.yaml:9:9: error: dev.port: 70000 is out of range 1..65535
 ```
 
 Suggestions come from common synonyms listed in the schema (`x-aliases`, e.g.
 `outdir`, `dist` → `output`), close spellings, and keys that belong one level
 down. Tests keep the schema in step with `config.go` and validate the
-`krewire.yaml` files of the ecosystem repositories.
+zero-configuration layouts of the ecosystem repositories.
 
 ---
 
 ## Minimal Configuration
 
-Every Krewire project requires a minimal `krewire.yaml` defining the project name:
+Every Krewire project requires a minimal zero-configuration conventions defining the project name:
 
 ```yaml
 version: "0.1.0"
@@ -71,7 +67,7 @@ project:
 
 ## Full Schema Reference
 
-A complete `krewire.yaml` schema with all supported options and multi-runtime controls:
+A complete `krew` conventions with all supported options and multi-runtime controls:
 
 ```yaml
 version: "0.1.0"          # Top-level product version (injected into builds)
@@ -229,7 +225,7 @@ scripts:
   test-e2e: "go test -tags=e2e ./..."
 ```
 
-> The `ssg:` block carries only the keys `krew/internal/config` parses: `description`, `layouts`, `components`, `pages`, `assets`, and `auto_assets`. Content collections, asset pipelines, and draft/future toggles exist on `web/ssg.Config` for programmatic callers; `krew` does not read them from `krewire.yaml`. A file-based site (`pages/`, `layouts/`, `components/`, `public/`) needs no `ssg:` block at all.
+> The `ssg:` block carries only the keys `krew/internal/config` parses: `description`, `layouts`, `components`, `pages`, `assets`, and `auto_assets`. Content collections, asset pipelines, and draft/future toggles exist on `web/ssg.Config` for programmatic callers; `krew` does not read them from directory conventions. A file-based site (`pages/`, `layouts/`, `components/`, `public/`) needs no `ssg:` block at all.
 
 ---
 
@@ -250,7 +246,7 @@ When `runtime.namespace` is declared (e.g. `namespace: "api"`):
 
 ### 3. Port Allocation & Conflict Detection
 - `krew info` and runtime boot (`krew dev`, `krew run`) automatically detect ports declared across:
-  - `krewire.yaml` (`runtime.port`, `dev.port`, `server.port`, `services[].port`)
+  - zero-configuration conventions (`runtime.port`, `dev.port`, `server.port`, `services[].port`)
   - Node.js `package.json` (scripts containing `--port`, `PORT=`)
   - Laravel/PHP `composer.json` or `artisan serve` defaults (:8000)
   - Active `.env` files (`PORT=`, `APP_PORT=`, `SERVER_PORT=`)

@@ -47,7 +47,7 @@ Comprehensive technical documentation for all modular libraries:
 The unified developer CLI for scaffolding, building, running, and shipping:
 - [CLI Overview](./tools/krew/index.md)
 - [Command Reference](./tools/krew/commands.md)
-- [Configuration Specification (`krewire.yaml`)](./tools/krew/configuration.md)
+- [Configuration Specification (zero-configuration conventions)](./tools/krew/configuration.md)
 - [Development & Build Pipelines](./tools/krew/dev-and-build.md)
 
 ---

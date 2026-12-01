@@ -19,7 +19,6 @@ The `krew new my-worker --worker` or `krew init --worker` scaffold produces:
 
 ```text
 my-worker/
-├── krewire.yaml
 ├── main.go
 ├── internal/
 │   └── jobs/             # Job definitions and consumer handlers
@@ -29,7 +28,7 @@ my-worker/
 
 ---
 
-## 3. Configuration (`krewire.yaml`)
+## 3. Configuration (zero-configuration conventions)
 
 ```yaml
 version: "0.1.0"

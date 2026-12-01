@@ -58,7 +58,7 @@ cd hello-world
 *Expected Output*:
 ```text
 Created project hello-world (module: example.com/hello-world)
-Equipped starter template with main.go and krewire.yaml.
+Equipped starter template with main.go and zero-configuration conventions.
 ```
 
 ### 2. Inspect Project Shape
@@ -104,7 +104,7 @@ See the [command reference](tools/krew/commands.md).
 
 ### 6. Troubleshooting & FAQ
 - **Error: `kiw: command not found`**: Ensure `$(go env GOPATH)/bin` or `./bin` is added to your `$PATH`.
-- **Port Conflict (`bind: address already in use`)**: Specify a custom port via `PORT=8088 krew run` or configure `dev.port: 8088` in `krewire.yaml`.
+- **Port Conflict (`bind: address already in use`)**: Specify a custom port via `PORT=8088 krew run` or configure `dev.port: 8088` via directory conventions or CLI flags.
 - **Pure-Go Invariant**: All builds enforce `CGO_ENABLED=0` by default; no host C compilers or native shared libraries are required.
 
 ---

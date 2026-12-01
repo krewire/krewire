@@ -24,7 +24,6 @@ Scaffolded via `krew new <site-name> --site` or `krew init --site`:
 
 ```text
 my-site/
-├── krewire.yaml          # Project configuration manifest (no go.mod required!)
 ├── pages/                # Route entrypoints (file-based routing)
 │   ├── index.kiw         # Maps to /
 │   └── about.kiw         # Maps to /about
@@ -42,7 +41,7 @@ my-site/
 
 ---
 
-## 3. Configuration Contract (`krewire.yaml`)
+## 3. Configuration Contract (zero-configuration conventions)
 
 ```yaml
 project:

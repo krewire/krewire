@@ -22,7 +22,6 @@ Scaffolded via `krew new <tool-name> --cli` or `krew init --cli`:
 
 ```text
 my-tool/
-├── krewire.yaml          # Project configuration manifest
 ├── main.go               # Application entrypoint & command registration
 ├── cmd/                  # (Optional) Alternative binary entrypoints
 └── internal/
@@ -34,7 +33,7 @@ my-tool/
 
 ---
 
-## 3. Configuration Contract (`krewire.yaml`)
+## 3. Configuration Contract (zero-configuration conventions)
 
 ```yaml
 project:

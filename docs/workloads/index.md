@@ -6,7 +6,7 @@ The Krewire framework unifies eight software workload kinds under a single decla
 
 ## 1. The Eight Canonical Kinds
 
-Every project in the Krewire ecosystem declares a primary `kind` in its [`krewire.yaml`](../../model/project.go) file or relies on deterministic filesystem markers. See the comprehensive [Workload Maturity & Readiness Matrix](./maturity-matrix.md) for evidence-based production statuses.
+Every project in the Krewire ecosystem declares a primary `kind` in its [zero-configuration conventions](../../model/project.go) file or relies on deterministic filesystem markers. See the comprehensive [Workload Maturity & Readiness Matrix](./maturity-matrix.md) for evidence-based production statuses.
 
 | Kind | Target | Primary Packages | Build / Run Behavior |
 |---|---|---|---|
@@ -24,8 +24,8 @@ Every project in the Krewire ecosystem declares a primary `kind` in its [`krewir
 ## 2. Capability Detection (`shape`)
 
 When executing commands like `krew info` or `krew build`, the CLI uses the `shape` detector ([`shape.Detect`](../../../krew/core/shape/shape.go)):
-1. **Declarative battery keys:** `worker:`, `service:`, `gateway:`, or `infra:` in `krewire.yaml` selects that capability.
-2. **Pre-init bootstrap:** `go.mod` + `krewire.yaml` + the starter `main.go` (containing `hello, krewire`) and none of `pages/`, `content/`, `cmd/`, `internal/`, `components/`. Detection reports marker `pre-init`; workload commands point at `krew init`.
+1. **Declarative battery keys:** `worker:`, `service:`, `gateway:`, or `infra:` via directory conventions or CLI flags selects that capability.
+2. **Pre-init bootstrap:** `go.mod` + zero-configuration conventions + the starter `main.go` (containing `hello, krewire`) and none of `pages/`, `content/`, `cmd/`, `internal/`, `components/`. Detection reports marker `pre-init`; workload commands point at `krew init`.
 3. **Application entry point:** `main.go`, or a `cmd/*` package declaring `func main`.
 4. **Declarative site:** `pages/` or the `ssg:` key.
 5. **Content directory:** `content/` or the `book:` key.
@@ -43,7 +43,7 @@ krew new my-app
 
 # Existing directory: initialize, then equip a kind
 cd my-project
-krew init              # git, .gitignore, krewire.yaml only
+krew init              # git, .gitignore, zero-configuration conventions only
 krew init --site       # Equips SSG layout & pages
 krew init --book       # Equips content/ structure & book configuration
 krew init --cli        # Equips TUI app runner & flag parsing

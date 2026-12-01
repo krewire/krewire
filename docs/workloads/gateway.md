@@ -23,7 +23,6 @@ Scaffolded via `krew new <gateway-name> --gateway` or `krew init --gateway`:
 
 ```text
 my-gateway/
-├── krewire.yaml          # Declarative route table & proxy config
 ├── main.go               # Gateway daemon entrypoint
 ├── internal/
 │   ├── config/           # Typed configuration loader
@@ -33,7 +32,7 @@ my-gateway/
 
 ---
 
-## 3. Configuration Contract (`krewire.yaml`)
+## 3. Configuration Contract (zero-configuration conventions)
 
 ```yaml
 project:

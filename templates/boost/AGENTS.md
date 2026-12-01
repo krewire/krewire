@@ -72,7 +72,7 @@ Every agent and command executes in five distinct phases:
 
 ## Identify the Project Kind (Krewire)
 
-Krewire projects use a single config file (`krewire.yaml`) and progressive capabilities.
+Krewire projects use a single config file (zero-configuration conventions) and progressive capabilities.
 Inspect project capabilities before executing workflows:
 
 | Capability | Detection Marker | Driven by | Needs `main.go` |
@@ -85,7 +85,7 @@ Inspect project capabilities before executing workflows:
 | API Gateway | `gateway:` key | `krew run`, `krew gateway`, `krew dev` | yes |
 | Infrastructure | `infra:` key | `krew deploy`, `krew build --plan` | no |
 
-Validate with `krew info`. Inspect `krewire.yaml` or project directory markers.
+Validate with `krew info`. Inspect zero-configuration conventions or project directory markers.
 
 ## The `krew` Command Matrix (Krewire)
 

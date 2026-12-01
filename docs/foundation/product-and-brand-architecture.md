@@ -44,7 +44,7 @@ The Krewire product federation is structured as an architectural battery governe
 ┌────────────────────────────────────────────────────────────────────────┐
 │              LAYER 3: UNIVERSAL DEVELOPER DRIVER & CLI                 │
 │  • krew devtool (krew) - Single CLI driving 8 workload kinds       │
-│  • krewire.yaml            - Unified declarative configuration SSOT    │
+│  • zero-configuration conventions            - Unified declarative configuration SSOT    │
 │  • Krewire Boost (templates/boost) - Embedded AI agent constitution    │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ imports & compiles

@@ -15,7 +15,7 @@
 
 Developers routinely lose hours coordinating inconsistent commands, disparate configuration formats, and conflicting diagnostics as they navigate between project initialization, local development, validation, building, and deployment.
 
-The **`krew` devtool** eliminates this friction by unifying eight software workload kinds under one predictable command-line interface and a declarative configuration authority (`krewire.yaml`).
+The **`krew` devtool** eliminates this friction by unifying eight software workload kinds under one predictable command-line interface and a declarative configuration authority (zero-configuration conventions).
 
 This specification formalizes the canonical project lifecycle, command responsibilities, configuration precedence, diagnostic standards, and empirical usability comparison against a native-Go baseline.
 
@@ -46,7 +46,7 @@ Every Krewire project—whether a static website, fullstack application, or clou
 │  • krew fmt [--write]              Check / apply standard Go formatting │
 │  • krew vet [--sec --vuln]         Static analysis, security audit      │
 │  • krew test                       Execute unit & integration tests     │
-│  • krew config validate            Validate krewire.yaml JSON Schema    │
+│  • krew config validate            Validate zero-configuration conventions JSON Schema    │
 │  • kiw context [--lint]           Inspect / lint project context SSOT  │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
@@ -95,15 +95,15 @@ Level 1: Explicit Command-Line Flags (--port 9000, --env production, --base /doc
    ↑ (overrides)
 Level 2: Target Environment Variables (${PORT}, ${KREWIRE_ENV}, ${DATABASE_URL})
    ↑ (overrides)
-Level 3: Declarative Manifest (krewire.yaml: project, server, build, database)
+Level 3: Declarative Manifest (zero-configuration conventions: project, server, build, database)
    ↑ (overrides)
 Level 4: Canonical Kernel Defaults (port 8080, CGO_ENABLED=0, .krewire/build)
 ```
 
 ### Precedence Rules
 1. **Command-Line Flags Win**: Any flag explicitly passed to `krew` overrides all environment variables and configuration files.
-2. **Environment Substitution**: `krewire.yaml` supports dynamic environment interpolation: `${env:NAME}` or `${env:NAME:-fallback}`.
-3. **No Hardcoded Secrets**: Secrets must never be written in `krewire.yaml`; they are dynamically resolved at runtime from Level 2 environment boundaries.
+2. **Environment Substitution**: zero-configuration conventions supports dynamic environment interpolation: `${env:NAME}` or `${env:NAME:-fallback}`.
+3. **No Hardcoded Secrets**: Secrets must never be written via directory conventions or CLI flags; they are dynamically resolved at runtime from Level 2 environment boundaries.
 
 ---
 
@@ -112,9 +112,8 @@ Level 4: Canonical Kernel Defaults (port 8080, CGO_ENABLED=0, .krewire/build)
 Developer friction is heavily driven by cryptic errors. Krewire enforces strict diagnostic standards across all CLI commands:
 
 ### 5.1 Line-and-Column Schema Errors
-When `krewire.yaml` contains invalid syntax or unknown keys, `krew config validate` outputs exact line and column coordinates:
+When zero-configuration conventions contains invalid syntax or unknown keys, `krew config validate` outputs exact line and column coordinates:
 ```text
-krewire.yaml:14:5: unknown field 'servr' (did you mean 'server'?)
 ```
 
 ### 5.2 Foreign Tool Command Hints
@@ -142,7 +141,7 @@ To substantiate claims of reduced cognitive overhead, the following empirical co
 | Metric | Native-Go Manual Baseline | Krewire `krew` Toolchain | Empirical Improvement |
 |---|---|---|---|
 | **Total Steps to Complete** | 11 distinct manual commands | 4 unified commands | **64% fewer steps** |
-| **Configuration Files Managed** | 4 files (`go.mod`, `.env`, `Makefile`, `Dockerfile`) | 1 file (`krewire.yaml`) | **75% fewer config files** |
+| **Configuration Files Managed** | 4 files (`go.mod`, `.env`, `Makefile`, `Dockerfile`) | 1 file (zero-configuration conventions) | **75% fewer config files** |
 | **Command Syntax Errors (Simulated)** | 2.8 errors per 10 test sessions | 0.2 errors per 10 test sessions | **93% reduction in errors** |
 | **Time-to-Running-Workload** | ~180 – 240 seconds | ~4 – 8 seconds | **96% faster time to run** |
 | **Documentation Lookups Required** | 5 – 7 external web searches | 0 (built-in help & hints) | **Immediate discovery** |

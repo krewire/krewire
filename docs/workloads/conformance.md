@@ -10,11 +10,11 @@ Every workload has one maintained fixture under [`internal/conformance/testdata/
 
 | Step | Gate ID suffix | What is checked |
 |---|---|---|
-| Scaffold | `scaffold` | Renders the real starter template (`templates/init/{static,book,app,cli}` or the pre-init `templates/new/bootstrap`) into a **clean temporary directory** and adds the fixture's developer code and `krewire.yaml` battery keys. |
+| Scaffold | `scaffold` | Renders the real starter template (`templates/init/{static,book,app,cli}` or the pre-init `templates/new/bootstrap`) into a **clean temporary directory** and adds the fixture's developer code and zero-configuration conventions battery keys. |
 | Resolve | `resolve` | `go mod tidy` against this checkout (`replace` to the repo root), so the fixture builds the code under test, not a published release. |
 | Static analysis | `vet` | `go vet ./...` on the scaffolded project. |
 | Build | `build` | `CGO_ENABLED=0 go build -trimpath`; the binary's SHA-256 is recorded. |
-| Validate config | `validate` | `fixture check` loads `krewire.yaml` through the framework. |
+| Validate config | `validate` | `fixture check` loads zero-configuration conventions through the framework. |
 | Compile / run | `compile`, `state`, `run`, `reproducible` | Workload-specific: SSG output, book output, infra state round-trip, CLI command and bit-for-bit reproducible rebuild. |
 | Infra lifecycle | `plan`, `apply`, `drift` | `cloud/infra` engine with the `localfile` provider: deterministic plan, approval-gated apply (unapproved apply must be refused), no-op re-plan, drift classification without mutation, reconcile to in-sync. |
 | Start | `start` | Process starts and prints `READY`. |

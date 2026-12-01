@@ -19,11 +19,9 @@ Host Project (Node.js / React / Next.js / Laravel)
 └── [Co-located Krewire Workload]
     ├── api/                           # Krewire Go Service
     │   ├── go.mod
-    │   ├── krewire.yaml
     │   └── main.go
     └── worker/                        # Krewire Queue Processor
         ├── go.mod
-        ├── krewire.yaml
         └── main.go
 ```
 
@@ -49,7 +47,7 @@ The `krew info` devtool automatically inspects and identifies external runtime e
 
 ## 3. Toolchain & Build Pipeline Orchestration
 
-Teams can invoke and orchestrate existing frontend build tools, package managers, and asset pipelines directly through `krewire.yaml` without writing undocumented custom glue scripts:
+Teams can invoke and orchestrate existing frontend build tools, package managers, and asset pipelines directly through zero-configuration conventions without writing undocumented custom glue scripts:
 
 ### Declarative Task Orchestration (`scripts:`)
 ```yaml
@@ -82,7 +80,7 @@ krew run build:all
 ## 4. Port Conflict Detection & Prevention
 
 When host dev servers (e.g. Vite on `:5173`, Next.js on `:3000`) and Krewire services (`:8080`) run side-by-side in the same project directory:
-- `krew info` and `krew dev` inspect declared ports in both host manifests (`package.json` scripts) and `krewire.yaml`.
+- `krew info` and `krew dev` inspect declared ports in both host manifests (`package.json` scripts) and zero-configuration conventions.
 - If conflicting ports are found, `krew` emits warning `FRK-CONF-030` with suggestions to remap port bindings via `server.port` or CLI `--addr`.
 
 ---
@@ -108,7 +106,7 @@ Adopting Krewire incrementally alongside an existing JavaScript/TypeScript repos
 ├──────────────────────────┼──────────────────┼──────────────────────────┤
 │ Coordination Configs     │ 5 files          │ 3 files (40% reduction)  │
 │                          │ (package.json,   │ (package.json,           │
-│                          │  vite.config.js, │  krewire.yaml,           │
+│                          │  vite.config.js, │  zero-configuration conventions,           │
 │                          │  Makefile,       │  go.mod)                 │
 │                          │  docker-compose, │                          │
 │                          │  dev.sh)         │                          │

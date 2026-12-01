@@ -15,7 +15,7 @@ Every agent task moves through six deterministic stages:
 1. **Understand (Clarify & Align)**:
    - Identify the user's intent. If requirements are ambiguous, clarify using structured questions before taking action.
 2. **Map (Scout Repository Context)**:
-   - Inspect workspace layout, `krewire.yaml`, active Git branch, dependencies, and project conventions once per session.
+   - Inspect workspace layout, zero-configuration conventions, active Git branch, dependencies, and project conventions once per session.
 3. **Plan & Spec (Architecture & Contracts)**:
    - For non-trivial features, draft a clear plan: file changes, public interfaces, and test scenarios. Document ADRs if architectural decisions are involved.
 4. **Implement (Atomic Code Changes)**:

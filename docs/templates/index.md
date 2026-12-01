@@ -16,7 +16,7 @@ templates/
 ```
 
 1. **Runtime Scaffolds (`krew/internal/scaffold`)**: The authoritative Go code executed by `krew new <project>` and `krew init`. Supports all eight native workloads (`app`, `site`, `book`, `cli`, `worker`, `service`, `gateway`, `infra`) and external remote templates (`--template git@...`).
-2. **Reference Blueprints (`templates/init/`, `templates/new/`)**: In-tree canonical templates documenting project structures, `krewire.yaml` baselines, starter handlers, and component trees.
+2. **Reference Blueprints (`templates/init/`, `templates/new/`)**: In-tree canonical templates documenting project structures, zero-configuration conventions baselines, starter handlers, and component trees.
 3. **AI-Agent Boost Workflows (`templates/boost/`)**: An embedded multi-agent pair-programming team and operational constitution installed via `krew boost install`.
 
 ---

@@ -57,7 +57,7 @@ func main() {
 		errs.Attr{Key: "host", Value: "db.krewire.internal"},
 		errs.Attr{Key: "retries", Value: 3},
 	)
-	err = errs.WithHint(err, "Verify database credentials in krewire.yaml")
+	err = errs.WithHint(err, "Verify database credentials in zero-configuration conventions")
 
 	// Logs message, error string, all attributes, and the hint
 	log.LogError(logger, "database initialization failed", err)

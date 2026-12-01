@@ -57,7 +57,7 @@ Krewire addresses a multidisciplinary developer problem that traditionally spans
 
 Krewire holds five defensible, evidence-backed advantages:
 
-### 1. One Toolchain for Every Workload (`krew` + `krewire.yaml`)
+### 1. One Toolchain for Every Workload (`krew` + zero-configuration conventions)
 - **Advantage**: A developer configures and runs documentation books, marketing sites, fullstack SSR web apps, CLI utilities, background workers, and API reverse proxies using identical commands (`krew dev`, `krew build`, `krew test`).
 - **Evidence**: Verified by `lifecycle`, `krew`, and the 8-starter scaffolding tests in `scaffold_test.go`.
 

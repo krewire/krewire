@@ -19,7 +19,6 @@ The `krew new my-service --service` or `krew init --service` scaffold writes:
 
 ```text
 my-service/
-├── krewire.yaml
 ├── main.go
 ├── internal/
 │   └── handler/          # HTTP request handlers & controllers
@@ -30,7 +29,7 @@ my-service/
 
 ---
 
-## 3. Configuration (`krewire.yaml`)
+## 3. Configuration (zero-configuration conventions)
 
 ```yaml
 version: "0.1.0"

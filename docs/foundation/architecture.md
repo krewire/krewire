@@ -44,7 +44,7 @@ krewire/
 │   └── ai/               # AI engine entrypoint and CLI driver
 ├── collab/               # Team roles and per-environment collaboration policies
 ├── commerce/             # Payment gateway integration (Midtrans)
-├── config/               # Declarative configuration loader (krewire.yaml)
+├── config/               # Declarative configuration loader (zero-configuration conventions)
 ├── conformance/          # Architectural layering and conformance test suites
 ├── env/                  # Target environment resolution (local, production, testing)
 ├── errs/                 # POSIX-compatible exit codes, diagnostics, stack traces
@@ -94,7 +94,7 @@ flowchart TD
     end
 
     subgraph L3 ["Layer 3: Universal Developer Driver & CLI"]
-        Driver["krew (driven by krewire.yaml)"]
+        Driver["krew (driven by zero-configuration conventions)"]
     end
 
     subgraph L2 ["Layer 2: Modular Domain Libraries"]
@@ -189,8 +189,8 @@ Workspace  ───►  Module  ───►  Domain  ───►  Service  �
 
 Scope levels structure architecture and testing across the workspace.
 
-### Single Configuration Authority (`krewire.yaml`)
-- `krewire.yaml` is the sole declarative configuration authority for the project. Obsolete formats (e.g., `ssg.yaml`) are strictly disallowed.
+### Single Configuration Authority (zero-configuration conventions)
+- zero-configuration conventions is the sole declarative configuration authority for the project. Obsolete formats (e.g., `ssg.yaml`) are strictly disallowed.
 - Project name must follow kebab-case `^[a-z][a-z0-9-]*$`.
 - Module path is validated against directory traversal risks (`CWE-22`).
 
@@ -214,7 +214,7 @@ Scope levels structure architecture and testing across the workspace.
 
 ### C. Developer Tooling — `krew` (`krew`)
 - **Unified Entry Point:** A single binary (`krew`) replacing fragmented shell scripts or separate CLI binaries.
-- **Pipeline Dispatch:** `krew` inspects project markers and `krewire.yaml` to detect project kind (`shape`) and route commands:
+- **Pipeline Dispatch:** `krew` inspects project markers and zero-configuration conventions to detect project kind (`shape`) and route commands:
   - `build` / `serve`: Dispatches SSG pipeline for `site`, book pipeline for `book`, or Go binary builds for `app`/`cli`.
   - `run` / `dev`: Executes local apps, standalone scripts, or defined tasks with hot-reload.
   - `deploy`: Prepares and stages production artifacts into `.krewire/dist/`.

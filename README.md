@@ -25,7 +25,7 @@ krewire/
 ├── cloud/        # Runner, service, worker, storage, infra, deploy targets
 ├── collab/       # Team roles and per-environment collaboration policies
 ├── commerce/     # Payment gateway integration with constant-time webhook verification
-├── config/       # Declarative configuration loader (krewire.yaml)
+├── config/       # Declarative configuration loader (zero-configuration conventions)
 ├── conformance/  # Conformance test suites, layering guards, and ecosystem benchmarks
 ├── env/          # Target environment resolution (local, production, testing)
 ├── errs/         # POSIX-compatible exit codes, diagnostic attributes, and stack traces
@@ -70,7 +70,7 @@ krewire/
 
 ## Role in the 12-Repository Ecosystem & Battery Architecture
 
-All workloads, libraries, and platforms advance along the **Ecosystem Architectural Battery**, fully driven by the `krew` unified toolchain CLI and declarative `krewire.yaml` configuration:
+All workloads, libraries, and platforms advance along the **Ecosystem Architectural Battery**, fully driven by the `krew` unified toolchain CLI and zero-configuration conventions configuration:
 
 ```text
 Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewire Agent ──► Krewire Cloud ──► Krewire Dash

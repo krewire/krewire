@@ -62,7 +62,7 @@ func validateConfig(path string) error {
 	if path == "" {
 		err := errs.UsageError("configuration file path is required")
 		err = errs.WithAttrs(err, errs.Attr{Key: "env", Value: "local"})
-		err = errs.WithHint(err, "Specify --config path/to/krewire.yaml")
+		err = errs.WithHint(err, "Specify --config path/to/zero-configuration conventions")
 		return errs.WithStack(err)
 	}
 	return nil

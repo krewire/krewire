@@ -103,7 +103,7 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `cloud` | [`cloud.md`](./cloud.md) | Cloud execution plane: runners, microservices, workers, infra blueprints; [`cloud/apphost`](./apphost.md) local topology orchestrator; [`cloud/infra`](../workloads/infra.md) plan/apply/drift engine with versioned provider contract |
 | `collab` | [`collab.md`](./collab.md) | Team membership, hierarchical roles, and per-environment deploy policies |
 | `commerce` | [`commerce.md`](./commerce.md) | Payment gateway integration (Midtrans), tokenization, and webhook verification |
-| `config` | [`config.md`](./config.md) | Declarative configuration loader (`krewire.yaml`), `.env`, environment overlays |
+| `config` | [`config.md`](./config.md) | Declarative configuration loader (zero-configuration conventions), `.env`, environment overlays |
 | `env` | [`env.md`](./env.md) | Target environment resolution (`local`, `production`, `testing`) |
 | `errs` | [`errs.md`](./errs.md) | POSIX exit codes, diagnostic attributes, and stack traces |
 | `file` | [`file.md`](./file.md) | File-oriented operations, safe paths, and atomic replacement |

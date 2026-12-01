@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-In multi-repo or complex Go ecosystems, project knowledge is frequently fragmented across `krewire.yaml`, repository READMEs, architecture decisions, task trackers (GitHub Issues), and package docstrings. When sources conflict or become stale, developers waste time discovering past decisions, and AI agents risk inferring incorrect requirements.
+In multi-repo or complex Go ecosystems, project knowledge is frequently fragmented across zero-configuration conventions, repository READMEs, architecture decisions, task trackers (GitHub Issues), and package docstrings. When sources conflict or become stale, developers waste time discovering past decisions, and AI agents risk inferring incorrect requirements.
 
 The **Krewire Project Context Model** establishes an authoritative, versioned, and machine-discoverable Single Source of Truth (SSOT). Both human developers and autonomous AI agents (`krew`, `boost`, IDE agents) consume the exact same context via `kiw context`.
 
@@ -19,7 +19,7 @@ Precedence 1: Core Foundation & Kernel (model, lifecycle, version, LICENSE)
    ↑
 Precedence 2: Workspace Root (Root AGENTS.md, go.work, root README.md)
    ↑
-Precedence 3: Project Configuration (krewire.yaml, go.mod)
+Precedence 3: Project Configuration (zero-configuration conventions, go.mod)
    ↑
 Precedence 4: Architecture Decision Records (docs/adr/ADR-*.md)
    ↑
@@ -38,7 +38,7 @@ Precedence 5: Active Task Specification (Current GitHub Issue / task prompt)
 The project context is represented canonically by `model.ProjectContext`:
 
 - `Version`: Context schema version (e.g. `1.0.0`).
-- `Name`: Project name resolved from `krewire.yaml` or directory name.
+- `Name`: Project name resolved from directory conventions or directory name.
 - `Workload`: Workload kind (`app`, `site`, `book`, `cli`, `worker`, `service`, `gateway`, `infra`).
 - `Tier`: Licensing and commercial posture (`free`, `pro`, `team`, `enterprise`). Core layers are permanently 100% MIT Free Tier.
 - `GoVersion`: Go compiler target from `go.mod`.
@@ -58,8 +58,8 @@ The project context is represented canonically by `model.ProjectContext`:
 
 The `kiw context --lint` command evaluates context integrity using four severity categories:
 
-- **`MISSING`**: Critical context files (e.g. `go.mod`, `krewire.yaml`, `AGENTS.md`) are absent.
-- **`CONFLICT`**: Two or more rules share conflicting IDs, or module metadata disagrees between `go.mod` and `krewire.yaml`.
+- **`MISSING`**: Critical context files (e.g. `go.mod`, zero-configuration conventions, `AGENTS.md`) are absent.
+- **`CONFLICT`**: Two or more rules share conflicting IDs, or module metadata disagrees between `go.mod` and zero-configuration conventions.
 - **`STALE`**: Deprecated or retired platform references (such as decommissioned tools or old URLs) are detected in context files.
 - **`MALFORMED`**: Configuration syntax errors preventing deterministic parsing.
 
@@ -96,11 +96,11 @@ kiw context --scope module
 ## 6. Context Lifecycle: Create, Update, Review, Retire
 
 1. **Create**:
-   - Running `krew init` or `krew new` establishes the baseline `krewire.yaml` and `go.mod`.
+   - Running `krew init` or `krew new` establishes the baseline zero-configuration conventions and `go.mod`.
    - Workspace rules are recorded in `AGENTS.md`.
 2. **Update**:
    - Architecture decisions are recorded via new ADR documents (`docs/adr/`).
-   - Project configuration is adjusted in `krewire.yaml`.
+   - Project configuration is adjusted via directory conventions or CLI flags.
 3. **Review**:
    - Continuous integration runs `kiw context --lint` as part of the release qualification pipeline.
    - Code reviews ensure PRs do not introduce conflicting rules or bypass quality gates.

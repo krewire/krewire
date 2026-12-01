@@ -67,7 +67,7 @@ event := model.NewDomainEvent("user.registered", map[string]string{"id": "usr_12
 Ensures project metadata satisfies naming and security invariants:
 - **Project Name**: Enforces kebab-case (`^[a-z][a-z0-9-]*$`).
 - **Module Path**: Validates safe module paths against directory traversal (`CWE-22`).
-- **Configuration SSOT**: `ConfigFileName = "krewire.yaml"`.
+- **Configuration SSOT**: `ConfigFileName = "zero-configuration conventions"`.
 
 ```go
 proj := model.Project{

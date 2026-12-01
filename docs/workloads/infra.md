@@ -196,7 +196,7 @@ resources by address (`kind/name`) and consume recorded `outputs`.
 | `krew infra destroy [--env E]` | `PlanDestroy` → `Apply` |
 | `krew infra unlock <lock-id>` | `Store.ForceUnlock` |
 
-The CLI loads desired state from `krewire.yaml` (below), uses
+The CLI loads desired state from directory conventions (below), uses
 `store.NewFile(".krewire/infra/<env>")`, and exits non-zero on validation
 errors, missing approval, stale plans, and partial failures, printing
 `errs.HintOf(err)`. `krew build --plan` and `krew deploy --target infra` should

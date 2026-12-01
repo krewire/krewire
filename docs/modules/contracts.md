@@ -41,7 +41,7 @@ The foundational modules provide reusable primitives without embedding applicati
 | `sec` | Layer 3 | Defensive security middleware, PBKDF2 password hashing, SSRF guards (`SafeHTTPClient`), and `SafePath`. | Stable |
 | `auth` | Layer 3 | Basic Authentication, HS256 JWT, claims verification, and caller identity binding. | Stable |
 | `assets` | Layer 3 | Static asset management, pipeline bundling, minification, and cache-busting fingerprinting. | Stable |
-| `config` | Layer 3 | Declarative YAML configuration loader (`krewire.yaml`), environment overlays, and variable expansion. | Stable |
+| `config` | Layer 3 | Declarative YAML configuration loader (zero-configuration conventions), environment overlays, and variable expansion. | Stable |
 | `storage` | Layer 3 | Backend-independent object storage abstraction (disk, memory, cloud). | Stable |
 | `markdown` | Layer 3 | Fast Markdown-to-HTML rendering and relative link prefixing. | Stable |
 | `book` | Layer 3 | Technical documentation book compiler, table of contents generator, and search indexing. | Stable |

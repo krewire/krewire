@@ -70,7 +70,7 @@ Premature microservice decomposition introduces severe distributed systems overh
 ### 4.1 Transition Path 1: Static Site/Docs $\rightarrow$ Fullstack App (`site/book` $\rightarrow$ `app`)
 - **Use Case**: A documentation book or marketing site needs user login, newsletter subscriptions, or dynamic dashboards.
 - **Migration Steps**:
-  1. Update `krewire.yaml` to configure server port.
+  1. Update zero-configuration conventions to configure server port.
   2. Add `server:` block specifying HTTP port.
   3. Create standard Go entrypoint (`main.go`) importing `web` and `app`.
   4. Move existing `.kiw` static pages into `web/pages/`.
@@ -104,7 +104,7 @@ Premature microservice decomposition introduces severe distributed systems overh
 - **Use Case**: Centralizing public routing, authentication verification, and rate limiting across multiple services.
 - **Migration Steps**:
   1. Scaffold gateway: `krew new api-gateway --gateway`.
-  2. Define declarative route table in `gateway/krewire.yaml`:
+  2. Define declarative route table in `gateway/zero-configuration conventions`:
      ```yaml
      gateway:
        port: 8080

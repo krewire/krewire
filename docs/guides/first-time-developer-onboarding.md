@@ -123,7 +123,7 @@ When setup issues arise, `krew` produces explicit diagnostic hints:
 |---|---|---|
 | `no Go files in krew` | Attempted to build `krew` root rather than the command entrypoint. | Build the entrypoint directly: `go build -o bin/krew ./github.com/krewire/krew/cmd/krew`. |
 | `not inside a Go module` | Executing a command in an uninitialized directory. | Run `krew new <name>` or run `go mod init <module-path>`. |
-| `address already in use (:8080)` | Port 8080 is bound by another service. | Run `krew dev --addr :8081` or change `server.port` in `krewire.yaml`. |
+| `address already in use (:8080)` | Port 8080 is bound by another service. | Run `krew dev --addr :8081` or change `server.port` via directory conventions or CLI flags. |
 | `unformatted files detected` | Code violates standard Go formatting. | Run `krew fmt --write` or `gofmt -w .` to reformat. |
 | `govulncheck not found in PATH` | Go vulnerability scanner is not installed locally. | Run `go install golang.org/x/vuln/cmd/govulncheck@latest` for AST CVE checks. |
 

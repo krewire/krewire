@@ -46,7 +46,6 @@ my-project/
 │
 └── api/                      # Krewire sub-project
     ├── go.mod                # Isolated Go module
-    ├── krewire.yaml          # Krewire workload configuration
     ├── main.go               # Go entrypoint
     └── .gitignore            # Subdirectory .gitignore (.krewire)
 ```
@@ -82,7 +81,7 @@ $ krew info
 
 ─ Ports & Coexistence ────────────────────────
   Node.js port     5173 (package.json: scripts.dev)
-  Krewire port     8080 (krewire.yaml)
+  Krewire port     8080 (zero-configuration conventions)
 ```
 
 `krew info` automatically detects:
@@ -99,7 +98,7 @@ When Node.js dev servers (`:3000`, `:5173`) and Krewire servers (`:8080`) run si
 2. If both runtimes attempt to bind to the same port, `krew` logs an explicit conflict warning (`FRK-CONF-030`).
 3. Port resolution precedence:
    - CLI flag: `--addr :<port>` (highest priority)
-   - Configuration: `server.port` in `krewire.yaml`
+   - Configuration: `server.port` via directory conventions or CLI flags
    - Dotenv file: `PORT=` or `KREWIRE_<NAMESPACE>_PORT=`
    - Default fallback: `:8080`
 
@@ -264,6 +263,6 @@ When a page contains framework islands, Krewire automatically generates and inje
 
 ## Quick References
 
-- [`krewire.yaml` Configuration Reference](../tools/krew/configuration.md) — Multi-runtime and port options.
+- [zero-configuration conventions Configuration Reference](../tools/krew/configuration.md) — Multi-runtime and port options.
 - [`krew` Commands Reference](../tools/krew/commands.md) — CLI commands and flags.
 - [Architecture Blueprint](../foundation/architecture.md) — Core layering and dependency rules.

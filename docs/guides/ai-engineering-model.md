@@ -50,7 +50,7 @@ The Krewire AI engineering battery divides responsibilities strictly across thre
 │                   KIW DEVTOOL (github.com/krewire/krew)                      │
 │               Deterministic Toolchain & Context SSOT                   │
 │  • Project context inspection & linting (kiw context --json, --lint)   │
-│  • Declarative configuration engine (krewire.yaml)                     │
+│  • Declarative configuration engine (zero-configuration conventions)                     │
 │  • Workload lifecycle execution & build runner (krew dev, krew build)    │
 │  • Objective quality gates (gofmt, go vet, go test, krew qualify)       │
 └────────────────────────────────────────────────────────────────────────┘
@@ -121,7 +121,7 @@ Agents must pause and obtain interactive human confirmation before:
 - Deleting files or directories outside temporary scratch folders.
 - Pushing commits to remote git repositories (`git push`).
 - Executing destructive database migrations on shared or production environments.
-- Altering repository licensing posture or commercial tiers (`krewire.yaml` tier).
+- Altering repository licensing posture or commercial tiers (zero-configuration conventions tier).
 - Generating or modifying infrastructure provisioning plans for live cloud targets.
 
 ### 4.3 Level 3: Hard Escalation & Blocking Conditions

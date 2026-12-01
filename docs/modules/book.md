@@ -27,7 +27,7 @@ site without pulling in the HTTP framework.
 - `(*Book).BuildSearchIndex() SearchIndex` / `(*Book).BuildNavManifest() NavManifest`:
   Generate the search and navigation payloads embedded in the output.
 - `book.LoadConfigFile(path string) (*Config, error)` / `book.FindConfigFile(dir string) string`:
-  Read `book.yaml`, `book.yml`, or the compatible subset of `krewire.yaml`.
+  Read `book.yaml`, `book.yml`, or the compatible subset of zero-configuration conventions.
 
 `Config` controls `Title`, `Author`, `Input`, `Output`, `BasePath`, `MountPath`
 (place the book under `/docs/` in a shared output), `NoRootTOC`, `Include` /

@@ -166,12 +166,12 @@ Only `error` blocks CI (`TestProjectContextLint`, `krew context --lint`).
 | `KWC1003` | MISSING | warning | AGENTS.md missing; default gates apply |
 | `KWC1004` | MISSING | warning | no Quality Gates block; default gates apply |
 | `KWC1005` | MISSING | info | no root `Version` declaration |
-| `KWC2001` | CONFLICT | error | krewire.yaml `project.version` ≠ version.go |
+| `KWC2001` | CONFLICT | error | zero-configuration conventions `project.version` ≠ version.go |
 | `KWC2002` | CONFLICT | error | quality gate declared twice |
 | `KWC2003` | CONFLICT | error | rule ID declared twice |
 | `KWC3001` | STALE | warning | maintained doc invokes the retired `kiw` |
 | `KWC4001` | MALFORMED | error | go.mod line cannot be parsed |
-| `KWC4002` | MALFORMED | error | krewire.yaml is not valid YAML |
+| `KWC4002` | MALFORMED | error | zero-configuration conventions is not valid YAML |
 | `KWC4003` | MALFORMED | error | version is not SemVer |
 | `KWC4004` | MALFORMED | warning | Go source cannot be parsed |
 

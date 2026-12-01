@@ -42,11 +42,11 @@ to `krew build` followed by `krew serve`.
 | | `krew new <name>` | `krew init` |
 |---|---|---|
 | Where | Creates a **new directory** `<name>` | Uses the **current directory** (or the path given) |
-| Default kind | `app` | none: only `krewire.yaml`, `.gitignore`, `git init` |
+| Default kind | `app` | none: only zero-configuration conventions, `.gitignore`, `git init` |
 | Kind flags | `--app --site --book --cli --worker --service --gateway --infra --template <url>` (same set) | same set |
 | Run bare in a terminal | asks for the project name, then the kind | asks for the kind (Enter keeps the minimal setup) |
 
-Both write the same `krewire.yaml` (with the JSON Schema modeline). Prompts
+Both write the same zero-configuration conventions (with the JSON Schema modeline). Prompts
 appear only when stdin is a terminal; `--no-input` disables them for scripts.
 
 ---
@@ -68,7 +68,7 @@ krew new my-site --site --title "My Site"
 ```
 
 ### `krew init [flags]`
-Initializes Krewire in the current directory in place: `git init`, `.gitignore`, and a default `krewire.yaml`. Without a variant flag it stops there (in a terminal it first asks which kind to equip; Enter keeps the minimal setup); with one it also equips the project for that kind.
+Initializes Krewire in the current directory in place: `git init`, `.gitignore`, and a default zero-configuration conventions. Without a variant flag it stops there (in a terminal it first asks which kind to equip; Enter keeps the minimal setup); with one it also equips the project for that kind.
 - `--site`: Equips Static Site Generation (SSG) layout.
 - `--book`: Equips a `content/` directory for technical books.
 - `--cli`: Equips Terminal UI command scaffolding.
@@ -78,7 +78,7 @@ Initializes Krewire in the current directory in place: `git init`, `.gitignore`,
 - `--gateway`: Equips an API gateway deployment.
 - `--infra`: Equips a cloud infrastructure blueprint.
 - `--template <git-url>`: Scaffolds from a remote git template.
-- `--force` / `-f`: Reset an existing `krewire.yaml` without prompting.
+- `--force` / `-f`: Reset an existing zero-configuration conventions without prompting.
 - `--no-input`: Never prompt for the kind.
 ```bash
 krew init           # interactive: choose a kind or keep the minimal setup
@@ -168,7 +168,7 @@ kiw migrate status                # STATE / MIGRATION / APPLIED AT
 kiw migrate down                  # roll back the last migration (down 3: the last three)
 kiw migrate redo                  # roll back the last migration and apply it again
 ```
-- **Database**: `--dsn`, `--driver`, and `--dir` win over `APP_DATABASE_DSN`, `APP_DATABASE_DRIVER`, and `APP_DATABASE_MIGRATIONS` (`.env` is loaded), which win over the [`database:` section](./configuration.md#database-database) of `krewire.yaml`. The driver defaults to `sqlite` and the directory to `migrations`; a relative SQLite path is resolved from the project root.
+- **Database**: `--dsn`, `--driver`, and `--dir` win over `APP_DATABASE_DSN`, `APP_DATABASE_DRIVER`, and `APP_DATABASE_MIGRATIONS` (`.env` is loaded), which win over the [`database:` section](./configuration.md#database-database) of zero-configuration conventions. The driver defaults to `sqlite` and the directory to `migrations`; a relative SQLite path is resolved from the project root.
 - **Drivers**: `krew` links only the pure-Go SQLite driver ([`orm/sqlite`](../../modules/orm.md#sqlite-driver-pkgormsqlite)). For PostgreSQL, import a driver in your app and call `migrate.Up` from it.
 - **Safety**: each migration runs in a transaction with its `schema_migrations` row; concurrent runners wait for one another (`--lock-timeout`, default 30s); an applied file that was edited stops `up` and `down`, and `status` exits 1 when an applied file was edited (`modified`) or deleted (`missing`).
 
@@ -181,8 +181,8 @@ kiw seed --class UserSeeder    # runs a specific seeder class
 kiw db:seed                    # Laravel-like alias
 kiw seed --dsn test.db         # override target database DSN
 ```
-- **Database**: Inherits settings from `krewire.yaml` (`database:` section), environment variables (`APP_DATABASE_DSN`, `APP_DATABASE_DRIVER`), or explicit CLI flags.
-- **Directory**: Resolves from `seeds/` or `database/seeds/` (overridable via `database.seeds` in `krewire.yaml` or `--dir`).
+- **Database**: Inherits settings from directory conventions (`database:` section), environment variables (`APP_DATABASE_DSN`, `APP_DATABASE_DRIVER`), or explicit CLI flags.
+- **Directory**: Resolves from `seeds/` or `database/seeds/` (overridable via `database.seeds` via directory conventions or CLI flags or `--dir`).
 
 ### `kiw pkg <init <name> | pack [dir] | add <src> | list | export <comp|dir>>`
 Manages standalone `.kiw` component packages and distributed UI kits ([ADR-003](../../../../internal/docs/adr/ADR-003-ui-and-terminal-presentation-engine.md)). Enables modular packaging, tar.gz (`.kpkg`) archiving with SHA-256 integrity verification, local installation into `./.krewire/`, and automated style injection with native Go packaging.
@@ -297,13 +297,13 @@ krew serve --addr :3000
 ## 4. Develop Commands
 
 ### `krew run [task|file.go] [-- args]`
-Runs once, without watching files: executes the application or CLI binary, a standalone Go script, or a named task from `krewire.yaml`. On a site or book project it explains the alternatives (`krew dev`, or `krew build` then `krew serve`).
+Runs once, without watching files: executes the application or CLI binary, a standalone Go script, or a named task from directory conventions. On a site or book project it explains the alternatives (`krew dev`, or `krew build` then `krew serve`).
 - **Process Bridge**: Passes through standard input (`os.Stdin`), allowing Node.js `child_process` or Laravel Symfony `Process` to stream JSON IPC directly to/from the running binary.
 - **Signature Injection**: Compiles with canonical `build with krewire` ldflags.
 ```bash
 krew run                 # Run project binary
 krew run script.go       # Run standalone script with project environment
-krew run migrate         # Run named script defined under 'scripts:' in krewire.yaml
+krew run migrate         # Run named script defined under 'scripts:' in zero-configuration conventions
 ```
 
 ### `krew dev`
@@ -320,7 +320,7 @@ krew test --filter Unit
 ```
 
 ### `krew vet [--sec] [--vuln]`
-Runs `go vet`, validates `krewire.yaml` against its JSON Schema (errors fail,
+Runs `go vet`, validates zero-configuration conventions against its JSON Schema (errors fail,
 unknown/deprecated keys warn), lints every `.kiw` template (unbalanced
 `{#if}`/`{#each}`, control blocks inside component attributes, invalid
 frontmatter) with `file:line:col` diagnostics, and optionally runs the security
@@ -330,13 +330,13 @@ krew vet --sec
 ```
 
 ### `krew config [validate|schema] [path] [--strict] [--json]`
-Validates `krewire.yaml` (or `path`) against the canonical JSON Schema and
+Validates zero-configuration conventions (or `path`) against the canonical JSON Schema and
 reports issues with line and column plus did-you-mean suggestions; `--strict`
 also fails on warnings. `krew config schema` prints the schema. See
 [Configuration](configuration.md#json-schema-and-editor-validation).
 ```bash
 krew config
-krew config validate --strict services/api/krewire.yaml
+krew config validate --strict services/api/zero-configuration conventions
 krew config schema > krewire.schema.json
 ```
 
@@ -390,12 +390,12 @@ kiw gateway --routes "/api/auth=auth-service,/api/pay=https://payment.internal"
 ```
 
 **Options:**
-- `--port`: Listen port for the API gateway (default: `8080`, or `gateway.port` in `krewire.yaml`).
-- `--host`: Listen host for the API gateway (default: `0.0.0.0`, or `gateway.host` in `krewire.yaml`).
+- `--port`: Listen port for the API gateway (default: `8080`, or `gateway.port` via directory conventions or CLI flags).
+- `--host`: Listen host for the API gateway (default: `0.0.0.0`, or `gateway.host` via directory conventions or CLI flags).
 - `--routes`: Comma-separated route mapping (e.g. `/api/auth=auth-service,/api/pay=https://payment.internal`).
 
 **Gateway Features:**
-- Reads route rules and timeouts directly from `gateway:` in `krewire.yaml`.
+- Reads route rules and timeouts directly from `gateway:` via directory conventions or CLI flags.
 - Propagates W3C `traceparent` headers and correlation IDs across upstream services.
 - Integrates with `cloud/service/registry` for dynamic service resolution.
 
