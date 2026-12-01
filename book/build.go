@@ -78,6 +78,8 @@ type Config struct {
 	// (e.g. "en", "id"). Empty defaults to "en" so standalone books stay
 	// valid without declaring anything.
 	Lang string
+	// BrandLogo is an optional image URL for the topbar brand mark.
+	BrandLogo string
 }
 
 // Build renders the content in config.Input into a static website in
@@ -114,6 +116,7 @@ func Build(config Config) ([]string, error) {
 	b.extraCSS = append([]string(nil), config.ExtraCSS...)
 	b.extraJS = append([]string(nil), config.ExtraJS...)
 	b.lang = config.Lang
+	b.brandLogo = config.BrandLogo
 	if b.lang == "" {
 		b.lang = defaultLang
 	}

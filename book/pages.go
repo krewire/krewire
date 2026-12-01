@@ -117,6 +117,7 @@ func (b *Book) pageData(ch *Chapter, toc []tocEntry) pageData {
 		Version:     version,
 		Theme:       b.theme,
 		Stylesheet:  b.stylesheetURL(version),
+		BrandLogo:   b.brandLogo,
 		TotalSteps:  len(b.flattened()),
 		ProgressKey: "krewire-book-progress:" + b.base,
 		CurrentLink: currentLink,
@@ -169,6 +170,7 @@ type pageData struct {
 	// cache-busting query. Templates link this instead of assembling the path
 	// from BasePath and the file name, so the name has a single owner.
 	Stylesheet  string
+	BrandLogo   string
 	StepIndex   int
 	TotalSteps  int
 	ProgressKey string

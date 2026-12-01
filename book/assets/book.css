@@ -1557,3 +1557,11 @@ html[lang="id"] nav.pager a.next::before {
   font-weight: 600;
   color: var(--fg-muted);
 }
+
+.topbar .brand-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}

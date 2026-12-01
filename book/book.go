@@ -50,6 +50,8 @@ type Book struct {
 	// lang is the BCP-47 language tag emitted as <html lang>. Set from
 	// Config.Lang; defaults to defaultLang.
 	lang string
+	// brandLogo is an optional URL for the brand mark image in the topbar.
+	brandLogo string
 }
 
 // ExtraCSS returns the additional stylesheet URLs linked on
