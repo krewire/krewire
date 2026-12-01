@@ -289,10 +289,10 @@ jobs:
             git clone --depth 1 https://github.com/krewire/ui.git ../ui
           fi
       - name: Build every release target
-        run: .github/scripts/build-release.sh v0.0.0-ci "dev" "${RUNNER_TEMP}/a"
+        run: .github/scripts/sh/build-release.sh v0.0.0-ci "dev" "${RUNNER_TEMP}/a"
       - name: Rebuild and compare (bit-for-bit reproducibility)
         run: |
-          .github/scripts/build-release.sh v0.0.0-ci "dev" "${RUNNER_TEMP}/b"
+          .github/scripts/sh/build-release.sh v0.0.0-ci "dev" "${RUNNER_TEMP}/b"
           if ! diff "${RUNNER_TEMP}/a/SHA256SUMS" "${RUNNER_TEMP}/b/SHA256SUMS"; then
             echo "::error title=reproducibility::two builds of the same commit differ"
             exit 1

@@ -82,7 +82,7 @@ and run \`go mod tidy\`.
 - **Manifest**: \`release-manifest.json\` records version, channel, commit,
   toolchain, build flags, and targets.
 - **Reproduce**: check out \`${COMMIT}\` and run
-  \`.github/scripts/build-release.sh ${VERSION} ${CHANNEL} dist\` with Go
+  \`.github/scripts/sh/build-release.sh ${VERSION} ${CHANNEL} dist\` with Go
   \`${GO_VERSION}\`; the checksums must match.
 EOF
 else
@@ -112,7 +112,7 @@ go get github.com/krewire/krewire/web@${VERSION}
 - **Provenance**: \`gh attestation verify krewire-${VERSION}-source.tar.gz --repo ${REPO}\`
 - **Manifest**: \`release-manifest.json\` records version, channel, commit, toolchain, and module inventory.
 - **Reproduce**: check out \`${COMMIT}\` and run
-  \`.github/scripts/build-release.sh ${VERSION} ${CHANNEL} dist\` with Go
+  \`.github/scripts/sh/build-release.sh ${VERSION} ${CHANNEL} dist\` with Go
   \`${GO_VERSION}\`; the checksums must match bit-for-bit.
 EOF
 fi

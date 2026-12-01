@@ -70,7 +70,7 @@ jobs:
             git clone --depth 1 https://github.com/krewire/ui.git ../ui
           fi
       - name: Build all declared targets
-        run: .github/scripts/build-release.sh "${VERSION}" "${CHANNEL}" dist
+        run: .github/scripts/sh/build-release.sh "${VERSION}" "${CHANNEL}" dist
       - name: Attest build provenance
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -157,7 +157,7 @@ jobs:
           name: release-${{ inputs.version }}
           path: dist
       - name: Generate release notes
-        run: .github/scripts/release-notes.sh "${VERSION}" "${CHANNEL}" dist > release_notes.md
+        run: .github/scripts/sh/release-notes.sh "${VERSION}" "${CHANNEL}" dist > release_notes.md
       - name: Create or update the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
