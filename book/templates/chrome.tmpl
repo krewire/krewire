@@ -47,7 +47,7 @@
     <span>◈ No matching chapters</span>
   </div>
   {{if gt .TotalSteps 0}}
-  <div class="learning-progress" id="learning-progress" data-progress-key="{{.ProgressKey}}" data-total-steps="{{.TotalSteps}}">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="{{.ProgressKey}}" data-total-steps="{{.TotalSteps}}">
     <div class="learning-progress-head">
       <span class="learning-progress-title">{{if eq .Locale "id"}}Progres Belajar{{else}}Learning Progress{{end}}</span>
       <span class="learning-progress-stats"><span id="learning-progress-count">0/{{.TotalSteps}}</span> · <span id="learning-progress-pct">0%</span></span>

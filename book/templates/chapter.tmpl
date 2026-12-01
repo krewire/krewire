@@ -9,7 +9,7 @@
 {{end}}{{else}}<link rel="stylesheet" href="{{.Stylesheet}}">
 {{end}}{{if .Theme}}{{.Theme.Script}}{{end}}</head>
 <body>
-<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill"></div></div>
+<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
 {{template "navbar" .}}
 <div class="layout">
   {{template "sidebar" .}}
@@ -29,7 +29,7 @@
           {{with .Chapter.Level}}<span class="lg-pill lg-level">{{.}}</span>{{end}}
         </div>
         {{if gt .StepIndex 0}}
-        <button type="button" class="learning-complete-btn" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
           <span class="check-icon" aria-hidden="true">○</span>
           <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
         </button>
@@ -59,7 +59,7 @@
     {{if gt .StepIndex 0}}
     <div class="learning-chapter-footer">
       <span class="lcf-hint">{{if eq .Locale "id"}}Selesai membaca bab ini?{{else}}Finished this lesson?{{end}}</span>
-      <button type="button" class="learning-complete-btn" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
         <span class="check-icon" aria-hidden="true">○</span>
         <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
       </button>
