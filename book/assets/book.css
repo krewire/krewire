@@ -1337,3 +1337,223 @@ html[lang="id"] nav.pager a.prev::before {
 html[lang="id"] nav.pager a.next::before {
   content: "Bab Selanjutnya";
 }
+
+
+/* ============================================================================
+   Learning Guide & Learning Progress
+   ============================================================================ */
+
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: transparent;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent, #22c55e);
+  transition: width 0.08s linear;
+}
+
+.learning-progress {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-subtle, var(--border));
+  border-radius: 10px;
+  background: var(--surface-subtle, rgba(0, 0, 0, 0.02));
+}
+
+.learning-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  margin-bottom: 0.45rem;
+}
+
+.learning-progress-title {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.learning-progress-stats {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+  font-weight: 600;
+}
+
+.learning-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-subtle, rgba(128, 128, 128, 0.2));
+  overflow: hidden;
+}
+
+.learning-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent, #22c55e);
+  transition: width 0.25s ease;
+}
+
+.learning-progress-resume {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.lp-resume-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent, #16a34a);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lp-resume-link:hover {
+  text-decoration: underline;
+}
+
+.toc-link.is-completed::after,
+.toc-sub.is-completed::after {
+  content: "✓";
+  margin-left: auto;
+  padding-left: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent, #16a34a);
+  flex-shrink: 0;
+}
+
+.learning-guide {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--border-subtle, var(--border));
+  border-radius: 12px;
+  background: var(--surface-subtle, rgba(0, 0, 0, 0.02));
+}
+
+.learning-guide-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.learning-guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lg-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle, var(--border));
+  color: var(--fg-muted);
+}
+
+.lg-level,
+.lg-track {
+  color: var(--accent, #16a34a);
+}
+
+.learning-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, var(--border));
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.learning-complete-btn:hover {
+  border-color: var(--accent, #16a34a);
+}
+
+.learning-complete-btn.is-completed {
+  background: var(--accent, #16a34a);
+  border-color: var(--accent, #16a34a);
+  color: #fff;
+}
+
+.learning-guide-body {
+  margin-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle, var(--border));
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lg-heading {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.lg-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.86rem;
+  color: var(--fg-muted);
+}
+
+.lg-prereqs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lg-prereq-chip {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border-subtle, var(--border));
+  color: var(--fg-muted);
+}
+
+.learning-chapter-footer {
+  margin: 2rem 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, var(--border));
+  background: var(--surface-subtle, rgba(0, 0, 0, 0.02));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lcf-hint {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}

@@ -33,6 +33,12 @@ type Chapter struct {
 	Subs []*Chapter
 	// Parent points to the containing chapter, or nil for top-level chapters.
 	Parent *Chapter
+	// Learning Guide metadata (optional frontmatter + auto-computed reading time).
+	Level          string
+	Track          string
+	Objectives     []string
+	Prerequisites  []string
+	ReadingMinutes int
 }
 
 // Path returns the chapter page URL: /{slug} for top-level chapters and

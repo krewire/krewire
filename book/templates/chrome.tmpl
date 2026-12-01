@@ -46,6 +46,18 @@
   <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
     <span>◈ No matching chapters</span>
   </div>
+  {{if gt .TotalSteps 0}}
+  <div class="learning-progress" id="learning-progress" data-progress-key="{{.ProgressKey}}" data-total-steps="{{.TotalSteps}}">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">{{if eq .Locale "id"}}Progres Belajar{{else}}Learning Progress{{end}}</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/{{.TotalSteps}}</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  {{end}}
   {{if .NavLinks}}
   <div class="sidebar-mobile-nav" aria-label="Main Navigation">
     <div class="sidebar-mobile-nav-title">Navigation</div>
@@ -325,6 +337,120 @@
     });
     wrapper.appendChild(btn);
   });
+
+  // 5. Learning Progress & Reading Scroll Bar
+  var lpRoot = document.getElementById('learning-progress');
+  if (lpRoot) {
+    var lpKey = lpRoot.getAttribute('data-progress-key') || 'krewire-book-progress:/';
+    var lpTotal = parseInt(lpRoot.getAttribute('data-total-steps') || '0', 10);
+    var lpCount = document.getElementById('learning-progress-count');
+    var lpPct = document.getElementById('learning-progress-pct');
+    var lpFill = document.getElementById('learning-progress-fill');
+    var lpBar = document.getElementById('learning-progress-bar');
+    var lpResume = document.getElementById('learning-progress-resume');
+    var isId = (document.documentElement.lang || '').toLowerCase() === 'id';
+
+    function loadProgress() {
+      try {
+        var raw = localStorage.getItem(lpKey);
+        var parsed = raw ? JSON.parse(raw) : {};
+        return {
+          completed: (parsed && parsed.completed && typeof parsed.completed === 'object') ? parsed.completed : {},
+          lastRead: (parsed && parsed.lastRead && typeof parsed.lastRead === 'object') ? parsed.lastRead : null
+        };
+      } catch (_) {
+        return { completed: {}, lastRead: null };
+      }
+    }
+
+    function saveProgress(state) {
+      try { localStorage.setItem(lpKey, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function syncProgressUI() {
+      var state = loadProgress();
+      var completedMap = state.completed || {};
+      var done = 0;
+      document.querySelectorAll('#sidebar-toc a[href]').forEach(function(a) {
+        var href = a.getAttribute('href');
+        var isDone = !!completedMap[href];
+        a.classList.toggle('is-completed', isDone);
+        if (isDone) done++;
+      });
+      var total = lpTotal > 0 ? lpTotal : document.querySelectorAll('#sidebar-toc a[href]').length;
+      if (done > total && total > 0) done = total;
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      if (lpCount) lpCount.textContent = done + '/' + total;
+      if (lpPct) lpPct.textContent = pct + '%';
+      if (lpFill) lpFill.style.width = pct + '%';
+      if (lpBar) lpBar.setAttribute('aria-valuenow', String(pct));
+
+      document.querySelectorAll('[data-progress-toggle]').forEach(function(btn) {
+        var path = btn.getAttribute('data-progress-toggle');
+        var active = !!completedMap[path];
+        btn.classList.toggle('is-completed', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        var icon = btn.querySelector('.check-icon');
+        var label = btn.querySelector('.label-text');
+        if (icon) icon.textContent = active ? '✓' : '○';
+        if (label) label.textContent = active ? (isId ? 'Selesai' : 'Completed') : (isId ? 'Tandai selesai' : 'Mark as completed');
+      });
+
+      if (lpResume && state.lastRead && state.lastRead.href && state.lastRead.href !== window.location.pathname) {
+        lpResume.style.display = 'flex';
+        lpResume.innerHTML = '';
+        var link = document.createElement('a');
+        link.className = 'lp-resume-link';
+        link.href = state.lastRead.href;
+        link.textContent = (isId ? 'Lanjutkan: ' : 'Resume: ') + (state.lastRead.title || state.lastRead.href) + ' →';
+        lpResume.appendChild(link);
+      } else if (lpResume) {
+        lpResume.style.display = 'none';
+      }
+    }
+
+    var firstToggle = document.querySelector('[data-progress-toggle]');
+    if (firstToggle) {
+      var st = loadProgress();
+      st.lastRead = {
+        href: firstToggle.getAttribute('data-progress-toggle') || window.location.pathname,
+        title: firstToggle.getAttribute('data-progress-title') || document.title
+      };
+      saveProgress(st);
+    }
+
+    document.querySelectorAll('[data-progress-toggle]').forEach(function(btn) {
+      if (btn._lpBound) return;
+      btn._lpBound = true;
+      btn.addEventListener('click', function() {
+        var path = btn.getAttribute('data-progress-toggle');
+        if (!path) return;
+        var st = loadProgress();
+        if (st.completed[path]) {
+          delete st.completed[path];
+        } else {
+          st.completed[path] = true;
+        }
+        saveProgress(st);
+        syncProgressUI();
+      });
+    });
+
+    syncProgressUI();
+  }
+
+  var readFill = document.getElementById('reading-progress-fill');
+  var articleEl = document.querySelector('article.chapter');
+  if (readFill && articleEl) {
+    function updateReadBar() {
+      var rect = articleEl.getBoundingClientRect();
+      var total = articleEl.offsetHeight - window.innerHeight;
+      var pct = total <= 0 ? 100 : Math.min(100, Math.max(0, ((-rect.top) / total) * 100));
+      readFill.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateReadBar, { passive: true });
+    updateReadBar();
+  }
 })();
 </script>{{end}}
 {{end}}

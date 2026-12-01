@@ -50,8 +50,10 @@ func (b *Book) Pages() ([]Page, error) {
 		}
 		pages = append(pages, root)
 	}
-	for i, ch := range b.flattened() {
+	flat := b.flattened()
+	for i, ch := range flat {
 		data := b.pageData(ch, b.chapterList(ch))
+		data.StepIndex = i + 1
 		data.Crumbs = b.crumbs(ch)
 		fallbackPrev := ch.Prev
 		if fallbackPrev == nil && i == 0 && b.indexChapter != nil {
@@ -99,18 +101,25 @@ func (b *Book) pageData(ch *Chapter, toc []tocEntry) pageData {
 			homeURL = b.base
 		}
 	}
+	currentLink := b.link("/")
+	if ch != nil {
+		currentLink = b.link(ch.Path())
+	}
 	return pageData{
-		BasePath:   b.base,
-		HomeURL:    homeURL,
-		Locale:     loc,
-		Book:       b,
-		Chapter:    ch,
-		Toc:        toc,
-		NavLinks:   b.localizedNavLinks(),
-		FooterText: b.footerText,
-		Version:    version,
-		Theme:      b.theme,
-		Stylesheet: b.stylesheetURL(version),
+		BasePath:    b.base,
+		HomeURL:     homeURL,
+		Locale:      loc,
+		Book:        b,
+		Chapter:     ch,
+		Toc:         toc,
+		NavLinks:    b.localizedNavLinks(),
+		FooterText:  b.footerText,
+		Version:     version,
+		Theme:       b.theme,
+		Stylesheet:  b.stylesheetURL(version),
+		TotalSteps:  len(b.flattened()),
+		ProgressKey: "krewire-book-progress:" + b.base,
+		CurrentLink: currentLink,
 	}
 }
 
@@ -159,5 +168,9 @@ type pageData struct {
 	// Stylesheet is the full URL of the book's own stylesheet, including the
 	// cache-busting query. Templates link this instead of assembling the path
 	// from BasePath and the file name, so the name has a single owner.
-	Stylesheet string
+	Stylesheet  string
+	StepIndex   int
+	TotalSteps  int
+	ProgressKey string
+	CurrentLink string
 }

@@ -970,3 +970,73 @@ func TestNestedSubchapters(t *testing.T) {
 		t.Errorf("crumbs wrong: %+v", crumbs)
 	}
 }
+
+func TestLearningGuideAndProgress(t *testing.T) {
+	dir := t.TempDir()
+	ch1 := `---
+title: "Quickstart"
+track: "Beginner Track"
+level: "Beginner"
+prerequisites:
+  - "Go 1.27+"
+objectives:
+  - "Install krew CLI"
+  - "Run your first site"
+---
+
+# Quickstart
+
+` + strings.Repeat("krewire ", 220) + "\n"
+
+	if err := os.WriteFile(filepath.Join(dir, "01-quickstart.md"), []byte(ch1), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "02-next.md"), []byte("# Next Steps\n\nShort chapter.\n"), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	b, err := LoadWithBase(dir, "Test Book", "Author", "/docs/")
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+
+	pages, err := b.Pages()
+	if err != nil {
+		t.Fatalf("Pages: %v", err)
+	}
+
+	var rendered string
+	for _, p := range pages {
+		if p.Path == "/quickstart" {
+			var buf strings.Builder
+			if err := p.Render(&buf); err != nil {
+				t.Fatalf("Render /quickstart: %v", err)
+			}
+			rendered = buf.String()
+			break
+		}
+	}
+	if rendered == "" {
+		t.Fatal("expected /quickstart page to be rendered")
+	}
+
+	wants := []string{
+		`class="learning-guide"`,
+		`Lesson 1 of 2`,
+		`~2 min read`,
+		`Beginner Track`,
+		`Beginner`,
+		`Install krew CLI`,
+		`Go 1.27&#43;`,
+		`class="learning-progress"`,
+		`data-progress-key="krewire-book-progress:/docs/"`,
+		`data-total-steps="2"`,
+		`data-progress-toggle="/docs/quickstart"`,
+		`class="reading-progress-bar"`,
+	}
+	for _, want := range wants {
+		if !strings.Contains(rendered, want) {
+			t.Errorf("rendered page missing %q", want)
+		}
+	}
+}

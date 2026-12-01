@@ -13,12 +13,16 @@ import (
 )
 
 type frontmatterMeta struct {
-	Title  string `yaml:"title"`
-	Order  *int   `yaml:"order"`
-	Weight *int   `yaml:"weight"`
-	Prev   string `yaml:"prev"`
-	Back   string `yaml:"back"`
-	Next   string `yaml:"next"`
+	Title         string   `yaml:"title"`
+	Order         *int     `yaml:"order"`
+	Weight        *int     `yaml:"weight"`
+	Prev          string   `yaml:"prev"`
+	Back          string   `yaml:"back"`
+	Next          string   `yaml:"next"`
+	Level         string   `yaml:"level"`
+	Track         string   `yaml:"track"`
+	Objectives    []string `yaml:"objectives"`
+	Prerequisites []string `yaml:"prerequisites"`
 }
 
 func (fm frontmatterMeta) resolveOrder() (int, bool) {
@@ -40,13 +44,40 @@ func (fm frontmatterMeta) resolvePrev() string {
 
 // Source is a loaded content file.
 type source struct {
-	file     string
-	title    string
-	body     []byte
-	order    int
-	hasOrder bool
-	prev     string
-	next     string
+	file           string
+	title          string
+	body           []byte
+	order          int
+	hasOrder       bool
+	prev           string
+	next           string
+	level          string
+	track          string
+	objectives     []string
+	prerequisites  []string
+	readingMinutes int
+}
+
+func estimateReadingMinutes(body []byte) int {
+	words := len(bytes.Fields(body))
+	if words == 0 {
+		return 0
+	}
+	mins := (words + 199) / 200
+	if mins < 1 {
+		return 1
+	}
+	return mins
+}
+
+func applySourceMeta(ch *Chapter, src source) {
+	ch.CustomPrev = src.prev
+	ch.CustomNext = src.next
+	ch.Level = src.level
+	ch.Track = src.track
+	ch.Objectives = src.objectives
+	ch.Prerequisites = src.prerequisites
+	ch.ReadingMinutes = src.readingMinutes
 }
 
 // item is one content unit: a chapter file or a directory that
@@ -165,12 +196,17 @@ func loadDir(dirPath, relPrefix string, include, exclude []string) ([]item, *sou
 		meta, cleanBody := parseFrontmatterAndBody(data)
 		order, hasOrder := meta.resolveOrder()
 		src := source{
-			file:     name,
-			body:     cleanBody,
-			order:    order,
-			hasOrder: hasOrder,
-			prev:     meta.resolvePrev(),
-			next:     meta.Next,
+			file:           name,
+			body:           cleanBody,
+			order:          order,
+			hasOrder:       hasOrder,
+			prev:           meta.resolvePrev(),
+			next:           meta.Next,
+			level:          strings.TrimSpace(meta.Level),
+			track:          strings.TrimSpace(meta.Track),
+			objectives:     meta.Objectives,
+			prerequisites:  meta.Prerequisites,
+			readingMinutes: estimateReadingMinutes(cleanBody),
 		}
 		if isIndex(name) {
 			dirIndex = &src
@@ -194,14 +230,13 @@ func buildChapterTree(items []item, parent *Chapter, parentNumber int, base stri
 	for j, it := range items {
 		slug := slugFor(it.name)
 		ch := &Chapter{
-			Number:     parentNumber,
-			Sub:        j + 1,
-			Slug:       slug,
-			Title:      titleFor(it.chapter.body, slug),
-			Parent:     parent,
-			CustomPrev: it.chapter.prev,
-			CustomNext: it.chapter.next,
+			Number: parentNumber,
+			Sub:    j + 1,
+			Slug:   slug,
+			Title:  titleFor(it.chapter.body, slug),
+			Parent: parent,
 		}
+		applySourceMeta(ch, it.chapter)
 		if it.isDir {
 			if it.chapter.file != "" {
 				html, err := renderMarkdown(it.chapter.body, base)
@@ -238,21 +273,20 @@ func loadWithRules(input, title, author, base string, include, exclude []string)
 			return nil, fmt.Errorf("book: render %s: %w", rootIndex.file, err)
 		}
 		book.indexChapter = &Chapter{
-			Title:      titleFor(rootIndex.body, "index"),
-			Body:       template.HTML(html),
-			CustomPrev: rootIndex.prev,
-			CustomNext: rootIndex.next,
+			Title: titleFor(rootIndex.body, "index"),
+			Body:  template.HTML(html),
 		}
+		applySourceMeta(book.indexChapter, *rootIndex)
 	}
 	for i, it := range items {
 		slug := slugFor(it.name)
-		book.Chapters = append(book.Chapters, Chapter{
-			Number:     i + 1,
-			Slug:       slug,
-			Title:      titleFor(it.chapter.body, slug),
-			CustomPrev: it.chapter.prev,
-			CustomNext: it.chapter.next,
-		})
+		newCh := Chapter{
+			Number: i + 1,
+			Slug:   slug,
+			Title:  titleFor(it.chapter.body, slug),
+		}
+		applySourceMeta(&newCh, it.chapter)
+		book.Chapters = append(book.Chapters, newCh)
 		ch := &book.Chapters[len(book.Chapters)-1]
 		if it.isDir {
 			if it.chapter.file != "" {
