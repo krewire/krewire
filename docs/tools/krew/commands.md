@@ -329,15 +329,11 @@ frontmatter) with `file:line:col` diagnostics, and optionally runs the security
 krew vet --sec
 ```
 
-### `krew config [validate|schema] [path] [--strict] [--json]`
-Validates zero-configuration conventions (or `path`) against the canonical JSON Schema and
-reports issues with line and column plus did-you-mean suggestions; `--strict`
-also fails on warnings. `krew config schema` prints the schema. See
-[Configuration](configuration.md#json-schema-and-editor-validation).
+### `krew config [--json]`
+Inspects the resolved zero-configuration settings inferred from `go.mod`, directory conventions, and environment variables.
 ```bash
 krew config
-krew config validate --strict services/api/zero-configuration conventions
-krew config schema > krewire.schema.json
+krew config --json
 ```
 
 ### `krew fmt [--write]`

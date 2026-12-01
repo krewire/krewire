@@ -67,8 +67,7 @@ func TestMountRejectsUnknownHydrateValue(t *testing.T) {
 func TestMount_KiwDSLSyntax(t *testing.T) {
 	dir := t.TempDir()
 
-	// Write krewire.yaml
-	_ = os.WriteFile(filepath.Join(dir, "krewire.yaml"), []byte("project:\n  name: site\n"), 0o644)
+	// Zero-config site directory
 
 	// Layouts
 	layoutDir := filepath.Join(dir, "layouts")

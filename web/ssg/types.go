@@ -42,7 +42,7 @@ type LayoutData struct {
 	Content template.HTML
 	// Data is the page's data value.
 	Data any
-	// Version is the site version from krewire.yaml, exposed for layout
+	// Version is the site version, exposed for layout
 	// chrome (badges) as {{.Version}}.
 	Version string
 	// AssetVersion is a cache-busting token derived from Version (strips "v" prefix).

@@ -61,7 +61,7 @@ type Config struct {
 	// shows the author copyright instead.
 	FooterText string
 	// Version is the product version rendered in the page credit line; empty
-	// omits it. Sourced from krewire.yaml `version:` by kiw build.
+	// omits it. Sourced from zero-config version or CLI flags by krew build.
 	Version string
 	// Theme, when non-nil, enables the light/dark theme switcher on every page.
 	Theme *Theme

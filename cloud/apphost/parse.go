@@ -10,7 +10,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Parse reads the `topology:` section of a krewire.yaml document, normalizes
+// Parse reads the `topology:` section of a YAML document, normalizes
 // it and validates it. Other top-level keys are ignored, so the topology lives
 // next to the rest of the project configuration.
 func Parse(data []byte) (*Topology, error) {
@@ -19,10 +19,10 @@ func Parse(data []byte) (*Topology, error) {
 	}
 	dec := yaml.NewDecoder(bytes.NewReader(data))
 	if err := dec.Decode(&doc); err != nil {
-		return nil, fmt.Errorf("apphost: parse krewire.yaml: %w", err)
+		return nil, fmt.Errorf("apphost: parse topology YAML: %w", err)
 	}
 	if doc.Topology == nil {
-		return nil, fmt.Errorf("apphost: krewire.yaml has no %q section", TopologyKey)
+		return nil, fmt.Errorf("apphost: topology YAML has no %q section", TopologyKey)
 	}
 	t := doc.Topology
 	t.Normalize()
@@ -32,7 +32,7 @@ func Parse(data []byte) (*Topology, error) {
 	return t, nil
 }
 
-// LoadFile reads and parses a krewire.yaml file.
+// LoadFile reads and parses a topology YAML file.
 func LoadFile(path string) (*Topology, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {

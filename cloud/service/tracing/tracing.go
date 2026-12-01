@@ -1,5 +1,5 @@
 // Package tracing provides distributed tracing via OpenTelemetry (KWF-L5H2F
-// FRK-SVC-040/041/042). It configures the OTel SDK from krewire.yaml and
+// FRK-SVC-040/041/042). It configures the OTel SDK and
 // provides W3C trace-context propagation for HTTP client/server middleware.
 package tracing
 

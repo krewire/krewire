@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-// Workload is a canonical Krewire workload kind as declared in krewire.yaml.
+// Workload is a canonical Krewire workload kind.
 type Workload string
 
 const (

@@ -83,7 +83,7 @@ func (a autoAssets) skips(name string) bool {
 
 // AutoAssets configures automatic CSS/JS injection. Passing nil keeps the
 // default (enabled, scripts in head). This is the pipeline entry point for
-// programmatic sites; krewire.yaml drives the same setting via `auto_assets:`.
+// programmatic sites.
 //
 // A configured layer name that does not parse is ignored here and reported by
 // AutoAssetErrors, so one bad entry cannot abort a build while still staying

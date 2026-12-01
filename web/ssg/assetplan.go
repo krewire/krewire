@@ -52,7 +52,7 @@ func (l AssetLayer) String() string {
 
 // ParseLayer resolves a configured layer name. Names are case-insensitive and
 // accept "-" or "_" as a separator. An unknown name is an error rather than a
-// silent default, because a typo in krewire.yaml would otherwise reorder
+// silent default, because a typo in asset configuration would otherwise reorder
 // assets invisibly.
 func ParseLayer(name string) (AssetLayer, error) {
 	switch normalizeLayerName(name) {

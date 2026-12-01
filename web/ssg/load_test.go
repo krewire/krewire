@@ -73,7 +73,6 @@ func TestLoadFromDir_PublicOverridesGenerated(t *testing.T) {
 	dir := t.TempDir()
 	os.MkdirAll(filepath.Join(dir, "pages"), 0o755)
 	os.MkdirAll(filepath.Join(dir, "public", "assets"), 0o755)
-	os.WriteFile(filepath.Join(dir, "krewire.yaml"), []byte("title: T\ntheme:\n  default: dark\n"), 0o644)
 	os.WriteFile(filepath.Join(dir, "pages", "index.kiw"), []byte("<p>hi</p>"), 0o644)
 	// public/assets/theme.css must override the generated theme.css
 	os.WriteFile(filepath.Join(dir, "public", "assets", "theme.css"), []byte("/* custom */"), 0o644)

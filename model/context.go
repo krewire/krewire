@@ -50,7 +50,7 @@ const (
 	PrecedenceCoreKernel PrecedenceTier = 1
 	// PrecedenceWorkspaceRoot: Root AGENTS.md, go.work, README.md.
 	PrecedenceWorkspaceRoot PrecedenceTier = 2
-	// PrecedenceProjectConfig: krewire.yaml, go.mod.
+	// PrecedenceProjectConfig: go.mod, .env.
 	PrecedenceProjectConfig PrecedenceTier = 3
 	// PrecedenceArchitecture: Architecture Decision Records (ADRs).
 	PrecedenceArchitecture PrecedenceTier = 4
@@ -68,7 +68,7 @@ func (p PrecedenceTier) String() string {
 	case PrecedenceWorkspaceRoot:
 		return "2 (Workspace Root / AGENTS.md)"
 	case PrecedenceProjectConfig:
-		return "3 (Project Config / krewire.yaml)"
+		return "3 (Project Config / go.mod)"
 	case PrecedenceArchitecture:
 		return "4 (Architecture Decisions / ADR)"
 	case PrecedenceActiveTask:

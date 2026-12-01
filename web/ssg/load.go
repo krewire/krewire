@@ -6,10 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/krewire/krewire/model"
-	"github.com/krewire/ui/core"
 	kiwdsl "github.com/krewire/ui/kiw"
-	"gopkg.in/yaml.v3"
 )
 
 func LoadFromDir(root string) (*Site, error) {
@@ -44,76 +41,8 @@ func LoadFromDir(root string) (*Site, error) {
 	return site, nil
 }
 
-func loadMeta(root string) *meta {
-	m := &meta{Data: map[string]any{}}
-	for _, name := range []string{model.ConfigFileName, "krewire.yml"} {
-		b, err := os.ReadFile(filepath.Join(root, name))
-		if err != nil {
-			continue
-		}
-		var raw struct {
-			Title       string `yaml:"title"`
-			Description string `yaml:"description"`
-			Version     string `yaml:"version"`
-			Project     *struct {
-				Name    string `yaml:"name"`
-				Kind    string `yaml:"kind"`
-				Version string `yaml:"version"`
-			} `yaml:"project"`
-			Theme *struct {
-				Default string            `yaml:"default"`
-				Light   map[string]string `yaml:"light"`
-				Dark    map[string]string `yaml:"dark"`
-			} `yaml:"theme"`
-			Build *struct {
-				Base string `yaml:"base"`
-			} `yaml:"build"`
-			I18n       *I18nConfig      `yaml:"i18n"`
-			AutoAssets *AutoAssetConfig `yaml:"auto_assets"`
-		}
-		if err := yaml.Unmarshal(b, &raw); err == nil {
-			if raw.Version == "" && raw.Project != nil && raw.Project.Version != "" {
-				raw.Version = raw.Project.Version
-			}
-			if raw.Title != "" {
-				m.Title = raw.Title
-			}
-			if raw.Description != "" {
-				m.Description = raw.Description
-			}
-			if raw.Version != "" {
-				if m.Data == nil {
-					m.Data = map[string]any{}
-				}
-				m.Data["Version"] = raw.Version
-			}
-			if raw.Theme != nil {
-				t := &ui.Theme{Default: raw.Theme.Default}
-				applyPalette(&t.Light, raw.Theme.Light)
-				applyPalette(&t.Dark, raw.Theme.Dark)
-				m.ThemeCSS = string(t.Style())
-				if m.Data == nil {
-					m.Data = map[string]any{}
-				}
-				m.Data["Theme"] = t
-			}
-			if raw.I18n != nil {
-				m.I18n = raw.I18n
-				if m.Data == nil {
-					m.Data = map[string]any{}
-				}
-				m.Data["I18n"] = raw.I18n
-			}
-			if raw.AutoAssets != nil {
-				m.AutoAssets = raw.AutoAssets
-			}
-			if raw.Build != nil {
-				m.Base = raw.Build.Base
-			}
-		}
-		break
-	}
-	return m
+func loadMeta(_ string) *meta {
+	return &meta{Data: map[string]any{}}
 }
 
 type meta struct {

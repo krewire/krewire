@@ -37,7 +37,7 @@ func TestAffected(t *testing.T) {
 		{"shared schema is global", []string{"core/schemas/config.schema.json"}, all},
 		{"toolchain pin is global", []string{"go.work"}, all},
 		{"template", []string{"core/templates/init/app/main.go.tmpl"}, []string{tApp, wApp}},
-		{"workload fixture", []string{"core/fixtures/app/krewire.yaml"}, []string{wApp}},
+		{"workload fixture", []string{"core/fixtures/app/main.go"}, []string{wApp}},
 		{"extra input", []string{"core/docs/base.md"}, []string{pBase, pMid, pTop, pTool, tApp, wApp}},
 		{"unowned file affects nothing", []string{"core/README.md"}, nil},
 		{"leaf binary", []string{"tools/cmd/tool/main.go"}, []string{pTool}},

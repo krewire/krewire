@@ -2,21 +2,16 @@ package model
 
 import (
 	"fmt"
-	"path/filepath"
 	"regexp"
 	"strings"
 
 	"github.com/krewire/krewire/errs"
 )
 
-// ConfigFileName is the canonical Single Source of Truth for the configuration file name (SSOT).
-const ConfigFileName = "krewire.yaml"
-
 // Project describes a Krewire project for validation.
 type Project struct {
 	Name       string `json:"name"`
 	ModulePath string `json:"modulePath"`
-	ConfigPath string `json:"configPath"`
 }
 
 var nameRe = regexp.MustCompile(`^[a-z][a-z0-9-]*$`)
@@ -37,27 +32,6 @@ func (p Project) Validate() error {
 		if err := validateModulePathSegments(p.ModulePath); err != nil {
 			return err
 		}
-	}
-	if p.ConfigPath != "" {
-		if err := ValidateKrewireYamlPath(p.ConfigPath); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// ValidateKrewireYamlPath ensures the config path is krewire.yaml.
-func ValidateKrewireYamlPath(path string) error {
-	path = strings.TrimSpace(path)
-	if path == "" {
-		return errs.UsageError("config path is required")
-	}
-	// Normalize separators so Windows-style paths validate on any host, then
-	// take the final element: krewire.yaml, ./krewire.yaml and /abs/krewire.yaml
-	// are all accepted.
-	base := filepath.Base(strings.ReplaceAll(path, "\\", "/"))
-	if base != ConfigFileName {
-		return errs.UsageError(fmt.Sprintf("invalid config path %q: must be %s (no ssg.yaml)", path, ConfigFileName))
 	}
 	return nil
 }

@@ -92,7 +92,7 @@ func TestDiscoverOwnership(t *testing.T) {
 		"core/go.sum":                          {mCore},
 		"tools/go.mod":                         {mTools},
 		"core/docs/base.md":                    {pBase},
-		"core/fixtures/app/krewire.yaml":       {wApp},
+		"core/fixtures/app/main.go":            {wApp},
 		"core/templates/init/app/new.tmpl":     {tApp}, // deleted/new file in a template tree
 		"core/top/removed.go":                  {pTop}, // deleted Go file
 		"core/README.md":                       nil,

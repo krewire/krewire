@@ -1,38 +1,13 @@
-# Configuration Reference — zero-configuration conventions Specification
+# Configuration Reference — Zero-Configuration Conventions
 
 ## Description
-The zero-configuration layout is the Single Source of Truth (SSOT) for configuring project metadata, workload kind, multi-runtime coexistence, port assignments, server settings, custom scripts, and build dependencies across all Krewire projects. The schema is owned by [`krew/internal/config/config.go`](../../../../krew/core/config/config.go) and published as a JSON Schema (see below).
+Krewire uses zero-configuration conventions (`go.mod`, directory layout, `.env`, and CLI flags) as the Single Source of Truth (SSOT) for project metadata, workload kind, port assignments, and build settings across all Krewire projects. Defaults are resolved by [`krew/core/config/config.go`](../../../../krew/core/config/config.go).
 
----
-
-## JSON Schema and Editor Validation
-
-The canonical JSON Schema (Draft-07) for zero-configuration conventions is
-[`krew/internal/config/krewire.schema.json`](../../../../krew/core/config/krewire.schema.json),
-published at `https://krewire.com/schemas/krewire.json` (its `$id`). It
-documents every key with descriptions, allowed values (`project.kind`, `env`,
-`theme.default`, `auto_assets.js_placement`), defaults, port ranges, and
-deprecations. `krew config schema` prints it.
-
-`krew new` and `krew init` start every generated zero-configuration conventions with a modeline
-that the YAML language server (VS Code YAML extension, Neovim, JetBrains,
-Helix, Zed) uses for completion, hover docs and instant validation:
-
-```yaml
-# yaml-language-server: $schema=https://krewire.com/schemas/krewire.json
-project:
-  name: my-app
-```
-
-Add the same first line to an existing file, or use a top-level
-`$schema: "https://krewire.com/schemas/krewire.json"` key. For an offline
-editor, save the schema locally (`krew config schema > krewire.schema.json`) and
-point the modeline at the file.
-
-Validate from the command line:
+Inspect the resolved configuration from the command line:
 
 ```bash
-krew config                 # validate ./zero-configuration conventions (same as: krew config validate)
+krew config                 # print resolved zero-config values
+krew config --json          # emit resolved configuration as JSON
 krew config --strict        # also fail on warnings
 krew config --json          # machine-readable issues
 krew vet                    # go vet + zero-configuration conventions + .kiw templates

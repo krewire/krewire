@@ -94,7 +94,7 @@ func TestParseNormalizesAndOrders(t *testing.T) {
 
 func TestLoadFileAndErrors(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "krewire.yaml")
+	path := filepath.Join(dir, "topology.yaml")
 	if err := os.WriteFile(path, []byte(sampleYAML), 0o600); err != nil {
 		t.Fatal(err)
 	}

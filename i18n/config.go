@@ -11,7 +11,7 @@ import (
 )
 
 // Config defines the configuration schema for the i18n subsystem.
-// It can be loaded from YAML (e.g. krewire.yaml), JSON, environment variables,
+// It can be loaded from JSON, environment variables,
 // or a dynamic configuration source.
 type Config struct {
 	// DefaultLocale is the primary locale used when none is specified (default: "en").

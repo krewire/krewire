@@ -33,7 +33,7 @@ func TestLogError(t *testing.T) {
 	l := slog.New(slog.NewJSONHandler(&buf, &slog.HandlerOptions{Level: slog.LevelInfo}))
 
 	err := errs.WithHint(
-		errs.WithAttrs(errs.FailureError("cannot read config"), errs.Attr{Key: "file", Value: "krewire.yaml"}),
+		errs.WithAttrs(errs.FailureError("cannot read config"), errs.Attr{Key: "file", Value: ".env"}),
 		"run 'kiw init' to create one",
 	)
 	LogError(l, "build failed", err)
@@ -42,7 +42,7 @@ func TestLogError(t *testing.T) {
 	if err := json.Unmarshal(buf.Bytes(), &m); err != nil {
 		t.Fatalf("record is not JSON: %v", err)
 	}
-	if m["error"] != "cannot read config" || m["file"] != "krewire.yaml" || m["hint"] != "run 'kiw init' to create one" {
+	if m["error"] != "cannot read config" || m["file"] != ".env" || m["hint"] != "run 'kiw init' to create one" {
 		t.Errorf("record fields = %v", m)
 	}
 }

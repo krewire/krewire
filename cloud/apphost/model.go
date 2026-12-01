@@ -1,7 +1,7 @@
 // Package apphost is Krewire's declarative application resource graph and
 // local orchestrator.
 //
-// A topology is declared under the `topology:` key of krewire.yaml. It names
+// A topology is declared under the `topology:` key of a topology manifest. It names
 // every resource an application needs locally — services, workers, gateways,
 // databases, caches, queues, object stores and external dependencies — with
 // their endpoints, environment wiring, dependencies, readiness probes, restart
@@ -27,7 +27,7 @@ import (
 // SchemaVersion is the only topology schema version this package understands.
 const SchemaVersion = 1
 
-// TopologyKey is the krewire.yaml key that holds the resource graph.
+// TopologyKey is the YAML key that holds the resource graph.
 const TopologyKey = "topology"
 
 // Kind classifies a resource. It is descriptive (it drives defaults, plans and

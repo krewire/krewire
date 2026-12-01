@@ -63,7 +63,7 @@ func GetSecurityBaseline() SecurityBaseline {
 			ID:              "SEC-SECRETS-ZERO-CODE",
 			Category:        CategorySecretsManagement,
 			Name:            "Zero Hardcoded Secrets",
-			Description:     "Prohibits committing plain-text credentials, passwords, or tokens in source code or krewire.yaml.",
+			Description:     "Prohibits committing plain-text credentials, passwords, or tokens in source code or config files.",
 			Status:          ControlVerified,
 			DefaultActive:   true,
 			FailureBehavior: "Build and pre-commit checks fail if secrets pattern is matched in repository",

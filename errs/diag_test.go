@@ -39,13 +39,13 @@ func TestHintOf(t *testing.T) {
 		t.Error("WithHint(nil) should be nil")
 	}
 	base := FailureError("config invalid")
-	deep := WithHint(base, "check configuration in krewire.yaml")
+	deep := WithHint(base, "check configuration in .env")
 	wrapped := WithHint(deep, "run 'kiw init' to create one")
 
 	if got := HintOf(wrapped); got != "run 'kiw init' to create one" {
 		t.Errorf("HintOf(nearest) = %q", got)
 	}
-	if got := HintOf(deep); got != "check configuration in krewire.yaml" {
+	if got := HintOf(deep); got != "check configuration in .env" {
 		t.Errorf("HintOf(deep) = %q", got)
 	}
 	if got := HintOf(base); got != "" {
@@ -57,19 +57,19 @@ func TestHintOf(t *testing.T) {
 }
 
 func TestFormatTree(t *testing.T) {
-	inner := errors.New("open krewire.yaml: no such file or directory")
+	inner := errors.New("open .env: no such file or directory")
 	err := WithStack(fmt.Errorf("cannot read config: %w",
 		WithHint(
-			WithAttrs(inner, Attr{Key: "file", Value: "krewire.yaml"}),
+			WithAttrs(inner, Attr{Key: "file", Value: ".env"}),
 			"run 'kiw init' to create one",
 		),
 	))
 
 	tree := FormatTree(err)
 	for _, want := range []string{
-		"Error: cannot read config: open krewire.yaml",
-		"file=krewire.yaml",
-		"caused by: open krewire.yaml: no such file or directory",
+		"Error: cannot read config: open .env",
+		"file=.env",
+		"caused by: open .env: no such file or directory",
 		"caused by:",
 		"at ",
 		".go:",

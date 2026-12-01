@@ -6,11 +6,10 @@ import (
 	"strings"
 
 	pkgconfig "github.com/krewire/krewire/config"
-	"github.com/krewire/krewire/model"
 )
 
 // BookConfigFile represents the configuration file schema for standalone books
-// (book.yaml), as well as compatible subset of krewire.yaml.
+// (book.yaml).
 type BookConfigFile struct {
 	Title   string   `yaml:"title"`
 	Author  string   `yaml:"author"`
@@ -63,12 +62,11 @@ func LoadConfigFile(path string) (*Config, error) {
 }
 
 // FindConfigFile discovers a configuration file in dir, searching in order:
-// book.yaml, book.yml, krewire.yaml.
+// book.yaml, book.yml.
 func FindConfigFile(dir string) string {
 	candidates := []string{
 		"book.yaml",
 		"book.yml",
-		model.ConfigFileName,
 	}
 	for _, c := range candidates {
 		p := filepath.Join(dir, c)
