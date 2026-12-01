@@ -19,10 +19,11 @@
       {{range $i, $c := .}}{{if $i}}<span class="sep">/</span>{{end}}{{if $c.Current}}<span class="current">{{$c.Title}}</span>{{else}}<a href="{{$c.Link}}">{{$c.Title}}</a>{{end}}{{end}}
     </nav>
     {{end}}
-    {{if or (gt .StepIndex 0) (gt .Chapter.ReadingMinutes 0) .Chapter.Track .Chapter.Level .Chapter.Objectives .Chapter.Prerequisites}}
+    {{if or (gt .StepIndex 0) (gt .Chapter.ReadingMinutes 0) .Chapter.Track .Chapter.Level .Chapter.Objectives .Chapter.Prerequisites .Chapter.Sections}}
     <section class="learning-guide" aria-label="{{if eq .Locale "id"}}Panduan Belajar{{else}}Learning Guide{{end}}">
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ {{if eq .Locale "id"}}Panduan Belajar{{else}}Learning Guide{{end}}</span>
           {{if gt .StepIndex 0}}<span class="lg-pill lg-step">{{if eq .Locale "id"}}Pelajaran {{.StepIndex}} dari {{.TotalSteps}}{{else}}Lesson {{.StepIndex}} of {{.TotalSteps}}{{end}}</span>{{end}}
           {{if gt .Chapter.ReadingMinutes 0}}<span class="lg-pill lg-time">~{{.Chapter.ReadingMinutes}} {{if eq .Locale "id"}}menit baca{{else}}min read{{end}}</span>{{end}}
           {{with .Chapter.Track}}<span class="lg-pill lg-track">{{.}}</span>{{end}}
@@ -35,8 +36,19 @@
         </button>
         {{end}}
       </div>
-      {{if or .Chapter.Objectives .Chapter.Prerequisites}}
+      {{if gt .StepIndex 0}}
+      <p class="lg-motivation" id="lg-motivation" data-kui-motivation>{{if eq .Locale "id"}}Mulai belajar — tandai selesai setiap bab yang Anda kuasai.{{else}}Start your journey — mark lessons complete as you learn.{{end}}</p>
+      {{end}}
+      {{if or .Chapter.Sections .Chapter.Objectives .Chapter.Prerequisites}}
       <div class="learning-guide-body">
+        {{with .Chapter.Sections}}
+        <div class="lg-block">
+          <p class="lg-heading">{{if eq $.Locale "id"}}Di pelajaran ini{{else}}In this lesson{{end}}</p>
+          <ol class="lg-sections">
+            {{range $i, $s := .}}<li><a href="#{{$s.ID}}" class="lg-section-link" data-section-id="{{$s.ID}}">{{$s.Title}}</a></li>{{end}}
+          </ol>
+        </div>
+        {{end}}
         {{with .Chapter.Objectives}}
         <div class="lg-block">
           <p class="lg-heading">{{if eq $.Locale "id"}}Yang akan dipelajari{{else}}What you will learn{{end}}</p>
@@ -59,10 +71,15 @@
     {{if gt .StepIndex 0}}
     <div class="learning-chapter-footer">
       <span class="lcf-hint">{{if eq .Locale "id"}}Selesai membaca bab ini?{{else}}Finished this lesson?{{end}}</span>
-      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
-        <span class="check-icon" aria-hidden="true">○</span>
-        <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
-      </button>
+      <div class="lcf-actions">
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
+        </button>
+        {{with .Next}}
+        <a href="{{.Link}}" class="lg-complete-next-btn" data-kui-complete-next="{{$.CurrentLink}}">{{if eq $.Locale "id"}}Selesai &amp; Lanjut →{{else}}Complete &amp; Continue →{{end}}</a>
+        {{end}}
+      </div>
     </div>
     {{end}}
     <nav class="pager">

@@ -3,9 +3,11 @@ package book
 import (
 	"bytes"
 	"fmt"
+	"html"
 	"html/template"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -70,6 +72,27 @@ func estimateReadingMinutes(body []byte) int {
 	return mins
 }
 
+var (
+	h2SectionRe = regexp.MustCompile(`<h2\s+id="([^"]+)"[^>]*>(.*?)</h2>`)
+	htmlTagRe   = regexp.MustCompile(`<[^>]+>`)
+)
+
+func extractSections(renderedHTML string) []Section {
+	matches := h2SectionRe.FindAllStringSubmatch(renderedHTML, -1)
+	if len(matches) == 0 {
+		return nil
+	}
+	sections := make([]Section, 0, len(matches))
+	for _, m := range matches {
+		id := strings.TrimSpace(m[1])
+		title := strings.TrimSpace(html.UnescapeString(htmlTagRe.ReplaceAllString(m[2], "")))
+		if id != "" && title != "" {
+			sections = append(sections, Section{ID: id, Title: title})
+		}
+	}
+	return sections
+}
+
 func applySourceMeta(ch *Chapter, src source) {
 	ch.CustomPrev = src.prev
 	ch.CustomNext = src.next
@@ -78,6 +101,9 @@ func applySourceMeta(ch *Chapter, src source) {
 	ch.Objectives = src.objectives
 	ch.Prerequisites = src.prerequisites
 	ch.ReadingMinutes = src.readingMinutes
+	if ch.Body != "" {
+		ch.Sections = extractSections(string(ch.Body))
+	}
 }
 
 // item is one content unit: a chapter file or a directory that
@@ -242,6 +268,7 @@ func buildChapterTree(items []item, parent *Chapter, parentNumber int, base stri
 				html, err := renderMarkdown(it.chapter.body, base)
 				if err == nil {
 					ch.Body = template.HTML(html)
+					ch.Sections = extractSections(html)
 				}
 			}
 			ch.Subs = buildChapterTree(it.subs, ch, parentNumber, base)
@@ -249,6 +276,7 @@ func buildChapterTree(items []item, parent *Chapter, parentNumber int, base stri
 			html, err := renderMarkdown(it.chapter.body, base)
 			if err == nil {
 				ch.Body = template.HTML(html)
+				ch.Sections = extractSections(html)
 			}
 		}
 		chapters = append(chapters, ch)

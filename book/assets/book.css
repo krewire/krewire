@@ -1142,6 +1142,10 @@ nav.pager a.next::before {
     display: none !important;
   }
 
+  .topbar-actions {
+    margin-left: auto;
+  }
+
   .sidebar {
     position: fixed;
     top: 0;
@@ -1564,4 +1568,61 @@ html[lang="id"] nav.pager a.next::before {
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+}
+
+.lg-brand {
+  color: var(--accent, #16a34a);
+  font-weight: 700;
+}
+
+.lg-motivation {
+  margin: 0.65rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.lg-sections {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.3rem 1rem;
+  font-size: 0.84rem;
+}
+
+.lg-section-link {
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.lg-section-link:hover,
+.lg-section-link.is-active {
+  color: var(--accent, #16a34a);
+  font-weight: 600;
+}
+
+.lcf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lg-complete-next-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  background: var(--accent, #16a34a);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.lg-complete-next-btn:hover {
+  opacity: 0.9;
 }

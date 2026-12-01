@@ -33,12 +33,19 @@ type Chapter struct {
 	Subs []*Chapter
 	// Parent points to the containing chapter, or nil for top-level chapters.
 	Parent *Chapter
-	// Learning Guide metadata (optional frontmatter + auto-computed reading time).
+	// Learning Guide metadata (optional frontmatter + auto-computed reading time & sections).
 	Level          string
 	Track          string
 	Objectives     []string
 	Prerequisites  []string
 	ReadingMinutes int
+	Sections       []Section
+}
+
+// Section represents an H2 heading inside a chapter for the Learning Guide roadmap.
+type Section struct {
+	ID    string
+	Title string
 }
 
 // Path returns the chapter page URL: /{slug} for top-level chapters and
