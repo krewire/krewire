@@ -71,15 +71,10 @@
     {{if gt .StepIndex 0}}
     <div class="learning-chapter-footer">
       <span class="lcf-hint">{{if eq .Locale "id"}}Selesai membaca bab ini?{{else}}Finished this lesson?{{end}}</span>
-      <div class="lcf-actions">
-        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
-          <span class="check-icon" aria-hidden="true">○</span>
-          <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
-        </button>
-        {{with .Next}}
-        <a href="{{.Link}}" class="lg-complete-next-btn" data-kui-complete-next="{{$.CurrentLink}}">{{if eq $.Locale "id"}}Selesai &amp; Lanjut →{{else}}Complete &amp; Continue →{{end}}</a>
-        {{end}}
-      </div>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="{{.CurrentLink}}" data-progress-toggle="{{.CurrentLink}}" data-progress-title="{{.Chapter.Title}}" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">{{if eq .Locale "id"}}Tandai selesai{{else}}Mark as completed{{end}}</span>
+      </button>
     </div>
     {{end}}
     <nav class="pager">
