@@ -80,8 +80,8 @@ non-symlinked directory.
 `timing` (sleeps, real deadlines), `ordering` (scheduling, shuffle order),
 `shared-state` (globals, environment, test-order dependence),
 `random-input` (assertions over random data), `external` (network, ports,
-platform, third-party services). Observed frequencies: shared-state 3 of 11
-local failures, random-input 1, external 7; timing-class flakes were not
+platform, third-party services). Observed frequencies (9 failures in pre-existing packages):
+shared-state 3, random-input 1, external 5; timing-class flakes were not
 observed, but the 31 sleeps are their known precondition. The taxonomy is the
 `category` field of quarantine entries (contracts.md QP-4).
 
@@ -145,7 +145,7 @@ packages do not.)
 
 | Criterion | Result |
 |---|---|
-| Empirical flake taxonomy across historical CI runs | done: 59 failed runs classified; 0 flakes in CI history; 8 flaky tests found by a 20-round local probe |
+| Empirical flake taxonomy across historical CI runs | done: 59 failed runs classified; 0 flakes in CI history; 7 flaky tests in pre-existing packages found by a 20-round local probe |
 | Virtual clock: 10 s timeout suite < 50 ms without sleeps | met: 0.27 ms for 231 virtual s |
 | AST mutation: arithmetic, relational, boolean via `go/ast` | met |
 | 100% standard library, zero third-party test dependencies | met |
