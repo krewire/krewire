@@ -26,6 +26,12 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Catalog: `Product` (`ProductPhysical`/`ProductDigital`), `Variant`, `OrderBump`, `Coupon`, `CheckoutField`, `CheckoutDesign`, `SuccessBehavior`, each with `Validate`; `RequiredBuyerFields(kinds...)`, `ValidateCheckoutFields`, `ValidateRedirectURL(url, allowedSchemes)`, `RenderTemplate`, `UnknownTemplateVariables`, `HeadlineVariables`, `CatalogSchema()`.
 - Pricing: `PriceCart(Cart, Catalog, []CouponState, now) (PricedCart, error)`, `PricedCart.Err`, `PricedCart.Explain`, `NormalizeCouponCode`.
 - Catalog storage: `CatalogStore` (`Products`, `Coupons`, `PutProduct`, `PutCoupon`, `RedeemCoupon`, `ReleaseCoupon`), `MemoryCatalogStore`.
+- Orders: `Order`, `OrderLine`, `OrderStatus` (`OrderStatuses`), `Transition(from, to)`, `OrderEvent`, `FollowUp`, `OrderTotals`, `QuoteCart`, `ValidateFieldValues`.
+- Checkout: `Checkout{Catalog, Orders, Provider, Fees, StoreFeeBearer, InvoiceIDs, StoreName}.Submit(ctx, CheckoutRequest) (CheckoutResult, error)`.
+- Lifecycle: `OrderService{Orders, Catalog}` with `ApplySettlement`, `SettleWebhook`, `Transition`, `LogFollowUp`, `UnpaidOlderThan`, `Return`, `BulkTransition` (`BulkApprover`).
+- Order storage: `OrderStore` (`Create`, `Get`, `GetByInvoiceID`, `GetByIdempotencyKey`, `Update`, `List`, `Counts`), `MemoryOrderStore`, `OrderFilter`.
+- Customers: `Customer`, `CustomerStore`, `MemoryCustomerStore`; `NormalizePhone`, `NormalizePhoneIn`, `NormalizeEmail`.
+- Typed errors: `ErrConflict` (`*ConflictError`), `ErrInvalidTransition` (`*TransitionError`), `ErrOrderNotFound`, `ErrApprovalRequired`, `ErrNotApproved`; `HTTPStatus(err)`.
 - Validation errors: `ErrValidation`, `*ValidationError{Fields []FieldError{Field, Code, Message}}`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
 - Domain types: `PaymentRequest`, `PaymentResponse`, `CustomerDetail`, `ItemDetail`, `WebhookEvent`, `PaymentMethod`, `PaymentStatus` (`StatusPending`, `StatusSettled`, `StatusExpired`, `StatusFailed`, `StatusCancelled`).
@@ -144,6 +150,36 @@ Catalog types are data plus validation; storage and rendering live elsewhere (`C
 `PriceCart` is pure, deterministic and integer-only. It ignores `CartLine.ClientUnitPrice` and `Cart.ClientTotal`. It returns line totals (`price_source` `variant`, `product` or `bump`), `ItemsTotal`, `BumpsTotal`, `Subtotal`, `Discount` and `Total = Subtotal - Discount` (never negative). Lines it cannot price (unknown product or variant, out of stock, bad quantity, other currency, unknown or duplicate bump) are listed in `Rejections` and turned into a `*ValidationError` by `Err()`. Every submitted coupon gets a `CouponResult` with a reason (`applied`, `unknown`, `expired`, `not_yet_valid`, `usage_limit`, `customer_limit`, `customer_required`, `min_order`, `out_of_scope`, `currency_mismatch`, `not_combinable`, `duplicate`, `invalid`); only the first valid coupon applies. Percent discounts round down and are capped at the in-scope base; fixed discounts are capped at the base. `Explain()` renders the same facts as sentences so an agent can answer "why is my total X?".
 
 `CatalogSchema()` returns the JSON Schema (draft 2020-12) of the catalog types (`$defs`: `product`, `variant`, `order_bump`, `coupon`, `checkout_field`, `checkout_design`, `success_behavior`, `amount`). A test keeps its properties and enums in step with the Go types. Validate generated data against the schema, then with the `Validate` methods, before saving.
+
+## Checkout and order lifecycle
+
+Order statuses (one merchant tab each): `pending_payment`, `paid`, `processing`, `shipped`, `completed`, `cancelled`, `expired`, `refunded`. The transition table is explicit; any other pair returns `ErrInvalidTransition`:
+
+| From | To |
+|---|---|
+| `pending_payment` | `paid`*, `cancelled`, `expired` |
+| `expired`, `cancelled` | `paid`* (a payment the provider confirms late still settles) |
+| `paid` | `processing`, `completed`, `refunded` |
+| `processing` | `shipped`, `completed`, `refunded` |
+| `shipped` | `completed`, `refunded` |
+| `completed` | `refunded` |
+| `refunded` | none |
+
+\* Settlement only: only `OrderService.ApplySettlement` with an `ActionSettle` decision from `Settler` marks an order paid. `OrderService.Transition` (people, agents) refuses these edges. `OrderService.Return` builds the return page and never changes the order; query parameters such as `?status=success` are ignored.
+
+`Checkout.Submit` flow: require an `IdempotencyKey`; serialise per key; if an order with that key exists return it (`Replayed: true`, and retry the payment if creating it failed earlier); the same key with a different request is a `*ConflictError` (409). Otherwise load the products and coupons, price with `PriceCart`, validate the buyer (`RequiredBuyerFields`, phone to E.164, email lower-cased) and custom fields (`ValidateFieldValues`: unknown keys, required, choices, numbers, emails, phones, `YYYY-MM-DD` dates, lengths), quote fees with `QuoteCart` (`PriceCart` total → `Quote`, bearer precedence product → checkout → store default), create the order (`pending_payment`), redeem the coupon atomically (`CatalogStore.RedeemCoupon`; on failure the order is cancelled), create the payment with `CustomerTotal` and return its URL. Per-customer coupon limits key on the normalised buyer phone; a client-sent `CustomerKey` is ignored. Client prices and `ClientTotal` are display-only; a differing `ClientTotal` is stored and logged as a `client_total_mismatch` event with the difference.
+
+Totals (`OrderTotals`): `Subtotal = ItemsTotal + BumpsTotal`, `Total = Subtotal - Discount`, then `Quote(Total)`: `CustomerTotal` is charged and `MerchantNet + Fee + FeeVAT = CustomerTotal`. Orders with a zero total after discounts are rejected.
+
+`OrderService.ApplySettlement` looks the order up by invoice ID (`SettlementDecision.OrderID`). `settle` moves it to `paid` once; repeats are no-ops with no new history. `apply-status` with `expired`, or `cancelled`/`failed`, moves a pending order to `expired` or `cancelled` and releases its coupon. Other actions change nothing. `SettleWebhook(ctx, settler, provider, payload)` verifies the payload, runs `Settler.Settle` with the order's `CustomerTotal` and status, applies the decision and releases the idempotency key if applying fails.
+
+History: every order keeps an append-only `History` of `OrderEvent{Seq, At, Actor, Type, From, To, Reason, Data}` (`created`, `status_changed`, `payment_created`, `payment_failed`, `client_total_mismatch`, `follow_up`). `LogFollowUp` appends manual WhatsApp, email or phone follow-ups; `UnpaidOlderThan(age)` lists unpaid orders with their follow-up count, read-only, for agents. `BulkTransition` previews a proposed change, calls the `BulkApprover` and applies nothing without an explicit approval with a named approver (`ErrApprovalRequired`, `ErrNotApproved`); applied events record `approved_by` and `proposed_by`.
+
+Storage: `OrderStore` implementations must keep `ID`, `InvoiceID` and `IdempotencyKey` unique (returning `*ConflictError`), make `Update` atomic (SQL: `SELECT ... FOR UPDATE` in one transaction), refuse changes to identifiers or rewritten history, and return the count for every status tab in one `Counts` call (SQL: one `GROUP BY status`). `MemoryOrderStore` is the reference; database stores belong in `krewire/hub`.
+
+Errors and HTTP (`HTTPStatus`): `ErrValidation` → 422 (with `Fields` details), `ErrConflict` and `ErrInvalidTransition` → 409, `ErrOrderNotFound` → 404, approval errors → 403, anything else → 500. A store must translate its unique-index violation (duplicate phone or email at registration, duplicate idempotency key) into `*ConflictError`; `ConflictError` messages never echo the value.
+
+Phones: `NormalizePhone` returns E.164. `0812-3456-7890`, `62 812 3456 7890` and `+62812-3456-7890` all give `+6281234567890`; spaces, dashes, dots and parentheses are accepted, `00` is an international prefix, and letters, a `0` after `+62`, numbers without a `0` or country code and wrong lengths (8-12 digits after `+62`, 8-15 digits otherwise) are rejected.
 
 ## Refunds
 
