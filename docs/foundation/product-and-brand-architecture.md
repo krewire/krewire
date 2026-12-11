@@ -51,7 +51,7 @@ The Krewire product federation is structured as an architectural battery governe
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │                   LAYER 2: MODULAR DOMAIN LIBRARIES                    │
-│  • Domain Libraries (37 modules) - web, orm, cache, sec, ai, runtime   │
+│  • Domain Libraries (35 modules) - web, orm, cache, sec, runtime       │
 │  • Krewire UI (ui)         - clean, modern .kiw component catalog      │
 │  • .kiw Engine (ui/kiw)   - Pure-Go contextual template compiler      │
 └───────────────────────────────────┬────────────────────────────────────┘

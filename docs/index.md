@@ -36,6 +36,7 @@ Dedicated guides for all eight unified software workload targets:
 
 ## 3. [Domain Packages Reference](./modules/index.md)
 Comprehensive technical documentation for all modular libraries:
+- **[Core Module Inventory](./modules/inventory.md)**: Generated from `go.work`; the single source for module and package counts.
 - **[Core & Control Plane](./modules/core/model.md)**: Kernel supervision, declarative models, exit codes, and logging.
 - **[Web & Client Runtime](./modules/web-runtime/web.md)**: HTTP router, SSG/SSR pipelines, client WASM engine, and UI/TUI toolkits.
 - **[System, Security & Storage](./modules/system/security-and-auth.md)**: Security defaults, authentication, configuration, validation, and object storage.

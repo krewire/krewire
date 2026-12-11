@@ -1,7 +1,7 @@
 # Configuration Reference — Zero-Configuration Conventions
 
 ## Description
-Krewire uses zero-configuration conventions (`go.mod`, directory layout, `.env`, and CLI flags) as the Single Source of Truth (SSOT) for project metadata, workload kind, port assignments, and build settings across all Krewire projects. Defaults are resolved by [`krew/core/config/config.go`](../../../../krew/core/config/config.go).
+Krewire uses zero-configuration conventions (`go.mod`, directory layout, `.env`, and CLI flags) as the Single Source of Truth (SSOT) for project metadata, workload kind, port assignments, and build settings across all Krewire projects. Defaults are resolved by [`krew/core/config/config.go`](https://github.com/krewire/krew/blob/main/core/config/config.go).
 
 Inspect the resolved configuration from the command line:
 

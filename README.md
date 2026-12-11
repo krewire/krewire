@@ -82,7 +82,7 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewi
 3. **hub**: Port & Adapter repository for third-party integrations, external database drivers, and frontend compilers.
 4. **krew**: Unified developer toolchain & CLI driver (`cli`, `core`, `conformance`, `version`).
 5. **tui**: Lightweight, pure-Go Terminal User Interface (TUI) framework and terminal design primitives (`core`, `term`).
-6. **ui**: Clean, modern `.kiw` design system (10 modular packages: `components`, `core`, `styles`, etc.).
+6. **ui**: Clean, modern `.kiw` design system (Go modules such as `components`, `core`, `kiw`, and `styles`).
 7. **cloud**: Private enterprise hybrid PaaS engine and control plane (13 modules).
 8. **auth**: Private enterprise identity, SSO, MFA, and RBAC platform (12 modules).
 9. **dash**: AI-native virtual workspace, execution sandboxes, and collaboration console (13 modules).

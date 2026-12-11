@@ -86,7 +86,7 @@ krew init --site
 ```
 
 ### `krew add <package[@version] | ui/<component> | ui:<pack>>`
-Installs a Go module or activates an opt-in ecosystem plugin (such as Tailwind CSS, Svelte, or Vue), or copies Krewire UI (kui) components into `./components` (see [`krew ui`](#kiw-ui-subcommand)).
+Installs a Go module or activates an opt-in ecosystem plugin (such as Tailwind CSS, Svelte, or Vue), or copies Krewire UI (kui) components into `./components` (see [`krew ui`](#krew-ui-subcommand)).
 - **Pure Go by Default**: Krewire projects default to pure Go with native CSS design tokens and zero external toolchains.
 - **Opt-In Technology**: 
   - Adding `twcss` configures the Tailwind plugin and auto-detects runners (standalone binary in `bin/tailwindcss`, Bun, PNPM, or npm/npx).
@@ -159,7 +159,7 @@ krew make doc architecture
 ```
 
 ### `kiw migrate <up [n] | down [n] | redo | status | create <name>>`
-Applies the SQL files `krew make migration` writes (`migrations/<timestamp>_<name>.sql`, with `-- +up` and `-- +down` sections) using [`orm/migrate`](../../modules/orm.md#migrations-pkgormmigrate).
+Applies the SQL files `krew make migration` writes (`migrations/<timestamp>_<name>.sql`, with `-- +up` and `-- +down` sections) using [`orm/migrate`](../../modules/orm.md#migrations-ormmigrate).
 ```bash
 kiw migrate create create_users   # same file as krew make migration
 kiw migrate up                    # apply every pending migration
@@ -169,12 +169,12 @@ kiw migrate down                  # roll back the last migration (down 3: the la
 kiw migrate redo                  # roll back the last migration and apply it again
 ```
 - **Database**: `--dsn`, `--driver`, and `--dir` win over `APP_DATABASE_DSN`, `APP_DATABASE_DRIVER`, and `APP_DATABASE_MIGRATIONS` (`.env` is loaded), which win over the [`database:` section](./configuration.md#database-database) of zero-configuration conventions. The driver defaults to `sqlite` and the directory to `migrations`; a relative SQLite path is resolved from the project root.
-- **Drivers**: `krew` links only the pure-Go SQLite driver ([`orm/sqlite`](../../modules/orm.md#sqlite-driver-pkgormsqlite)). For PostgreSQL, import a driver in your app and call `migrate.Up` from it.
+- **Drivers**: `krew` links only the pure-Go SQLite driver ([`orm/sqlite`](../../modules/orm.md#sqlite-driver-ormsqlite)). For PostgreSQL, import a driver in your app and call `migrate.Up` from it.
 - **Safety**: each migration runs in a transaction with its `schema_migrations` row; concurrent runners wait for one another (`--lock-timeout`, default 30s); an applied file that was edited stops `up` and `down`, and `status` exits 1 when an applied file was edited (`modified`) or deleted (`missing`).
 
 ### `kiw seed [--class <name>] [--dsn <dsn>] [--driver <driver>] [--dir <dir>]`
 Alias: `kiw db:seed`
-Seeds the database with records via Go seeders and model factories using [`orm/seeder`](../../modules/orm.md#seeder--model-factory-engine-pkgormseeder).
+Seeds the database with records via Go seeders and model factories using [`orm/seeder`](../../modules/orm.md#seeder--model-factory-engine-ormseeder).
 ```bash
 kiw seed                       # runs DatabaseSeeder (default)
 kiw seed --class UserSeeder    # runs a specific seeder class
@@ -185,7 +185,7 @@ kiw seed --dsn test.db         # override target database DSN
 - **Directory**: Resolves from `seeds/` or `database/seeds/` (overridable via `database.seeds` via directory conventions or CLI flags or `--dir`).
 
 ### `kiw pkg <init <name> | pack [dir] | add <src> | list | export <comp|dir>>`
-Manages standalone `.kiw` component packages and distributed UI kits ([ADR-003](../../../../internal/docs/adr/ADR-003-ui-and-terminal-presentation-engine.md)). Enables modular packaging, tar.gz (`.kpkg`) archiving with SHA-256 integrity verification, local installation into `./.krewire/`, and automated style injection with native Go packaging.
+Manages standalone `.kiw` component packages and distributed UI kits ([ADR-003](https://github.com/krewire/internal/blob/main/docs/adr/ADR-003-ui-and-terminal-presentation-engine.md)). Enables modular packaging, tar.gz (`.kpkg`) archiving with SHA-256 integrity verification, local installation into `./.krewire/`, and automated style injection with native Go packaging.
 ```bash
 kiw pkg init @acme/ui             # Scaffolds standalone package with components.json
 kiw pkg pack ./my-kit              # Packs package into .kpkg distributable archive

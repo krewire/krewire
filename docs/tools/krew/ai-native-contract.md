@@ -2,7 +2,7 @@
 
 Normative specification of the contract between the unified `krew` toolchain,
 its deterministic commands, and AI engines. Decision record:
-[ADR-005](../../../../internal/docs/adr/ADR-005-autonomous-agent-engine-and-toolchain-contract.md).
+[ADR-005](https://github.com/krewire/internal/blob/main/docs/adr/ADR-005-autonomous-agent-engine-and-toolchain-contract.md).
 Issues: #131, #140.
 
 | Item | Value |

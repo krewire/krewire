@@ -68,7 +68,7 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
 - **Licensing**: 100% MIT Open Source forever.
 
 ### 3.3 Framework & Modular Libraries
-- **Definition**: The 32 independent Go packages housed under `krewire/*` (`web`, `orm`, `cache`, `sec`, `storage`, `ai`, `resilience`, etc.).
+- **Definition**: The 35 independent Go modules housed under `krewire/*` (`web`, `orm`, `cache`, `sec`, `storage`, `resilience`, etc.; see the [Core Module Inventory](../modules/inventory.md)).
 - **Rule**: Krewire is distributed as modular, composable libraries, not an inflexible mega-framework. Projects import only what they need; unreferenced packages add zero bytes and zero runtime cost.
 
 ### 3.4 Toolchain
