@@ -29,6 +29,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	format := fs.String("format", "text", "output format: text or json")
 	cache := fs.String("cache", "", "incremental cache file (empty: full scan)")
 	repeat := fs.Int("repeat", 0, "measure N scans and print p50/p95 latency and allocations instead of findings")
+	budget := fs.Duration("latency-budget", 0, "warn (GitHub annotation in Actions) when a scan exceeds this duration; does not change the exit code")
+	syncDoc := fs.String("sync-doc", "", "check that FILE's archcontract:layers block equals the contract rendering (living ADR sync) and exit")
 	if err := fs.Parse(args); err != nil {
 		return archcheck.ExitError
 	}
@@ -52,13 +54,24 @@ func run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, err)
 		return archcheck.ExitError
 	}
+	if *syncDoc != "" {
+		return checkDoc(c, *syncDoc, stdout, stderr)
+	}
 	if *repeat > 0 {
 		return measure(c, *root, *cache, *repeat, stdout, stderr)
 	}
+	start := time.Now()
 	rep, err := c.Scan(*root, archcheck.Options{CachePath: *cache})
 	if err != nil {
 		fmt.Fprintln(stderr, "archcheck:", err)
 		return archcheck.ExitError
+	}
+	if d := time.Since(start); *budget > 0 && d > *budget {
+		prefix := "archcheck:"
+		if os.Getenv("GITHUB_ACTIONS") == "true" {
+			prefix = "::warning title=archcheck latency::"
+		}
+		fmt.Fprintf(stderr, "%s scan took %v, over the %v budget\n", prefix, d.Round(time.Millisecond), *budget)
 	}
 	if *format == "json" {
 		err = rep.WriteJSON(stdout)
@@ -111,4 +124,25 @@ func findRoot() (string, error) {
 		}
 		dir = parent
 	}
+}
+
+// checkDoc verifies a document (for example ADR-001 in krewire/internal)
+// embeds the current layer table between archcontract:layers markers.
+func checkDoc(c *archcheck.Contract, path string, stdout, stderr io.Writer) int {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		fmt.Fprintln(stderr, "archcheck:", err)
+		return archcheck.ExitError
+	}
+	got, ok := archcheck.SyncBlock(string(data), "layers", c.LayerTable())
+	switch {
+	case !ok:
+		fmt.Fprintf(stdout, "%s: no <!-- archcontract:layers:begin/end --> markers; the document is not synchronized with the contract\n", path)
+		return archcheck.ExitViolation
+	case got != string(data):
+		fmt.Fprintf(stdout, "%s: layer table differs from contract %s; regenerate it from conformance/architecture.json\n", path, c.Version)
+		return archcheck.ExitViolation
+	}
+	fmt.Fprintf(stdout, "%s: in sync with contract %s\n", path, c.Version)
+	return archcheck.ExitClean
 }

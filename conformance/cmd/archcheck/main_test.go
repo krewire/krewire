@@ -52,3 +52,24 @@ func TestExitCodes(t *testing.T) {
 		}
 	}
 }
+
+func TestSyncDoc(t *testing.T) {
+	r := root(t)
+	var out, errb bytes.Buffer
+	if code := run([]string{"-root", r, "-sync-doc", filepath.Join(r, "docs/foundation/architecture.md")}, &out, &errb); code != archcheck.ExitClean {
+		t.Fatalf("architecture.md: exit %d %s", code, out.String())
+	}
+	stale := filepath.Join(t.TempDir(), "adr.md")
+	_ = os.WriteFile(stale, []byte("# ADR\n<!-- archcontract:layers:begin -->\nold table\n<!-- archcontract:layers:end -->\n"), 0o644)
+	if code := run([]string{"-root", r, "-sync-doc", stale}, &out, &errb); code != archcheck.ExitViolation {
+		t.Fatalf("stale doc: exit %d", code)
+	}
+	_ = os.WriteFile(stale, []byte("# ADR without markers\n"), 0o644)
+	if code := run([]string{"-root", r, "-sync-doc", stale}, &out, &errb); code != archcheck.ExitViolation {
+		t.Fatalf("unmarked doc: exit %d", code)
+	}
+	errb.Reset()
+	if code := run([]string{"-root", r, "-latency-budget", "1ns"}, &out, &errb); code != archcheck.ExitClean || !strings.Contains(errb.String(), "over the 1ns budget") {
+		t.Fatalf("latency budget: exit %d %q", code, errb.String())
+	}
+}
