@@ -5,9 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"io/fs"
-	"os"
-	"os/exec"
 	"strings"
 	"time"
 
@@ -15,6 +14,7 @@ import (
 	"github.com/krewire/krewire/sec"
 	"github.com/krewire/krewire/toolchain/contract"
 	"github.com/krewire/krewire/toolchain/policy"
+	"github.com/krewire/krewire/toolchain/sandbox"
 )
 
 // GateRunner executes one deterministic quality gate. It never needs an LLM.
@@ -22,7 +22,9 @@ type GateRunner interface {
 	RunGate(ctx context.Context, root string, g contract.Gate) model.VerificationEvidence
 }
 
-// ExecRunner runs gates as argv processes (no shell) in the repository.
+// ExecRunner runs gates as argv processes (no shell) in the repository
+// through sandbox.Run: allowlisted environment, confined working directory,
+// deadline, bounded output, process-group termination (#164).
 type ExecRunner struct {
 	// Timeout bounds each gate; 0 means ten minutes.
 	Timeout time.Duration
@@ -33,6 +35,22 @@ type ExecRunner struct {
 	Secrets []string
 	// Commit is the source revision the evidence hash binds to.
 	Commit string
+	// Inherit lists host variables gates may see; nil means
+	// sandbox defaults (sec.DefaultAllowlistEnvKeys + sandbox.ToolchainEnvKeys).
+	Inherit []string
+}
+
+// gateEnv turns KEY=VALUE declarations into an explicit environment.
+func gateEnv(decl []string) (map[string]string, error) {
+	env := make(map[string]string, len(decl))
+	for _, kv := range decl {
+		k, v, ok := strings.Cut(kv, "=")
+		if !ok || k == "" {
+			return nil, fmt.Errorf("gate env %q is not KEY=VALUE", kv)
+		}
+		env[k] = v
+	}
+	return env, nil
 }
 
 // RunGate implements GateRunner.
@@ -46,26 +64,27 @@ func (r ExecRunner) RunGate(ctx context.Context, root string, g contract.Gate) m
 	}
 	ev := model.VerificationEvidence{GateID: g.ID, Type: g.Type, Command: strings.Join(append(append([]string(nil), g.Env...), g.Argv...), " "),
 		Description: "deterministic gate " + g.ID, Required: g.Required}
-	ctx, cancel := context.WithTimeout(ctx, timeout)
-	defer cancel()
-	start := time.Now()
-	cmd := exec.CommandContext(ctx, g.Argv[0], g.Argv[1:]...)
-	cmd.Dir, cmd.Env = root, append(os.Environ(), g.Env...)
-	out, err := cmd.CombinedOutput()
-	ev.DurationMs = time.Since(start).Milliseconds()
-	ev.Output = policy.Redact(string(out), max, r.Secrets...)
-	var exit *exec.ExitError
+	env, err := gateEnv(g.Env)
+	res := sandbox.Result{Reason: sandbox.ReasonStartError, ExitCode: -1, Err: err}
+	if err == nil {
+		res = sandbox.Run(ctx, sandbox.Spec{Argv: g.Argv, Root: root, Env: env, Inherit: r.Inherit, Timeout: timeout, MaxOutput: max})
+	}
+	ev.DurationMs = res.Duration.Milliseconds()
+	ev.Output = policy.Redact(res.Output, max, r.Secrets...)
 	switch {
-	case err == nil:
+	case res.Reason == sandbox.ReasonExited && res.ExitCode == 0:
 		ev.Status = model.GatePassed
-		if g.FailOnOutput && strings.TrimSpace(string(out)) != "" {
+		if g.FailOnOutput && strings.TrimSpace(res.Output) != "" {
 			ev.Status, ev.ExitCode = model.GateFailed, 1
 		}
-	case errors.As(err, &exit):
-		ev.Status, ev.ExitCode = model.GateFailed, exit.ExitCode()
-	default:
+	case res.Reason == sandbox.ReasonExited:
+		ev.Status, ev.ExitCode = model.GateFailed, res.ExitCode
+	case res.Reason == sandbox.ReasonStartError:
 		ev.Status, ev.ExitCode = model.GateBlocked, -1
-		ev.Output = policy.Redact(err.Error(), max, r.Secrets...)
+		ev.Output = policy.Redact(res.Err.Error(), max, r.Secrets...)
+	default:
+		ev.Status, ev.ExitCode = model.GateFailed, -1
+		ev.Output += "\n[terminated: " + string(res.Reason) + "]"
 	}
 	ev.EvidenceHash = ev.ComputeHash(r.Commit)
 	return ev
