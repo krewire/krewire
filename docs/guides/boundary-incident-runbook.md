@@ -54,7 +54,7 @@ re-qualifying the gate set: review the change, then update
    `sec/mask_stream_test.go`) and add it to `phase0.TestGates`.
 5. **Fix** at the narrowest layer, confirm the new test fails before and
    passes after, then purge leaked values from artifacts.
-6. Report security issues privately to the maintainers (GitHub private vulnerability reporting), not in public issues.
+6. Report security issues privately to the maintainers, not in public issues.
 
 ## 5. Missing or skipped required test
 

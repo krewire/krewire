@@ -1,6 +1,6 @@
 # Phase 0 · Step 02 — Architecture Contract
 
-Status: contract version 1.0.0 (krewire/krewire#161). The canonical,
+Status: contract version 1.1.0 (krewire/krewire#161, #166). The canonical,
 machine-readable contract is [`conformance/architecture.json`](../../../conformance/architecture.json).
 Its semantics are implemented once, in
 [`conformance/archcheck`](../../../conformance/archcheck); the analyzer
@@ -60,7 +60,7 @@ An exception suspends one rule for one bounded edge. It needs an owner, a
 rationale, a scope, a review-by date, and a tracking reference. Excepted
 findings are still printed on every run (severity `excepted`); an expired
 exception fails the gate; an exception that no longer matches fails as stale.
-Existing violations recorded at contract version 1.0.0:
+Existing violations recorded in the current contract:
 
 <!-- archcontract:exceptions:begin -->
 Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
