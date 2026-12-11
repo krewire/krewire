@@ -187,8 +187,15 @@ func (r *Renderer) Render(ctx context.Context, req Request, p Page) ([]byte, err
 		lang = "en"
 	}
 	var buf bytes.Buffer
+	title, desc := page.Title, page.Description
+	if page.SEO.Title != "" {
+		title = page.SEO.Title
+	}
+	if page.SEO.Description != "" {
+		desc = page.SEO.Description
+	}
 	err = documentTemplate.Execute(&buf, map[string]any{
-		"Lang": lang, "Title": page.Title, "Description": page.Description, "Slug": page.Slug,
+		"Lang": lang, "Title": title, "Description": desc, "Slug": page.Slug, "SEO": page.SEO,
 		"CSS":  template.CSS(strings.Join(css, "\n")), // trusted component styles
 		"Main": main, "Body": body, "Scripts": scripts,
 	})
@@ -205,7 +212,12 @@ var documentTemplate = template.Must(template.New("landing").Parse(`<!DOCTYPE ht
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Title}}</title>
 {{if .Description}}<meta name="description" content="{{.Description}}">
-{{end}}<style>{{.CSS}}</style>
+{{end}}{{if .SEO.NoIndex}}<meta name="robots" content="noindex">
+{{end}}{{with .SEO.Canonical}}<link rel="canonical" href="{{.}}">
+{{end}}{{if or .SEO.Title .SEO.Description .SEO.OGImage}}<meta property="og:title" content="{{.Title}}">
+{{if .Description}}<meta property="og:description" content="{{.Description}}">
+{{end}}{{with .SEO.OGImage}}<meta property="og:image" content="{{.}}">
+{{end}}{{end}}<style>{{.CSS}}</style>
 </head>
 <body>
 <main class="{{.Main}}" data-kiw-page="{{.Slug}}">

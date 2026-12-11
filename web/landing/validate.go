@@ -47,6 +47,11 @@ func (r *Registry) Validate(p Page) (Page, Errors) {
 		v.add("/theme/font", "enum", "font must be one of sans, serif, mono, display")
 		out.Theme.Font = ""
 	}
+	out.SEO = v.seo(p.SEO)
+	if p.Global != "" && !targetRe.MatchString(p.Global) {
+		v.add("/global", "invalid_id", "global must match "+targetRe.String()+"; removed")
+		out.Global = ""
+	}
 	out.Sections = v.sections(p.Sections, "/sections", 1, nil)
 	v.headingOrder()
 	return out, v.errs
@@ -315,6 +320,37 @@ func missingRequired(specs []Prop, obj map[string]any) bool {
 		}
 	}
 	return false
+}
+
+// Maximum lengths of the SEO fields.
+const (
+	maxSEOTitle       = 200
+	maxSEODescription = 500
+)
+
+func (v *validator) seo(in SEO) SEO {
+	out := in
+	if len([]rune(in.Title)) > maxSEOTitle {
+		v.add("/seo/title", "max_length", fmt.Sprintf("SEO title is longer than %d characters; removed", maxSEOTitle))
+		out.Title = ""
+	}
+	if len([]rune(in.Description)) > maxSEODescription {
+		v.add("/seo/description", "max_length", fmt.Sprintf("SEO description is longer than %d characters; removed", maxSEODescription))
+		out.Description = ""
+	}
+	for _, f := range []struct {
+		name string
+		val  *string
+	}{{"canonical", &out.Canonical}, {"ogImage", &out.OGImage}} {
+		if *f.val == "" {
+			continue
+		}
+		if len(*f.val) > defaultMax[KindURL] || !SafeResourceURL(*f.val) {
+			v.add("/seo/"+f.name, "unsafe_url", "URL must be relative, http or https; removed")
+			*f.val = ""
+		}
+	}
+	return out
 }
 
 func oneOf(s string, list []string) bool {

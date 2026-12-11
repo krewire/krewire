@@ -1893,6 +1893,11 @@
     "description": {
       "type": "string"
     },
+    "global": {
+      "description": "Id of the store's global settings record; empty uses the store default.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "type": "string"
+    },
     "lang": {
       "type": "string"
     },
@@ -1905,6 +1910,38 @@
       },
       "maxItems": 500,
       "type": "array"
+    },
+    "seo": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical": {
+          "description": "Canonical URL: relative, http or https.",
+          "format": "uri-reference",
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "description": {
+          "description": "Overrides the meta and og:description.",
+          "maxLength": 500,
+          "type": "string"
+        },
+        "noindex": {
+          "description": "Emit \u003cmeta name=\"robots\" content=\"noindex\"\u003e.",
+          "type": "boolean"
+        },
+        "ogImage": {
+          "description": "og:image URL: relative, http or https.",
+          "format": "uri-reference",
+          "maxLength": 2048,
+          "type": "string"
+        },
+        "title": {
+          "description": "Overrides \u003ctitle\u003e and og:title.",
+          "maxLength": 200,
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
     "slug": {
       "pattern": "^[a-z0-9][a-z0-9-]{0,127}$",

@@ -38,13 +38,33 @@ const (
 
 // Page is a landing page: metadata plus the section tree.
 type Page struct {
-	SchemaVersion int       `json:"schemaVersion"`
-	Slug          string    `json:"slug"`
-	Title         string    `json:"title"`
-	Description   string    `json:"description,omitempty"`
-	Lang          string    `json:"lang,omitempty"`
-	Theme         Theme     `json:"theme,omitempty"`
-	Sections      []Section `json:"sections"`
+	SchemaVersion int    `json:"schemaVersion"`
+	Slug          string `json:"slug"`
+	Title         string `json:"title"`
+	Description   string `json:"description,omitempty"`
+	Lang          string `json:"lang,omitempty"`
+	Theme         Theme  `json:"theme,omitempty"`
+	// SEO holds the search and sharing metadata (settings tab "SEO").
+	SEO SEO `json:"seo,omitzero"`
+	// Global references the store's global settings record (header,
+	// footer, contact) the page uses; empty means the store default.
+	Global   string    `json:"global,omitempty"`
+	Sections []Section `json:"sections"`
+}
+
+// SEO is the search and sharing metadata of a page. Empty fields fall back
+// to the page title and description.
+type SEO struct {
+	// Title overrides the <title> and og:title.
+	Title string `json:"title,omitempty"`
+	// Description overrides the meta and og:description.
+	Description string `json:"description,omitempty"`
+	// Canonical is the canonical URL (absolute http(s) or root-relative).
+	Canonical string `json:"canonical,omitempty"`
+	// OGImage is the og:image URL (see krewire/krewire#850 for uploads).
+	OGImage string `json:"ogImage,omitempty"`
+	// NoIndex asks search engines not to index the page.
+	NoIndex bool `json:"noindex,omitempty"`
 }
 
 // Theme holds the page-wide design tokens. Empty fields inherit the store
