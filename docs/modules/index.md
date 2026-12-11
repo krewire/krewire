@@ -98,6 +98,7 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `app` | [`app.md`](./app.md) | Application container, dependency injection, and service provider lifecycle |
 | `assets` | [`assets.md`](./assets.md) | Static asset pipeline, bundling, minification, and fingerprinting |
 | `auth` | [`auth.md`](./auth.md) | Basic Authentication, JWT, identity, claims, and HTTP errors |
+| `auth/authz` | [`authz.md`](./authz.md) | Resource-scoped authorization: policies, deterministic evaluator, `sec`/`web` enforcement, audit decisions |
 | `book` | [`book.md`](./book.md) | Markdown content compiler: chapters, TOC, search, and book-shaped sites |
 | `cache` | [`cache.md`](./cache.md) | Multi-driver caching (Memory, File, Redis/Valkey, Memcached) with TTL eviction |
 | `cloud` | [`cloud.md`](./cloud.md) | Cloud execution plane: runners, microservices, workers, infra blueprints; [`cloud/apphost`](./apphost.md) local topology orchestrator; [`cloud/infra`](../workloads/infra.md) plan/apply/drift engine with versioned provider contract |
