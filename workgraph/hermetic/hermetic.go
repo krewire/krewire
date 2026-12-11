@@ -61,6 +61,11 @@ type Spec struct {
 	LDFlags []string // extra linker flags, e.g. -X main.version=1.2.3
 	// Workspace keeps go.work resolution (GOWORK auto); otherwise GOWORK=off.
 	Workspace bool
+	// Inputs narrows the hashed input to these paths relative to Dir (for
+	// example a module, its in-workspace dependency closure, and go.work),
+	// so edits elsewhere in a monorepo keep the key. Empty means all of Dir.
+	// The caller (workgraph) must list the full closure or restores go stale.
+	Inputs []string
 }
 
 // Env returns the hermetic environment for p: the PassEnv subset of base
@@ -163,16 +168,32 @@ func (b *Builder) GoVersion(ctx context.Context, s Spec) (string, error) {
 
 // Key computes the action key for s without building.
 func (b *Builder) Key(ctx context.Context, s Spec) (string, error) {
-	root, err := cas.HashTree(s.Dir)
-	if err != nil {
-		return "", err
+	var root string
+	if len(s.Inputs) == 0 {
+		d, err := cas.HashTree(s.Dir)
+		if err != nil {
+			return "", err
+		}
+		root = string(d)
+	} else {
+		inputs := append([]string(nil), s.Inputs...)
+		sort.Strings(inputs)
+		var parts []string
+		for _, in := range inputs {
+			d, err := cas.HashPath(filepath.Join(s.Dir, filepath.FromSlash(in)))
+			if err != nil {
+				return "", err
+			}
+			parts = append(parts, filepath.ToSlash(in)+"="+string(d))
+		}
+		root = strings.Join(parts, "\n")
 	}
 	v, err := b.GoVersion(ctx, s)
 	if err != nil {
 		return "", err
 	}
 	argv := strings.Join(Args(s, "$OUT"), "\x00")
-	return cas.Key(KeySchema, string(root), argv, strings.Join(pinned(s.Platform, s.Workspace), "\x00"), v), nil
+	return cas.Key(KeySchema, root, argv, strings.Join(pinned(s.Platform, s.Workspace), "\x00"), v), nil
 }
 
 // Build produces the binary for s at out, restoring it from the cache when

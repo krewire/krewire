@@ -107,3 +107,4 @@ func TestCrossCompiledBinariesLinkOnlySystemLibraries(t *testing.T) {
 		t.Logf("%s: format=%s interp=%q libs=%v", p, l.Format, l.Interp, l.Libraries)
 	}
 }
+

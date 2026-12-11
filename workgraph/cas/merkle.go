@@ -42,6 +42,21 @@ func HashTree(root string) (Digest, error) {
 	return hashDir(root, "")
 }
 
+// HashPath returns HashTree for a directory or the leaf digest for a
+// regular file.
+func HashPath(path string) (Digest, error) {
+	st, err := os.Lstat(path)
+	switch {
+	case err != nil:
+		return "", err
+	case st.IsDir():
+		return HashTree(path)
+	case st.Mode().IsRegular():
+		return hashFile(path)
+	}
+	return "", fmt.Errorf("cas: %s: non-hermetic input (%s)", path, st.Mode().Type())
+}
+
 func hashDir(root, rel string) (Digest, error) {
 	entries, err := os.ReadDir(filepath.Join(root, rel))
 	if err != nil {

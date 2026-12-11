@@ -78,7 +78,9 @@ func (t *Task) Wait(ctx context.Context) error {
 
 func (t *Task) finish(err error) {
 	t.err = err
-	close(t.done)
+	if t.done != nil { // nil for fire-and-forget tasks from Go
+		close(t.done)
+	}
 }
 
 // Pool is a bounded worker pool. The zero value is not usable; call New.
@@ -157,7 +159,18 @@ func (p *Pool) run(t *Task) {
 // Submit queues fn according to the pool policy. The returned task reports
 // fn's result; Submit's error reports admission failure only.
 func (p *Pool) Submit(ctx context.Context, fn func(context.Context) error) (*Task, error) {
-	t := &Task{ctx: ctx, fn: fn, done: make(chan struct{})}
+	return p.submit(&Task{ctx: ctx, fn: fn, done: make(chan struct{})})
+}
+
+// Go submits fn without a result handle (no completion channel is
+// allocated); panics and errors are only counted in Stats.
+func (p *Pool) Go(ctx context.Context, fn func(context.Context) error) error {
+	_, err := p.submit(&Task{ctx: ctx, fn: fn})
+	return err
+}
+
+func (p *Pool) submit(t *Task) (*Task, error) {
+	ctx := t.ctx
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	if p.closed {
@@ -200,12 +213,6 @@ func (p *Pool) Submit(ctx context.Context, fn func(context.Context) error) (*Tas
 			return nil, ctx.Err()
 		}
 	}
-}
-
-// Go submits fn and discards the handle; panics and errors are only counted.
-func (p *Pool) Go(ctx context.Context, fn func(context.Context) error) error {
-	_, err := p.Submit(ctx, fn)
-	return err
 }
 
 // Close stops admission, runs the tasks already queued, and waits for every
