@@ -19,6 +19,7 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Settlement: `Settler{Store, AcceptSignedNotificationAsEvidence}.Settle(ctx, provider, Notification) (SettlementDecision, error)`.
 - Idempotency: `NewIdempotencyKey(provider, transactionID, status)`, `ProcessedStore` (`Seen`/`Claim`/`Release`), `MemoryProcessedStore`.
 - Refund guard: `RefundPolicy{Threshold, Approve}.Refund(ctx, provider, RefundRequest)`.
+- Fees: `FeeSchedule`, `LoadFeeSchedules(io.Reader) (FeeTable, error)`, `BearerSelection{Product, Checkout, StoreDefault}`, `Quote(subtotal, channel, BearerSelection, FeeSchedule) (Breakdown, error)`, typed `*FeeError` (`Code`).
 - Invoice IDs: `NewInvoiceIDMapper(InvoiceIDConfig, InvoiceIDStore)`, `Issue`, `Resolve`, `Valid`, `MemoryInvoiceIDStore`.
 - Midtrans: `NewMidtransProvider(MidtransConfig)`, `CalculateMidtransSignature(orderID, statusCode, grossAmount, serverKey)`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
@@ -36,6 +37,9 @@ Every conversion names its `RoundingMode`; the zero value is invalid:
 | `RoundHalfUp` (ties away from zero) | 12.35 | 1501 |
 | `RoundHalfEven` | 12.34 | 1500 |
 | `RoundDown` (toward zero) | 12.34 | 1500 |
+| `RoundUp` (away from zero) | 12.35 | 1501 |
+
+Modes marshal to and from the names `exact`, `half-up`, `half-even`, `down` and `up` for configuration files.
 
 `PaymentRequest.GrossAmount`, `ItemDetail.Price` and `WebhookEvent.GrossAmount` are deprecated `float64` fields that keep working. `legacy.go` is the only float bridge: `AmountFromFloat` (formats the float as its shortest decimal, then rounds with the given mode), `Amount.Float64`, `PaymentRequest.ResolveAmount` and `ItemDetail.ResolveUnitPrice`. When both the new `Amount`/`UnitPrice` and the deprecated float are set they must agree.
 
@@ -88,6 +92,37 @@ case commerce.ActionRetryLater:
 	jobs.Enqueue(ctx, "recheck-payment", order.ID)
 }
 ```
+
+## Fees and VAT on fees
+
+`Quote` computes the payment fee, the VAT (PPN) on that fee and who pays them, in integer minor units. Rates are data: a `FeeSchedule` per channel holds `percent_bps` (basis points, 70 = 0.70%), a `fixed` fee, `vat_bps` (1100 = 11%), an explicit `rounding` mode and optional `min`/`max` bounds on the fee before VAT (zero means no bound). Core ships no rates; load them from your configuration and update `version` whenever the gateway's rate card changes.
+
+```json
+[
+  {"channel": "qris", "version": "2026-12", "percent_bps": 70, "vat_bps": 1100, "rounding": "half-up"},
+  {"channel": "va_bca", "version": "2026-12", "fixed": {"minor": 4000, "currency": "IDR"}, "vat_bps": 1100, "rounding": "half-up"}
+]
+```
+
+The rates above are examples, not DOKU's or any gateway's actual prices.
+
+The fee bearer is set per product, per checkout or as the store default; the most specific non-empty level wins (`BearerSelection.Resolve`).
+
+- `merchant`: the customer pays the subtotal; `MerchantNet = Subtotal − Fee − FeeVAT`.
+- `customer`: the total is grossed up to the smallest amount whose net, after the gateway deducts fee and VAT computed on that total, is exactly the subtotal. Show `CustomerTotal − Subtotal` as its own checkout line.
+
+All rounding happens in one place: the percentage fee and the VAT on the clamped fee are each rounded with the schedule's mode. Every `Breakdown` satisfies `CustomerTotal − Fee − FeeVAT == MerchantNet`, and records `schedule_version`, `bearer`, `bearer_rule`, `rounding` and `lines` (one explained step per figure) so an agent can explain a total line by line. Use the same `Breakdown` for the checkout, the gateway amount (`CustomerTotal`) and the payout report.
+
+Worked examples (subtotal IDR 100,000, half-up):
+
+| Channel | Bearer | Fee | VAT on fee | Customer pays | Merchant receives |
+|---|---|---|---|---|---|
+| QRIS 0.70% + 11% VAT | merchant | 700 | 77 | 100,000 | 99,223 |
+| QRIS 0.70% + 11% VAT | customer | 705 (0.70% of 100,783 = 705.48) | 78 (11% of 705 = 77.55) | 100,783 | 100,000 |
+| VA flat 4,000 + 11% VAT | merchant | 4,000 | 440 | 100,000 | 95,560 |
+| VA flat 4,000 + 11% VAT | customer | 4,000 | 440 | 104,440 | 100,000 |
+
+Errors are `*FeeError` with a `Code`: `invalid_input`, `invalid_schedule`, `channel_mismatch`, `bearer_unset`, `overflow` (128-bit intermediates; totals beyond int64 are rejected), `inexact` (`RoundExact` and a fractional fee), `fee_exceeds_subtotal` (merchant bearer, fee larger than the order) and `no_gross_up` (percentage plus its VAT reaches 100% with no `max` cap, so no customer total can leave the subtotal). Income tax, VAT on goods and e-Faktur are out of scope.
 
 ## Refunds
 
