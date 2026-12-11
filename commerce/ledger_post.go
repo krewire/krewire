@@ -3,6 +3,7 @@ package commerce
 import (
 	"context"
 	"errors"
+	"strings"
 	"time"
 )
 
@@ -314,6 +315,11 @@ type RefundPosting struct {
 	At       time.Time `json:"at"`
 	Actor    string    `json:"actor,omitempty"`
 	Reason   string    `json:"reason,omitempty"`
+	// returns are promoter debits (cancelled pending commission or clawed back
+	// payable commission) posted in the same entry as the refund, so the
+	// refund and its clawback succeed or fail together (#841).
+	returns []Posting
+	meta    map[string]string
 }
 
 // PostRefund posts a refund once per refund ID. It takes the amount from the
@@ -336,15 +342,23 @@ func (l Ledger) PostRefund(ctx context.Context, r RefundPosting) (PostResult, er
 			if err != nil {
 				return JournalEntry{}, nil, err
 			}
-			fromPending := min(max(pending, 0), amt)
-			e := JournalEntry{Kind: EntryRefund, OrderID: r.OrderID, Ref: r.RefundID, At: r.At, Actor: r.Actor,
-				Reason: r.Reason, Postings: []Posting{{Account: AccountRefunds, Amount: r.Amount}}}
-			if fromPending > 0 {
-				e.Postings = append(e.Postings, Posting{Account: AccountStorePending, Amount: NewAmount(-fromPending, cur)})
+			var cp, ca int64 // promoter money returned to the store's pending and available balances
+			for _, p := range r.returns {
+				if strings.HasPrefix(string(p.Account), string(PromoterPending(""))) {
+					cp -= p.Amount.Minor
+				} else {
+					ca -= p.Amount.Minor
+				}
 			}
-			if amt > fromPending {
-				e.Postings = append(e.Postings,
-					Posting{Account: AccountStoreAvailable, Amount: NewAmount(fromPending-amt, cur)})
+			fromPending := min(max(pending+cp, 0), amt)
+			e := JournalEntry{Kind: EntryRefund, OrderID: r.OrderID, Ref: r.RefundID, At: r.At, Actor: r.Actor,
+				Reason: r.Reason, Meta: r.meta, Postings: append([]Posting{{Account: AccountRefunds, Amount: r.Amount}},
+					r.returns...)}
+			if n := cp - fromPending; n != 0 {
+				e.Postings = append(e.Postings, Posting{Account: AccountStorePending, Amount: NewAmount(n, cur)})
+			}
+			if n := ca - (amt - fromPending); n != 0 {
+				e.Postings = append(e.Postings, Posting{Account: AccountStoreAvailable, Amount: NewAmount(n, cur)})
 			}
 			return e, func(v LedgerView, e JournalEntry) error {
 				if max(v.OrderBalance(r.OrderID, AccountStorePending, cur), 0) != max(pending, 0) {
@@ -514,5 +528,60 @@ func (l Ledger) Reverse(ctx context.Context, store, entryID, actor, reason strin
 			return e, func(v LedgerView, e JournalEntry) error { return funds(v, e, pol.AllowNegativeAvailable) }, nil
 		}
 		return JournalEntry{}, nil, ledgerErr(LedgerNotFound, "no entry %s in store %q", entryID, store)
+	})
+}
+
+// PromoterPayout pays a promoter's whole positive payable balance.
+type PromoterPayout struct {
+	Store    string   `json:"store"`
+	Party    string   `json:"party"`
+	PayoutID string   `json:"payout_id"`
+	Currency Currency `json:"currency"`
+	Actor    string   `json:"actor"`
+}
+
+// PayPromoter moves the promoter's payable balance to promoter:paid after
+// the same approval step as store payouts. Posted is false and Entry empty
+// when nothing is payable (a clawback can leave the balance negative; it is
+// offset against later commissions).
+func (l Ledger) PayPromoter(ctx context.Context, p PromoterPayout) (PostResult, error) {
+	if p.Store == "" || p.Party == "" || p.PayoutID == "" || p.Actor == "" {
+		return PostResult{}, ledgerErr(LedgerInvalidEntry, "promoter payout needs store, party, payout ID and actor")
+	}
+	key := LedgerKey(EntryPromoterPayout, p.PayoutID)
+	if prev, err := l.Store.Get(ctx, p.Store, key); err == nil {
+		return PostResult{Entry: prev}, nil
+	}
+	acct, cur := PromoterPayable(p.Party), p.Currency
+	es, err := l.Store.Entries(ctx, p.Store, EntryFilter{})
+	if err != nil {
+		return PostResult{}, err
+	}
+	var due int64
+	for _, e := range es {
+		due += e.Amount(acct, cur)
+	}
+	if due <= 0 {
+		return PostResult{}, nil
+	}
+	pol, err := l.policy(ctx, p.Store)
+	if err != nil {
+		return PostResult{}, err
+	}
+	appr, err := l.approve(ctx, pol, LedgerApprovalRequest{Store: p.Store, Kind: EntryPromoterPayout,
+		Amount: NewAmount(due, cur), Ref: p.PayoutID, Actor: p.Actor})
+	if err != nil {
+		return PostResult{}, err
+	}
+	return l.post(ctx, p.Store, key, nil, func() (JournalEntry, LedgerGuard, error) {
+		return JournalEntry{Kind: EntryPromoterPayout, Ref: p.PayoutID, Actor: p.Actor, Approval: appr,
+				Meta: map[string]string{"party": p.Party}, Postings: []Posting{
+					{Account: acct, Amount: NewAmount(-due, cur)}, {Account: PromoterPaid(p.Party), Amount: NewAmount(due, cur)}}},
+			func(v LedgerView, _ JournalEntry) error {
+				if v.Balance(acct, cur) != due {
+					return ledgerErr(LedgerInvalidState, "payable balance of %s changed; retry the payout", p.Party)
+				}
+				return nil
+			}, nil
 	})
 }

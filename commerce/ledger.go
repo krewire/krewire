@@ -73,24 +73,21 @@ func (a Account) IsPromoter() bool { return strings.HasPrefix(string(a), promote
 type EntryKind string
 
 const (
-	EntrySettlement         EntryKind = "settlement"
-	EntryRelease            EntryKind = "release"
-	EntryRefund             EntryKind = "refund"
-	EntryPayoutRequested    EntryKind = "payout_requested"
-	EntryPayoutCompleted    EntryKind = "payout_completed"
-	EntryPayoutFailed       EntryKind = "payout_failed"
-	EntryAdjustment         EntryKind = "adjustment"
-	EntryReversal           EntryKind = "reversal"
-	EntryCommissionRelease  EntryKind = "commission_release"
-	EntryCommissionCancel   EntryKind = "commission_cancel"
-	EntryCommissionClawback EntryKind = "commission_clawback"
-	EntryPromoterPayout     EntryKind = "promoter_payout"
+	EntrySettlement        EntryKind = "settlement"
+	EntryRelease           EntryKind = "release"
+	EntryRefund            EntryKind = "refund"
+	EntryPayoutRequested   EntryKind = "payout_requested"
+	EntryPayoutCompleted   EntryKind = "payout_completed"
+	EntryPayoutFailed      EntryKind = "payout_failed"
+	EntryAdjustment        EntryKind = "adjustment"
+	EntryReversal          EntryKind = "reversal"
+	EntryCommissionRelease EntryKind = "commission_release"
+	EntryPromoterPayout    EntryKind = "promoter_payout"
 )
 
 var entryKinds = map[EntryKind]bool{EntrySettlement: true, EntryRelease: true, EntryRefund: true,
 	EntryPayoutRequested: true, EntryPayoutCompleted: true, EntryPayoutFailed: true, EntryAdjustment: true,
-	EntryReversal: true, EntryCommissionRelease: true, EntryCommissionCancel: true,
-	EntryCommissionClawback: true, EntryPromoterPayout: true}
+	EntryReversal: true, EntryCommissionRelease: true, EntryPromoterPayout: true}
 
 // Posting is one line of a journal entry. A positive Amount credits Account,
 // a negative Amount debits it; an account's balance is the sum of its
