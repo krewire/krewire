@@ -71,13 +71,16 @@ func (s OrderStatus) paymentStatus() PaymentStatus {
 // Paid reports whether the order has been paid (paid or any later state).
 func (s OrderStatus) Paid() bool { return s.paymentStatus() == StatusSettled }
 
-// Address is a shipping address.
+// Address is a shipping address. AreaID is the shipping provider's area ID
+// chosen from its area search (see AreaSearcher); it is only meaningful with
+// that provider.
 type Address struct {
 	Street     string `json:"street"`
 	City       string `json:"city"`
 	Province   string `json:"province,omitempty"`
 	PostalCode string `json:"postal_code"`
 	Country    string `json:"country,omitempty"`
+	AreaID     string `json:"area_id,omitempty"`
 }
 
 // Buyer is the contact on an order. Phone is stored in E.164 and Email
