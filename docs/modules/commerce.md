@@ -27,7 +27,8 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Pricing: `PriceCart(Cart, Catalog, []CouponState, now) (PricedCart, error)`, `PricedCart.Err`, `PricedCart.Explain`, `NormalizeCouponCode`.
 - Catalog storage: `CatalogStore` (`Products`, `Coupons`, `PutProduct`, `PutCoupon`, `RedeemCoupon`, `ReleaseCoupon`), `MemoryCatalogStore`.
 - Orders: `Order`, `OrderLine`, `OrderStatus` (`OrderStatuses`), `Transition(from, to)`, `OrderEvent`, `FollowUp`, `OrderTotals`, `QuoteCart`, `ValidateFieldValues`.
-- Checkout: `Checkout{Catalog, Orders, Provider, Fees, StoreFeeBearer, InvoiceIDs, StoreName}.Submit(ctx, CheckoutRequest) (CheckoutResult, error)`.
+- Checkout: `Checkout{Catalog, Orders, Provider, Fees, StoreFeeBearer, InvoiceIDs, StoreName, Shipping, ShippingArrangedLater}.Submit(ctx, CheckoutRequest) (CheckoutResult, error)`.
+- Shipping rates: `RateProvider` (`Name`, `Rates(ctx, RateRequest) ([]Rate, error)`), optional `AreaSearcher`, `Parcel`, `Rate`, `RateInputs`, `ETA`/`ParseETA`, `WeightRule`/`WeightRules`, `ShippingQuoter{Provider, Fallback, Weights, Quotes, QuoteTTL, CacheTTL, Timeout}.Quote`, `QuoteStore`/`QuoteLookup`, `MemoryQuoteStore`, `FixedRateProvider`, `NewRajaOngkirProvider`, `NewBiteshipProvider`, `OrderShipping` (`ShippingQuoted`, `ShippingArrangedLater`), `QuoteCartShipping`; errors `ErrShippingUnavailable` (`*RateError`, `Kind`), `ErrQuoteNotFound`. Test kit: `commercetest.ShippingProvider`.
 - Lifecycle: `OrderService{Orders, Catalog}` with `ApplySettlement`, `SettleWebhook`, `Transition`, `LogFollowUp`, `UnpaidOlderThan`, `Return`, `BulkTransition` (`BulkApprover`).
 - Order storage: `OrderStore` (`Create`, `Get`, `GetByInvoiceID`, `GetByIdempotencyKey`, `Update`, `List`, `Counts`), `MemoryOrderStore`, `OrderFilter`.
 - Customers: `Customer`, `CustomerStore`, `MemoryCustomerStore`; `NormalizePhone`, `NormalizePhoneIn`, `NormalizeEmail`.
@@ -180,7 +181,7 @@ History: every order keeps an append-only `History` of `OrderEvent{Seq, At, Acto
 
 Storage: `OrderStore` implementations must keep `ID`, `InvoiceID` and `IdempotencyKey` unique (returning `*ConflictError`), make `Update` atomic (SQL: `SELECT ... FOR UPDATE` in one transaction), refuse changes to identifiers or rewritten history, and return the count for every status tab in one `Counts` call (SQL: one `GROUP BY status`). `MemoryOrderStore` is the reference; database stores belong in `krewire/hub`.
 
-Errors and HTTP (`HTTPStatus`): `ErrValidation` → 422 (with `Fields` details), `ErrConflict` and `ErrInvalidTransition` → 409, `ErrOrderNotFound` → 404, approval errors → 403, anything else → 500. A store must translate its unique-index violation (duplicate phone or email at registration, duplicate idempotency key) into `*ConflictError`; `ConflictError` messages never echo the value.
+Errors and HTTP (`HTTPStatus`): `ErrValidation` → 422 (with `Fields` details), `ErrConflict` and `ErrInvalidTransition` → 409, `ErrOrderNotFound` → 404, approval errors → 403, `ErrShippingUnavailable` → 502, anything else → 500. A store must translate its unique-index violation (duplicate phone or email at registration, duplicate idempotency key) into `*ConflictError`; `ConflictError` messages never echo the value.
 
 Phones: `NormalizePhone` returns E.164. `0812-3456-7890`, `62 812 3456 7890` and `+62812-3456-7890` all give `+6281234567890`; spaces, dashes, dots and parentheses are accepted, `00` is an international prefix, and letters, a `0` after `+62`, numbers without a `0` or country code and wrong lengths (8-12 digits after `+62`, 8-15 digits otherwise) are rejected.
 
@@ -255,6 +256,35 @@ Rules:
 - **Decisions.** `Can`, `Check`, `CanPublish` and the quota calls return a `Decision`: `allowed`, `reason` (`granted_by_plan`, `granted_by_plan_rule`, `granted_by_purchase`, `expired`, `no_subscription`, `not_started`, `suspended`, `not_in_plan`, `not_purchased`, `trial`, `quota_exceeded`, `unknown`), the feature or add-on, plan, period, trial flag, the rule, the purchase ID, `expires_at`/`expired_at` and `suggestions` (plans by rank with the periods that would grant, and add-ons). `Explain()` renders it as a sentence, so an agent can answer "why can't I use X?" and name the exact upgrade or add-on. Every check runs on the server.
 - **Quotas.** `Usage(feature, used)` evaluates a count the application holds (such as its stores); `Quota` reads the `QuotaStore`; `Reserve(ctx, feature, n)` checks the entitlement, then holds `n` units atomically (`ErrQuotaExceeded`). `Commit` makes held units final, `Release` gives them back (also for committed units, when the counted thing is deleted) and is idempotent. Database stores must make `Reserve` one conditional update.
 - **Lifecycle.** `SubscriptionLifecycle.Change(ctx, from, to)` classifies `started` (from none or from a trial), `renewed` (same plan and period), `upgraded` or `downgraded` (by plan rank, then period with annual above monthly; at equal rank a change that loses something is a downgrade). A downgrade lists its `PlanImpact` (lost flags, lost plan-granted add-ons, lowered quotas) and asks the `DowngradePolicy`, which may refuse. `Expire` emits `expired` with the impact once `End` has passed. Hooks run after acceptance; persist the new subscription yourself. Plan billing goes through the same `Provider` and `Settler` path as checkouts; link the payment with `Subscription.OrderID` or `Purchase.OrderID`.
+
+## Shipping rates
+
+A checkout never assumes a shipping cost: it charges a quote stored on the order, or records that shipping is arranged later. The package holds no tariff table.
+
+- **Request**: `RateRequest{Origin, Destination Address, Parcel, Couriers}`. Addresses carry the provider's `AreaID` (from `AreaSearcher.SearchAreas`; IDs are provider-specific) and/or `PostalCode`. `Parcel` has `WeightGrams`, `LengthMM`/`WidthMM`/`HeightMM` and a declared `Value`.
+- **Weight rounding**: `WeightRules{Default, ByCourier}` maps courier codes to `WeightRule{StepGrams, ToleranceGrams, MinGrams, VolumetricDivisor}`. The chargeable weight is max(actual, volumetric = mm³ / divisor, rounded up), rounded up to whole steps once the remainder exceeds the tolerance, and at least `MinGrams` (`{1000, 300, 1000}` charges 1300 g as 1 kg and 1301 g as 2 kg). Configure each courier's published rule; couriers with different rules are quoted in separate calls so each is sent its own weight. Without a rule the actual grams are sent.
+- **Quotes**: `ShippingQuoter.Quote` returns rates sorted by price, each an integer `Amount` with `ETA{Min, Max, Unit, Text}`, a stored `QuoteID`, `QuotedAt` and `ExpiresAt` (`QuoteTTL`, default 30 minutes; providers publish no validity, so this is store policy). `RateInputs` records the provider, area IDs, postal codes, actual, volumetric and chargeable grams and the rule with its source (`config`, `provider` or `none`), so an agent can explain why two shipping costs differ.
+- **Cache**: identical requests (provider, areas, chargeable weight, dimensions, value, couriers) replay the same quotes — same IDs and expiry — for `CacheTTL` (default 5 minutes, never past the quote's expiry; negative disables).
+- **Failures**: each provider call runs under `Timeout` (default 10 s). Timeouts, transport errors, provider rejections, unreadable or non-integer prices and empty results return `*RateError{Kind: timeout|transport|rejected|invalid_response|no_rates}` matching `ErrShippingUnavailable` (`HTTPStatus` 502). No default price is ever used. `Fallback`, when configured, is asked after any failure except `rejected` and must itself quote (for example the store's `FixedRateProvider`); the rate's `Inputs.Provider` names it.
+- **Manual rates**: `FixedRateProvider{Table []FixedRate}` quotes a store's own table: `Base` for the first `StepGrams` (default 1000) plus `PerStep` per further started step, optionally limited to destination `PostalPrefixes`.
+- **Checkout**: set `Checkout.Shipping` to the quoter's `QuoteStore` (checkout depends only on `QuoteLookup`) and send `CheckoutRequest.ShippingQuoteID`. A physical cart without a quote is refused (`shipping_quote_id=required`) unless `ShippingArrangedLater` is set; unknown (`not_found`), expired (`expired`: quote again), wrong weight (`weight_mismatch`), wrong destination (`destination_mismatch`) and wrong currency quotes are 422s. The quote is copied into `Order.Shipping` (`Mode`, `Rate`); `QuoteCartShipping` adds it to `OrderTotals.Shipping`, the fee base and `CustomerTotal`. The amount charged is the stored quote — never re-fetched.
+
+### Reference adapters
+
+Both use only `net/http` and live in core. Anything the docs leave open is configurable and marked "verify against provider docs" in the source.
+
+| | RajaOngkir (Komerce) | Biteship |
+|---|---|---|
+| Constructor | `NewRajaOngkirProvider(RajaOngkirConfig{APIKey, BaseURL, AuthHeader, CourierSeparator, Couriers})` | `NewBiteshipProvider(BiteshipConfig{APIKey, BaseURL, Couriers})` |
+| Base URL | `https://rajaongkir.komerce.id/api/v1` | `https://api.biteship.com` |
+| Rates | `POST /calculate/domestic-cost`, form `origin`, `destination` (destination IDs), `weight` (grams), `courier` | `POST /v1/rates/couriers`, JSON `origin_area_id`/`origin_postal_code`, `destination_…`, `couriers` (comma-separated), `items[]{name, value, quantity, weight g, length/width/height cm}` |
+| Areas | `GET /destination/domestic-destination?search=&limit=&offset=` | `GET /v1/maps/areas?countries=ID&input=&type=single` |
+| Auth | header `key` (default; the docs also mention `Authorization: Bearer` — verify) | header `authorization: <key>` (`biteship_test.`/`biteship_live.` keys) |
+| Unverified | courier separator (default `:`) | error body shape (`error`/`message` read) |
+
+Sources: [RajaOngkir endpoints](https://rajaongkir.com/docs/shipping-cost/getting_started/endpoint), [domestic cost](https://rajaongkir.com/docs/shipping-cost/endpoint-rajaongkir-for-search-base/calculate-domestic-cost), [destination search](https://www.rajaongkir.com/docs/shipping-cost/endpoint-rajaongkir-for-search-base/search-destination-rajaongkir); [Biteship authentication](https://biteship.com/en/docs/api/authentication), [rates](https://biteship.com/en/docs/api/rates/retrieve), [area search](https://biteship.com/en/docs/api/maps/search_area).
+
+Tests drive everything through `commercetest.ShippingProvider` (table, custom `Quote` func, `Err`, `Hang` for timeouts, recorded `Requests()`) and local `httptest` servers; nothing reaches the network. Label creation, pickup, tracking and international shipping are out of scope.
 
 ## Refunds
 
