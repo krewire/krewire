@@ -28,8 +28,8 @@ Every Krewire project—whether a static website, fullstack application, or clou
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        STAGE 1: INITIALIZE                             │
-│  • krew new <project> [--variant]  Scaffold fresh project in new dir    │
-│  • krew init [--variant]           Equip Krewire into existing folder   │
+│  • krew new <project> [--<kind>]   Scaffold fresh project in new dir   │
+│  • krew init [--<kind>]            Equip Krewire into existing folder  │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
                                     ▼

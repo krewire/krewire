@@ -38,6 +38,8 @@ Required:
 
 ## 3. Command surface
 
+> **Implementation status:** `krew contract`, `krew task`, `krew report`, `krew engine`, `krew plan`, `krew review`, `krew flow`, and `krew agent --plan` below are planned and **not yet registered** in krew (see [`registry.json`](./registry.json)).
+
 Implement the catalog in `contract.Catalog()` in `internal/cli/app.go`:
 
 | Command | Implementation |

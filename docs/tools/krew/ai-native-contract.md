@@ -15,6 +15,8 @@ Issues: #131, #140.
 
 ## 1. Command model
 
+> **Implementation status:** this is the target command surface of contract v1. `krew contract`, `krew task`, `krew report`, `krew engine`, `krew completion`, `krew plan`, `krew review`, `krew flow`, and `krew agent --plan` are **not yet registered** in krew; the registered commands and flags are recorded in [`registry.json`](./registry.json) and documented in the [Command Reference](./commands.md).
+
 One executable, `krew`. Every command is classified; the classification is
 published as the `CommandCatalog` document (`contract.Catalog()`).
 

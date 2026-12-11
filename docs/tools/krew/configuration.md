@@ -8,8 +8,6 @@ Inspect the resolved configuration from the command line:
 ```bash
 krew config                 # print resolved zero-config values
 krew config --json          # emit resolved configuration as JSON
-krew config --strict        # also fail on warnings
-krew config --json          # machine-readable issues
 krew vet                    # go vet + zero-configuration conventions + .kiw templates
 krew doctor                 # reports schema issues in the Project section
 ```

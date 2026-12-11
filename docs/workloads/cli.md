@@ -101,7 +101,7 @@ func main() {
 
 ```bash
 # 1. Run command during development
-krew run status --host 192.168.1.10
+krew run -- status --host 192.168.1.10
 
 # 2. Compile static binary for current platform into .krewire/build/bin/my-tool
 krew build
