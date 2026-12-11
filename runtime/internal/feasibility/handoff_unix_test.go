@@ -157,8 +157,8 @@ func listenFile(t *testing.T) (string, *os.File) {
 
 type loadResult struct {
 	ok, failed, reused, fresh atomic.Int64
-	mu                 sync.Mutex
-	pids               map[string]int
+	mu                        sync.Mutex
+	pids                      map[string]int
 }
 
 // load issues keep-alive GET requests from c concurrent clients: n requests,
