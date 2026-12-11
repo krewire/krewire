@@ -47,9 +47,16 @@ type Config struct {
 
 // Stats is a snapshot of pool counters (POOL-4).
 type Stats struct {
-	Workers, Busy, Queued                  int
+	Workers, Busy, Queued, QueueCap        int
 	Submitted, Completed, Failed, Panicked uint64
 	Rejected, Shed, Skipped                uint64
+}
+
+// Saturated reports pool starvation: every worker busy and the queue at
+// least 90% full. Alert when it holds across consecutive samples, or when
+// Rejected/Shed grow between samples (runbook: operational visibility §11).
+func (s Stats) Saturated() bool {
+	return s.Busy >= s.Workers && s.Queued*10 >= s.QueueCap*9
 }
 
 // Task is the handle for a submitted function.
@@ -231,7 +238,7 @@ func (p *Pool) Close() {
 // Stats returns a snapshot of the pool counters.
 func (p *Pool) Stats() Stats {
 	return Stats{
-		Workers: p.cfg.Workers, Busy: int(p.busy.Load()), Queued: len(p.queue),
+		Workers: p.cfg.Workers, Busy: int(p.busy.Load()), Queued: len(p.queue), QueueCap: cap(p.queue),
 		Submitted: p.submitted.Load(), Completed: p.completed.Load(), Failed: p.failed.Load(),
 		Panicked: p.panicked.Load(), Rejected: p.rejected.Load(), Shed: p.shed.Load(), Skipped: p.skipped.Load(),
 	}

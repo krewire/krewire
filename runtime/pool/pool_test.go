@@ -61,6 +61,9 @@ func TestRejectPolicy(t *testing.T) {
 	if _, err := p.Submit(context.Background(), func(context.Context) error { return nil }); !errors.Is(err, ErrFull) {
 		t.Fatalf("err = %v", err)
 	}
+	if s := p.Stats(); !s.Saturated() || s.Rejected != 1 {
+		t.Fatalf("saturated pool not reported: %+v", s)
+	}
 	close(release)
 	p.Close()
 }

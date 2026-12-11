@@ -4,11 +4,13 @@ package handoff
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -211,6 +213,12 @@ func TestFailedSuccessorLeavesPredecessorServing(t *testing.T) {
 	}
 	if s := r.Stats(); s.Failures != 2 || s.Reloads != 1 {
 		t.Fatalf("stats %+v", s)
+	}
+	rec := httptest.NewRecorder()
+	r.HealthHandler().ServeHTTP(rec, httptest.NewRequest("GET", "/", nil))
+	var h map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &h); err != nil || h["failures"] != 2.0 || h["success_rate"].(float64) > 0.34 {
+		t.Fatalf("health %s", rec.Body.String())
 	}
 }
 

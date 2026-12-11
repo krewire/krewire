@@ -2,7 +2,9 @@ package handoff
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
+	"net/http"
 	"os/exec"
 	"sync"
 	"time"
@@ -44,7 +46,8 @@ type Runner struct {
 	// OnEvent, if set, is called after every reload attempt.
 	OnEvent func(Event)
 
-	mu      sync.Mutex
+	mu      sync.Mutex // serializes Reload and Stop
+	smu     sync.Mutex // guards the fields below; never held while waiting
 	current *Child
 	gen     int
 	stats   Stats
@@ -52,15 +55,15 @@ type Runner struct {
 
 // Current returns the serving child, or nil.
 func (r *Runner) Current() *Child {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+	r.smu.Lock()
+	defer r.smu.Unlock()
 	return r.current
 }
 
 // Stats returns a snapshot of reload counters.
 func (r *Runner) Stats() Stats {
-	r.mu.Lock()
-	defer r.mu.Unlock()
+	r.smu.Lock()
+	defer r.smu.Unlock()
 	return r.stats
 }
 
@@ -74,12 +77,15 @@ func (r *Runner) Reload(ctx context.Context, cmd *exec.Cmd) error {
 		grace = DefaultGrace
 	}
 	begin := time.Now()
+	old := r.Current()
+	r.smu.Lock()
 	ev := Event{Generation: r.gen + 1}
+	r.smu.Unlock()
 	child, err := Start(ctx, cmd, r.Listeners)
 	if errors.Is(err, ErrUnsupported) {
 		ev.Fallback = true
-		if r.current != nil {
-			r.current.Stop(grace)
+		if old != nil {
+			old.Stop(grace)
 		}
 		if err = cmd.Start(); err == nil {
 			child = watch(cmd)
@@ -87,19 +93,24 @@ func (r *Runner) Reload(ctx context.Context, cmd *exec.Cmd) error {
 	}
 	if err != nil {
 		ev.Err = err
+		r.smu.Lock()
 		r.stats.Failures++
+		r.smu.Unlock()
 		r.emit(ev)
 		return err
 	}
-	old := r.current
+	r.smu.Lock()
 	r.current, r.gen = child, r.gen+1
+	r.smu.Unlock()
 	ev.PID, ev.ReadyIn = cmd.Process.Pid, child.ReadyIn
 	if old != nil && !ev.Fallback {
 		old.Stop(grace)
 	}
 	ev.Total = time.Since(begin)
+	r.smu.Lock()
 	r.stats.Reloads++
 	r.stats.LastReadyIn, r.stats.LastTotal = ev.ReadyIn, ev.Total
+	r.smu.Unlock()
 	r.emit(ev)
 	return nil
 }
@@ -114,14 +125,35 @@ func (r *Runner) emit(ev Event) {
 func (r *Runner) Stop() {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if r.current != nil {
+	if c := r.Current(); c != nil {
 		grace := r.Grace
 		if grace <= 0 {
 			grace = DefaultGrace
 		}
-		r.current.Stop(grace)
+		c.Stop(grace)
+		r.smu.Lock()
 		r.current = nil
+		r.smu.Unlock()
 	}
 	closeAll(r.Listeners)
 	r.Listeners = nil
+}
+
+// HealthHandler serves reload health as JSON for dashboards and alerts
+// (runbook: operational visibility §12).
+func (r *Runner) HealthHandler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		r.smu.Lock()
+		s, gen, pid := r.stats, r.gen, 0
+		if r.current != nil {
+			pid = r.current.Cmd.Process.Pid
+		}
+		r.smu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{
+			"generation": gen, "pid": pid, "reloads": s.Reloads, "failures": s.Failures,
+			"success_rate": s.SuccessRate(), "last_ready_ms": s.LastReadyIn.Milliseconds(),
+			"last_reload_ms": s.LastTotal.Milliseconds(),
+		})
+	})
 }

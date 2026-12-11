@@ -162,3 +162,27 @@ func TestIncrementalHitRate(t *testing.T) {
 		t.Fatalf("hit rate %.1f%% < 85%%", 100*rate)
 	}
 }
+
+// TestParityDigests writes the SHA-256 of the reference program for every
+// Matrix platform to $KREWIRE_PARITY_OUT. The daily reproducibility workflow
+// runs it on Linux, macOS and Windows hosts and requires identical files.
+func TestParityDigests(t *testing.T) {
+	path := os.Getenv("KREWIRE_PARITY_OUT")
+	if path == "" {
+		t.Skip("set KREWIRE_PARITY_OUT to write cross-host parity digests")
+	}
+	needGo(t)
+	dir := t.TempDir()
+	writeServer(t, dir)
+	arts, err := (&Builder{}).BuildMatrix(context.Background(), Spec{Dir: dir}, t.TempDir(), "server", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lines []string
+	for _, a := range arts {
+		lines = append(lines, a.Platform.String()+" "+fileSum(t, a.Path))
+	}
+	if err := os.WriteFile(path, []byte(strings.Join(lines, "\n")+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
