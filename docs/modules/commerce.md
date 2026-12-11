@@ -4,7 +4,7 @@ Import: `github.com/krewire/krewire/commerce`
 
 ## Purpose
 
-Payment gateway integration, payment tokenization, and webhook notification verification for Krewire monetization (Model C). Provides provider abstractions with first-class support for Midtrans (Snap API, Core API, and SHA-512 signature verification for QRIS, Virtual Accounts, E-Wallets, and Credit Cards).
+Payment gateway integration, payment tokenization, and webhook notification verification for Krewire monetization (Model C). Provides provider abstractions with adapters for Midtrans (Snap API, Core API, and SHA-512 signature verification for QRIS, Virtual Accounts, E-Wallets, and Credit Cards) and DOKU Checkout (hosted checkout, status API, Checkout and SNAP notifications, SNAP access tokens).
 
 ## Main API
 
@@ -22,6 +22,7 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Fees: `FeeSchedule`, `LoadFeeSchedules(io.Reader) (FeeTable, error)`, `BearerSelection{Product, Checkout, StoreDefault}`, `Quote(subtotal, channel, BearerSelection, FeeSchedule) (Breakdown, error)`, typed `*FeeError` (`Code`).
 - Invoice IDs: `NewInvoiceIDMapper(InvoiceIDConfig, InvoiceIDStore)`, `Issue`, `Resolve`, `Valid`, `MemoryInvoiceIDStore`.
 - Midtrans: `NewMidtransProvider(MidtransConfig)`, `CalculateMidtransSignature(orderID, statusCode, grossAmount, serverKey)`.
+- DOKU: `NewDOKUProvider(DOKUConfig)`, `ReadDOKUNotification`, `DOKUProvider.SNAPAccessToken`, `SNAPRequest`, `Readiness`, `DOKUInvoiceIDConfig`, `DOKUCheckoutSignature`, `DOKUSNAPSymmetricSignature`, `DOKUSNAPTokenSignature`, `DOKUSNAPAck`, errors `ErrChannelNotEnabled`, `ErrDOKUAuth`, `*DOKUError`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
 - Domain types: `PaymentRequest`, `PaymentResponse`, `CustomerDetail`, `ItemDetail`, `WebhookEvent`, `PaymentMethod`, `PaymentStatus` (`StatusPending`, `StatusSettled`, `StatusExpired`, `StatusFailed`, `StatusCancelled`).
 
@@ -142,7 +143,53 @@ orderCode, _ := ids.Resolve(ctx, invoiceID)
 
 ## Testing adapters
 
-`commercetest.Server` is an `httptest` fake payment API. Point the adapter's API base at it (directly or through `<PROVIDER>_API_BASE` with `Setenv`), register the provider's wire format with `Handle` or `JSON`, inject `429`/`5xx` with `Fail` and assert on `Requests()`. `commercetest.Provider` is an in-memory `Provider` and `Refunder` for testing code that calls `Settle` or `RefundPolicy`.
+`commercetest.Server` is an `httptest` fake payment API. Point the adapter's API base at it (directly or through `<PROVIDER>_API_BASE` with `Setenv`), register the provider's wire format with `Handle` or `JSON`, inject `429`/`5xx` with `Fail` and assert on `Requests()`. `commercetest.Provider` is an in-memory `Provider` and `Refunder` for testing code that calls `Settle` or `RefundPolicy`. `commercetest.DOKUServer` is a DOKU-shaped fake on `Server` (create payment, status, cancellation, SNAP B2B token, signature checks) with helpers that build signed Checkout and SNAP notifications.
+
+## DOKU Checkout
+
+`DOKUProvider` implements `Provider` for DOKU Checkout using the standard library only. It does not implement `Refunder`: DOKU documents no generic refund API for Checkout orders, only per-channel ones (for example cards), which need channel-specific data.
+
+```go
+ids, _ := commerce.NewInvoiceIDMapper(commerce.DOKUInvoiceIDConfig(30, "KW"), invoiceStore)
+doku, err := commerce.NewDOKUProvider(commerce.DOKUConfig{
+	ClientID:          os.Getenv("DOKU_CLIENT_ID"),
+	SecretKey:         os.Getenv("DOKU_SECRET_KEY"),
+	Environment:       commerce.DOKUSandbox,       // or commerce.DOKUProduction
+	APIBase:           os.Getenv("DOKU_API_BASE"), // optional, e.g. a fake server in tests
+	EnabledChannels:   []string{"QRIS", "VIRTUAL_ACCOUNT_BCA", "VIRTUAL_ACCOUNT_BRI"},
+	InvoiceIDs:        ids,
+	SNAPPrivateKeyPEM: os.Getenv("DOKU_SNAP_PRIVATE_KEY"), // optional: enables SNAP tokens
+})
+res, err := doku.CreatePayment(ctx, commerce.PaymentRequest{OrderID: "ORDER/2026-12/000123",
+	Amount: commerce.IDR(breakdown.CustomerTotal.Minor), Method: commerce.PaymentMethodQRIS})
+// redirect the customer to res.PaymentURL; store res.OrderID as the order's InvoiceID
+
+// notification handler
+payload, err := commerce.ReadDOKUNotification(r, 0)
+d, err := settler.Settle(ctx, doku, commerce.Notification{Payload: payload, Order: order})
+```
+
+- **Start-up validation**: empty `ClientID`/`SecretKey`, a missing environment, an empty channel allow-list, an unparsable SNAP key, a production environment pointed at a sandbox host or a sandbox environment pointed at `api.doku.com` are rejected with explicit messages that never contain credential values.
+- **Channels**: `EnabledChannels` lists DOKU `payment_method_types` values activated for the merchant. `PaymentRequest.Method` selects the enabled channels of that kind (QRIS, `VIRTUAL_ACCOUNT_*`, `CREDIT_CARD`, `EMONEY_*`, `ONLINE_TO_OFFLINE_*`); `Metadata[DOKUChannelsKey]` names them exactly. Anything outside the allow-list fails with `ErrChannelNotEnabled` before any network call. Channels such as QRIS, cards, BCA and e-wallets need DOKU's own merchant review; until DOKU activates them, requests fail even when the integration is correct.
+- **Invoice numbers**: DOKU allows 64 characters, or 30 while the card channel is active, and some channels refuse symbols. Use `DOKUInvoiceIDConfig(30, prefix)` with `InvoiceIDMapper`; `PaymentResponse.OrderID` is then the DOKU invoice number and `Resolve` maps it back. Without a mapper, order IDs longer than `InvoiceMaxLength` (default 30) are rejected.
+- **Amounts**: `order.amount` and line-item prices are sent as integer rupiah; only IDR is accepted, and line items must add up to the amount, as DOKU requires.
+- **Settlement**: a notification is only a trigger. `GetStatus` (`GET /orders/v1/status/{invoice}`) must confirm `SUCCESS` before `Settle` returns `settle`. `FAILED` maps to pending, because with Checkout the customer may retry with another method; `EXPIRED` maps to expired; `REFUNDED`/`VOIDED` map to cancelled. DOKU events use invoice-level idempotency (empty `TransactionID`), so Checkout and SNAP notifications for the same payment deduplicate.
+- **Notifications**: DOKU signs headers and the request path, so the payload is an envelope built by `ReadDOKUNotification`. Checkout notifications (`Signature` header, also used for QRIS paid through SNAP) and SNAP virtual-account and direct-debit notifications (`X-SIGNATURE`) are verified with constant-time comparison; a missing or wrong signature is rejected. Answer Checkout notifications with any 2xx and SNAP ones with `DOKUSNAPAck("2002500")` (VA) or `DOKUSNAPAck("2005600")` (direct debit).
+- **SNAP tokens**: `SNAPAccessToken` caches the B2B token, refreshes it `TokenRefreshSkew` (default 60s) before expiry, and concurrent callers share one refresh. Failures match `ErrDOKUAuth`. `SNAPRequest` signs SNAP calls (VA, QRIS, direct-debit status) with the cached token.
+- **Secrets**: errors carry only the HTTP status, DOKU's response code and messages, never raw bodies, signatures, tokens or keys; events keep a redacted signature.
+- **Readiness**: `Readiness()` returns environment, API base, enabled channels, which credentials are present (booleans), SNAP token state and the last successful status call and last status error, without making a network call.
+
+Sources (developers.doku.com, read 2026-12-11): Checkout backend integration (`/accept-payments/doku-checkout/integration-guide/backend-integration`), supported payment methods (`/accept-payments/doku-checkout/configuration/supported-payment-methods`), non-SNAP signature (`/get-started-with-doku-api/signature-component/non-snap/...`), SNAP symmetric signature (`/get-started-with-doku-api/signature-component/snap/symmetric-signature`), B2B token (`/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b`), status APIs (`/get-started-with-doku-api/check-status-api/non-snap` and `/snap`), notification samples and best practice (`/get-started-with-doku-api/notification/...`) and cancel order (`/accept-payments/doku-checkout/order-and-notification-handling/cancel-order-api`).
+
+Verify against provider docs (left configurable or flagged in code):
+
+- Which access token SNAP notifications are signed with: the bearer token in the notification (`SNAPTokenFromHeader`, default) or the merchant's own B2B token (`SNAPTokenOwn`). DOKU's docs and SDKs disagree.
+- Whether SNAP symmetric signatures use the Checkout secret key (`SNAPSecretKey` defaults to `SecretKey`).
+- The SNAP `X-TIMESTAMP` zone: samples use `+07:00`, one field description says UTC (`SNAPTimestampZone`).
+- Whether the SNAP VA acknowledgement must echo `virtualAccountData`.
+- That `transaction.original_request_id` from the status API is the `payment.original_request_id` the cancel API expects.
+- That the Checkout status API reports payments whose notifications arrive in SNAP format; if it does not, `Settle` returns `retry-later` rather than settling.
+- DOKU's merchant-side SNAP token endpoint (DOKU calling the merchant for a token) is not documented publicly and is not implemented.
 
 ## Example (Midtrans)
 
