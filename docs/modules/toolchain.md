@@ -23,3 +23,7 @@ report, _ := workflow.Run(ctx, workflow.Config{
 ```
 
 Regenerate the schemas after you change a type: `go test ./modules/toolchain/contract -update`.
+
+## External MCP tools
+
+[`toolchain/mcpclient`](./mcpclient.md) is the opt-in, policy-governed client for tools on explicitly configured external MCP servers.
