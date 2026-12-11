@@ -40,6 +40,13 @@ func helper(mode string) {
 	case "pwd":
 		wd, _ := os.Getwd()
 		fmt.Print(wd)
+	case "leak":
+		v := os.Getenv("CHILD_SECRET")
+		fmt.Print("token=" + v[:3])
+		os.Stdout.Sync()
+		time.Sleep(50 * time.Millisecond)
+		fmt.Println(v[3:] + " done")
+		fmt.Fprintln(os.Stderr, "stderr "+v)
 	case "spawn":
 		spawnGrandchild()
 	}
@@ -154,5 +161,41 @@ func TestRepeatedStartStop(t *testing.T) {
 		if r := Run(ctx, spec(t, "sleep")); r.Reason != ReasonCancelled {
 			t.Fatalf("iteration %d: %+v", i, r)
 		}
+	}
+}
+
+// TestDeclaredSecretIsInjectedAndMaskedInEverySink resolves a declared
+// reference, has the child print it split across two writes on stdout and
+// once on stderr, and checks that neither the capture nor the streamed sink
+// ever sees the value (#165).
+func TestDeclaredSecretIsInjectedAndMaskedInEverySink(t *testing.T) {
+	const value = "sentinel-secret-9f8e7d"
+	s := spec(t, "leak")
+	s.ParentEnv = append(os.Environ(), "HOST_SECRET="+value)
+	s.Lookup = func(k string) (string, bool) {
+		if k == "HOST_SECRET" {
+			return value, true
+		}
+		return "", false
+	}
+	s.Secrets = map[string]string{"CHILD_SECRET": "${env:HOST_SECRET}"}
+	var streamed strings.Builder
+	s.Output = &streamed
+	r := Run(context.Background(), s)
+	if r.Reason != ReasonExited || r.ExitCode != 0 {
+		t.Fatalf("run: %+v", r)
+	}
+	for name, got := range map[string]string{"capture": r.Output, "stream": streamed.String(), "result": fmt.Sprintf("%+v", r)} {
+		if strings.Contains(got, value) || strings.Contains(got, value[3:]) {
+			t.Errorf("%s leaked the secret: %q", name, got)
+		}
+	}
+	if !strings.Contains(r.Output, "token=[REDACTED] done") || !strings.Contains(r.Output, "stderr [REDACTED]") {
+		t.Errorf("unexpected masked output %q", r.Output)
+	}
+
+	s.Secrets = map[string]string{"CHILD_SECRET": "${env:NOT_DECLARED_ON_HOST}"}
+	if r := Run(context.Background(), s); r.Reason != ReasonStartError || strings.Contains(r.Err.Error(), value) {
+		t.Fatalf("missing reference did not fail closed: %+v", r)
 	}
 }

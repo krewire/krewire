@@ -169,7 +169,7 @@ func outcomeFor(err error) contract.Outcome {
 // sandbox.Run: the engine-proposed argv never sees the host environment
 // beyond the default allowlist (#160 TM1, #164).
 func runCommand(ctx context.Context, root string, call contract.ToolCall, timeout time.Duration, max int, secret string) (int, string, error) {
-	res := sandbox.Run(ctx, sandbox.Spec{Argv: call.Argv, Root: root, Timeout: timeout, MaxOutput: max})
+	res := sandbox.Run(ctx, sandbox.Spec{Argv: call.Argv, Root: root, Timeout: timeout, MaxOutput: max, Mask: []string{secret}})
 	out := policy.Redact(res.Output, max, secret)
 	switch res.Reason {
 	case sandbox.ReasonExited:

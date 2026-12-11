@@ -38,19 +38,27 @@ type ExecRunner struct {
 	// Inherit lists host variables gates may see; nil means
 	// sandbox defaults (sec.DefaultAllowlistEnvKeys + sandbox.ToolchainEnvKeys).
 	Inherit []string
+	// Lookup resolves `${env:NAME}` references in gate env (nil: os.LookupEnv).
+	Lookup func(string) (string, bool)
 }
 
-// gateEnv turns KEY=VALUE declarations into an explicit environment.
-func gateEnv(decl []string) (map[string]string, error) {
-	env := make(map[string]string, len(decl))
+// gateEnv splits KEY=VALUE declarations into explicit values and secret
+// references (`KEY=${env:NAME}`). References are resolved by sandbox.Run at
+// execution time; the declaration, never the value, is what evidence records.
+func gateEnv(decl []string) (env, secrets map[string]string, err error) {
+	env, secrets = map[string]string{}, map[string]string{}
 	for _, kv := range decl {
 		k, v, ok := strings.Cut(kv, "=")
 		if !ok || k == "" {
-			return nil, fmt.Errorf("gate env %q is not KEY=VALUE", kv)
+			return nil, nil, fmt.Errorf("gate env %q is not KEY=VALUE", kv)
 		}
-		env[k] = v
+		if strings.HasPrefix(v, "${") {
+			secrets[k] = v
+		} else {
+			env[k] = v
+		}
 	}
-	return env, nil
+	return env, secrets, nil
 }
 
 // RunGate implements GateRunner.
@@ -64,10 +72,11 @@ func (r ExecRunner) RunGate(ctx context.Context, root string, g contract.Gate) m
 	}
 	ev := model.VerificationEvidence{GateID: g.ID, Type: g.Type, Command: strings.Join(append(append([]string(nil), g.Env...), g.Argv...), " "),
 		Description: "deterministic gate " + g.ID, Required: g.Required}
-	env, err := gateEnv(g.Env)
+	env, secrets, err := gateEnv(g.Env)
 	res := sandbox.Result{Reason: sandbox.ReasonStartError, ExitCode: -1, Err: err}
 	if err == nil {
-		res = sandbox.Run(ctx, sandbox.Spec{Argv: g.Argv, Root: root, Env: env, Inherit: r.Inherit, Timeout: timeout, MaxOutput: max})
+		res = sandbox.Run(ctx, sandbox.Spec{Argv: g.Argv, Root: root, Env: env, Secrets: secrets, Lookup: r.Lookup,
+			Mask: r.Secrets, Inherit: r.Inherit, Timeout: timeout, MaxOutput: max})
 	}
 	ev.DurationMs = res.Duration.Milliseconds()
 	ev.Output = policy.Redact(res.Output, max, r.Secrets...)

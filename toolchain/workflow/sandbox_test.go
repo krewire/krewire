@@ -2,6 +2,7 @@ package workflow
 
 import (
 	"context"
+	"fmt"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -54,5 +55,32 @@ func TestGateTimeoutIsReported(t *testing.T) {
 	ev = ExecRunner{}.RunGate(context.Background(), root, contract.Gate{ID: "bad", Argv: []string{sleep}, Env: []string{"NOEQUALS"}})
 	if ev.Status != model.GateBlocked {
 		t.Fatalf("malformed env: %+v", ev)
+	}
+}
+
+// TestGateSecretReferenceNeverReachesEvidence declares a gate secret by
+// reference and checks the resolved value appears in no evidence field (#165).
+func TestGateSecretReferenceNeverReachesEvidence(t *testing.T) {
+	envBin, err := exec.LookPath("env")
+	if err != nil {
+		t.Skip("no env(1) on this platform")
+	}
+	const value = "gate-secret-value-42"
+	r := ExecRunner{Lookup: func(k string) (string, bool) { return value, k == "CI_DEPLOY_SECRET" }}
+	ev := r.RunGate(context.Background(), t.TempDir(), contract.Gate{ID: "deploy", Argv: []string{envBin},
+		Env: []string{"DEPLOY_TOKEN=${env:CI_DEPLOY_SECRET}"}})
+	if ev.Status != model.GatePassed {
+		t.Fatalf("gate: %+v", ev)
+	}
+	if got := fmt.Sprintf("%+v", ev); strings.Contains(got, value) {
+		t.Fatalf("evidence leaked the secret: %s", got)
+	}
+	if !strings.Contains(ev.Command, "DEPLOY_TOKEN=${env:CI_DEPLOY_SECRET}") || !strings.Contains(ev.Output, "DEPLOY_TOKEN=[REDACTED]") {
+		t.Fatalf("reference not recorded or value not injected+masked: %q / %q", ev.Command, ev.Output)
+	}
+	ev = ExecRunner{Lookup: func(string) (string, bool) { return "", false }}.RunGate(context.Background(), t.TempDir(),
+		contract.Gate{ID: "deploy", Argv: []string{envBin}, Env: []string{"DEPLOY_TOKEN=${env:CI_DEPLOY_SECRET}"}})
+	if ev.Status != model.GateBlocked {
+		t.Fatalf("missing secret did not block: %+v", ev)
 	}
 }

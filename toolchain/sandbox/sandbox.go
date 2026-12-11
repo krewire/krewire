@@ -72,8 +72,18 @@ type Spec struct {
 	Timeout, KillGrace time.Duration
 	// MaxOutput bounds captured combined output in bytes (0: DefaultMaxOutput).
 	MaxOutput int
-	// Output, if set, also receives the combined stream as it is produced.
+	// Output, if set, also receives the combined stream as it is produced,
+	// after masking.
 	Output io.Writer
+	// Secrets declares child variables resolved at run time from
+	// `${env:NAME}` references (sec.ResolveSecretRefs). Only these reach the
+	// child; missing references fail closed with ReasonStartError. Resolved
+	// values are masked in every sink and never stored in the Spec or Result.
+	Secrets map[string]string
+	// Lookup resolves references (nil: os.LookupEnv).
+	Lookup func(string) (string, bool)
+	// Mask lists additional literal values to mask in output.
+	Mask []string
 }
 
 // Result is the outcome of Run.
@@ -136,6 +146,11 @@ func Run(ctx context.Context, spec Spec) Result {
 	if err != nil {
 		return fail(fmt.Errorf("%w: %w", ErrInvalidSpec, err))
 	}
+	secrets, err := sec.ResolveSecretRefs(spec.Secrets, spec.Lookup)
+	if err != nil {
+		return fail(fmt.Errorf("%w: %w", ErrInvalidSpec, err))
+	}
+	env = append(env, secrets.Env()...)
 	timeout, grace, max := spec.Timeout, spec.KillGrace, spec.MaxOutput
 	if timeout <= 0 {
 		timeout = DefaultTimeout
@@ -150,10 +165,14 @@ func Run(ctx context.Context, spec Spec) Result {
 	runCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	capture := &boundedBuffer{max: max}
-	var out io.Writer = capture
+	var sink io.Writer = capture
 	if spec.Output != nil {
-		out = &teeWriter{a: capture, b: spec.Output}
+		sink = &teeWriter{a: capture, b: spec.Output}
 	}
+	// Masking sits in front of every sink: raw secret bytes never reach the
+	// capture buffer or the streamed Output (#165).
+	masker := sec.NewMaskingWriter(sink, append(secrets.Values(), spec.Mask...)...)
+	out := io.Writer(masker)
 	cmd := exec.Command(spec.Argv[0], spec.Argv[1:]...)
 	cmd.Dir, cmd.Env, cmd.Stdout, cmd.Stderr = dir, env, out, out
 	setProcessGroup(cmd)
@@ -183,6 +202,7 @@ func Run(ctx context.Context, spec Spec) Result {
 	// Descendants must not outlive the run, even when the leader exited
 	// cleanly and left a background process behind.
 	killGroup(cmd)
+	_ = masker.Close()
 
 	res := Result{Output: capture.String(), Truncated: capture.truncated(), Bytes: capture.total(), Duration: time.Since(start), ExitCode: -1}
 	var exit *exec.ExitError
