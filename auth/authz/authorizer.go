@@ -66,12 +66,22 @@ type Authorizer struct {
 }
 
 // Option refines a single authorization request.
-type Option func(*Request)
+type Option func(*settings)
 
-// InScope asserts the tenant the caller claims to operate in (typically a
-// route segment). It can only narrow: a mismatch with the resource's tenant
-// denies with ReasonScopeMismatch.
-func InScope(tenant string) Option { return func(r *Request) { r.ScopeTenant = tenant } }
+type settings struct {
+	scope     string
+	scopePath string
+}
+
+// InScope asserts the tenant the caller claims to operate in. It can only
+// narrow: a mismatch with the resource's tenant denies with
+// ReasonScopeMismatch.
+func InScope(tenant string) Option { return func(s *settings) { s.scope = tenant } }
+
+// ScopeFromPath is InScope with the tenant read from the named route
+// parameter (http.Request.PathValue) by DecideHTTP, Middleware and the
+// sec/web adapters. A route without that parameter denies.
+func ScopeFromPath(param string) Option { return func(s *settings) { s.scopePath = param } }
 
 // Principal returns the principal bound to ctx: a WithPrincipal value if
 // present, else the mapped auth.Identity, else anonymous.
@@ -110,6 +120,11 @@ func (a *Authorizer) DecideHTTP(r *http.Request, action string, resolve Resolver
 	req := a.request(ctx, action, Resource{}, opts)
 	if !req.Principal.Authenticated() {
 		return a.decide(ctx, req, "")
+	}
+	if param := apply(opts).scopePath; param != "" {
+		if req.ScopeTenant = r.PathValue(param); req.ScopeTenant == "" {
+			return a.decide(ctx, req, ReasonScopeMismatch)
+		}
 	}
 	if resolve == nil {
 		return a.decide(ctx, req, ReasonUnresolvedResource)
@@ -156,10 +171,16 @@ func (a *Authorizer) request(ctx context.Context, action string, res Resource, o
 	} else {
 		req.Time = time.Now()
 	}
-	for _, o := range opts {
-		o(&req)
-	}
+	req.ScopeTenant = apply(opts).scope
 	return req
+}
+
+func apply(opts []Option) settings {
+	var s settings
+	for _, o := range opts {
+		o(&s)
+	}
+	return s
 }
 
 // decide evaluates req, or denies with forced when set, then audits.

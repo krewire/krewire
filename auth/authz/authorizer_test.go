@@ -106,7 +106,7 @@ func TestDecideHTTPAndMiddleware(t *testing.T) {
 	noContent := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) })
 	mux := http.NewServeMux()
 	mux.Handle("GET /t/{tenant}/projects/{id}", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		a.Middleware("read", resolve, InScope(r.PathValue("tenant")))(noContent).ServeHTTP(w, r)
+		a.Middleware("read", resolve, ScopeFromPath("tenant"))(noContent).ServeHTTP(w, r)
 	}))
 	serve := func(id *auth.Identity, path string, hdr map[string]string) int {
 		r := httptest.NewRequest(http.MethodGet, path, nil)
@@ -152,7 +152,11 @@ func TestDecideHTTPAndMiddleware(t *testing.T) {
 	if last := log[len(log)-1]; last.Reason != ReasonUnauthenticated {
 		t.Fatalf("anonymous audit = %+v", last)
 	}
-	d := a.DecideHTTP(httptest.NewRequest(http.MethodGet, "/", nil).WithContext(identityCtx(alice)), "read", nil)
+	r := httptest.NewRequest(http.MethodGet, "/", nil).WithContext(identityCtx(alice))
+	if d := a.DecideHTTP(r, "read", resolve, ScopeFromPath("tenant")); d.Reason != ReasonScopeMismatch {
+		t.Fatalf("missing route tenant decision = %+v", d)
+	}
+	d := a.DecideHTTP(r, "read", nil)
 	if d.Reason != ReasonUnresolvedResource || d.Policy != "fixture@1" {
 		t.Fatalf("nil resolver decision = %+v", d)
 	}
