@@ -195,6 +195,14 @@ func cloneOrder(o Order) Order {
 		a := *o.Buyer.Address
 		o.Buyer.Address = &a
 	}
+	if o.Shipping != nil {
+		s := *o.Shipping
+		if s.Rate != nil {
+			r := *s.Rate
+			s.Rate = &r
+		}
+		o.Shipping = &s
+	}
 	if o.Success != nil {
 		s := *o.Success
 		o.Success = &s

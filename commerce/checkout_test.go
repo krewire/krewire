@@ -247,6 +247,7 @@ func TestCheckoutValidation(t *testing.T) {
 	f := newFixture(t)
 	r := physicalReq()
 	r.Buyer.Address = &commerce.Address{Street: "Jl. Mawar 1", City: "Bandung", PostalCode: "40111"}
+	f.co.ShippingArrangedLater = true // shipping quotes are covered in shipping_test.go
 	if _, err := f.co.Submit(t.Context(), r); err != nil {
 		t.Errorf("physical with address: %v", err)
 	}

@@ -159,6 +159,7 @@ type Order struct {
 	PaymentURL     string            `json:"payment_url,omitempty"`
 	StoreName      string            `json:"store_name,omitempty"`
 	Success        *SuccessBehavior  `json:"success,omitempty"`
+	Shipping       *OrderShipping    `json:"shipping,omitempty"`
 	History        []OrderEvent      `json:"history"`
 	FollowUps      []FollowUp        `json:"follow_ups,omitempty"`
 	CreatedAt      time.Time         `json:"created_at"`
@@ -240,7 +241,8 @@ var (
 
 // HTTPStatus maps the package's typed errors to an HTTP status: ErrValidation
 // 422, ErrConflict and ErrInvalidTransition 409, ErrOrderNotFound 404,
-// approval and entitlement (ErrNotEntitled) errors 403, nil 200 and anything
+// approval and entitlement (ErrNotEntitled) errors 403, shipping provider
+// failures (ErrShippingUnavailable) 502, nil 200 and anything
 // else 500. A uniqueness violation must surface as ErrConflict so it never
 // becomes a 500.
 func HTTPStatus(err error) int {
@@ -255,6 +257,8 @@ func HTTPStatus(err error) int {
 		return http.StatusNotFound
 	case errors.Is(err, ErrApprovalRequired), errors.Is(err, ErrNotApproved), errors.Is(err, ErrNotEntitled):
 		return http.StatusForbidden
+	case errors.Is(err, ErrShippingUnavailable):
+		return http.StatusBadGateway
 	default:
 		return http.StatusInternalServerError
 	}

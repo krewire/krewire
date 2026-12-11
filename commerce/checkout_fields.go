@@ -13,11 +13,14 @@ import (
 // pricing (PriceCart) followed by the fee quote (Quote) on the discounted
 // total. CustomerTotal is the amount charged.
 type OrderTotals struct {
-	ItemsTotal    Amount    `json:"items_total"`
-	BumpsTotal    Amount    `json:"bumps_total"`
-	Subtotal      Amount    `json:"subtotal"`
-	Discount      Amount    `json:"discount"`
-	Total         Amount    `json:"total"`
+	ItemsTotal Amount `json:"items_total"`
+	BumpsTotal Amount `json:"bumps_total"`
+	Subtotal   Amount `json:"subtotal"`
+	Discount   Amount `json:"discount"`
+	Total      Amount `json:"total"`
+	// Shipping is the quoted shipping charge (zero when none or arranged
+	// later); the fee base is Total + Shipping.
+	Shipping      Amount    `json:"shipping,omitzero"`
 	Fee           Breakdown `json:"fee"`
 	CustomerTotal Amount    `json:"customer_total"`
 	MerchantNet   Amount    `json:"merchant_net"`
