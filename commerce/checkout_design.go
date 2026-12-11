@@ -144,6 +144,11 @@ func (s SuccessBehavior) Validate(allowedSchemes []string) error {
 		if unknown := UnknownTemplateVariables(tpl); len(unknown) > 0 {
 			f.add(name, "unknown_variable", fmt.Sprintf("unknown variables %v; allowed: %v", unknown, HeadlineVariables))
 		}
+		for _, is := range CompileTemplate(tpl, ContextSuccess).Report().Issues {
+			if is.Code == "unsupported_syntax" {
+				f.add(name, is.Code, is.Raw+": "+is.Message)
+			}
+		}
 	}
 	slices.SortStableFunc(f, func(a, b FieldError) int { return strings.Compare(a.Field, b.Field) })
 	return f.err()
@@ -180,36 +185,5 @@ func ValidateRedirectURL(raw string, allowedSchemes []string) error {
 }
 
 // HeadlineVariables is the fixed set of variables success headlines and
-// WhatsApp texts may use, written {{name}} or { name }.
+// WhatsApp texts may use, written {{name}} or { name } (ContextSuccess).
 var HeadlineVariables = []string{"buyer_name", "buyer_first_name", "order_id", "product_name", "store_name", "total"}
-
-var templateVar = regexp.MustCompile(`\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}|\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}`)
-
-// UnknownTemplateVariables lists variables in tpl outside HeadlineVariables,
-// in order of first appearance.
-func UnknownTemplateVariables(tpl string) []string {
-	var out []string
-	for _, m := range templateVar.FindAllStringSubmatch(tpl, -1) {
-		name := m[1] + m[2]
-		if !slices.Contains(HeadlineVariables, name) && !slices.Contains(out, name) {
-			out = append(out, name)
-		}
-	}
-	return out
-}
-
-// RenderTemplate substitutes HeadlineVariables from vars into tpl. Values are
-// inserted as plain text (the UI escapes for its output); unknown variables and
-// variables missing from vars are kept literally, never rendered blank. There
-// is no logic or function call syntax. The general follow-up templating of
-// #847 is expected to share this {{name}} / { name } syntax.
-func RenderTemplate(tpl string, vars map[string]string) string {
-	return templateVar.ReplaceAllStringFunc(tpl, func(m string) string {
-		sub := templateVar.FindStringSubmatch(m)
-		name := sub[1] + sub[2]
-		if v, ok := vars[name]; ok && slices.Contains(HeadlineVariables, name) {
-			return v
-		}
-		return m
-	})
-}

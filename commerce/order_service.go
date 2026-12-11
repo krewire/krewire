@@ -220,8 +220,11 @@ func (s OrderService) Return(ctx context.Context, id string, _ url.Values) (Retu
 			v.Mode = SuccessPage // never emit an unsafe redirect
 		}
 	case SuccessWhatsApp:
-		v.WhatsAppURL = "https://wa.me/" + strings.TrimPrefix(sb.WhatsAppPhone, "+") + "?text=" +
-			url.QueryEscape(RenderTemplate(sb.WhatsAppText, vars))
+		if link, err := WaMeLink(sb.WhatsAppPhone, RenderTemplate(sb.WhatsAppText, vars)); err == nil {
+			v.WhatsAppURL = link
+		} else {
+			v.Mode = SuccessPage // never emit a link to an invalid number
+		}
 	}
 	return v, nil
 }

@@ -111,7 +111,7 @@ func TestReturnURLNeverChangesStatus(t *testing.T) {
 	v, _ := f.svc.Return(t.Context(), o.ID, nil)
 	if !v.Paid || v.Mode != commerce.SuccessWhatsApp || v.Headline != "Terima kasih Siti!" ||
 		!strings.HasPrefix(v.WhatsAppURL, "https://wa.me/6281100001111?text=") ||
-		!strings.Contains(v.WhatsAppURL, url.QueryEscape("saya Siti Aminah, pesanan "+o.ID)) {
+		!strings.Contains(waText(t, v.WhatsAppURL), "saya Siti Aminah, pesanan "+o.ID) {
 		t.Errorf("success view %+v", v)
 	}
 }
@@ -219,4 +219,14 @@ func TestBulkTransitionNeedsApproval(t *testing.T) {
 	if o, _ := f.orders.Get(t.Context(), b.ID); o.Status != commerce.OrderPaid {
 		t.Errorf("paid order was cancelled: %s", o.Status)
 	}
+}
+
+// waText decodes the prefilled text of a wa.me link.
+func waText(t *testing.T, link string) string {
+	t.Helper()
+	u, err := url.Parse(link)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return u.Query().Get("text")
 }
