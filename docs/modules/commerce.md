@@ -31,6 +31,7 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Lifecycle: `OrderService{Orders, Catalog}` with `ApplySettlement`, `SettleWebhook`, `Transition`, `LogFollowUp`, `UnpaidOlderThan`, `Return`, `BulkTransition` (`BulkApprover`).
 - Order storage: `OrderStore` (`Create`, `Get`, `GetByInvoiceID`, `GetByIdempotencyKey`, `Update`, `List`, `Counts`), `MemoryOrderStore`, `OrderFilter`.
 - Customers: `Customer`, `CustomerStore`, `MemoryCustomerStore`; `NormalizePhone`, `NormalizePhoneIn`, `NormalizeEmail`.
+- Message templates: `CompileTemplate(body, contexts...) *Template` (`Render(vars, RenderOptions{Format, Unknown})`, `Report()`), `TemplateContext` (`ContextOrder`, `ContextCustomer`, `ContextStore`, `ContextProduct`, `ContextPaymentLink`, `ContextSuccess`), `TemplateVariables`, `MessageTemplate` (`Validate`, `Compile`), `DefaultFollowUpTemplates`, `SampleTemplateValues`, `PreviewTemplate`, `BuildFollowUp`, `OutboundMessage`, `MessageSender` (interface only), `WaMeLink(phone, text)`.
 - Merchant plans: `LoadPlanCatalog(io.Reader) (*PlanCatalog, error)` (`Feature`, `Plan`, `AddOn`, `AddOnGrant`, `Limit`, `UnlimitedLimit`, `MaxLimit`), `Subscription`, `Purchase`, `PlanCatalog.NewTrial`, `PeriodEnd`.
 - Entitlements: `Entitlements{Catalog, Quotas, Now}.For(MerchantAccount)` → `Merchant` with `Can(feature)`, `Check(addOn)`, `CanPublish()`, `Usage(feature, used)`, `Quota(ctx, feature)`, `Reserve(ctx, feature, n)`; `Decision` (`Reason`, `Suggestions`, `Explain`), `QuotaDecision`; `QuotaStore`, `MemoryQuotaStore`; `SubscriptionLifecycle{Catalog, Policy, Hooks, Now}` with `Change` and `Expire`; errors `ErrNotEntitled`, `ErrTrialCannotPublish`, `ErrQuotaExceeded` (`*EntitlementError`).
 - Typed errors: `ErrConflict` (`*ConflictError`), `ErrInvalidTransition` (`*TransitionError`), `ErrOrderNotFound`, `ErrApprovalRequired`, `ErrNotApproved`, `ErrNotEntitled`; `HTTPStatus(err)`.
@@ -147,7 +148,7 @@ Catalog types are data plus validation; storage and rendering live elsewhere (`C
 - **Coupons**: `percent` (`PercentBPS`, 1-10000) or `fixed` (`Amount`), `MinOrder`, `StartsAt`/`EndsAt` (half-open window), `MaxUses`, `MaxUsesPerCustomer` (needs `Cart.CustomerKey`) and `ProductIDs` scope. Codes match case-insensitively. `CatalogStore.RedeemCoupon` re-checks the limits atomically when an order is placed.
 - **Checkout fields**: types `text`, `textarea`, `number`, `email`, `phone`, `date`, `select`, `radio`, `checkbox`; keys are unique snake_case; `select`/`radio` need options.
 - **Design**: layout `summary_right`, `summary_left` or `no_sidebar`, `#RRGGBB` colours, titles for the sections `buyer`, `items`, `bumps`, `payment`, `summary`, `benefits`, and a "What you get" list.
-- **Success behaviour**: `page` (headline, https video, note), `redirect` (URL checked by `ValidateRedirectURL`: absolute, with a host, no credentials, scheme in the allow-list, https by default; `javascript:`, `data:` and `vbscript:` are always refused) or `whatsapp` (international number and text). Headlines and texts may use only `{{buyer_name}}`, `{{buyer_first_name}}`, `{{order_id}}`, `{{product_name}}`, `{{store_name}}` and `{{total}}`, also written `{ name }`; unknown variables fail validation and render literally, never as blanks.
+- **Success behaviour**: `page` (headline, https video, note), `redirect` (URL checked by `ValidateRedirectURL`: absolute, with a host, no credentials, scheme in the allow-list, https by default; `javascript:`, `data:` and `vbscript:` are always refused) or `whatsapp` (international number and text). Headlines and texts may use only `{{buyer_name}}`, `{{buyer_first_name}}`, `{{order_id}}`, `{{product_name}}`, `{{store_name}}` and `{{total}}`, also written `{ name }`; unknown variables fail validation and render literally, never as blanks. These use the follow-up template engine with `ContextSuccess` (`RenderTemplate`, `UnknownTemplateVariables`); unsupported syntax such as `{{ .Password }}` also fails validation.
 
 `PriceCart` is pure, deterministic and integer-only. It ignores `CartLine.ClientUnitPrice` and `Cart.ClientTotal`. It returns line totals (`price_source` `variant`, `product` or `bump`), `ItemsTotal`, `BumpsTotal`, `Subtotal`, `Discount` and `Total = Subtotal - Discount` (never negative). Lines it cannot price (unknown product or variant, out of stock, bad quantity, other currency, unknown or duplicate bump) are listed in `Rejections` and turned into a `*ValidationError` by `Err()`. Every submitted coupon gets a `CouponResult` with a reason (`applied`, `unknown`, `expired`, `not_yet_valid`, `usage_limit`, `customer_limit`, `customer_required`, `min_order`, `out_of_scope`, `currency_mismatch`, `not_combinable`, `duplicate`, `invalid`); only the first valid coupon applies. Percent discounts round down and are capped at the in-scope base; fixed discounts are capped at the base. `Explain()` renders the same facts as sentences so an agent can answer "why is my total X?".
 
@@ -182,6 +183,44 @@ Storage: `OrderStore` implementations must keep `ID`, `InvoiceID` and `Idempoten
 Errors and HTTP (`HTTPStatus`): `ErrValidation` → 422 (with `Fields` details), `ErrConflict` and `ErrInvalidTransition` → 409, `ErrOrderNotFound` → 404, approval errors → 403, anything else → 500. A store must translate its unique-index violation (duplicate phone or email at registration, duplicate idempotency key) into `*ConflictError`; `ConflictError` messages never echo the value.
 
 Phones: `NormalizePhone` returns E.164. `0812-3456-7890`, `62 812 3456 7890` and `+62812-3456-7890` all give `+6281234567890`; spaces, dashes, dots and parentheses are accepted, `00` is an international prefix, and letters, a `0` after `+62`, numbers without a `0` or country code and wrong lengths (8-12 digits after `+62`, 8-15 digits otherwise) are rejected.
+
+## Follow-up message templates
+
+Follow-ups (unpaid orders, shipping updates, thank-you notes) are plain-text templates with `{{name}}` variables; `{ name }` is an accepted alias and whitespace inside the braces is ignored, so `Hello {{buyer_name}}`, `Hello {{ buyer_name }}` and `Hello { buyer_name }` render the same. There is no logic, no loops, no field access and no function calls: anything else inside `{{ }}` (`{{ if paid }}`, `{{.Name}}`, `{{ upper x }}`) is reported as `unsupported_syntax` and kept literally. Values are inserted in a single pass and never parsed again, so a buyer named `{{payment_url}}` stays a name. A fuzz test checks that templates cannot read keys outside their variable set, inject markup into HTML output or break out of a `wa.me` link.
+
+Each template lists its contexts; the allowed variables are their union:
+
+| Context | Variables |
+|---|---|
+| `order` | `order_id`, `order_status`, `order_date`, `item_count`, `total`, `courier`, `tracking_number` |
+| `customer` | `buyer_name`, `buyer_first_name`, `buyer_phone`, `buyer_email` |
+| `store` | `store_name`, `store_phone`, `store_url` |
+| `product` | `product_name`, `variant_name`, `product_url` |
+| `payment_link` | `payment_url`, `payment_expires_at` |
+| `success` | `HeadlineVariables` (product success headline and WhatsApp text) |
+
+- **Validation.** `CompileTemplate(...).Report()` lists used and unknown variables and every issue with line, column and the closest valid name (`{{buyer_nmae}}` → `did you mean "buyer_name"?`). `MessageTemplate.Validate` is the save-time check: unknown variables and unsupported syntax are `*ValidationError`s on `body`, so they are rejected when the merchant saves, never discovered as blanks later.
+- **Rendering.** `RenderOptions{Format: FormatText}` (the default) inserts values unescaped for WhatsApp and text email; `FormatHTML` HTML-escapes the template text and every value once and turns newlines into `<br>`. Unknown variables, and allowed ones without a value, are kept literally by default (`KeepLiteral`); `FailOnUnknown` returns a `*ValidationError` instead. Nothing ever renders as a silent blank.
+- **wa.me links.** `WaMeLink(phone, text)` normalises the phone with `NormalizePhone` (`0812-3456-7890` and `+62 812 3456 7890` both give `https://wa.me/6281234567890`) and percent-encodes the text (spaces `%20`, newlines `%0A`, emoji as UTF-8, `&`, `?`, `#` and `+` escaped). `OrderService.Return` uses it for the WhatsApp success mode and falls back to the page mode for an invalid number.
+- **Defaults.** `DefaultFollowUpTemplates()` returns editable English templates `unpaid_order`, `shipping_update` and `thank_you` (embedded JSON, a fresh copy per call).
+- **Previews and sending.** `PreviewTemplate(m, values, phone)` returns the text, HTML, wa.me link and validation report with `SampleTemplateValues()` when `values` is nil, so an agent can show the merchant exactly what will go out. Manual `wa.me` follow-ups come first. For automated channels, `BuildFollowUp(m, values, channel, to)` renders strictly (an automated message never carries a placeholder) into an `OutboundMessage`, and a `MessageSender` implementation outside core delivers it through an official channel (WhatsApp Business Platform, an email provider). Core never sends anything and must never use unofficial WhatsApp clients.
+
+Indonesian examples (save them as merchant templates with `locale: "id"`):
+
+```text
+unpaid_order (order, customer, store, payment_link):
+Halo {{buyer_first_name}}, ini {{store_name}}. Pesanan {{order_id}} ({{total}}) masih menunggu pembayaran.
+Bayar sebelum {{payment_expires_at}} di sini: {{payment_url}}
+Balas pesan ini kalau butuh bantuan.
+
+shipping_update (order, customer, store):
+Halo {{buyer_first_name}}, pesanan {{order_id}} dari {{store_name}} sudah dikirim lewat {{courier}}.
+Nomor resi: {{tracking_number}}
+
+thank_you (order, customer, store, product):
+Terima kasih atas pesanannya, {{buyer_first_name}}! Semoga {{product_name}} bermanfaat.
+Pesanan {{order_id}} · {{store_name}}
+```
 
 ## Merchant plans and entitlements
 
