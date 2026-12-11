@@ -31,7 +31,9 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Lifecycle: `OrderService{Orders, Catalog}` with `ApplySettlement`, `SettleWebhook`, `Transition`, `LogFollowUp`, `UnpaidOlderThan`, `Return`, `BulkTransition` (`BulkApprover`).
 - Order storage: `OrderStore` (`Create`, `Get`, `GetByInvoiceID`, `GetByIdempotencyKey`, `Update`, `List`, `Counts`), `MemoryOrderStore`, `OrderFilter`.
 - Customers: `Customer`, `CustomerStore`, `MemoryCustomerStore`; `NormalizePhone`, `NormalizePhoneIn`, `NormalizeEmail`.
-- Typed errors: `ErrConflict` (`*ConflictError`), `ErrInvalidTransition` (`*TransitionError`), `ErrOrderNotFound`, `ErrApprovalRequired`, `ErrNotApproved`; `HTTPStatus(err)`.
+- Merchant plans: `LoadPlanCatalog(io.Reader) (*PlanCatalog, error)` (`Feature`, `Plan`, `AddOn`, `AddOnGrant`, `Limit`, `UnlimitedLimit`, `MaxLimit`), `Subscription`, `Purchase`, `PlanCatalog.NewTrial`, `PeriodEnd`.
+- Entitlements: `Entitlements{Catalog, Quotas, Now}.For(MerchantAccount)` → `Merchant` with `Can(feature)`, `Check(addOn)`, `CanPublish()`, `Usage(feature, used)`, `Quota(ctx, feature)`, `Reserve(ctx, feature, n)`; `Decision` (`Reason`, `Suggestions`, `Explain`), `QuotaDecision`; `QuotaStore`, `MemoryQuotaStore`; `SubscriptionLifecycle{Catalog, Policy, Hooks, Now}` with `Change` and `Expire`; errors `ErrNotEntitled`, `ErrTrialCannotPublish`, `ErrQuotaExceeded` (`*EntitlementError`).
+- Typed errors: `ErrConflict` (`*ConflictError`), `ErrInvalidTransition` (`*TransitionError`), `ErrOrderNotFound`, `ErrApprovalRequired`, `ErrNotApproved`, `ErrNotEntitled`; `HTTPStatus(err)`.
 - Validation errors: `ErrValidation`, `*ValidationError{Fields []FieldError{Field, Code, Message}}`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
 - Domain types: `PaymentRequest`, `PaymentResponse`, `CustomerDetail`, `ItemDetail`, `WebhookEvent`, `PaymentMethod`, `PaymentStatus` (`StatusPending`, `StatusSettled`, `StatusExpired`, `StatusFailed`, `StatusCancelled`).
@@ -180,6 +182,40 @@ Storage: `OrderStore` implementations must keep `ID`, `InvoiceID` and `Idempoten
 Errors and HTTP (`HTTPStatus`): `ErrValidation` → 422 (with `Fields` details), `ErrConflict` and `ErrInvalidTransition` → 409, `ErrOrderNotFound` → 404, approval errors → 403, anything else → 500. A store must translate its unique-index violation (duplicate phone or email at registration, duplicate idempotency key) into `*ConflictError`; `ConflictError` messages never echo the value.
 
 Phones: `NormalizePhone` returns E.164. `0812-3456-7890`, `62 812 3456 7890` and `+62812-3456-7890` all give `+6281234567890`; spaces, dashes, dots and parentheses are accepted, `00` is an international prefix, and letters, a `0` after `+62`, numbers without a `0` or country code and wrong lengths (8-12 digits after `+62`, 8-15 digits otherwise) are rejected.
+
+## Merchant plans and entitlements
+
+A merchant's plan is separate from `model.Tier`, which only describes Krewire's own ecosystem tiers; nothing in the plan API uses `model.Tier`. Core holds no prices: prices change over time and belong to the application's billing configuration. Plans, the feature matrix, add-ons and the trial are data loaded with `LoadPlanCatalog` (JSON; unknown keys such as `price` are rejected):
+
+```json
+{
+  "features": [
+    {"key": "custom_domain", "kind": "flag"},
+    {"key": "email_quota", "kind": "quota", "reset": "monthly"},
+    {"key": "stores", "kind": "quota", "reset": "never"}
+  ],
+  "add_ons": [{"code": "cs_console", "billing": "per_period", "flags": ["cs_console"]}],
+  "plans": [
+    {"code": "basic", "rank": 1, "periods": ["monthly", "annual"], "quotas": {"email_quota": 400, "stores": 1}},
+    {"code": "pro", "rank": 2, "periods": ["monthly", "annual"], "flags": ["custom_domain"],
+     "quotas": {"email_quota": "unlimited", "stores": 5},
+     "includes": [{"add_on": "cs_console", "periods": ["annual"]}]}
+  ],
+  "trial_days": 7,
+  "trial_plan": "pro"
+}
+```
+
+A limit is a non-negative integer or `"unlimited"` (`Limit{Unlimited: true}`, never a magic number); a quota a plan does not list is 0. Monthly quotas reset on the subscription's start day, clamped to the month's last day (a subscription started on 31 January resets on 28 February, then 31 March). `PeriodEnd` clamps the same way.
+
+Rules:
+
+- **Activity is evaluated, labels are not trusted.** A `Subscription` grants its plan only within `[Start, End)` and when not `suspended`. A stored `"pro"` with a past `End` grants nothing (`expired`), whatever its `Status` says.
+- **Trial.** `PlanCatalog.NewTrial` starts a `trial_days` trial on `trial_plan`. A trial uses that plan's features but can never publish or go live: `CanPublish` returns `ErrTrialCannotPublish` (also `ErrNotEntitled`, HTTP 403) with the decision. Only an active, paid subscription publishes. Plan rules do not grant add-ons during a trial unless the rule sets `in_trial`.
+- **Add-ons.** A paid `Purchase` is owned independently of the plan: `once` purchases never lapse, `per_period` purchases grant `[Start, End)` (one without an `End` grants nothing). Pending and refunded purchases grant nothing. An add-on granted by a plan rule (`includes`, optionally limited to billing periods) stops when the plan stops being active. When both apply, the purchase is reported.
+- **Decisions.** `Can`, `Check`, `CanPublish` and the quota calls return a `Decision`: `allowed`, `reason` (`granted_by_plan`, `granted_by_plan_rule`, `granted_by_purchase`, `expired`, `no_subscription`, `not_started`, `suspended`, `not_in_plan`, `not_purchased`, `trial`, `quota_exceeded`, `unknown`), the feature or add-on, plan, period, trial flag, the rule, the purchase ID, `expires_at`/`expired_at` and `suggestions` (plans by rank with the periods that would grant, and add-ons). `Explain()` renders it as a sentence, so an agent can answer "why can't I use X?" and name the exact upgrade or add-on. Every check runs on the server.
+- **Quotas.** `Usage(feature, used)` evaluates a count the application holds (such as its stores); `Quota` reads the `QuotaStore`; `Reserve(ctx, feature, n)` checks the entitlement, then holds `n` units atomically (`ErrQuotaExceeded`). `Commit` makes held units final, `Release` gives them back (also for committed units, when the counted thing is deleted) and is idempotent. Database stores must make `Reserve` one conditional update.
+- **Lifecycle.** `SubscriptionLifecycle.Change(ctx, from, to)` classifies `started` (from none or from a trial), `renewed` (same plan and period), `upgraded` or `downgraded` (by plan rank, then period with annual above monthly; at equal rank a change that loses something is a downgrade). A downgrade lists its `PlanImpact` (lost flags, lost plan-granted add-ons, lowered quotas) and asks the `DowngradePolicy`, which may refuse. `Expire` emits `expired` with the impact once `End` has passed. Hooks run after acceptance; persist the new subscription yourself. Plan billing goes through the same `Provider` and `Settler` path as checkouts; link the payment with `Subscription.OrderID` or `Purchase.OrderID`.
 
 ## Refunds
 
