@@ -62,7 +62,7 @@ if [ -z "${BINARIES}" ]; then
   (
     cd .github/scripts/go/srcbundle
     GOWORK=off CGO_ENABLED=0 go run . \
-      -version "${VERSION}" -epoch "${SOURCE_DATE_EPOCH}" -out "${ROOT}/${OUT}/${BUNDLE}" \
+      -version "${VERSION}" -epoch "${SOURCE_DATE_EPOCH}" -out "$(cd "${ROOT}" && cd "${OUT}" && pwd)/${BUNDLE}" \
       -repo "krewire=${ROOT}" \
       -repo "hub=$(cd "${ROOT}" && cd "${HUB_DIR}" && pwd)@${HUB_REF:-HEAD}" \
       -repo "ui=$(cd "${ROOT}" && cd "${UI_DIR}" && pwd)@${UI_REF:-HEAD}"
