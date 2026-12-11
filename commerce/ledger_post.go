@@ -76,14 +76,18 @@ const maxPostAttempts = 8
 // post builds an entry, returns an earlier entry with the same key, otherwise
 // records evidence and appends it under guard. build runs again when the
 // guard reports errStale.
-func (l Ledger) post(ctx context.Context, store string, key EntryKey,
+//
+// same, when set, tells whether an earlier entry with the key answers this
+// request; a replay that asks for something else fails with
+// LedgerKeyConflict instead of silently returning the earlier entry.
+func (l Ledger) post(ctx context.Context, store string, key EntryKey, same func(JournalEntry) bool,
 	build func() (JournalEntry, LedgerGuard, error)) (PostResult, error) {
 	if l.Store == nil {
 		return PostResult{}, ledgerErr(LedgerInvalidEntry, "ledger has no store")
 	}
 	for range maxPostAttempts {
 		if prev, err := l.Store.Get(ctx, store, key); err == nil {
-			return PostResult{Entry: prev}, nil
+			return replay(prev, same)
 		} else if !errors.Is(err, ErrEntryNotFound) {
 			return PostResult{}, err
 		}
@@ -113,6 +117,19 @@ func (l Ledger) post(ctx context.Context, store string, key EntryKey,
 		return PostResult{Entry: got, Posted: appended}, nil
 	}
 	return PostResult{}, ledgerErr(LedgerInvalidState, "balances kept changing; retry the posting")
+}
+
+func replay(prev JournalEntry, same func(JournalEntry) bool) (PostResult, error) {
+	if same != nil && !same(prev) {
+		return PostResult{}, ledgerErr(LedgerKeyConflict, "key %s was already posted as entry %s with other amounts",
+			prev.Key, prev.ID)
+	}
+	return PostResult{Entry: prev}, nil
+}
+
+// sameAmount matches a replay by the amount posted to account a.
+func sameAmount(a Account, amt Amount) func(JournalEntry) bool {
+	return func(prev JournalEntry) bool { return prev.Amount(a, amt.Currency) == amt.Minor }
 }
 
 // funds checks that e leaves every store account non-negative. Only
@@ -241,17 +258,17 @@ func (l Ledger) PostSettlement(ctx context.Context, s SettlementPosting) (PostRe
 	if net > 0 {
 		ps = append(ps, Posting{Account: AccountStorePending, Amount: NewAmount(net, cur), Memo: "store net"})
 	}
-	return l.post(ctx, s.Store, LedgerKey(EntrySettlement, s.OrderID), func() (JournalEntry, LedgerGuard, error) {
-		return JournalEntry{Kind: EntrySettlement, OrderID: s.OrderID, Ref: s.Ref, At: s.At, Postings: ps,
-			Actor: "settlement", Meta: s.Meta}, nil, nil
-	})
+	e := JournalEntry{Kind: EntrySettlement, OrderID: s.OrderID, Ref: s.Ref, At: s.At, Postings: ps,
+		Actor: "settlement", Meta: s.Meta}
+	return l.post(ctx, s.Store, LedgerKey(EntrySettlement, s.OrderID), e.sameRequest,
+		func() (JournalEntry, LedgerGuard, error) { return e, nil, nil })
 }
 
 // Release moves what is still pending for an order to store:available, once
 // (key release:<order>). Call it when the provider has settled the funds and
 // the order is final. Posted is false and Entry empty when nothing is pending.
 func (l Ledger) Release(ctx context.Context, store, orderID string, cur Currency) (PostResult, error) {
-	return l.post(ctx, store, LedgerKey(EntryRelease, orderID), func() (JournalEntry, LedgerGuard, error) {
+	return l.post(ctx, store, LedgerKey(EntryRelease, orderID), nil, func() (JournalEntry, LedgerGuard, error) {
 		pending, err := l.orderBalance(ctx, store, orderID, AccountStorePending, cur)
 		if err != nil || pending <= 0 {
 			return JournalEntry{}, nil, errNothing(err)
@@ -313,37 +330,38 @@ func (l Ledger) PostRefund(ctx context.Context, r RefundPosting) (PostResult, er
 		return PostResult{}, err
 	}
 	cur, amt := r.Amount.Currency, r.Amount.Minor
-	return l.post(ctx, r.Store, LedgerKey(EntryRefund, r.RefundID), func() (JournalEntry, LedgerGuard, error) {
-		pending, err := l.orderBalance(ctx, r.Store, r.OrderID, AccountStorePending, cur)
-		if err != nil {
-			return JournalEntry{}, nil, err
-		}
-		fromPending := min(max(pending, 0), amt)
-		e := JournalEntry{Kind: EntryRefund, OrderID: r.OrderID, Ref: r.RefundID, At: r.At, Actor: r.Actor,
-			Reason: r.Reason, Postings: []Posting{{Account: AccountRefunds, Amount: r.Amount}}}
-		if fromPending > 0 {
-			e.Postings = append(e.Postings, Posting{Account: AccountStorePending, Amount: NewAmount(-fromPending, cur)})
-		}
-		if amt > fromPending {
-			e.Postings = append(e.Postings,
-				Posting{Account: AccountStoreAvailable, Amount: NewAmount(fromPending-amt, cur)})
-		}
-		return e, func(v LedgerView, e JournalEntry) error {
-			if max(v.OrderBalance(r.OrderID, AccountStorePending, cur), 0) != max(pending, 0) {
-				return errStale
+	return l.post(ctx, r.Store, LedgerKey(EntryRefund, r.RefundID),
+		sameAmount(AccountRefunds, r.Amount), func() (JournalEntry, LedgerGuard, error) {
+			pending, err := l.orderBalance(ctx, r.Store, r.OrderID, AccountStorePending, cur)
+			if err != nil {
+				return JournalEntry{}, nil, err
 			}
-			gross := -v.OrderBalance(r.OrderID, AccountGatewayClearing, cur)
-			refunded := v.OrderBalance(r.OrderID, AccountRefunds, cur)
-			if gross <= 0 {
-				return ledgerErr(LedgerInvalidState, "order %s has no settlement in %s", r.OrderID, cur)
+			fromPending := min(max(pending, 0), amt)
+			e := JournalEntry{Kind: EntryRefund, OrderID: r.OrderID, Ref: r.RefundID, At: r.At, Actor: r.Actor,
+				Reason: r.Reason, Postings: []Posting{{Account: AccountRefunds, Amount: r.Amount}}}
+			if fromPending > 0 {
+				e.Postings = append(e.Postings, Posting{Account: AccountStorePending, Amount: NewAmount(-fromPending, cur)})
 			}
-			if refunded+amt > gross {
-				return ledgerErr(LedgerInvalidState, "refunds of order %s would total %d, above the settled %d",
-					r.OrderID, refunded+amt, gross)
+			if amt > fromPending {
+				e.Postings = append(e.Postings,
+					Posting{Account: AccountStoreAvailable, Amount: NewAmount(fromPending-amt, cur)})
 			}
-			return funds(v, e, pol.AllowNegativeAvailable)
-		}, nil
-	})
+			return e, func(v LedgerView, e JournalEntry) error {
+				if max(v.OrderBalance(r.OrderID, AccountStorePending, cur), 0) != max(pending, 0) {
+					return errStale
+				}
+				gross := -v.OrderBalance(r.OrderID, AccountGatewayClearing, cur)
+				refunded := v.OrderBalance(r.OrderID, AccountRefunds, cur)
+				if gross <= 0 {
+					return ledgerErr(LedgerInvalidState, "order %s has no settlement in %s", r.OrderID, cur)
+				}
+				if refunded+amt > gross {
+					return ledgerErr(LedgerInvalidState, "refunds of order %s would total %d, above the settled %d",
+						r.OrderID, refunded+amt, gross)
+				}
+				return funds(v, e, pol.AllowNegativeAvailable)
+			}, nil
+		})
 }
 
 // PayoutRequest asks to withdraw from store:available.
@@ -371,8 +389,11 @@ func (l Ledger) RequestPayout(ctx context.Context, p PayoutRequest) (PostResult,
 // approved posts a payout request or adjustment after the approval step.
 func (l Ledger) approved(ctx context.Context, store string, key EntryKey, req LedgerApprovalRequest,
 	ps []Posting) (PostResult, error) {
+	same := func(prev JournalEntry) bool {
+		return (JournalEntry{Kind: req.Kind, Ref: req.Ref, Postings: ps}).sameRequest(prev)
+	}
 	if prev, err := l.Store.Get(ctx, store, key); err == nil {
-		return PostResult{Entry: prev}, nil
+		return replay(prev, same)
 	}
 	pol, err := l.policy(ctx, store)
 	if err != nil {
@@ -382,7 +403,7 @@ func (l Ledger) approved(ctx context.Context, store string, key EntryKey, req Le
 	if err != nil {
 		return PostResult{}, err
 	}
-	return l.post(ctx, store, key, func() (JournalEntry, LedgerGuard, error) {
+	return l.post(ctx, store, key, same, func() (JournalEntry, LedgerGuard, error) {
 		return JournalEntry{Kind: req.Kind, Ref: req.Ref, Actor: req.Actor, Reason: req.Reason, Approval: appr,
 			Postings: ps}, func(v LedgerView, e JournalEntry) error { return funds(v, e, false) }, nil
 	})
@@ -421,7 +442,7 @@ func (l Ledger) settlePayout(ctx context.Context, store, payoutID, actor, reason
 				p.Amount.Currency)}, Posting{Account: to, Amount: p.Amount})
 		}
 	}
-	return l.post(ctx, store, LedgerKey(kind, payoutID), func() (JournalEntry, LedgerGuard, error) {
+	return l.post(ctx, store, LedgerKey(kind, payoutID), nil, func() (JournalEntry, LedgerGuard, error) {
 		return JournalEntry{Kind: kind, Ref: payoutID, Actor: actor, Reason: reason, Postings: ps},
 			func(v LedgerView, e JournalEntry) error {
 				if _, done := v.ByKey(LedgerKey(other, payoutID)); done {
@@ -472,7 +493,7 @@ func (l Ledger) Reverse(ctx context.Context, store, entryID, actor, reason strin
 	if err != nil {
 		return PostResult{}, err
 	}
-	return l.post(ctx, store, LedgerKey(EntryReversal, entryID), func() (JournalEntry, LedgerGuard, error) {
+	return l.post(ctx, store, LedgerKey(EntryReversal, entryID), nil, func() (JournalEntry, LedgerGuard, error) {
 		es, err := l.Store.Entries(ctx, store, EntryFilter{})
 		if err != nil {
 			return JournalEntry{}, nil, err
