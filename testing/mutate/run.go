@@ -59,6 +59,8 @@ type Report struct {
 	Workers    int            `json:"workers"`
 	TypeErrors int            `json:"typeErrors"`
 	Mutants    []Mutant       `json:"mutants"`
+	// PruneCheck is set for NoPrune runs (pruning validation).
+	PruneCheck *PruneCheck `json:"pruneCheck,omitempty"`
 }
 
 // Survivors returns the mutants that no test killed.
@@ -165,6 +167,10 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 		rep.Score = float64(rep.Killed) / float64(n)
 	}
 	rep.Mutants = ms
+	if cfg.NoPrune {
+		c := CheckPruning(ms)
+		rep.PruneCheck = &c
+	}
 	rep.Wall = time.Since(start)
 	return rep, ctx.Err()
 }

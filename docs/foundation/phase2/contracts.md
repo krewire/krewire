@@ -167,6 +167,8 @@ or more it fails, even above the minimum.
 
 **MS-6 Pruning.** Only provably equivalent or subsumed mutants are pruned:
 dead code behind constant conditions, algebraic identities (`x+0`/`x-0`,
-`x*1`/`x/1`), duplicates, and relational mutants outside the sufficient ROR
-subset of Kaminski, Ammann and Offutt (2011). A pruning rule MUST be
+`x*1`/`x/1`), duplicates, and, for comparisons of ordered operands,
+relational mutants outside the sufficient ROR subset of Kaminski, Ammann and
+Offutt (2011). Comparisons of unordered operands (`==`/`!=` on pointers,
+interfaces, structs) keep all three mutants. A pruning rule MUST be
 validated against a full, unpruned run before it is enabled.

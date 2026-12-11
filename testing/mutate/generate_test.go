@@ -125,7 +125,7 @@ func TestGenerateAndPrune(t *testing.T) {
 		}
 	}
 	counts := Prune(ms)
-	want := map[string]int{PruneIdentity: 1, PruneDeadCode: 1, PruneSubsumed: 4 + 4 + 1}
+	want := map[string]int{PruneIdentity: 1, PruneDeadCode: 1, PruneSubsumed: 4 + 4}
 	for k, v := range want {
 		if counts[k] != v {
 			t.Errorf("pruned %s = %d, want %d (all: %v)", k, counts[k], v, counts)

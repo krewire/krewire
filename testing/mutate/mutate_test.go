@@ -27,11 +27,18 @@ func TestRunScoresAndClassifies(t *testing.T) {
 	}
 	sort.Strings(survivors)
 	// Same() is untested; x>=limit and i!=n are equivalent mutants.
-	if fmt.Sprint(survivors) != "[12:>>>= 18:a == b>false 18:a == b>true 26:<>!=]" {
+	if fmt.Sprint(survivors) != "[12:>>>= 18:==>!= 18:a == b>false 18:a == b>true 26:<>!=]" {
 		t.Fatalf("survivors = %v (report %+v)", survivors, rep)
 	}
 	if rep.Score <= 0.5 || rep.Score >= 1 {
 		t.Fatalf("score = %.2f", rep.Score)
+	}
+	full, err := Run(context.Background(), Config{Dir: dir, Exec: envExec{isolated}, Workers: 4, Timeout: 5 * time.Second, NoPrune: true})
+	if err != nil || full.PruneCheck == nil {
+		t.Fatalf("full run: %v", err)
+	}
+	if c := *full.PruneCheck; c.Violations != 0 || c.MissedSites != 0 || c.Pruned != 10 || c.EquivalentSurvived != 2 || c.WeakSites != 3 {
+		t.Fatalf("prune check = %+v", c)
 	}
 	scoped, err := Run(context.Background(), Config{Dir: dir, Exec: envExec{isolated}, Scope: func(_ string, line int) bool { return line == 7 }})
 	if err != nil || scoped.Evaluated != 1 || scoped.Killed != 1 || scoped.Score != 1 {

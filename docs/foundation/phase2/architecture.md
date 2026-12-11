@@ -103,7 +103,8 @@ Load ─► Generate ─► Prune ─► Scope/Limit ─► worker pool ─► R
      branch the compiler eliminates; mutants inside are equivalent.
    * *AST algebraic identities*: `x+0`/`x-0` and `x*1`/`x/1` swaps.
    * *Duplicates*: identical rewrites of the same range.
-   * *Subsumption*: relational mutants outside the sufficient ROR subset.
+   * *Subsumption*: for ordered operands, relational mutants outside the
+     sufficient ROR subset (unordered `==`/`!=` sites keep all mutants).
    Object-code comparison (compile every mutant and drop those whose object
    file equals the original's) was considered and deferred: it costs a
    compilation per mutant, which is most of the cost it would save
