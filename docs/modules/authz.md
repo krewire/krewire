@@ -106,3 +106,8 @@ g := router.Group("/t/{tenant}", sessionMW, web.Require(web.Authenticated(), web
 - Admin delegation limits and role-grant escalation belong to Auth's grant API; Dash still authorizes the "assign role" action as a resource operation (`members:update` in the tenant).
 - Agents and terminal tools: run with `authz.WithPrincipal(ctx, Principal{Kind: authz.KindAgent, Delegation: &authz.Delegation{Delegator: user, Scope: ..., ExpiresAt: ...}})`; destructive operations get explicit deny rules for `KindAgent` or require an approval fact via `authz.Fact`.
 - Verification scenarios 1-8 of krewire/krewire#830 are covered generically in `auth/authz` and `web/authorize_test.go`; Dash should repeat them with its real catalog.
+
+### Commerce store roles ([krewire#849](https://github.com/krewire/krewire/issues/849))
+
+- [`commerce/storeaccess`](storeaccess.md) is the first in-core consumer: its role × resource × action matrix compiles to an `authz.Policy`, its `Guard` rebuilds the per-store principal from the live membership on every request, and support access is the only `CrossTenant` rule, reachable only by a `Platform` principal holding an explicit, time-boxed, audited `SupportGrant`.
+- Agents receive an `authz.Delegation` whose scope is the delegator's live store role, so the evaluator's delegation ceiling enforces "never more than the human who delegated".
