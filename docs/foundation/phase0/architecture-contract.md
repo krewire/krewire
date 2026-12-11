@@ -63,7 +63,7 @@ exception fails the gate; an exception that no longer matches fails as stale.
 Existing violations recorded at contract version 1.0.0:
 
 <!-- archcontract:exceptions:begin -->
-Generated from `conformance/architecture.json` (contract version 1.0.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
 
 | ID | Rule | From | To | Scope | Owner | Review by | Tracking | Rationale |
 |---|---|---|---|---|---|---|---|---|
@@ -87,13 +87,14 @@ Generated from `conformance/architecture.json` (contract version 1.0.0). Do not 
 | EXC-018 | ARCH-P001 | `web` | `github.com/tdewolff/minify` | prod | core-maintainers | 2027-03-31 | #159 F1 | SSG asset minification. |
 | EXC-019 | ARCH-P001 | `web` | `github.com/disintegration/imaging` | prod | core-maintainers | 2027-03-31 | #159 F1 | SSG image pipeline. |
 | EXC-020 | ARCH-P001 | `web` | `github.com/chai2010/webp` | prod | core-maintainers | 2027-03-31 | #159 F1 | WebP encoder, compiled only under the cgo build tag. |
-| EXC-021 | ARCH-L004 | `web` | `github.com/krewire/krewire/cloud` | prod | core-maintainers | 2027-03-31 | #159 F3 | web/gateway uses the cloud service registry for upstream discovery. |
+| EXC-021 | ARCH-L004 | `web` | `github.com/krewire/krewire/cloud` | all | core-maintainers | 2027-03-31 | #159 F3 | web/gateway (and its tests) use the cloud service registry for upstream discovery. |
+| EXC-022 | ARCH-L003 | `runtime` | `github.com/krewire/krewire/web` | test | core-maintainers | 2027-03-31 | #166 analyzer finding | runtime/conformance tests import web while web imports runtime, forming a module cycle through test code; move the test to web or a separate module. |
 <!-- archcontract:exceptions:end -->
 
 ## 5. Layers
 
 <!-- archcontract:layers:begin -->
-Generated from `conformance/architecture.json` (contract version 1.0.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
 
 | Layer | Name | Intra-layer policy | Units |
 |---|---|---|---|

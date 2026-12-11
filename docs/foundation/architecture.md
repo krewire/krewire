@@ -126,7 +126,7 @@ The canonical layer membership, rules, and exceptions live in the machine-readab
 [Architecture Contract](phase0/architecture-contract.md) for the data format and rule IDs.
 
 <!-- archcontract:layers:begin -->
-Generated from `conformance/architecture.json` (contract version 1.0.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
 
 | Layer | Name | Intra-layer policy | Units |
 |---|---|---|---|

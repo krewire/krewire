@@ -143,6 +143,12 @@ of zero-config inference (`krew/core/config/load.go`), but 84 non-test lines in
 krew and the orphaned `internal/conformance` fixtures still reference it.
 Tracked as the decision in #162.
 
+### F12 (M) Module cycle through test code (found by the analyzer, #166)
+`runtime/conformance/conformance_test.go` imports `web`, and `web` imports
+`runtime` in production code, so `runtime` ↔ `web` form a module-level cycle.
+The `go list` aggregation in §2 did not surface it; the AST analyzer did.
+`web/gateway/gateway_test.go` also imports `cloud` (in addition to F3).
+
 ## 5. Failure taxonomy
 
 | ID | Pattern | Definition | Detection signal | Impact | Prevention point |

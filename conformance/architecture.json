@@ -1,6 +1,6 @@
 {
   "schema": "krewire.architecture/v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "layers": [
     {
       "id": 0,
@@ -639,11 +639,22 @@
       "rule": "ARCH-L004",
       "from": "github.com/krewire/krewire/web",
       "to": "github.com/krewire/krewire/cloud",
-      "scope": "prod",
+      "scope": "all",
       "owner": "core-maintainers",
-      "rationale": "web/gateway uses the cloud service registry for upstream discovery.",
+      "rationale": "web/gateway (and its tests) use the cloud service registry for upstream discovery.",
       "reviewBy": "2027-03-31",
       "tracking": "#159 F3"
+    },
+    {
+      "id": "EXC-022",
+      "rule": "ARCH-L003",
+      "from": "github.com/krewire/krewire/runtime",
+      "to": "github.com/krewire/krewire/web",
+      "scope": "test",
+      "owner": "core-maintainers",
+      "rationale": "runtime/conformance tests import web while web imports runtime, forming a module cycle through test code; move the test to web or a separate module.",
+      "reviewBy": "2027-03-31",
+      "tracking": "#166 analyzer finding"
     }
   ]
 }
