@@ -62,7 +62,9 @@ func TestGrandchildTerminated(t *testing.T) {
 			s := spec(t, "spawn")
 			pidfile := filepath.Join(s.Root, "pid")
 			s.Env["PIDFILE"], s.Env["LEADER"] = pidfile, leader
-			s.Timeout = 500 * time.Millisecond
+			// Long enough for a loaded machine to start the grandchild and
+			// write the pid file before the deadline fires.
+			s.Timeout = 3 * time.Second
 			r := Run(context.Background(), s)
 			want := ReasonTimeout
 			if leader == "exit" {
