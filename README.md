@@ -88,7 +88,9 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewi
 9. **dash**: AI-native virtual workspace, execution sandboxes, and collaboration console (13 modules).
 10. **internal**: Private engineering governance hub: ADRs, roadmaps, technical specifications.
 11. **krewire.com**: Official production website and documentation portal (`mcp`, `examples/todo-app`).
-12. **krewire.github.io**: Community launchpad, release hub, and open-source sponsorship portal.
+12. **krewire.github.io**: Community launchpad, release distribution hub, contributor portal, and sponsorship information hub.
+
+Repository visibility and licenses differ: see the [Open-Source Core and Commercial Boundaries policy](docs/foundation/open-source-and-commercial-boundaries.md) for the verified 12-repository inventory. Krewire as a whole is a mixed-license ecosystem, not a single open-source project.
 
 ## The Three Pillars (Secure, Sustainable, and Scalable)
 

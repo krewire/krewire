@@ -77,7 +77,8 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
 
 ### 3.5 Platform Products & Design Primitives
 - **Definition**: Distinct higher-tier applications, services, and design primitives built within the Krewire ecosystem:
-  - **Krewire Agent** (`krew`): Unified developer toolchain, CLI driver, and autonomous ReAct AI agent runtime.
+  - **Krew** (`krew`): Unified developer toolchain and CLI driver (Open Source, MIT).
+  - **Krewire Agent** (`agent`): Autonomous AI agent engine and multi-provider LLM runtime (Open Source, MIT).
   - **Krewire TUI** (`tui`): Lightweight, pure-Go TUI framework and terminal design primitives with zero external dependencies (Open Source).
   - **Krewire UI** (`ui`): clean, modern `.kiw` design system (66 components, Model C Go packages, pure Go & Tailwind CSS) (Open Source).
   - **Krewire Cloud** (`cloud`): Hybrid PaaS control plane, process supervisor, and edge gateway (Private Enterprise).
@@ -85,11 +86,13 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
   - **Krewire Dash** (`dash`): AI-native virtual workspace, execution sandboxes, and collaboration console (Private Enterprise).
   - **Krewire Internal** (`internal`): Private engineering governance, ADRs, and roadmaps.
   - **Krewire Portal** (`krewire.com`): Official website and documentation hub.
-  - **Community Portal** (`krewire.github.io`): Community sponsorship and public distribution portal.
+  - **Community Portal** (`krewire.github.io`): Community launchpad, contributor portal, sponsorship information, and public release distribution.
 
 ---
 
 ## 4. Licensing Posture & Maturity Matrix
+
+Licenses below summarize each repository's root `LICENSE`, verified 2026-12-11. The canonical inventory, including visibility and distribution model, is [GOV-001](./open-source-and-commercial-boundaries.md#2-repository-visibility-and-licensing-matrix); a repository's own `LICENSE` file is authoritative. Krewire as a whole is a mixed-license ecosystem.
 
 | Repository | Scope | License | Posture / Tier | Maturity Level |
 |---|---|---|---|---|
@@ -97,13 +100,14 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
 | `hub` | Public Port & Adapter repository (3rd-party drivers & adapters) | MIT | Open Core Foundation | Production-Ready |
 | `tui` | Terminal UI framework & ANSI primitives | MIT | Open Core Foundation | Production-Ready |
 | `ui` | Component catalog & design tokens | MIT | Open Core Foundation | Production-Ready |
-| `krewire.github.io` | Community and sponsorship hub | MIT | Open Source Community | Production-Ready |
-| `krewire.com` | Official website & documentation portal | Proprietary | Official Production Workload | Production-Ready |
-| `internal` | Private governance & architecture ADRs | Private | Internal Maintainer Hub | Active Governance |
-| `cloud` | Hybrid PaaS & control plane | Commercial | Enterprise PaaS Platform | Staged / Preview |
-| `auth` | Enterprise IAM, SSO & RBAC | Commercial | Enterprise Security Platform | Staged / Preview |
-| `dash` | Virtual workspace & dev sandboxes | Commercial | Enterprise Collaboration | Staged / Preview |
-| `krew` | Autonomous ReAct AI agent & toolchain | Proprietary | Commercial AI Platform | Active Development |
+| `krewire.github.io` | Community portal & release distribution hub | MIT | Community Portal | Production-Ready |
+| `krewire.com` | Official website & documentation portal | MIT | Official Production Workload | Production-Ready |
+| `internal` | Private governance & architecture ADRs | Proprietary (private) | Internal Maintainer Hub | Active Governance |
+| `cloud` | Hybrid PaaS & control plane | Proprietary (private) | Enterprise PaaS Platform | Staged / Preview |
+| `auth` | Enterprise IAM, SSO & RBAC | Proprietary (private) | Enterprise Security Platform | Staged / Preview |
+| `dash` | Virtual workspace & dev sandboxes | Proprietary (private) | Enterprise Collaboration | Staged / Preview |
+| `krew` | Developer toolchain & CLI driver | MIT | Open Core Toolchain | Active Development |
+| `agent` | Autonomous AI agent engine & LLM provider runtime | MIT | Open Core Agent Engine | Not yet assessed |
 
 ---
 

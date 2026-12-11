@@ -37,7 +37,7 @@ The Krewire product federation is structured as an architectural battery governe
 │             LAYER 4: APPLICATION ENGINES & PLATFORM SERVICES           │
 │  • Krewire Cloud (cloud)   - Hybrid PaaS & multi-tenant control plane  │
 │  • Krewire Auth (auth)     - Enterprise IAM, OIDC/SAML2 SSO, MFA, RBAC │
-│  • Krewire Agent (krew)     - Autonomous ReAct AI agent engine (Proprietary)│
+│  • Krewire Agent (agent)   - Autonomous ReAct AI agent engine (MIT)    │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │ orchestrated by
                                     ▼
@@ -112,10 +112,13 @@ Every first-party component in Krewire belongs to one of six architectural categ
 
 ---
 
-### 3.4 Platform Engines (Enterprise & Proprietary)
-- **Krewire Agent** (`krew`):
+### 3.4 Platform Engines (Agent: MIT; Cloud, Auth, Dash: Proprietary)
+
+Repository-level licenses are recorded in [GOV-001](./open-source-and-commercial-boundaries.md#2-repository-visibility-and-licensing-matrix); the MIT License of one repository does not apply to the others.
+
+- **Krewire Agent** (`agent`):
   - **Category**: Autonomous AI Agent Engine.
-  - **Repository**: `github.com/krewire/krew` (Private, Proprietary Closed Source).
+  - **Repository**: `github.com/krewire/agent` (Public, MIT License).
   - **Scope**: ReAct AI agent loop, multi-agent communication swarms, tool calling, Model Context Protocol (MCP), and IDE sidecars.
   - **Maturity**: Active Development.
 - **Krewire Cloud** (`cloud`):
@@ -139,13 +142,13 @@ Every first-party component in Krewire belongs to one of six architectural categ
 ### 3.5 Documentation & Web Portals
 - **Krewire Portal** (`krewire.com`):
   - **Category**: Production Web Portal.
-  - **Repository**: `github.com/krewire/krewire.com` (Proprietary Production Workload).
+  - **Repository**: `github.com/krewire/krewire.com` (Public, MIT License; hosted official production workload).
   - **Scope**: Official public website, interactive UI component playground, and documentation hub.
   - **Maturity**: Production-Ready.
 - **Community Portal** (`krewire.github.io`):
-  - **Category**: Open Source Community Portal.
+  - **Category**: Community Portal (repository MIT-licensed).
   - **Repository**: `github.com/krewire/krewire.github.io` (Public, MIT License).
-  - **Scope**: Community contributor guides, sponsorship portal, and public release distribution.
+  - **Scope**: Community launchpad, contributor guides, sponsorship information, and public release distribution.
   - **Maturity**: Production-Ready.
 - **Krewire Internal** (`internal`):
   - **Category**: Governance & Architecture SSOT.
