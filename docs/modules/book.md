@@ -36,6 +36,7 @@ site without pulling in the HTTP framework.
 
 ## Example
 
+<!-- docs:compile id=book-example -->
 ```go
 package main
 

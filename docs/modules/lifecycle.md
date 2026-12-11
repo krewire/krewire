@@ -76,6 +76,7 @@ type Startable interface {
 
 ## Example Usage
 
+<!-- docs:compile id=lifecycle-example -->
 ```go
 package main
 
@@ -114,7 +115,7 @@ func main() {
 	}
 
 	worker := &WorkerService{}
-	kernel.Supervisor.Register(worker)
+	kernel.Supervisor.Add(worker)
 
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
