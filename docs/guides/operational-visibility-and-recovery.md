@@ -2,7 +2,7 @@
 
 This guide establishes the canonical operational baseline, telemetry standards, deployment topologies, and disaster recovery procedures across the Krewire digital SDLC ecosystem per the **Three Pillars (3S)**:
 - **Secure (S1)**: Zero exposed administrative ports, least-privilege containers, and unprivileged loopback bindings.
-- **Sustain (S2)**: 10–30 MB lean RAM footprint, sub-millisecond cold starts, and predictable operations on a $5/month VPS.
+- **Sustain (S2)**: small, measured RAM footprint (minimal services: 10–18 MiB RSS; [process baseline](../benchmarks/process-baseline.md)), fast process start, and predictable operations on a $5/month VPS.
 - **Scalable (S3)**: Progressive operational evolution from single-binary local services to distributed container meshes without rewrite.
 
 ---
@@ -205,7 +205,7 @@ kiw migrate status
 Krewire is engineered for sustainable self-hosting on minimal commodity infrastructure:
 
 ### Hardware & OS Prerequisites
-- **Compute**: 1 vCPU, 512 MB – 1 GB RAM (Krewire idle consumption is 10–30 MB).
+- **Compute**: 1 vCPU, 512 MB – 1 GB RAM (minimal Krewire services idle at about 10–14 MiB RSS per the [process baseline](../benchmarks/process-baseline.md); measure your own workload).
 - **Disk**: 10 GB SSD/NVMe storage.
 - **Operating System**: Linux (Ubuntu 22.04+, Debian 12+, Alpine Linux 3.19+), pure-Go with `CGO_ENABLED=0`.
 - **Target Cost**: Predictably deployable on a $5/month VPS (Hetzner, DigitalOcean, Linode).

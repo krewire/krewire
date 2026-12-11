@@ -52,5 +52,5 @@ func main() {
 ## 4. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Baseline security headers (CSP, HSTS, X-Content-Type-Options: nosniff) enabled by default; RFC 7807 prevents leaking database credentials in error messages.
-- **Sustainable (S2)**: Memory footprint bounded under 15 MB; cold starts sub-millisecond on a $5/month VPS.
+- **Sustainable (S2)**: A minimal `web` service measured 13.7 MiB idle and 17.4 MiB RSS after 1,000 requests, with tens-of-milliseconds process cold start, on Apple M1 ([process baseline](../benchmarks/process-baseline.md)).
 - **Scalable (S3)**: Seamlessly transitions from local router to decoupled reverse-proxy gateway (`web/gateway`).

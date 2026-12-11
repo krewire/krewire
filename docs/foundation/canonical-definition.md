@@ -50,7 +50,7 @@ Every repository, documentation portal, CLI command, presentation, and marketing
 
   The ecosystem spans the entire software development lifecycle—from early specification and autonomous AI agents, to typed domain libraries, pure-Go UI rendering, enterprise identity (SSO/RBAC), hybrid PaaS, and self-hosted server orchestration.
 
-  Everything in Krewire is governed by three non-negotiable architectural pillars: **Secure** (safety by default, stdlib-first, zero hardcoded secrets), **Sustain** (near-zero cost engineering, 10–30 MB lean RAM footprints, single static binary embed, permanent MIT open core), and **Scalable** (additive growth across seven pipeline stages without rewrites). Through this cohesive architecture, Krewire ensures that a single developer or small engineering team can build and afford sovereign, world-class digital products a decade into the future."
+  Everything in Krewire is governed by three non-negotiable architectural pillars: **Secure** (safety by default, stdlib-first, zero hardcoded secrets), **Sustain** (near-zero cost engineering, small RAM footprint (minimal services measured at 10–18 MiB RSS; [process baseline](../benchmarks/process-baseline.md))s, single static binary embed, permanent MIT open core), and **Scalable** (additive growth across seven pipeline stages without rewrites). Through this cohesive architecture, Krewire ensures that a single developer or small engineering team can build and afford sovereign, world-class digital products a decade into the future."
 
 ---
 
@@ -112,7 +112,7 @@ To prevent organizational confusion, maintainers and AI agents must strictly obs
 The three architectural pillars of Krewire are non-negotiable and strictly invariant:
 
 1. **Secure**: Safety by default, standard-library-first dependencies, path traversal guards (`SafePath`), zero hardcoded secrets, contextual escaping.
-2. **Sustain**: Near-zero operational cost, 10–30 MB lean RAM footprint, single static binary embed (`CGO_ENABLED=0`), pure Go runtime, permanent MIT open core.
+2. **Sustain**: Near-zero operational cost, small RAM footprint (minimal services measured at 10–18 MiB RSS; [process baseline](../benchmarks/process-baseline.md)), single static binary embed (`CGO_ENABLED=0`), pure Go runtime, permanent MIT open core.
 3. **Scalable**: Additive growth across the 7-stage progressive pipeline without rewrites, reversible database/cache provider swapping, decoupled lateral gateways.
 
 > [!IMPORTANT]

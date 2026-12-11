@@ -94,7 +94,7 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewi
 
 Every module, tool, and service in Krewire is engineered to pass the **Three Pillars**:
 - **Secure**: Standard library first to eliminate supply-chain vulnerabilities, `SafePath` directory traversal guards, PBKDF2 password hashing, `SafeHTTPClient` SSRF defense, constant-time secret checks, secure-by-default HTTP primitives (OWASP/CWE-aligned), context-aware template auto-escaping, CSRF/CORS protection, and secrets referenced via `${env:NAME}` without hardcoding.
-- **Sustainable**: Bounded database connection pools and bulkhead concurrency limits to maintain a 10–30 MB lean RAM footprint, modular packages where you only pay for what you import, single static binaries with embedded assets, boring proven technology, a permanent MIT-licensed open-core foundation, and near-zero operational costs allowing production workloads to run on a $5 VPS.
+- **Sustainable**: Bounded database connection pools and bulkhead concurrency limits to keep memory small (minimal services measured at 10–18 MiB RSS, [process baseline](docs/benchmarks/process-baseline.md)), modular packages where you only pay for what you import, single static binaries with embedded assets, boring proven technology, a permanent MIT-licensed open-core foundation, and near-zero operational costs allowing production workloads to run on a $5 VPS.
 - **Scalable**: Progressive pipeline from static sites to distributed cloud mesh without rewrites, reversible provider swapping (SQLite to Postgres, Memory to Redis), 6-layer Pyramid architecture with Bridge/Gateway decoupling, and Zero Peer Coupling between lateral engines.
 
 ## Prerequisites
