@@ -8,7 +8,8 @@ System architecture, layering rules, module hierarchy, and design decisions acro
 
 Krewire is an integrated, full-stack application and developer ecosystem built in Go (1.27.1+). It unifies eight distinct software workload kinds under a single declarative control plane, standard-library-aligned domain packages, a consolidated developer CLI, and an AI-native agent constitution.
 
-The ecosystem spans eleven repositories:
+The ecosystem spans twelve active repositories (8 public, 4 private). Visibility and licenses differ per repository; the verified inventory is in [GOV-001](./open-source-and-commercial-boundaries.md#2-repository-visibility-and-licensing-matrix).
+
 1. **`krewire`** (Core Monorepo): 35 modular domain packages without root `go.mod`, 100% Go Standard Library, CGO-free, autonomous AI engine at `ai`, `apps/`, `templates/`.
 2. **`hub`**: Public Port & Adapter repository for third-party integrations, external database drivers (`hub/sqlite`, `hub/postgres`, `hub/mysql`, `hub/redis`), and frontend compiler adapters (`hub/svelte`, `hub/tailwind`, `hub/vue`) (`github.com/krewire/hub`).
 3. **`krew`**: Unified developer toolchain, CLI driver, and autonomous AI agent runtime (`github.com/krewire/krew`).
@@ -19,7 +20,8 @@ The ecosystem spans eleven repositories:
 8. **`dash`**: Krewire Dash — AI-native virtual workspace, execution sandboxes, and collaboration presence (`github.com/krewire/dash`).
 9. **`internal`**: Documentation hub: Architecture Decision Records (ADRs), roadmaps, and contributor guides (`github.com/krewire/internal`).
 10. **`krewire.com`**: Public marketing and documentation website built with the `site` workload (`github.com/krewire/krewire.com`).
-11. **`krewire.github.io`**: Community portal and open-source sponsorship portal (`github.com/krewire/krewire.github.io`).
+11. **`krewire.github.io`**: Community launchpad, release distribution hub, contributor portal, and sponsorship information hub (`github.com/krewire/krewire.github.io`).
+12. **`agent`**: Autonomous AI agent engine, multi-provider LLM integrations, and SDLC governance runtime (`github.com/krewire/agent`).
 
 ---
 
