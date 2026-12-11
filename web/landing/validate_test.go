@@ -244,6 +244,7 @@ func TestImportsStayLayered(t *testing.T) {
 	files, _ := filepath.Glob("*.go")
 	allowed := map[string]bool{
 		"github.com/krewire/krewire/web/ssg": true,
+		"github.com/krewire/krewire/web/qr":  true,
 		"github.com/krewire/ui/components":   true,
 		"github.com/krewire/ui/kiw":          true,
 		"github.com/krewire/ui/widget":       true,

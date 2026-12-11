@@ -11,9 +11,9 @@ import (
 	"github.com/krewire/krewire/web/ssg"
 )
 
-// PageStore is the read path of page storage. The write path and revisions
-// belong to the editor (krewire/krewire#844); implementations live outside
-// web so web never imports orm or cloud.
+// PageStore is the read path of page storage: published pages only. The
+// write path, drafts and revisions are EditStore and Editor; implementations
+// live outside web so web never imports orm or cloud.
 type PageStore interface {
 	// Page returns the published page of a tenant, or ErrNotFound.
 	Page(ctx context.Context, tenant, slug string) (Page, error)
@@ -36,6 +36,11 @@ type HandlerOptions struct {
 	// Viewer reports whether the visitor is logged in; nil treats every
 	// visitor as anonymous.
 	Viewer func(*http.Request) Viewer
+	// Drafts and Preview enable signed draft previews: a request with a
+	// valid ?preview= token renders the draft. Without them, or with an
+	// invalid or expired token, drafts are 404 like any missing page.
+	Drafts  DraftStore
+	Preview *PreviewSigner
 }
 
 var slugRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,127}$`)
@@ -75,7 +80,19 @@ func (r *Renderer) Handler(o HandlerOptions) http.Handler {
 			viewer = o.Viewer(req)
 		}
 		ctx := req.Context()
-		page, err := o.Store.Page(ctx, tenant, slug)
+		var page Page
+		var err error
+		token := req.URL.Query().Get(PreviewParam)
+		preview := token != ""
+		if preview {
+			if o.Drafts == nil || o.Preview == nil || o.Preview.Verify(token, tenant, slug) != nil {
+				http.NotFound(w, req)
+				return
+			}
+			page, err = o.Drafts.Draft(ctx, tenant, slug)
+		} else {
+			page, err = o.Store.Page(ctx, tenant, slug)
+		}
 		if errors.Is(err, ErrNotFound) {
 			http.NotFound(w, req)
 			return
@@ -92,7 +109,11 @@ func (r *Renderer) Handler(o HandlerOptions) http.Handler {
 		h := w.Header()
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		h.Set("X-Content-Type-Options", "nosniff")
-		if loginDependent(page.Sections) {
+		if preview {
+			h.Set("Cache-Control", "private, no-store")
+			h.Set("X-Robots-Tag", "noindex, nofollow")
+			h.Set("Referrer-Policy", "no-referrer") // the token is in the URL
+		} else if loginDependent(page.Sections) {
 			// The HTML differs per visitor: never share it between them.
 			h.Set("Cache-Control", "private, no-store")
 			h.Add("Vary", "Cookie")
