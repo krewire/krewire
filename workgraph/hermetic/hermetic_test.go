@@ -108,3 +108,27 @@ func TestCrossCompiledBinariesLinkOnlySystemLibraries(t *testing.T) {
 	}
 }
 
+func TestBuildMatrix(t *testing.T) {
+	if testing.Short() {
+		t.Skip("six cross-compilations")
+	}
+	needGo(t)
+	store, _ := cas.Open(t.TempDir())
+	b := &Builder{Store: store}
+	arts, err := b.BuildMatrix(context.Background(), Spec{Dir: writeModule(t, "m")}, t.TempDir(), "krew", nil)
+	if err != nil || len(arts) != len(Matrix()) {
+		t.Fatalf("%d artifacts: %v", len(arts), err)
+	}
+	for _, a := range arts {
+		t.Logf("%-14s %-5s cached=%v interp=%q libs=%v %s", a.Platform, a.Linkage.Format, a.Result.Cached, a.Linkage.Interp, a.Linkage.Libraries, filepath.Base(a.Path))
+	}
+	again, err := b.BuildMatrix(context.Background(), Spec{Dir: writeModule(t, "m")}, t.TempDir(), "krew", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range again {
+		if !a.Result.Cached {
+			t.Fatalf("%s not restored from CAS", a.Platform)
+		}
+	}
+}

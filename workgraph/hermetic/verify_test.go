@@ -162,4 +162,3 @@ func TestIncrementalHitRate(t *testing.T) {
 		t.Fatalf("hit rate %.1f%% < 85%%", 100*rate)
 	}
 }
-
