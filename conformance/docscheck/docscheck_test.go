@@ -84,3 +84,25 @@ func TestWorkUses(t *testing.T) {
 		t.Fatalf("uses = %v, %v", uses, err)
 	}
 }
+
+func TestParseSnippets(t *testing.T) {
+	src := "<!-- docs:run id=a session=s requires=krew,go expect=\"x y\" -->\n```bash\necho x y\n```\n" +
+		"````markdown\n<!-- docs:run id=ignored -->\n```bash\nfalse\n```\n````\n" +
+		"<!-- docs:compile id=b imports=fmt -->\n```go\nfmt.Println()\n```\n<!-- docs:pseudocode -->\n```go\nx\n```\n"
+	snips, err := ParseSnippets("f.md", src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(snips) != 3 || snips[0].ID != "a" || snips[0].Session != "s" || snips[0].Attrs["expect"] != "x y" ||
+		strings.Join(snips[0].Requires(), ",") != "krew,go" || snips[1].Kind != "compile" || snips[2].Kind != "pseudocode" {
+		t.Fatalf("snippets = %+v", snips)
+	}
+	if got := snips[1].GoSource(); !strings.Contains(got, "import (\n\t\"fmt\"\n)") || !strings.Contains(got, "func main() {\nfmt.Println()") {
+		t.Fatalf("GoSource = %q", got)
+	}
+	for _, bad := range []string{"<!-- docs:run -->\n```\nx\n```\n", "<!-- docs:run id=x -->\ntext\n", "<!-- docs:bogus id=x -->\n```\n```\n"} {
+		if _, err := ParseSnippets("f.md", bad); err == nil {
+			t.Errorf("ParseSnippets(%q) = nil error", bad)
+		}
+	}
+}

@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -26,8 +27,18 @@ func TestMain(m *testing.M) {
 		sharedEx, sharedErr = LoadExceptions(sharedRoot)
 	}
 	code := m.Run()
+	if path := os.Getenv("DOCSCHECK_REPORT"); path != "" && sharedErr == nil {
+		if err := writeReport(path); err != nil {
+			fmt.Fprintln(os.Stderr, "docscheck: write report:", err)
+			code = 1
+		}
+	}
 	if code == 0 && sharedErr == nil && flag.Lookup("test.run").Value.String() == "" {
-		if unused := sharedEx.Unused("link", "module-count", "workload-count", "import", "cli-command", "cli-flag"); len(unused) > 0 {
+		checks := []string{"link", "module-count", "workload-count", "import", "cli-command", "cli-flag"}
+		if strict() { // executable checks only run everywhere in strict mode
+			checks = append(checks, "snippet", "onboarding")
+		}
+		if unused := sharedEx.Unused(checks...); len(unused) > 0 {
 			fmt.Fprintf(os.Stderr, "stale exceptions in %s (no finding uses them; delete them): %v\n", ExceptionsFile, unused)
 			code = 1
 		}
@@ -329,4 +340,19 @@ func TestModuleCatalogTable(t *testing.T) {
 			t.Errorf("Core module %q has no catalog row in docs/modules/index.md section 4", m.Dir)
 		}
 	}
+}
+
+func writeReport(path string) error {
+	report.Commit = os.Getenv("GITHUB_SHA")
+	if report.Commit == "" {
+		if out, err := exec.Command("git", "-C", sharedRoot, "rev-parse", "HEAD").Output(); err == nil {
+			report.Commit = strings.TrimSpace(string(out))
+		}
+	}
+	report.Version = os.Getenv("DOCSCHECK_VERSION")
+	report.Strict = strict()
+	if out, err := exec.Command("go", "version").Output(); err == nil {
+		report.Toolchain["go"] = strings.TrimSpace(string(out))
+	}
+	return report.Write(path)
 }

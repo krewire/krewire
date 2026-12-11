@@ -17,6 +17,12 @@ on:
   merge_group:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      version:
+        description: Release candidate version recorded in the documentation verification report
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -312,7 +318,10 @@ jobs:
   docs:
     name: docs
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
+    env:
+      DOCSCHECK_STRICT: "1"        # missing prerequisites fail instead of skipping
+      DOCSCHECK_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -323,17 +332,30 @@ jobs:
           cache: false
       - name: Provision Sibling Dependencies
         run: |
-          for repo in hub ui krew; do
+          for repo in hub ui krew agent tui; do
             if [ ! -d "../${repo}" ]; then
               git clone --depth 1 "https://github.com/krewire/${repo}.git" "../${repo}"
             fi
           done
+      - name: Build krew from its default branch against this commit
+        run: |
+          (cd ../krew && CGO_ENABLED=0 go build -o "${RUNNER_TEMP}/krew" ./cli)
+          echo "KREW_BIN=${RUNNER_TEMP}/krew" >> "${GITHUB_ENV}"
       - name: CLI registry snapshot matches krew
         working-directory: conformance
         run: go run ./cmd/krewregistry -krew ../../krew -check
-      - name: Links, inventories, counts, and CLI reference
+      - name: Links, inventories, CLI reference, executable snippets, onboarding
         working-directory: conformance
-        run: go test -count=1 -v ./docscheck/...
+        env:
+          DOCSCHECK_REPORT: ${{ github.workspace }}/docs-verification.json
+        run: go test -count=1 -v -timeout 20m ./docscheck/...
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: docs-verification-${{ github.sha }}
+          path: docs-verification.json
+          if-no-files-found: warn
+          retention-days: 90
 
   ci-ok:
     name: ci-ok
