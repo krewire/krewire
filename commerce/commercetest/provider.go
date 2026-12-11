@@ -28,6 +28,7 @@ type Provider struct {
 	statuses    map[string]commerce.PaymentResponse
 	statusErr   error
 	statusCalls int
+	refunds     []commerce.RefundRequest
 }
 
 // NewProvider returns a fake named name that signs notifications with secret.
@@ -140,4 +141,20 @@ func (p *Provider) CancelPayment(_ context.Context, orderID string) error {
 	st.Status = commerce.StatusCancelled
 	p.statuses[orderID] = st
 	return nil
+}
+
+// Refund implements commerce.Refunder and records the request.
+func (p *Provider) Refund(_ context.Context, req commerce.RefundRequest) (*commerce.RefundResponse, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.refunds = append(p.refunds, req)
+	return &commerce.RefundResponse{RefundID: fmt.Sprintf("rf-%d", len(p.refunds)), OrderID: req.OrderID,
+		Amount: req.Amount, Status: commerce.RefundSucceeded}, nil
+}
+
+// Refunds returns the refund requests the provider received.
+func (p *Provider) Refunds() []commerce.RefundRequest {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return append([]commerce.RefundRequest(nil), p.refunds...)
 }
