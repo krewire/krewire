@@ -3,7 +3,7 @@
 <!-- Generated from go.work by conformance/docscheck. Do not edit by hand.
      Regenerate: cd conformance && DOCSCHECK_UPDATE=1 go test ./docscheck -run TestModuleInventory -->
 
-This is the single source for Core module and package counts. `go.work` declares **35 Core modules** containing **87 Go packages** (directories with non-test Go files, excluding `testdata`), plus **7 sibling modules** resolved from neighbouring repositories.
+This is the single source for Core module and package counts. `go.work` declares **35 Core modules** containing **88 Go packages** (directories with non-test Go files, excluding `testdata`), plus **7 sibling modules** resolved from neighbouring repositories.
 
 | Module | Import path | Packages | Reference |
 |---|---|---:|---|
@@ -17,7 +17,7 @@ This is the single source for Core module and package counts. `go.work` declares
 | `collab` | `github.com/krewire/krewire/collab` | 1 | [collab](./collab.md) |
 | `commerce` | `github.com/krewire/krewire/commerce` | 1 | [commerce](./commerce.md) |
 | `config` | `github.com/krewire/krewire/config` | 1 | [config](./config.md) |
-| `conformance` | `github.com/krewire/krewire/conformance` | 1 | [conformance](./conformance.md) |
+| `conformance` | `github.com/krewire/krewire/conformance` | 2 | [conformance](./conformance.md) |
 | `env` | `github.com/krewire/krewire/env` | 1 | [env](./env.md) |
 | `errs` | `github.com/krewire/krewire/errs` | 1 | [errs](./errs.md) |
 | `file` | `github.com/krewire/krewire/file` | 1 | [file](./file.md) |
