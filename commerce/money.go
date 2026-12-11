@@ -115,7 +115,40 @@ const (
 	RoundHalfEven
 	// RoundDown truncates toward zero.
 	RoundDown
+	// RoundUp rounds away from zero (ceiling for positive values).
+	RoundUp
 )
+
+var roundingNames = [...]string{"", "exact", "half-up", "half-even", "down", "up"}
+
+// String returns the configuration name of the mode, e.g. "half-up".
+func (m RoundingMode) String() string {
+	if m.valid() {
+		return roundingNames[m]
+	}
+	return "unspecified"
+}
+
+func (m RoundingMode) valid() bool { return m > roundUnspecified && m <= RoundUp }
+
+// MarshalText encodes the mode by name so configuration stays readable.
+func (m RoundingMode) MarshalText() ([]byte, error) {
+	if !m.valid() {
+		return nil, errs.UsageError("rounding mode must be set explicitly")
+	}
+	return []byte(m.String()), nil
+}
+
+// UnmarshalText decodes "exact", "half-up", "half-even", "down" or "up".
+func (m *RoundingMode) UnmarshalText(b []byte) error {
+	for i, n := range roundingNames {
+		if i > 0 && n == string(b) {
+			*m = RoundingMode(i)
+			return nil
+		}
+	}
+	return errs.UsageError(fmt.Sprintf("unknown rounding mode %q", string(b)))
+}
 
 // ParseAmount parses a decimal major-unit string such as "150000.00" into an
 // Amount. Extra fractional digits are rounded with mode; RoundExact accepts
@@ -125,7 +158,7 @@ func ParseAmount(s string, c Currency, mode RoundingMode) (Amount, error) {
 	if !ok {
 		return Amount{}, c.Validate()
 	}
-	if mode <= roundUnspecified || mode > RoundDown {
+	if !mode.valid() {
 		return Amount{}, errs.UsageError("rounding mode must be set explicitly")
 	}
 	s = strings.TrimSpace(s)
@@ -173,6 +206,8 @@ func roundUp(minor int64, rest string, mode RoundingMode) (bool, error) {
 		return false, fmt.Errorf("more precision than the currency's minor unit")
 	case RoundDown:
 		return false, nil
+	case RoundUp:
+		return true, nil
 	case RoundHalfUp:
 		return rest[0] >= '5', nil
 	default: // RoundHalfEven

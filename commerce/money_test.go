@@ -24,6 +24,9 @@ func TestParseAmountIDR(t *testing.T) {
 		{"150000.50", commerce.RoundHalfEven, 150000, false},
 		{"150001.50", commerce.RoundHalfEven, 150002, false},
 		{"150000.99", commerce.RoundDown, 150000, false},
+		{"150000.01", commerce.RoundUp, 150001, false},
+		{"150000.00", commerce.RoundUp, 150000, false},
+		{"-2500.1", commerce.RoundUp, -2501, false},
 		{"-2500.5", commerce.RoundHalfUp, -2501, false},
 		{"abc", commerce.RoundExact, 0, true},
 		{"", commerce.RoundExact, 0, true},
@@ -40,6 +43,24 @@ func TestParseAmountIDR(t *testing.T) {
 	}
 	if _, err := commerce.ParseAmount("1", commerce.CurrencyIDR, 0); err == nil {
 		t.Error("unspecified rounding mode must be rejected")
+	}
+}
+
+func TestRoundingModeText(t *testing.T) {
+	for _, m := range []commerce.RoundingMode{commerce.RoundExact, commerce.RoundHalfUp,
+		commerce.RoundHalfEven, commerce.RoundDown, commerce.RoundUp} {
+		b, err := m.MarshalText()
+		var back commerce.RoundingMode
+		if err != nil || back.UnmarshalText(b) != nil || back != m {
+			t.Errorf("round trip %v: %s, %v", m, b, err)
+		}
+	}
+	var m commerce.RoundingMode
+	if _, err := m.MarshalText(); err == nil {
+		t.Error("unspecified mode must not marshal")
+	}
+	if err := m.UnmarshalText([]byte("nearest")); err == nil {
+		t.Error("unknown mode must be rejected")
 	}
 }
 
