@@ -5,13 +5,14 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"io/fs"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 	"time"
 
 	"github.com/krewire/krewire/model"
+	"github.com/krewire/krewire/sec"
 	"github.com/krewire/krewire/toolchain/contract"
 	"github.com/krewire/krewire/toolchain/policy"
 )
@@ -105,14 +106,25 @@ func countLines(s string) int {
 	return strings.Count(strings.TrimSuffix(s, "\n"), "\n") + 1
 }
 
-// applyFile performs an authorized write_file or delete_file.
+// applyFile performs an authorized write_file or delete_file through a
+// descriptor-rooted workspace (sec.SafeWorkspace, os.Root): the authorizer's
+// sec.SafePath check is advisory, and every read, write, and delete here is
+// confined again at the moment it happens, so a symlink swapped in after
+// authorization cannot redirect it (#163). Writes are atomic.
 func applyFile(root string, call contract.ToolCall) (*model.FileMutation, error) {
-	target := filepath.Join(root, filepath.FromSlash(call.Path))
-	old, readErr := os.ReadFile(target)
+	ws, err := sec.OpenSafeWorkspace(root)
+	if err != nil {
+		return nil, err
+	}
+	defer ws.Close()
+	old, readErr := ws.ReadFile(call.Path)
+	if readErr != nil && !errors.Is(readErr, fs.ErrNotExist) {
+		return nil, readErr
+	}
 	m := &model.FileMutation{Path: call.Path, LinesRemoved: countLines(string(old))}
 	if call.Tool == contract.ToolDeleteFile {
 		m.Action = "deleted"
-		return m, os.Remove(target)
+		return m, ws.Remove(call.Path)
 	}
 	m.Action, m.LinesAdded = "modified", countLines(call.Content)
 	if readErr != nil {
@@ -120,8 +132,5 @@ func applyFile(root string, call contract.ToolCall) (*model.FileMutation, error)
 	}
 	sum := sha256.Sum256([]byte(call.Content))
 	m.ContentHash = hex.EncodeToString(sum[:])
-	if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
-		return nil, err
-	}
-	return m, os.WriteFile(target, []byte(call.Content), 0o644)
+	return m, ws.WriteFileAtomic(call.Path, []byte(call.Content), 0o644)
 }
