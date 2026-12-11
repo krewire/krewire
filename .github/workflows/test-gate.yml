@@ -1,0 +1,127 @@
+name: Test Gate
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Phase 2 deterministic-testing gate (krewire/krewire#182).
+# * gate: every core module through the quarantine lanes (blocking lane gates,
+#   quarantine lane only reports) under KREW_VIRTUAL_TIME=1. On pull requests
+#   the mutation gate (80% for sec and model) applies to the lines the PR
+#   changes, which keeps the job inside its 60 s mutation budget.
+# * mutation-full: weekly full-package mutation of sec and model, compared with
+#   the committed baseline (score-drop alerts); report-only until the packages
+#   reach the 80% policy (docs/foundation/phase2/verification.md).
+# * cross-compile: CGO-free testgate binaries for the release matrix, with a
+#   static-linking check on Linux.
+# No secrets are used.
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GOTOOLCHAIN: local
+  GO_VERSION: "1.27.3"
+
+jobs:
+  gate:
+    name: test-gate
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5.3.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - name: Provision sibling dependencies
+        run: |
+          if [ ! -d "../hub" ]; then git clone --depth 1 https://github.com/krewire/hub.git ../hub; fi
+          if [ ! -d "../ui" ]; then git clone --depth 1 https://github.com/krewire/ui.git ../ui; fi
+      - name: List core module patterns
+        id: mods
+        run: |
+          patterns="$(go list -m -f '{{.Path}}/...' | grep '^github.com/krewire/krewire/' | tr '\n' ' ')"
+          echo "patterns=${patterns}" >> "${GITHUB_OUTPUT}"
+      - uses: ./.github/actions/test-gate
+        with:
+          packages: ${{ steps.mods.outputs.patterns }}
+          virtual-time: "true"
+          mutate: ${{ github.event_name == 'pull_request' && 'sec,model' || '' }}
+          mutation-diff-base: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+          report: ${{ runner.temp }}/testgate-report.json
+
+  mutation-full:
+    name: mutation-full
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5.3.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - name: Provision sibling dependencies
+        run: |
+          if [ ! -d "../hub" ]; then git clone --depth 1 https://github.com/krewire/hub.git ../hub; fi
+          if [ ! -d "../ui" ]; then git clone --depth 1 https://github.com/krewire/ui.git ../ui; fi
+      - name: Full mutation run (report-only minimum, drop alerts enforced)
+        run: |
+          go run ./testing/cmd/testgate mutate -min 0 \
+            -baseline .krew/mutation-baseline.json \
+            -json "${RUNNER_TEMP}/mutation-full.json" sec model
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-full
+          path: ${{ runner.temp }}/mutation-full.json
+          retention-days: 30
+
+  cross-compile:
+    name: cross-compile (${{ matrix.goos }}/${{ matrix.goarch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        goos: [linux, darwin, windows]
+        goarch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@f111f3307d8850f501ac008e886eec1fd1932a34 # v5.3.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - name: Build testgate
+        working-directory: testing
+        env:
+          GOWORK: "off"
+          CGO_ENABLED: "0"
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: go build -trimpath -ldflags "-s -w" -o "${RUNNER_TEMP}/testgate-${GOOS}-${GOARCH}" ./cmd/testgate
+      - name: Verify static linking (linux)
+        if: matrix.goos == 'linux'
+        run: |
+          out="$(file "${RUNNER_TEMP}/testgate-linux-${{ matrix.goarch }}")"
+          echo "${out}"
+          case "${out}" in *"statically linked"*) ;; *) echo "::error::not statically linked"; exit 1 ;; esac
