@@ -22,7 +22,7 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Fees: `FeeSchedule`, `LoadFeeSchedules(io.Reader) (FeeTable, error)`, `BearerSelection{Product, Checkout, StoreDefault}`, `Quote(subtotal, channel, BearerSelection, FeeSchedule) (Breakdown, error)`, typed `*FeeError` (`Code`).
 - Invoice IDs: `NewInvoiceIDMapper(InvoiceIDConfig, InvoiceIDStore)`, `Issue`, `Resolve`, `Valid`, `MemoryInvoiceIDStore`.
 - Midtrans: `NewMidtransProvider(MidtransConfig)`, `CalculateMidtransSignature(orderID, statusCode, grossAmount, serverKey)`.
-- DOKU: `NewDOKUProvider(DOKUConfig)`, `ReadDOKUNotification`, `DOKUProvider.SNAPAccessToken`, `SNAPRequest`, `Readiness`, `DOKUInvoiceIDConfig`, `DOKUCheckoutSignature`, `DOKUSNAPSymmetricSignature`, `DOKUSNAPTokenSignature`, `DOKUSNAPAck`, errors `ErrChannelNotEnabled`, `ErrDOKUAuth`, `*DOKUError`.
+- DOKU: `NewDOKUProvider(DOKUConfig)`, `ReadDOKUNotification`, `DOKUProvider.SNAPAccessToken`, `SNAPRequest`, `SNAPTokenHandler`, `SNAPNotificationHandler`, `IssueMerchantToken`, `VerifyMerchantToken`, `Readiness`, `ParseDOKUPublicKey`, `DOKUInvoiceIDConfig`, `DOKUCheckoutSignature`, `DOKUSNAPSymmetricSignature`, `DOKUSNAPTokenSignature`, `DOKUSNAPAck`, errors `ErrChannelNotEnabled`, `ErrDOKUAuth`, `ErrDOKUMerchantToken`, `*DOKUError`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
 - Domain types: `PaymentRequest`, `PaymentResponse`, `CustomerDetail`, `ItemDetail`, `WebhookEvent`, `PaymentMethod`, `PaymentStatus` (`StatusPending`, `StatusSettled`, `StatusExpired`, `StatusFailed`, `StatusCancelled`).
 
@@ -159,14 +159,29 @@ doku, err := commerce.NewDOKUProvider(commerce.DOKUConfig{
 	EnabledChannels:   []string{"QRIS", "VIRTUAL_ACCOUNT_BCA", "VIRTUAL_ACCOUNT_BRI"},
 	InvoiceIDs:        ids,
 	SNAPPrivateKeyPEM: os.Getenv("DOKU_SNAP_PRIVATE_KEY"), // optional: enables SNAP tokens
+	DOKUPublicKeyPEM:  os.Getenv("DOKU_PUBLIC_KEY"),       // required for SNAP notifications
 })
 res, err := doku.CreatePayment(ctx, commerce.PaymentRequest{OrderID: "ORDER/2026-12/000123",
 	Amount: commerce.IDR(breakdown.CustomerTotal.Minor), Method: commerce.PaymentMethodQRIS})
 // redirect the customer to res.PaymentURL; store res.OrderID as the order's InvoiceID
 
-// notification handler
+// Checkout notification handler
 payload, err := commerce.ReadDOKUNotification(r, 0)
 d, err := settler.Settle(ctx, doku, commerce.Notification{Payload: payload, Order: order})
+
+// SNAP: the Token URL configured in the DOKU dashboard, and the notification paths
+mux.Handle("POST /snap/authorization/v1/access-token/b2b", doku.SNAPTokenHandler())
+mux.Handle("POST /snap/", doku.SNAPNotificationHandler(func(ctx context.Context, payload []byte) error {
+	order, err := orders.ByInvoiceFromDOKU(ctx, payload) // look up the order the notification names
+	if err != nil {
+		return err
+	}
+	d, err := settler.Settle(ctx, doku, commerce.Notification{Payload: payload, Order: order})
+	if err != nil {
+		return err
+	}
+	return orders.Apply(ctx, d)
+}))
 ```
 
 - **Start-up validation**: empty `ClientID`/`SecretKey`, a missing environment, an empty channel allow-list, an unparsable SNAP key, a production environment pointed at a sandbox host or a sandbox environment pointed at `api.doku.com` are rejected with explicit messages that never contain credential values.
@@ -174,22 +189,28 @@ d, err := settler.Settle(ctx, doku, commerce.Notification{Payload: payload, Orde
 - **Invoice numbers**: DOKU allows 64 characters, or 30 while the card channel is active, and some channels refuse symbols. Use `DOKUInvoiceIDConfig(30, prefix)` with `InvoiceIDMapper`; `PaymentResponse.OrderID` is then the DOKU invoice number and `Resolve` maps it back. Without a mapper, order IDs longer than `InvoiceMaxLength` (default 30) are rejected.
 - **Amounts**: `order.amount` and line-item prices are sent as integer rupiah; only IDR is accepted, and line items must add up to the amount, as DOKU requires.
 - **Settlement**: a notification is only a trigger. `GetStatus` (`GET /orders/v1/status/{invoice}`) must confirm `SUCCESS` before `Settle` returns `settle`. `FAILED` maps to pending, because with Checkout the customer may retry with another method; `EXPIRED` maps to expired; `REFUNDED`/`VOIDED` map to cancelled. DOKU events use invoice-level idempotency (empty `TransactionID`), so Checkout and SNAP notifications for the same payment deduplicate.
-- **Notifications**: DOKU signs headers and the request path, so the payload is an envelope built by `ReadDOKUNotification`. Checkout notifications (`Signature` header, also used for QRIS paid through SNAP) and SNAP virtual-account and direct-debit notifications (`X-SIGNATURE`) are verified with constant-time comparison; a missing or wrong signature is rejected. Answer Checkout notifications with any 2xx and SNAP ones with `DOKUSNAPAck("2002500")` (VA) or `DOKUSNAPAck("2005600")` (direct debit).
+- **Notifications**: DOKU signs headers and the request path, so the payload is an envelope built by `ReadDOKUNotification`. Checkout notifications (`Signature` header) are verified with the HMAC-SHA256 component signature in constant time; a missing or wrong signature is rejected. Answer them with any 2xx.
+- **Merchant Token URL (SNAP)**: before sending SNAP notifications DOKU calls the merchant's Token URL, set in the DOKU dashboard SNAP settings (for example `POST /snap/authorization/v1/access-token/b2b`). `SNAPTokenHandler` verifies `X-SIGNATURE` = Base64(SHA256withRSA over `X-CLIENT-KEY|X-TIMESTAMP`) with DOKU's public key (`DOKUPublicKeyPEM`, full PEM or bare base64). It answers 200 with headers `X-CLIENT-KEY` (echo) and `X-TIMESTAMP` (UTC `Z`) and `{"responseCode":"2007300","responseMessage":"Successful","accessToken":…,"tokenType":"Bearer","expiresIn":900,"additionalInfo":""}`, or 401 `{"responseCode":"4017300","responseMessage":"Unauthorized. Signature"}`. Tokens are stateless HMAC-SHA256 tokens (`MerchantTokenSecret`, default derived from `SecretKey`; `MerchantTokenTTL`, default 900s), so any instance can verify them.
+- **SNAP notifications**: `SNAPNotificationHandler` serves paths ending in `/v1.1/transfer-va/payment` and `/v1.0/transfer-va/payment` (VA, service 25), `/v1.0/qr/qr-mpm-notify` (QRIS, 52) and `/v1.0/debit/notify` (direct debit and e-wallet, 56). The bearer must be a valid merchant-issued token, otherwise 401 `{"responseCode":"401<svc>01","responseMessage":"Invalid Token (B2B)"}`. The envelope is passed to your callback (typically `Settle`, which always confirms through the Checkout status API) and acknowledged with 200 `{"responseCode":"200<svc>00","responseMessage":"Successful"}`, plus `virtualAccountData` echoed from VA requests. A callback error answers 500 `500<svc>00` so DOKU retries. The `X-SIGNATURE` HMAC-SHA512 check is optional (`SNAPVerifyNotificationSignature`); only a verified signature sets `SignatureVerified`, so bearer-only notifications never stand in for a failed status query.
 - **SNAP tokens**: `SNAPAccessToken` caches the B2B token, refreshes it `TokenRefreshSkew` (default 60s) before expiry, and concurrent callers share one refresh. Failures match `ErrDOKUAuth`. `SNAPRequest` signs SNAP calls (VA, QRIS, direct-debit status) with the cached token.
 - **Secrets**: errors carry only the HTTP status, DOKU's response code and messages, never raw bodies, signatures, tokens or keys; events keep a redacted signature.
 - **Readiness**: `Readiness()` returns environment, API base, enabled channels, which credentials are present (booleans), SNAP token state and the last successful status call and last status error, without making a network call.
 
 Sources (developers.doku.com, read 2026-12-11): Checkout backend integration (`/accept-payments/doku-checkout/integration-guide/backend-integration`), supported payment methods (`/accept-payments/doku-checkout/configuration/supported-payment-methods`), non-SNAP signature (`/get-started-with-doku-api/signature-component/non-snap/...`), SNAP symmetric signature (`/get-started-with-doku-api/signature-component/snap/symmetric-signature`), B2B token (`/accept-payments/direct-api/snap/integration-guide/get-token-api/b2b`), status APIs (`/get-started-with-doku-api/check-status-api/non-snap` and `/snap`), notification samples and best practice (`/get-started-with-doku-api/notification/...`) and cancel order (`/accept-payments/doku-checkout/order-and-notification-handling/cancel-order-api`).
 
-Verify against provider docs (left configurable or flagged in code):
+Observed in a production integration (Niaga reference platform), which settled a real VA payment through DOKU in production:
 
-- Which access token SNAP notifications are signed with: the bearer token in the notification (`SNAPTokenFromHeader`, default) or the merchant's own B2B token (`SNAPTokenOwn`). DOKU's docs and SDKs disagree.
-- Whether SNAP symmetric signatures use the Checkout secret key (`SNAPSecretKey` defaults to `SecretKey`).
-- The SNAP `X-TIMESTAMP` zone: samples use `+07:00`, one field description says UTC (`SNAPTimestampZone`).
-- Whether the SNAP VA acknowledgement must echo `virtualAccountData`.
+- DOKU calls the merchant Token URL with the RSA-signed request and response format above, and the bearer of SNAP notifications is the token the merchant issued there.
+- SNAP notifications arrive on `/snap/v1.1/transfer-va/payment`, `/snap/v1.0/transfer-va/payment`, `/snap/v1.0/qr/qr-mpm-notify` and `/snap/v1.0/debit/notify`, acknowledged with `200<svc>00` (VA echoing `virtualAccountData`) and rejected with `401<svc>01`.
+- Authenticating notifications by the bearer token and confirming every payment through `/orders/v1/status/{invoice}` works: the status API reported the SNAP-path VA payment as settled.
+- Checkout `Request-Timestamp` and the token response `X-TIMESTAMP` used UTC `Z`.
+
+Still documentation-only or unverified (left configurable or flagged in code):
+
+- Whether DOKU's `X-SIGNATURE` on SNAP notifications can be verified, and with which token and key (`SNAPVerifyNotificationSignature`, off by default; `SNAPNotificationToken`; `SNAPSecretKey`, which defaults to `SecretKey`).
+- The `X-TIMESTAMP` zone DOKU accepts on outgoing SNAP requests: samples use `+07:00` and the default is UTC+7 (`SNAPTimestampZone`); production used UTC `Z` on the Checkout and token-response sides.
+- The body fields of the QRIS SNAP notification (parsed like the documented direct-debit notify; `Settle` confirms either way) and the `500<svc>00` answer on processing failure.
 - That `transaction.original_request_id` from the status API is the `payment.original_request_id` the cancel API expects.
-- That the Checkout status API reports payments whose notifications arrive in SNAP format; if it does not, `Settle` returns `retry-later` rather than settling.
-- DOKU's merchant-side SNAP token endpoint (DOKU calling the merchant for a token) is not documented publicly and is not implemented.
 
 ## Example (Midtrans)
 
