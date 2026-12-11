@@ -23,6 +23,10 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Invoice IDs: `NewInvoiceIDMapper(InvoiceIDConfig, InvoiceIDStore)`, `Issue`, `Resolve`, `Valid`, `MemoryInvoiceIDStore`.
 - Midtrans: `NewMidtransProvider(MidtransConfig)`, `CalculateMidtransSignature(orderID, statusCode, grossAmount, serverKey)`.
 - DOKU: `NewDOKUProvider(DOKUConfig)`, `ReadDOKUNotification`, `DOKUProvider.SNAPAccessToken`, `SNAPRequest`, `Readiness`, `DOKUInvoiceIDConfig`, `DOKUCheckoutSignature`, `DOKUSNAPSymmetricSignature`, `DOKUSNAPTokenSignature`, `DOKUSNAPAck`, errors `ErrChannelNotEnabled`, `ErrDOKUAuth`, `*DOKUError`.
+- Catalog: `Product` (`ProductPhysical`/`ProductDigital`), `Variant`, `OrderBump`, `Coupon`, `CheckoutField`, `CheckoutDesign`, `SuccessBehavior`, each with `Validate`; `RequiredBuyerFields(kinds...)`, `ValidateCheckoutFields`, `ValidateRedirectURL(url, allowedSchemes)`, `RenderTemplate`, `UnknownTemplateVariables`, `HeadlineVariables`, `CatalogSchema()`.
+- Pricing: `PriceCart(Cart, Catalog, []CouponState, now) (PricedCart, error)`, `PricedCart.Err`, `PricedCart.Explain`, `NormalizeCouponCode`.
+- Catalog storage: `CatalogStore` (`Products`, `Coupons`, `PutProduct`, `PutCoupon`, `RedeemCoupon`, `ReleaseCoupon`), `MemoryCatalogStore`.
+- Validation errors: `ErrValidation`, `*ValidationError{Fields []FieldError{Field, Code, Message}}`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
 - Domain types: `PaymentRequest`, `PaymentResponse`, `CustomerDetail`, `ItemDetail`, `WebhookEvent`, `PaymentMethod`, `PaymentStatus` (`StatusPending`, `StatusSettled`, `StatusExpired`, `StatusFailed`, `StatusCancelled`).
 
@@ -124,6 +128,22 @@ Worked examples (subtotal IDR 100,000, half-up):
 | VA flat 4,000 + 11% VAT | customer | 4,000 | 440 | 104,440 | 100,000 |
 
 Errors are `*FeeError` with a `Code`: `invalid_input`, `invalid_schedule`, `channel_mismatch`, `bearer_unset`, `overflow` (128-bit intermediates; totals beyond int64 are rejected), `inexact` (`RoundExact` and a fractional fee), `fee_exceeds_subtotal` (merchant bearer, fee larger than the order) and `no_gross_up` (percentage plus its VAT reaches 100% with no `max` cap, so no customer total can leave the subtotal). Income tax, VAT on goods and e-Faktur are out of scope.
+
+## Catalog and pricing
+
+Catalog types are data plus validation; storage and rendering live elsewhere (`CatalogStore` has an in-memory implementation; database stores belong in `krewire/hub` or the application, checkout pages in `krewire/ui`).
+
+- **Kinds**: a physical product needs `WeightGrams > 0` and an address at checkout; a digital product never needs an address and may carry an https `DeliveryURL`. `RequiredBuyerFields(kinds...)` returns `name`, `phone`, plus `email` for digital and `address` for physical.
+- **Variants** carry their own SKU, stock (`TrackStock`, `Stock`) and optional `Price`; the product price is the fallback.
+- **Order bumps** are offered by a product and priced only from the catalog (`Price > 0`).
+- **Coupons**: `percent` (`PercentBPS`, 1-10000) or `fixed` (`Amount`), `MinOrder`, `StartsAt`/`EndsAt` (half-open window), `MaxUses`, `MaxUsesPerCustomer` (needs `Cart.CustomerKey`) and `ProductIDs` scope. Codes match case-insensitively. `CatalogStore.RedeemCoupon` re-checks the limits atomically when an order is placed.
+- **Checkout fields**: types `text`, `textarea`, `number`, `email`, `phone`, `date`, `select`, `radio`, `checkbox`; keys are unique snake_case; `select`/`radio` need options.
+- **Design**: layout `summary_right`, `summary_left` or `no_sidebar`, `#RRGGBB` colours, titles for the sections `buyer`, `items`, `bumps`, `payment`, `summary`, `benefits`, and a "What you get" list.
+- **Success behaviour**: `page` (headline, https video, note), `redirect` (URL checked by `ValidateRedirectURL`: absolute, with a host, no credentials, scheme in the allow-list, https by default; `javascript:`, `data:` and `vbscript:` are always refused) or `whatsapp` (international number and text). Headlines and texts may use only `{{buyer_name}}`, `{{buyer_first_name}}`, `{{order_id}}`, `{{product_name}}`, `{{store_name}}` and `{{total}}`, also written `{ name }`; unknown variables fail validation and render literally, never as blanks.
+
+`PriceCart` is pure, deterministic and integer-only. It ignores `CartLine.ClientUnitPrice` and `Cart.ClientTotal`. It returns line totals (`price_source` `variant`, `product` or `bump`), `ItemsTotal`, `BumpsTotal`, `Subtotal`, `Discount` and `Total = Subtotal - Discount` (never negative). Lines it cannot price (unknown product or variant, out of stock, bad quantity, other currency, unknown or duplicate bump) are listed in `Rejections` and turned into a `*ValidationError` by `Err()`. Every submitted coupon gets a `CouponResult` with a reason (`applied`, `unknown`, `expired`, `not_yet_valid`, `usage_limit`, `customer_limit`, `customer_required`, `min_order`, `out_of_scope`, `currency_mismatch`, `not_combinable`, `duplicate`, `invalid`); only the first valid coupon applies. Percent discounts round down and are capped at the in-scope base; fixed discounts are capped at the base. `Explain()` renders the same facts as sentences so an agent can answer "why is my total X?".
+
+`CatalogSchema()` returns the JSON Schema (draft 2020-12) of the catalog types (`$defs`: `product`, `variant`, `order_bump`, `coupon`, `checkout_field`, `checkout_design`, `success_behavior`, `amount`). A test keeps its properties and enums in step with the Go types. Validate generated data against the schema, then with the `Validate` methods, before saving.
 
 ## Refunds
 
