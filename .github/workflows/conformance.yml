@@ -56,6 +56,10 @@ jobs:
           done
 
       - name: Qualify Workload & Architecture Conformance
+        # shell: bash enables pipefail, so a failing `go test | tee` fails the
+        # step and the PASSED summary below is never written after a failure
+        # (drift baseline F7).
+        shell: bash
         run: |
           mkdir -p conformance-evidence
           go test -v -count=1 ./conformance ./errs ./model | tee conformance-evidence/test-output.txt
