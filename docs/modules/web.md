@@ -17,6 +17,7 @@ For complete routing, middleware, and gateway specifications, see [Web Framework
 - **`web.JSON(w, status, data)`**: Encodes data to JSON with appropriate headers.
 - **`web.WriteProblem(w, problem)`**: Serializes RFC 7807 Problem Details for standardized HTTP error responses.
 - **`web.RequestID()` / `web.Logging(logger)` / `web.Recover(logger)`**: Standard observability middleware.
+- **`web.ResolveTenant(res)` / `web.HostTenantResolver` / `web.TenantFrom(ctx)`**: Host-based multi-tenant routing with trusted-proxy handling and a dry-run `Explain`; see [Multi-tenant routing](./web-runtime/tenancy.md).
 - **`web/gateway.NewGateway()`**: Decoupled reverse-proxy and rate-limiting Edge API Gateway.
 
 ---
