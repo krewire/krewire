@@ -388,10 +388,16 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  test-gate:
+    name: test-gate
+    uses: ./.github/workflows/test-gate.yml
+    permissions:
+      contents: read
+
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [gofmt, mod-tidy, vet, architecture, ai-native, phase0, test, race, build-purego, build-wasm, release-snapshot, docs]
+    needs: [gofmt, mod-tidy, vet, architecture, ai-native, phase0, test, race, build-purego, build-wasm, release-snapshot, docs, test-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

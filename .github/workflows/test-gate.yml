@@ -11,13 +11,17 @@ name: Test Gate
 #   reach the 80% policy (docs/foundation/phase2/verification.md).
 # * cross-compile: CGO-free testgate binaries for the release matrix, with a
 #   static-linking check on Linux.
-# No secrets are used.
+# ci.yaml calls this workflow, so `ci-ok` depends on it; the weekly schedule and
+# manual runs start it directly. No secrets are used.
 # ─────────────────────────────────────────────────────────────────────────────
 
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      gate:
+        description: Set by callers; runs the gate whatever event started the caller (nightly runs on a schedule)
+        type: boolean
+        default: true
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -26,7 +30,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: test-gate-${{ github.event.pull_request.number || github.ref }}
+  group: test-gate-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -36,7 +40,7 @@ env:
 jobs:
   gate:
     name: test-gate
-    if: github.event_name != 'schedule'
+    if: inputs.gate || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -67,7 +71,7 @@ jobs:
 
   mutation-full:
     name: mutation-full
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: ${{ !inputs.gate && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

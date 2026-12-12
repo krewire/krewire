@@ -10,7 +10,7 @@ Status: core side delivered on branch `fino-p2` (krewire/krewire#182). The
 | Engines | `testing/synctime`, `testing/perturb`, `testing/quarantine`, `testing/mutate`, `testing/gotest` |
 | CI binary | `testing/cmd/testgate` |
 | Composite action | `.github/actions/test-gate/action.yml` |
-| Workflow | `.github/workflows/test-gate.yml`: `test-gate` (lanes on every PR/push; diff-scoped 80% mutation gate for `sec`,`model` on PRs), `mutation-full` (weekly full run, report-only minimum, drop alerts against the baseline, report artifact), `cross-compile` (6-target matrix) |
+| Workflow | `.github/workflows/test-gate.yml`: `test-gate` (called by `ci.yaml`, required by `ci-ok`: lanes on every PR/push; diff-scoped 80% mutation gate for `sec`,`model` on PRs), `mutation-full` (weekly full run, report-only minimum, drop alerts against the baseline, report artifact), `cross-compile` (6-target matrix) |
 | Mutation baseline | `.krew/mutation-baseline.json` (pruned scores measured 2026-12-11) |
 
 `testgate` commands:
