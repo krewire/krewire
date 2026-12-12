@@ -4,7 +4,7 @@ Import: `github.com/krewire/krewire/commerce`
 
 ## Purpose
 
-Payment gateway integration, payment tokenization, and webhook notification verification for Krewire monetization (Model C). Provides provider abstractions with adapters for Midtrans (Snap API, Core API, and SHA-512 signature verification for QRIS, Virtual Accounts, E-Wallets, and Credit Cards) and DOKU Checkout (hosted checkout, status API, Checkout and SNAP notifications, SNAP access tokens).
+Payment gateway integration, payment tokenization, and webhook notification verification for Krewire monetization (Model C). Provides provider abstractions with adapters for Midtrans (Snap API, Core API, and SHA-512 signature verification for QRIS, Virtual Accounts, E-Wallets, and Credit Cards), DOKU Checkout (hosted checkout, status API, Checkout and SNAP notifications, SNAP access tokens) and Xendit Payment Sessions (hosted checkout, status, cancel, refunds).
 
 ## Main API
 
@@ -23,6 +23,8 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Invoice IDs: `NewInvoiceIDMapper(InvoiceIDConfig, InvoiceIDStore)`, `Issue`, `Resolve`, `Valid`, `MemoryInvoiceIDStore`.
 - Midtrans: `NewMidtransProvider(MidtransConfig)`, `CalculateMidtransSignature(orderID, statusCode, grossAmount, serverKey)`.
 - DOKU: `NewDOKUProvider(DOKUConfig)`, `ReadDOKUNotification`, `DOKUProvider.SNAPAccessToken`, `SNAPRequest`, `Readiness`, `DOKUInvoiceIDConfig`, `DOKUCheckoutSignature`, `DOKUSNAPSymmetricSignature`, `DOKUSNAPTokenSignature`, `DOKUSNAPAck`, errors `ErrChannelNotEnabled`, `ErrDOKUAuth`, `*DOKUError`.
+- Xendit: `NewXenditProvider(XenditConfig)`, `ReadXenditNotification`, `NewXenditNotification`, `XenditSessionStore`, `MemoryXenditSessionStore`, `Readiness`, `XenditStatusMap`, `XenditRefundStatusMap`, errors `ErrXenditAuth`, `ErrXenditSessionUnknown`, `*XenditError`.
+- Status tables: `StatusMapping{Provider, Object, ProviderStatus, Status, DocURL, Note}`, `MapProviderStatus`, `ValidateStatusMap`, `ErrUnknownProviderStatus` (`*UnknownStatusError`); `ErrProviderReadOnly`.
 - Catalog: `Product` (`ProductPhysical`/`ProductDigital`), `Variant`, `OrderBump`, `Coupon`, `CheckoutField`, `CheckoutDesign`, `SuccessBehavior`, each with `Validate`; `RequiredBuyerFields(kinds...)`, `ValidateCheckoutFields`, `ValidateRedirectURL(url, allowedSchemes)`, `RenderTemplate`, `UnknownTemplateVariables`, `HeadlineVariables`, `CatalogSchema()`.
 - Pricing: `PriceCart(Cart, Catalog, []CouponState, now) (PricedCart, error)`, `PricedCart.Err`, `PricedCart.Explain`, `NormalizeCouponCode`.
 - Catalog storage: `CatalogStore` (`Products`, `Coupons`, `PutProduct`, `PutCoupon`, `RedeemCoupon`, `ReleaseCoupon`), `MemoryCatalogStore`.
@@ -274,7 +276,9 @@ orderCode, _ := ids.Resolve(ctx, invoiceID)
 
 ## Testing adapters
 
-`commercetest.Server` is an `httptest` fake payment API. Point the adapter's API base at it (directly or through `<PROVIDER>_API_BASE` with `Setenv`), register the provider's wire format with `Handle` or `JSON`, inject `429`/`5xx` with `Fail` and assert on `Requests()`. `commercetest.Provider` is an in-memory `Provider` and `Refunder` for testing code that calls `Settle` or `RefundPolicy`. `commercetest.DOKUServer` is a DOKU-shaped fake on `Server` (create payment, status, cancellation, SNAP B2B token, signature checks) with helpers that build signed Checkout and SNAP notifications.
+`commercetest.Server` is an `httptest` fake payment API. Point the adapter's API base at it (directly or through `<PROVIDER>_API_BASE` with `Setenv`), register the provider's wire format with `Handle` or `JSON`, inject `429`/`5xx` with `Fail` and assert on `Requests()`. `commercetest.Provider` is an in-memory `Provider` and `Refunder` for testing code that calls `Settle` or `RefundPolicy`. `commercetest.DOKUServer` is a DOKU-shaped fake on `Server` (create payment, status, cancellation, SNAP B2B token, signature checks) with helpers that build signed Checkout and SNAP notifications. `commercetest.XenditServer` does the same for Xendit (basic auth, sessions, cancellation, refunds, webhooks).
+
+`commercetest.RunProviderContract(t, newSubject)` is the shared suite every adapter passes (Midtrans, DOKU and Xendit run it in `provider_contract_test.go`): payment creation, status mapping, rejection of forged notifications, exactly one settlement after the status query confirms it, amount mismatches and status-API outages. A new adapter supplies a `ContractSubject` that translates `PaymentStatus` into its provider's vocabulary.
 
 ## DOKU Checkout
 
@@ -321,6 +325,46 @@ Verify against provider docs (left configurable or flagged in code):
 - That `transaction.original_request_id` from the status API is the `payment.original_request_id` the cancel API expects.
 - That the Checkout status API reports payments whose notifications arrive in SNAP format; if it does not, `Settle` returns `retry-later` rather than settling.
 - DOKU's merchant-side SNAP token endpoint (DOKU calling the merchant for a token) is not documented publicly and is not implemented.
+
+## Xendit Payment Sessions
+
+`XenditProvider` implements `Provider` and `Refunder` with the standard library only. It uses Payment Sessions (`session_type: PAY`, `mode: PAYMENT_LINK`), the hosted checkout Xendit documents as the successor of the legacy Invoice API (`/v2/invoices`); legacy invoices are not supported.
+
+```go
+xendit, err := commerce.NewXenditProvider(commerce.XenditConfig{
+	SecretKey:     os.Getenv("XENDIT_SECRET_KEY"),
+	CallbackToken: os.Getenv("XENDIT_CALLBACK_TOKEN"),
+	Environment:   commerce.XenditTest,          // or commerce.XenditLive
+	APIBase:       os.Getenv("XENDIT_API_BASE"), // optional, e.g. a fake server in tests
+	Sessions:      sessionStore,                 // durable XenditSessionStore
+	MethodChannels: map[commerce.PaymentMethod][]string{commerce.PaymentMethodCreditCard: {"CARDS"}},
+})
+checkout.Provider = xendit // checkout and order code stay the same
+
+// notification handler
+payload, err := commerce.ReadXenditNotification(r, 0)
+decision, result, err := orders.SettleWebhook(ctx, settler, xendit, payload)
+```
+
+- **Start-up validation**: an empty secret key or callback token, a missing session store or environment, a key whose prefix belongs to the other environment, an invalid `APIBase`, plain HTTP in live mode (except loopback) and an unsupported country are rejected without printing credentials. Test and live mode share `https://api.xendit.co`; the key selects the mode. A live provider also refuses a payment link on Xendit's test hosts.
+- **Identifiers**: your order ID is the session's `reference_id` (1-64 characters) and stays the `OrderID` everywhere; the `payment_session_id` is only the `TransactionID`. Xendit documents no lookup by `reference_id`, so `XenditSessionStore` keeps the link. `MemoryXenditSessionStore` forgets it on restart: production needs a durable store, or status queries fail with `ErrXenditSessionUnknown` and `Settle` answers `retry-later`.
+- **Repeated `CreatePayment`**: Xendit documents no idempotency header for sessions, so the adapter returns the existing `ACTIVE` or `COMPLETED` session for the same order and amount, cancels an `ACTIVE` session of another amount before replacing it, and creates a new one after expiry. Two truly simultaneous calls can still create two sessions; serialise them per order if that can happen.
+- **Statuses**: `XenditStatusMap` is the whole table, as data with documentation links. `ACTIVE` is pending, `COMPLETED` settled, `EXPIRED` expired and `CANCELED` cancelled. Any other value is an `*UnknownStatusError` and never settles.
+- **Settlement**: a webhook is only a trigger; `GET /sessions/{session_id}` must report `COMPLETED` with the expected amount. When an order has several sessions, a completed one wins, so a payment on an older link is not missed.
+- **Notifications**: Xendit sends the account's token in `x-callback-token` and does not sign the body. The token is compared in constant time; a missing or wrong one is rejected. `payment_session.completed` and `payment_session.expired` are accepted, other events are refused. The envelope contains the token, so do not log it; `WebhookEvent.RawPayload` holds only the body.
+- **Channels**: `AllowedChannels` limits `allowed_payment_channels`, `MethodChannels` translates `PaymentRequest.Method`, and `Metadata[XenditChannelsKey]` names channels for one payment. A method or channel that is not configured fails with `ErrChannelNotEnabled` before any network call.
+- **Refunds**: `POST /v3/refunds` for eligible card, e-wallet, direct-debit and QR payments. `RefundRequest.IdempotencyKey` is required and becomes the refund's `reference_id`. Channels without refunds match `ErrRefundUnsupported`. Refunds can stay `pending`; the refund webhook is not handled yet.
+- **Read-only mode**: with `ReadOnly: true`, `CreatePayment` fails with `ErrProviderReadOnly`, while `GetStatus`, `VerifyWebhook`, `CancelPayment` and `Refund` keep working. Use it for the old adapter after switching providers, with the same session store.
+- **Readiness**: `Readiness()` reports environment, API base, country, channels, read-only mode, which credentials are present (booleans) and the last status call, without a network call.
+
+Sources (read 2026-12-12): [authentication](https://docs.xendit.co/api-reference/), [API keys](https://docs.xendit.co/docs/api-keys), [key prefixes](https://help.xendit.co/hc/en-us/articles/16516398053273-What-is-API-Key-and-How-Do-I-Create-Them), [create](https://docs.xendit.co/apidocs/create-session), [get](https://docs.xendit.co/apidocs/get-session) and [cancel](https://docs.xendit.co/apidocs/cancel-session) session, [session webhook](https://docs.xendit.co/apidocs/webhook-notification-sent-defined-webhook-url-updates-payment-session), [webhook token](https://docs.xendit.co/docs/handling-webhooks), [session lifecycle](https://docs.xendit.co/docs/payment-sessions-overview), [migration from Invoice](https://docs.xendit.co/docs/migrate-to-payment-session) and [refunds](https://docs.xendit.co/apidocs/create-a-refund).
+
+Verify against provider docs (left configurable or flagged in code):
+
+- The channel codes for `AllowedChannels` and `MethodChannels`; the session pages show only examples such as `CARDS` and `DANA`.
+- `ItemType` and `ItemCategory`, which Xendit requires per item (defaults `PHYSICAL_PRODUCT` and `GENERAL`).
+- The secret-key prefixes, which come from a help-centre article; `SkipKeyPrefixCheck` turns the check off.
+- That a repeated refund `reference_id` is rejected: the page lists `409 DUPLICATE_ERROR` without describing the trigger.
 
 ## Example (Midtrans)
 
