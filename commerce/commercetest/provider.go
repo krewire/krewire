@@ -18,8 +18,8 @@ import (
 
 // Provider is a programmable, in-memory commerce.Provider. Notifications are
 // JSON signed with HMAC-SHA256 over Secret; with an empty Secret they are
-// accepted unsigned (SignatureVerified=false), mirroring adapters that skip
-// verification when no key is configured.
+// accepted unsigned (SignatureVerified=false), which lets tests exercise
+// unverified events. Real adapters reject notifications without a secret.
 type Provider struct {
 	ProviderName string
 	Secret       string

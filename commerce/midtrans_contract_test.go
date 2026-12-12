@@ -3,6 +3,7 @@ package commerce_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"os"
 	"strings"
@@ -118,16 +119,35 @@ func TestMidtransSettleEndToEnd(t *testing.T) {
 	expect(t, d, commerce.ActionRetryLater, commerce.ReasonStatusNotConfirmed)
 }
 
+// Anyone can compute a signature for an empty or blank key, so a provider
+// without a server key must reject it, and Settle must not settle.
+func TestMidtransWithoutServerKeyRejectsForgedWebhook(t *testing.T) {
+	for _, key := range []string{"", " "} {
+		p, err := commerce.NewMidtransProvider(commerce.MidtransConfig{ServerKey: key})
+		if err != nil {
+			t.Fatal(err)
+		}
+		forged, _ := json.Marshal(map[string]string{"order_id": "INV-1", "status_code": "200", "gross_amount": "150000.00",
+			"transaction_status": "settlement", "currency": "IDR",
+			"signature_key": commerce.CalculateMidtransSignature("INV-1", "200", "150000.00", key)})
+		if ev, err := p.VerifyWebhook(forged); !errors.Is(err, commerce.ErrProviderNotConfigured) || ev != nil {
+			t.Errorf("key %q: event = %+v, %v; want ErrProviderNotConfigured", key, ev, err)
+		}
+		s := commerce.Settler{Store: commerce.NewMemoryProcessedStore(), AcceptSignedNotificationAsEvidence: true}
+		d, err := s.Settle(context.Background(), p, commerce.Notification{Payload: forged,
+			Order: commerce.OrderState{InvoiceID: "INV-1", Amount: commerce.IDR(150000)}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		expect(t, d, commerce.ActionRejectMismatch, commerce.ReasonSignatureInvalid)
+	}
+}
+
 func TestMidtransSignatureVerifiedFlag(t *testing.T) {
 	_, p := midtransFake(t)
 	ev, err := p.VerifyWebhook(midtransNotification("INV-1", "settlement", "150000.00"))
 	if err != nil || !ev.SignatureVerified || ev.Amount != commerce.IDR(150000) {
 		t.Fatalf("event = %+v, %v", ev, err)
-	}
-	keyless, _ := commerce.NewMidtransProvider(commerce.MidtransConfig{})
-	ev, err = keyless.VerifyWebhook(midtransNotification("INV-1", "settlement", "150000.00"))
-	if err != nil || ev.SignatureVerified {
-		t.Fatalf("keyless provider must not claim a verified signature: %+v, %v", ev, err)
 	}
 	if _, err := commerce.NewMidtransProvider(commerce.MidtransConfig{APIBase: "ftp://x"}); err == nil {
 		t.Error("invalid API base must be rejected")

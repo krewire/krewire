@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 
 	"<% .Module %>/internal/config"
 
@@ -68,6 +69,11 @@ func New(cfg config.Config, sessions commerce.XenditSessionStore, invoices comme
 			return commerce.ReadXenditNotification(r, maxNotification)
 		}}, nil
 	case config.ProviderMidtrans:
+		// commerce.NewMidtransProvider accepts empty keys; refuse them here.
+		if strings.TrimSpace(p.MidtransServerKey) == "" || strings.TrimSpace(p.MidtransClientKey) == "" {
+			return nil, fmt.Errorf("payment: midtrans needs MIDTRANS_SERVER_KEY and MIDTRANS_CLIENT_KEY: %w",
+				commerce.ErrProviderNotConfigured)
+		}
 		midtrans, err := commerce.NewMidtransProvider(commerce.MidtransConfig{ServerKey: p.MidtransServerKey,
 			ClientKey: p.MidtransClientKey, IsProduction: p.Live})
 		if err != nil {

@@ -14,7 +14,7 @@ files, err := templates.New(templates.Store, "my-shop", templates.Data{Name: "my
 
 Then run `go mod tidy` and `go run .` in the new directory and open `http://demo.localhost:8080`. The `README.md` of the generated project covers configuration, the staff API, the payment providers and the move to durable stores.
 
-`krew new` does not offer the starter yet. It needs a `--store` variant that calls `templates.New`; `krew new --template <git-url>` works today with any repository that holds a rendered copy.
+From the command line, `krew new <name> --store` renders the same files; the name must be a lower-case slug. It requires a krew build that has the `--store` flag (`krew new --help` lists it).
 
 ## 2. What it wires
 
@@ -31,6 +31,7 @@ Then run `go mod tidy` and `go run .` in the new directory and open `http://demo
 Safety defaults:
 
 - The fake provider and the `/dev/` routes do not exist when `APP_ENV=production`. In every other environment the program only accepts loopback addresses.
+- A selected provider with missing credentials stops the program at start-up.
 - Production also requires HTTPS and a token secret of at least 32 bytes.
 - `UPLOAD_DIR` must be absolute, so uploads stay outside the source tree.
 

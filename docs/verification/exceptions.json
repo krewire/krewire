@@ -378,6 +378,15 @@
       "owner": "krew maintainers",
       "rationale": "The runbook uses testgate and names the krew flag \"once integrated\".",
       "review_by": "2027-03-31"
+    },
+    {
+      "id": "pending-krew-new-store",
+      "check": "cli-flag",
+      "file": "docs/templates/store.md",
+      "match": "new --store",
+      "owner": "krew maintainers",
+      "rationale": "krew new --store is on the krew integration branch; delete this entry when registry.json is regenerated after that branch merges.",
+      "review_by": "2027-03-31"
     }
   ]
 }

@@ -60,7 +60,10 @@ type MidtransProvider struct {
 	client       *http.Client
 }
 
-// NewMidtransProvider creates a new Midtrans payment provider.
+// NewMidtransProvider creates a new Midtrans payment provider. An empty
+// ServerKey is accepted for compatibility, but such a provider rejects every
+// webhook with ErrProviderNotConfigured; programs should check their
+// credentials at start-up.
 func NewMidtransProvider(config MidtransConfig) (*MidtransProvider, error) {
 	if config.HTTPClient == nil {
 		config.HTTPClient = &http.Client{Timeout: DefaultMidtransTimeout}
@@ -336,20 +339,20 @@ func (m *MidtransProvider) CancelPayment(ctx context.Context, orderID string) er
 
 // VerifyWebhook validates incoming webhook payload signatures and deserializes the event.
 // Midtrans signature formula: SHA512(order_id + status_code + gross_amount + ServerKey).
+// Without a server key it fails closed with ErrProviderNotConfigured: anyone
+// can compute the signature for an empty key.
 func (m *MidtransProvider) VerifyWebhook(payload []byte) (*WebhookEvent, error) {
+	if strings.TrimSpace(m.serverKey) == "" {
+		return nil, fmt.Errorf("midtrans: %w: ServerKey is empty, webhook signatures cannot be verified", ErrProviderNotConfigured)
+	}
 	var notif midtransStatusResponse
 	if err := json.Unmarshal(payload, &notif); err != nil {
 		return nil, errs.UsageError(fmt.Sprintf("failed to parse webhook json payload: %v", err))
 	}
 
-	// Verify SHA-512 signature key if server key is configured
-	verified := false
-	if m.serverKey != "" {
-		expectedSig := CalculateMidtransSignature(notif.OrderID, notif.StatusCode, notif.GrossAmount, m.serverKey)
-		if subtle.ConstantTimeCompare([]byte(notif.SignatureKey), []byte(expectedSig)) != 1 {
-			return nil, errs.FailureError("invalid webhook signature: signature mismatch")
-		}
-		verified = true
+	expectedSig := CalculateMidtransSignature(notif.OrderID, notif.StatusCode, notif.GrossAmount, m.serverKey)
+	if subtle.ConstantTimeCompare([]byte(notif.SignatureKey), []byte(expectedSig)) != 1 {
+		return nil, errs.FailureError("invalid webhook signature: signature mismatch")
 	}
 
 	var amount float64
@@ -370,7 +373,7 @@ func (m *MidtransProvider) VerifyWebhook(payload []byte) (*WebhookEvent, error) 
 		TransactionStatus: mapMidtransStatus(notif.TransactionStatus, notif.FraudStatus),
 		FraudStatus:       notif.FraudStatus,
 		SignatureKey:      notif.SignatureKey,
-		SignatureVerified: verified,
+		SignatureVerified: true,
 		RawPayload:        payload,
 	}, nil
 }

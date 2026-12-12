@@ -10,6 +10,11 @@ import (
 // HTTP 422 Unprocessable Content.
 var ErrValidation = errors.New("commerce: validation failed")
 
+// ErrProviderNotConfigured reports a provider that lacks the credential an
+// operation needs. VerifyWebhook returns it instead of accepting a payload it
+// cannot check.
+var ErrProviderNotConfigured = errors.New("commerce: payment provider not configured")
+
 // FieldError describes one invalid field. Field is a dotted path such as
 // "variants[1].price" or "buyer.phone"; Code is a stable machine-readable code.
 type FieldError struct {
