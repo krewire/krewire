@@ -28,6 +28,11 @@ type Checkout struct {
 	// InvoiceIDs issues gateway invoice IDs; nil uses the order ID.
 	InvoiceIDs *InvoiceIDMapper
 	StoreName  string
+	// Shipping looks up shipping quotes (usually ShippingQuoter.Quotes).
+	// ShippingArrangedLater lets a physical order without a quote through,
+	// recorded as ShippingArrangedLater; otherwise one is refused.
+	Shipping              QuoteLookup
+	ShippingArrangedLater bool
 	// Now and NewOrderID default to time.Now and a random "ORD-" ID.
 	Now        func() time.Time
 	NewOrderID func() (string, error)
@@ -48,6 +53,8 @@ type CheckoutRequest struct {
 	// FeeBearer is the checkout-level choice for BearerSelection.Checkout.
 	FeeBearer   FeeBearer `json:"fee_bearer,omitempty"`
 	CallbackURL string    `json:"callback_url,omitempty"`
+	// ShippingQuoteID is the chosen Rate.QuoteID for a physical cart.
+	ShippingQuoteID string `json:"shipping_quote_id,omitempty"`
 }
 
 // CheckoutResult is the created (or replayed) order and where to send the
@@ -162,11 +169,17 @@ func (c *Checkout) build(ctx context.Context, req CheckoutRequest, hash string) 
 	if !ok {
 		f.add("channel", "unknown", fmt.Sprintf("payment channel %q is not configured", req.Channel))
 	}
+	ship, err := c.resolveShipping(ctx, req, pc, buyer, now)
+	f = append(f, fieldErrsOf(err)...)
 	if err := f.err(); err != nil {
 		return Order{}, pc, err
 	}
+	var shipCost Amount
+	if ship != nil && ship.Rate != nil {
+		shipCost = ship.Rate.Price
+	}
 	bearer := BearerSelection{Product: first.FeeBearer, Checkout: req.FeeBearer, StoreDefault: c.StoreFeeBearer}
-	totals, err := QuoteCart(pc, req.Channel, bearer, schedule)
+	totals, err := QuoteCartShipping(pc, shipCost, req.Channel, bearer, schedule)
 	if err != nil {
 		return Order{}, pc, err
 	}
@@ -183,7 +196,7 @@ func (c *Checkout) build(ctx context.Context, req CheckoutRequest, hash string) 
 	o := Order{ID: id, InvoiceID: invoice, IdempotencyKey: req.IdempotencyKey, RequestHash: hash,
 		Status: OrderPendingPayment, Buyer: buyer, Fields: req.Fields, Lines: pc.Lines, CouponCode: pc.AppliedCoupon(),
 		CustomerKey: cart.CustomerKey, Totals: totals, ClientTotal: req.Cart.ClientTotal, Channel: req.Channel,
-		Provider: c.Provider.Name(), StoreName: c.StoreName, Success: first.Success, CreatedAt: now}
+		Provider: c.Provider.Name(), StoreName: c.StoreName, Success: first.Success, Shipping: ship, CreatedAt: now}
 	o.record(OrderEvent{At: now, Actor: "buyer", Type: EventCreated, To: OrderPendingPayment,
 		Reason: "checkout submitted", Data: map[string]string{"customer_total": totals.CustomerTotal.String()}})
 	if ct := req.Cart.ClientTotal; !ct.IsZero() && ct != totals.CustomerTotal {
@@ -256,7 +269,7 @@ func (c *Checkout) newOrderID() (string, error) {
 // requestHash fingerprints the parts of a request that decide the order.
 func requestHash(req CheckoutRequest) string {
 	b, _ := json.Marshal([]any{req.Cart.Lines, req.Cart.Bumps, req.Cart.CouponCodes, req.Buyer, req.Fields,
-		req.Channel, req.Method, req.FeeBearer})
+		req.Channel, req.Method, req.FeeBearer, req.ShippingQuoteID})
 	sum := sha256.Sum256(b)
 	return hex.EncodeToString(sum[:])
 }

@@ -71,13 +71,16 @@ func (s OrderStatus) paymentStatus() PaymentStatus {
 // Paid reports whether the order has been paid (paid or any later state).
 func (s OrderStatus) Paid() bool { return s.paymentStatus() == StatusSettled }
 
-// Address is a shipping address.
+// Address is a shipping address. AreaID is the shipping provider's area ID
+// chosen from its area search (see AreaSearcher); it is only meaningful with
+// that provider.
 type Address struct {
 	Street     string `json:"street"`
 	City       string `json:"city"`
 	Province   string `json:"province,omitempty"`
 	PostalCode string `json:"postal_code"`
 	Country    string `json:"country,omitempty"`
+	AreaID     string `json:"area_id,omitempty"`
 }
 
 // Buyer is the contact on an order. Phone is stored in E.164 and Email
@@ -156,6 +159,7 @@ type Order struct {
 	PaymentURL     string            `json:"payment_url,omitempty"`
 	StoreName      string            `json:"store_name,omitempty"`
 	Success        *SuccessBehavior  `json:"success,omitempty"`
+	Shipping       *OrderShipping    `json:"shipping,omitempty"`
 	History        []OrderEvent      `json:"history"`
 	FollowUps      []FollowUp        `json:"follow_ups,omitempty"`
 	CreatedAt      time.Time         `json:"created_at"`
@@ -237,8 +241,9 @@ var (
 
 // HTTPStatus maps the package's typed errors to an HTTP status: ErrValidation
 // 422, ErrConflict, ErrInvalidTransition and ErrInsufficientFunds 409,
-// ErrOrderNotFound and ErrEntryNotFound 404,
-// approval and entitlement (ErrNotEntitled) errors 403, nil 200 and anything
+// ErrOrderNotFound and ErrEntryNotFound 404, approval and entitlement
+// (ErrNotEntitled) errors 403, shipping provider failures
+// (ErrShippingUnavailable) 502, nil 200 and anything
 // else 500. A uniqueness violation must surface as ErrConflict so it never
 // becomes a 500.
 func HTTPStatus(err error) int {
@@ -253,6 +258,8 @@ func HTTPStatus(err error) int {
 		return http.StatusNotFound
 	case errors.Is(err, ErrApprovalRequired), errors.Is(err, ErrNotApproved), errors.Is(err, ErrNotEntitled):
 		return http.StatusForbidden
+	case errors.Is(err, ErrShippingUnavailable):
+		return http.StatusBadGateway
 	default:
 		return http.StatusInternalServerError
 	}
