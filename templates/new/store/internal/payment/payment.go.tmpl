@@ -47,7 +47,7 @@ func New(cfg config.Config, sessions commerce.XenditSessionStore, invoices comme
 		if err != nil {
 			return nil, err
 		}
-		ids, err := commerce.NewInvoiceIDMapper(commerce.DOKUInvoiceIDConfig(30, "INV"), invoices)
+		ids, err := commerce.NewInvoiceIDMapper(commerce.DOKUInvoiceIDConfig(30, "SHP"), invoices)
 		if err != nil {
 			return nil, err
 		}
