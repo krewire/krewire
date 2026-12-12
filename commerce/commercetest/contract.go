@@ -2,8 +2,6 @@ package commercetest
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"testing"
 
 	"github.com/krewire/krewire/commerce"
@@ -146,16 +144,12 @@ func RunProviderContract(t *testing.T, newSubject func(t *testing.T) *ContractSu
 	})
 }
 
-// ErrNoNativeStatus is returned by subjects for a PaymentStatus their
-// provider has no status for.
-var ErrNoNativeStatus = errors.New("commercetest: provider has no native status")
-
 // NativeStatus looks st up in table, failing t when it is missing.
 func NativeStatus(t *testing.T, table map[commerce.PaymentStatus]string, st commerce.PaymentStatus) string {
 	t.Helper()
 	v, ok := table[st]
 	if !ok {
-		t.Fatal(fmt.Errorf("%w for %s", ErrNoNativeStatus, st))
+		t.Fatalf("provider has no native status for %s", st)
 	}
 	return v
 }
