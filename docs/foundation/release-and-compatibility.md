@@ -9,11 +9,11 @@ This specification documents the canonical release procedure, semantic compatibi
 The definitive, single source of truth for the core ecosystem version is declared in:
 - [`version/version.go`](../../version/version.go) via `version.CurrentVersion = MustParseVersion("0.2.0")`.
 
-As established in ADR-E8P9D and the pure-module monorepo reorganization, `krewire` is a pure domain library monorepo (35 modular packages). Standalone executables are distributed from `krewire/krew` (canonical developer CLI) and `krewire/agent` (autonomous AI agent runtime). Core releases publish reproducible multi-module source bundles (`krewire-${VERSION}-source.tar.gz`), machine-readable release manifests (`release-manifest.json`), checksums (`SHA256SUMS`), and signed SLSA build provenance attestations (`provenance.sigstore.json`).
+As established in ADR-E8P9D and the pure-module monorepo reorganization, `krewire` is a pure domain library monorepo (36 modular packages). Standalone executables are distributed from `krewire/krew` (canonical developer CLI) and `krewire/agent` (autonomous AI agent runtime). Core releases publish reproducible multi-module source bundles (`krewire-${VERSION}-source.tar.gz`), machine-readable release manifests (`release-manifest.json`), checksums (`SHA256SUMS`), and signed SLSA build provenance attestations (`provenance.sigstore.json`).
 
 ### 1.1 Source distribution contract (workspace-complete)
 
-The Core `go.work` workspace is the unit of build: its 35 Core modules resolve each other, and the sibling modules `hub/mysql`, `hub/postgres`, `hub/redis`, `hub/sqlite`, `ui/core`, `ui/kiw`, and `ui/node`, through `go.work`, not through standalone `go.mod`/`go.sum` pins (a Core module built with `GOWORK=off` does not resolve). The source bundle therefore ships the **whole workspace**, not Core alone:
+The Core `go.work` workspace is the unit of build: its 36 Core modules resolve each other, and the sibling modules `hub/mysql`, `hub/postgres`, `hub/redis`, `hub/sqlite`, `ui/core`, `ui/kiw`, and `ui/node`, through `go.work`, not through standalone `go.mod`/`go.sum` pins (a Core module built with `GOWORK=off` does not resolve). The source bundle therefore ships the **whole workspace**, not Core alone:
 
 ```text
 krewire-${VERSION}/

@@ -120,7 +120,7 @@ gate and the committed baseline both use the pruned score.
 
 ## 4. Race detector
 
-All 35 core modules in one invocation (workspace mode):
+All core modules at the time (35) in one invocation (workspace mode):
 
 ```text
 P=$(go list -m -f '{{.Path}}/...' | grep '^github.com/krewire/krewire/')
@@ -149,7 +149,7 @@ Linux binaries have no dynamic linker dependency; macOS and Windows binaries
 depend only on operating-system libraries, which those platforms require
 (release.md §3).
 
-**Downstream compatibility** (all 35 core modules, same patterns as §4):
+**Downstream compatibility** (all core modules at the time, 35, same patterns as §4):
 
 | Runner | Exit | Top-level tests passed / failed / skipped | Wall |
 |---|---|---|---|

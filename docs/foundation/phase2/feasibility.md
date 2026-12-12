@@ -40,7 +40,7 @@ measures them directly.
 
 ### 1.2 Local repetition probe
 
-All 35 core modules, 20 rounds, each round
+All core modules at the time (35), 20 rounds, each round
 `go test -json -count=1 -shuffle=on ./...` per module (about 78 s per round on
 an idle machine; the probe overlapped other work on the same machine).
 1062 top-level tests; 21,042 passes, 11 failures, 20 skips; no test failed in

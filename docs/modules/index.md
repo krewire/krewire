@@ -1,6 +1,6 @@
 # Krewire Packages — Technical Reference
 
-Comprehensive catalog and architectural guide for all 35 Go domain modules in `github.com/krewire/krewire`.
+Comprehensive catalog and architectural guide for all 36 Go domain modules in `github.com/krewire/krewire`.
 
 ---
 
@@ -89,7 +89,7 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 
 ---
 
-## 4. Comprehensive Core Module Catalog (35 Modules in `krewire`)
+## 4. Comprehensive Core Module Catalog (36 Modules in `krewire`)
 
 One row per `go.work` Core module (subpackage rows such as `cloud/apphost` are allowed). Counts and import paths are generated in the [Core Module Inventory](./inventory.md); `conformance/docscheck` fails when this table and `go.work` disagree.
 
@@ -126,6 +126,7 @@ One row per `go.work` Core module (subpackage rows such as `cloud/apphost` are a
 | `runtime` | [`runtime.md`](./runtime.md) | Client WebAssembly VDOM engine, component mounting, reactive widgets |
 | `sec` | [`sec.md`](./sec.md) | Security middleware, policies, SSRF validation, and PII masking |
 | `storage` | [`storage.md`](./storage.md) | Backend-independent object storage (disk, memory, cloud) |
+| `templates` | [`templates.md`](./templates.md) | Embedded project starters ([store](../templates/store.md)) and their renderer |
 | `testing` | [`testing.md`](./testing.md) | Test assertions, HTTP testing harnesses, headless browser automation |
 | `toolchain` | [`toolchain.md`](./toolchain.md) | AI-native toolchain contract: project context, task briefs, policy, engine adapter protocol, governed workflow, evidence reports |
 | `validation` | [`validation.md`](./validation.md) | Struct-tag validation and extensible rules |

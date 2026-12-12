@@ -22,7 +22,7 @@ marked as such in the contract (#161).
 
 ## 2. Method
 
-- **Scope.** Import edges of every package in the 35 core modules listed in
+- **Scope.** Import edges of every package in the core modules (35 at that commit) listed in
   `go.work`, including test imports. Sibling repositories only as listed above.
 - **Sampling.** Exhaustive for core; no sampling. Every finding below names a
   path that can be opened at the commit in §1.

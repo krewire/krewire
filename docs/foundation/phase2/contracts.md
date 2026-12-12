@@ -61,8 +61,8 @@ wait for code under test to arm a timer. They call
 `WaitPending(ctx, n)`, which blocks until `n` events are pending.
 
 **VT-8 Selection.** `synctime.FromEnv()` returns a virtual clock when
-`KREW_VIRTUAL_TIME=1` (set by `krew test --virtual-time` and by quarantine
-rehabilitation) and the real clock otherwise.
+`KREW_VIRTUAL_TIME=1` (set by quarantine rehabilitation, and by
+`krew test --virtual-time` once krew adds it) and the real clock otherwise.
 
 **Relation to `testing/synctest`.** Go's standard `testing/synctest` bubbles
 fake time for code that calls the `time` package directly and advances it when

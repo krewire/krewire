@@ -4,7 +4,7 @@
 
 Official open-source foundational monorepo for the Krewire ecosystem (`github.com/krewire/krewire`), providing modular domain packages, foundational kernel primitives, official application runtimes, and autonomous agentic engineering blueprints.
 
-The monorepo operates as a **Pure Multi-Module Monorepo** comprising **35 independent domain Go modules** with no root `go.mod`, linked locally via `go.work`.
+The monorepo operates as a **Pure Multi-Module Monorepo** comprising **36 independent domain Go modules** with no root `go.mod`, linked locally via `go.work`.
 
 For the canonical brand definition, communication variants, and taxonomical guide, see **[Canonical Definition & Identity](docs/foundation/canonical-definition.md)**.
 
@@ -14,7 +14,7 @@ The monorepo contains foundational and reusable domain modules organized at the 
 
 ```text
 krewire/
-├── go.work       # Workspace linking 35 domain modules, templates and 7 sibling modules (hub/*, ui/*)
+├── go.work       # Workspace linking 36 Core modules and 7 sibling modules (hub/*, ui/*)
 ├── docs/         # Ecosystem documentation (foundation, modules, tools, templates, guides)
 ├── apicontract/  # Declarative API contracts, schema validation, and client generation
 ├── app/          # Dependency injection container & application assembly
@@ -78,7 +78,7 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Hub | Krewi
 ```
 
 1. **agent**: Autonomous AI agent engine, multi-provider LLM integrations (OpenAI, Anthropic, Gemini, Ollama), memory, tools, and SDLC governance runtime.
-2. **krewire** (this repository): Foundational pure-Go monorepo (35 domain modules without root `go.mod`, 100% Go Standard Library, CGO-free).
+2. **krewire** (this repository): Foundational pure-Go monorepo (36 domain modules without root `go.mod`, 100% Go Standard Library, CGO-free).
 3. **hub**: Port & Adapter repository for third-party integrations, external database drivers, and frontend compilers.
 4. **krew**: Unified developer toolchain & CLI driver (`cli`, `core`, `conformance`, `version`).
 5. **tui**: Lightweight, pure-Go Terminal User Interface (TUI) framework and terminal design primitives (`core`, `term`).
