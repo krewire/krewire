@@ -104,6 +104,7 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `cloud` | [`cloud.md`](./cloud.md) | Cloud execution plane: runners, microservices, workers, infra blueprints; [`cloud/apphost`](./apphost.md) local topology orchestrator; [`cloud/infra`](../workloads/infra.md) plan/apply/drift engine with versioned provider contract |
 | `collab` | [`collab.md`](./collab.md) | Team membership, hierarchical roles, and per-environment deploy policies |
 | `commerce` | [`commerce.md`](./commerce.md) | Provider-neutral payments: integer money, status-confirmed settlement, refunds, invoice IDs, Midtrans adapter |
+| `commerce/whatsapp` | [`whatsapp.md`](./whatsapp.md) | WhatsApp customer-service channel: Cloud API adapter, shared inbox, opt-in broadcasts, outbox with dead-letter |
 | `config` | [`config.md`](./config.md) | Declarative configuration loader (zero-configuration conventions), `.env`, environment overlays |
 | `env` | [`env.md`](./env.md) | Target environment resolution (`local`, `production`, `testing`) |
 | `errs` | [`errs.md`](./errs.md) | POSIX exit codes, diagnostic attributes, and stack traces |
