@@ -55,6 +55,7 @@ The unified developer CLI for scaffolding, building, running, and shipping:
 ## 5. [Templates & AI-Agent Boost](./templates/index.md)
 Scaffolding blueprints and autonomous multi-agent engineering workflows:
 - [Blueprints & Initializers](./templates/blueprints.md)
+- [Store Starter](./templates/store.md)
 - [Krewire Boost AI Overview](./templates/boost/index.md)
 - [21 Autonomous Agent Roles](./templates/boost/agents.md)
 - [Agentic SDLC & Workflows](./templates/boost/workflow.md)

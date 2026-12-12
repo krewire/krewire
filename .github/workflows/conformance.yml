@@ -58,8 +58,10 @@ jobs:
       - name: Qualify Workload & Architecture Conformance
         run: |
           mkdir -p conformance-evidence
-          go test -v -count=1 ./conformance ./errs ./model | tee conformance-evidence/test-output.txt
-          printf "### Workload & Architecture Conformance Summary\n\n- **Status**: PASSED\n- **Toolchain**: Go 1.27.3 (Pure-Go Workspace)\n- **Layering & Conformance Modules**: Verified github.com/krewire/krewire/conformance, errs, and model\n- **Quality Gates**: All architecture layering, peer decoupling, and toolchain contract gates passed cleanly.\n" > conformance-evidence/summary.md
+          set -o pipefail
+          KREWIRE_CONFORMANCE_OUT="${PWD}/conformance-evidence" \
+            go test -v -count=1 ./conformance/... ./errs ./model | tee conformance-evidence/test-output.txt
+          printf "### Workload & Architecture Conformance Summary\n\n- **Status**: PASSED\n- **Toolchain**: Go 1.27.3 (Pure-Go Workspace)\n- **Layering & Conformance Modules**: Verified github.com/krewire/krewire/conformance, errs, and model\n- **Quality Gates**: All architecture layering, peer decoupling, toolchain contract, and store starter (clean clone) gates passed cleanly.\n" > conformance-evidence/summary.md
 
       - name: Publish summary
         if: always()

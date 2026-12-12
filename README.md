@@ -14,7 +14,7 @@ The monorepo contains foundational and reusable domain modules organized at the 
 
 ```text
 krewire/
-├── go.work       # Workspace linking 35 internal modules and 7 sibling modules (hub/*, ui/*)
+├── go.work       # Workspace linking 35 domain modules, templates and 7 sibling modules (hub/*, ui/*)
 ├── docs/         # Ecosystem documentation (foundation, modules, tools, templates, guides)
 ├── apicontract/  # Declarative API contracts, schema validation, and client generation
 ├── app/          # Dependency injection container & application assembly
@@ -54,7 +54,7 @@ krewire/
 └── templates/    # Starter templates and scaffolding blueprints
     ├── boost/    # AI-agent workflow template and constitution
     ├── init/     # In-place project initialization templates
-    └── new/      # Fresh project scaffolding blueprints
+    └── new/      # Fresh project scaffolding blueprints (bootstrap, store)
 ```
 
 > **Third-Party Isolation**: In accordance with the Port & Adapter architectural invariant, all external third-party database drivers (`modernc.org/sqlite`, `github.com/jackc/pgx/v5`, `github.com/go-sql-driver/mysql`, `redis`) and frontend compilers (`svelte`, `tailwind`, `vue`) reside exclusively in [`krewire/hub`](https://github.com/krewire/hub). The core `krewire` monorepo remains strictly 100% Go Standard Library.
