@@ -6,8 +6,9 @@ How the `krewire/krew` repository adopts the
 The open core ships the contract, the context generator, the policy, the
 adapter transport, the orchestrator, the reference engine, and the conformance
 suite. Krew changes are listed here because the core does not modify the
-proprietary repository. Nothing below moves Krew source into the core or
-changes its license.
+separate `krew` repository (MIT-licensed since 2026-12-01; see
+[GOV-001](../../foundation/open-source-and-commercial-boundaries.md)).
+Nothing below moves Krew source into the core or changes its license.
 
 ## 1. Dependency
 
