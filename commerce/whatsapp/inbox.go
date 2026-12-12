@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
 
 	"github.com/krewire/krewire/commerce"
@@ -59,7 +58,9 @@ type InboxMessage struct {
 	StoreID        string       `json:"store_id"`
 	ConversationID string       `json:"conversation_id"`
 	Direction      Direction    `json:"direction"`
-	Author         Staff        `json:"author,omitzero"` // empty for inbound
+	Author         Staff        `json:"author,omitzero"`  // empty for inbound
+	SentBy         Staff        `json:"sent_by,omitzero"` // who released the draft
+	Type           string       `json:"type,omitempty"`   // provider type of an inbound message
 	Text           string       `json:"text"`
 	ProviderID     string       `json:"provider_id,omitempty"`
 	State          MessageState `json:"state"`
@@ -79,7 +80,10 @@ type Filter struct {
 type InboxStore interface {
 	PutConversation(ctx context.Context, c Conversation) error
 	GetConversation(ctx context.Context, storeID, id string) (Conversation, error)
-	FindConversation(ctx context.Context, storeID, sender, contact string) (Conversation, error)
+	// EnsureConversation atomically returns the conversation of (c.StoreID,
+	// c.Sender, c.Contact), storing c when there is none; for SQL, a unique
+	// index and INSERT … ON CONFLICT DO NOTHING.
+	EnsureConversation(ctx context.Context, c Conversation) (Conversation, error)
 	ListConversations(ctx context.Context, storeID string, f Filter) ([]Conversation, error)
 	// AddMessage stores m and reports false (storing nothing) when a message
 	// with the same non-empty ProviderID exists: the second line of defence
@@ -102,7 +106,9 @@ const DefaultWindow = 24 * time.Hour
 var ErrWindowClosed = errors.New("whatsapp: customer service window closed; send a template")
 
 // Inbox is the shared team inbox. Every staff-facing method authorizes
-// through Access first and reads only the addressed store.
+// through Access first and reads only the addressed store. Store, Contacts,
+// Outbox, Access and Route are required; without Policies agents can only
+// draft, and without Evidence they cannot send.
 type Inbox struct {
 	Store    InboxStore
 	Contacts ContactStore
@@ -150,64 +156,69 @@ func (in *Inbox) Ingest(ctx context.Context, e Event) error {
 	}
 	from, err := commerce.NormalizePhone(e.From)
 	if err != nil {
-		return err
+		from = e.From // keep the message even when the provider hides the phone
 	}
 	at := e.At
 	if at.IsZero() {
 		at = in.now()
 	}
-	c, err := in.Store.FindConversation(ctx, storeID, e.Sender, from)
-	switch {
-	case errors.Is(err, ErrNotFound):
-		c = Conversation{ID: in.id(), StoreID: storeID, Sender: e.Sender, Contact: from}
-	case err != nil:
+	// Every step is safe to repeat, so a delivery that failed half-way is
+	// completed by the provider's retry.
+	c, err := in.Store.EnsureConversation(ctx, Conversation{ID: in.id(), StoreID: storeID, Sender: e.Sender,
+		Contact: from, Status: StatusOpen, UpdatedAt: in.now()})
+	if err != nil {
 		return err
 	}
 	added, err := in.Store.AddMessage(ctx, InboxMessage{ID: in.id(), StoreID: storeID, ConversationID: c.ID,
-		Direction: Inbound, Text: e.Text, ProviderID: e.ID, State: MessageReceived, CreatedAt: at})
-	if err != nil || !added {
+		Direction: Inbound, Type: e.Type, Text: e.Text, ProviderID: e.ID, State: MessageReceived, CreatedAt: at})
+	if err != nil {
 		return err
 	}
-	if e.ContactName != "" {
-		c.ContactName = e.ContactName
-	}
-	if c.Status == "" || c.Status == StatusClosed || c.Status == StatusPending {
-		c.Status = StatusOpen
-	}
-	c.LastInboundAt, c.UpdatedAt = at, in.now()
-	if err := in.Store.PutConversation(ctx, c); err != nil {
-		return err
+	if added || at.After(c.LastInboundAt) {
+		c.Status, c.UpdatedAt = StatusOpen, in.now()
+		if at.After(c.LastInboundAt) {
+			c.LastInboundAt = at
+		}
+		if e.ContactName != "" {
+			c.ContactName = e.ContactName
+		}
+		if err := in.Store.PutConversation(ctx, c); err != nil {
+			return err
+		}
 	}
 	kw := DefaultKeywords
 	if in.Keywords != nil {
 		kw = *in.Keywords
 	}
-	if consent := kw.Match(e.Text); consent != ConsentUnknown && in.Contacts != nil {
+	if consent := kw.Match(e.Text); consent != ConsentUnknown {
 		_, err = SetConsent(ctx, in.Contacts, storeID, from, consent, "keyword", at)
 	}
 	return err
 }
 
+// statusGrace is how long a status for an unknown message is refused, so
+// the provider redelivers it: a receipt can overtake the dispatcher
+// recording the provider ID.
+const statusGrace = time.Minute
+
 func (in *Inbox) applyStatus(ctx context.Context, e Event) error {
-	if in.Outbox == nil {
-		return nil
-	}
-	it, err := in.Outbox.ByProviderID(ctx, e.ID)
+	it, changed, err := in.Outbox.ApplyStatus(ctx, e, in.now())
 	if errors.Is(err, ErrNotFound) {
-		return nil // not ours, or sent outside this outbox
+		if in.now().Sub(e.At) < statusGrace {
+			return err
+		}
+		return nil // sent outside this outbox
 	}
 	if err != nil {
 		return err
 	}
-	if e.Status.rank() <= it.Delivery.rank() {
-		return nil // late or out-of-order status
+	if e.OptedOut {
+		if _, err := SetConsent(ctx, in.Contacts, it.StoreID, it.To, ConsentOptedOut, "provider", e.At); err != nil {
+			return err
+		}
 	}
-	it.Delivery, it.UpdatedAt = e.Status, in.now()
-	if e.Status == DeliveryFailed {
-		it.State, it.Reason = ItemFailed, strings.TrimSpace(e.ErrorCode+" "+e.ErrorText)
-	}
-	if err := in.Outbox.Update(ctx, it); err != nil {
-		return err
+	if !changed && it.MessageID == "" {
+		return nil
 	}
 	return in.Track(ctx, it)
 }
@@ -222,10 +233,15 @@ func (in *Inbox) Track(ctx context.Context, it Item) error {
 	if err != nil {
 		return err
 	}
-	m.ProviderID, m.Error = it.ProviderID, it.Reason
-	m.State = itemMessageState(it)
+	next := itemMessageState(it)
+	if messageRank[next] < messageRank[m.State] {
+		return nil // a newer status already applied
+	}
+	m.ProviderID, m.Error, m.State = it.ProviderID, it.Reason, next
 	return in.Store.PutMessage(ctx, m)
 }
+
+var messageRank = map[MessageState]int{MessageQueued: 1, MessageSent: 2, MessageDelivered: 3, MessageRead: 4, MessageFailed: 5}
 
 func itemMessageState(it Item) MessageState {
 	switch {

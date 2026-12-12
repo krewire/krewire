@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 	"time"
+
+	"github.com/krewire/krewire/commerce"
 )
 
 // Message is a free-form (session) text message. Providers accept it only
@@ -138,7 +140,10 @@ type Event struct {
 	Recipient   string        `json:"recipient,omitempty"`
 	ErrorCode   string        `json:"error_code,omitempty"`
 	ErrorText   string        `json:"error_text,omitempty"`
-	At          time.Time     `json:"at"`
+	// OptedOut is set when a failure says the recipient stopped the
+	// business's marketing messages at the provider.
+	OptedOut bool      `json:"opted_out,omitempty"`
+	At       time.Time `json:"at"`
 }
 
 // Key is the idempotency key of e: provider, kind, message ID and, for a
@@ -160,7 +165,10 @@ type SendError struct {
 	Code      string
 	Reason    string
 	Retryable bool
-	Err       error
+	// OptedOut means the recipient stopped marketing messages at the
+	// provider; the Dispatcher records the opt-out.
+	OptedOut bool
+	Err      error
 }
 
 func (e *SendError) Error() string {
@@ -177,13 +185,14 @@ func (e *SendError) Error() string {
 func (e *SendError) Unwrap() error { return e.Err }
 
 // IsRetryable reports whether err should be retried. Unclassified errors
-// (network failures, a disconnected provider) are retryable.
+// (network failures, a disconnected provider) are retryable; validation
+// errors are not.
 func IsRetryable(err error) bool {
 	var se *SendError
 	if errors.As(err, &se) {
 		return se.Retryable
 	}
-	return err != nil
+	return err != nil && !errors.Is(err, commerce.ErrValidation)
 }
 
 var (
@@ -201,6 +210,9 @@ var (
 	ErrNeedsApproval = errors.New("whatsapp: broadcast needs approval")
 	// ErrNotApproved means the approver rejected a broadcast.
 	ErrNotApproved = errors.New("whatsapp: broadcast not approved")
+	// ErrOptedOut means an automated message was addressed to a contact
+	// who opted out.
+	ErrOptedOut = errors.New("whatsapp: contact opted out")
 	// ErrEvidence means evidence could not be recorded, so the automated
 	// action was refused.
 	ErrEvidence = errors.New("whatsapp: evidence not recorded")

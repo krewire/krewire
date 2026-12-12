@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"errors"
 	"slices"
 	"strings"
 	"time"
@@ -76,15 +77,20 @@ func normKeyword(s string) string {
 }
 
 // SetConsent records consent for a contact (creating it), normalising the
-// phone. Opting out always wins over a stale opt-in.
+// phone. A change older than the recorded one is ignored, so a replayed or
+// late message never undoes a newer decision; at the same instant an
+// opt-out wins.
 func SetConsent(ctx context.Context, cs ContactStore, storeID, phone string, c Consent, source string, at time.Time) (Contact, error) {
 	p, err := commerce.NormalizePhone(phone)
 	if err != nil {
 		return Contact{}, err
 	}
 	ct, err := cs.GetContact(ctx, storeID, p)
-	if err != nil && err != ErrNotFound {
+	if err != nil && !errors.Is(err, ErrNotFound) {
 		return Contact{}, err
+	}
+	if at.Before(ct.ConsentAt) || (at.Equal(ct.ConsentAt) && ct.Consent == ConsentOptedOut) {
+		return ct, nil
 	}
 	ct.StoreID, ct.Phone = storeID, p
 	ct.Consent, ct.ConsentAt, ct.ConsentSource = c, at, source

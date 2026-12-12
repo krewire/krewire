@@ -70,6 +70,10 @@ const (
 // rate limits), 130429 (throughput), 131000 (unknown), 131056 (pair rate).
 var DefaultRetryableCodes = []int{1, 2, 4, 80007, 130429, 131000, 131056}
 
+// codeStoppedMarketing: "This recipient has chosen to stop receiving
+// marketing messages on WhatsApp from your business."
+const codeStoppedMarketing = 131050
+
 // Config configures a Client.
 type Config struct {
 	PhoneNumberID string // business phone number ID (the sender)
@@ -330,6 +334,7 @@ func (c *Client) classify(status int, raw []byte) error {
 			e.Reason += ": " + d
 		}
 		e.Retryable = slices.Contains(c.cfg.RetryableCodes, ae.Error.Code)
+		e.OptedOut = ae.Error.Code == codeStoppedMarketing
 	} else {
 		e.Retryable = status >= 500 || status == http.StatusTooManyRequests
 	}

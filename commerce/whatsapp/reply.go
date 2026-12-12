@@ -31,7 +31,8 @@ func (in *Inbox) Draft(ctx context.Context, s Staff, storeID, conversationID, te
 // SendDraft queues a draft for delivery. A human may always send. An agent
 // may send only while the store's AutoReplyPolicy is enabled; the send is
 // then recorded as EvidenceAutomatedSend before it is queued, and refused
-// (ErrEvidence) if the evidence cannot be written. Free-form replies need an
+// (ErrEvidence) if the evidence cannot be written, or (ErrOptedOut) if the
+// contact opted out. Free-form replies need an
 // open customer service window (ErrWindowClosed).
 func (in *Inbox) SendDraft(ctx context.Context, s Staff, storeID, messageID string) (InboxMessage, error) {
 	if err := in.Access.Authorize(ctx, s, ActUpdate, storeID); err != nil {
@@ -66,6 +67,13 @@ func (in *Inbox) SendDraft(ctx context.Context, s Staff, storeID, messageID stri
 		if !p.Enabled {
 			return m, ErrHumanRequired
 		}
+		ct, err := in.Contacts.GetContact(ctx, storeID, c.Contact)
+		if err != nil && !errors.Is(err, ErrNotFound) {
+			return m, err
+		}
+		if ct.Consent == ConsentOptedOut {
+			return m, ErrOptedOut
+		}
 		m.Automated = true
 		if err := in.record(ctx, Evidence{Kind: EvidenceAutomatedSend, StoreID: storeID, Actor: s,
 			ConversationID: c.ID, MessageID: m.ID, Policy: &p, Detail: map[string]string{"to": c.Contact}}); err != nil {
@@ -76,11 +84,16 @@ func (in *Inbox) SendDraft(ctx context.Context, s Staff, storeID, messageID stri
 	it := Item{ID: "msg-" + m.ID, StoreID: storeID, Sender: c.Sender, To: c.Contact, Text: m.Text,
 		ConversationID: c.ID, MessageID: m.ID, Automated: m.Automated, State: ItemQueued, NotBefore: now,
 		CreatedAt: now, UpdatedAt: now}
-	m.State = MessageQueued
+	draft := m
+	m.State, m.SentBy = MessageQueued, s
 	if err := in.Store.PutMessage(ctx, m); err != nil {
-		return m, err
+		return draft, err
 	}
-	return m, in.Outbox.Enqueue(ctx, it)
+	if err := in.Outbox.Enqueue(ctx, it); err != nil {
+		// Back to a draft: never shown as queued when nothing will send it.
+		return draft, errors.Join(err, in.Store.PutMessage(ctx, draft))
+	}
+	return m, nil
 }
 
 // Reply drafts and sends text in one step, under SendDraft's rules.

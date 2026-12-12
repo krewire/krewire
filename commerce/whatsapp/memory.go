@@ -3,6 +3,7 @@ package whatsapp
 import (
 	"context"
 	"slices"
+	"strings"
 	"sync"
 )
 
@@ -55,7 +56,7 @@ func (s *MemoryStore) ListContacts(_ context.Context, storeID string) ([]Contact
 			out = append(out, c)
 		}
 	}
-	slices.SortFunc(out, func(a, b Contact) int { return compareStrings(a.Phone, b.Phone) })
+	slices.SortFunc(out, func(a, b Contact) int { return strings.Compare(a.Phone, b.Phone) })
 	return out, nil
 }
 
@@ -78,16 +79,17 @@ func (s *MemoryStore) GetConversation(_ context.Context, storeID, id string) (Co
 	return c, nil
 }
 
-// FindConversation implements InboxStore.
-func (s *MemoryStore) FindConversation(_ context.Context, storeID, sender, contact string) (Conversation, error) {
+// EnsureConversation implements InboxStore.
+func (s *MemoryStore) EnsureConversation(_ context.Context, n Conversation) (Conversation, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	for _, c := range s.convs {
-		if c.StoreID == storeID && c.Sender == sender && c.Contact == contact {
+		if c.StoreID == n.StoreID && c.Sender == n.Sender && c.Contact == n.Contact {
 			return c, nil
 		}
 	}
-	return Conversation{}, ErrNotFound
+	s.convs[n.ID] = n
+	return n, nil
 }
 
 // ListConversations implements InboxStore, newest first.
@@ -104,7 +106,7 @@ func (s *MemoryStore) ListConversations(_ context.Context, storeID string, f Fil
 		if c := b.UpdatedAt.Compare(a.UpdatedAt); c != 0 {
 			return c
 		}
-		return compareStrings(a.ID, b.ID)
+		return strings.Compare(a.ID, b.ID)
 	})
 	return out, nil
 }

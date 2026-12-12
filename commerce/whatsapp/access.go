@@ -12,7 +12,8 @@ const (
 )
 
 // Staff is the caller of an inbox operation: a human staff member or an AI
-// agent acting for one.
+// agent acting for one. Build it from the verified principal, never from
+// request input: Agent decides whether a human must send.
 type Staff struct {
 	ID    string `json:"id"`
 	Agent bool   `json:"agent,omitempty"`

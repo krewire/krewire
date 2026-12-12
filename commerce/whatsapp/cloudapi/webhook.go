@@ -65,11 +65,13 @@ type payload struct {
 					WaID string `json:"wa_id"`
 				} `json:"contacts"`
 				Messages []struct {
-					From      string `json:"from"`
-					ID        string `json:"id"`
-					Timestamp string `json:"timestamp"`
-					Type      string `json:"type"`
-					Text      struct {
+					From string `json:"from"`
+					// FromUserID identifies a user whose phone is withheld.
+					FromUserID string `json:"from_user_id"`
+					ID         string `json:"id"`
+					Timestamp  string `json:"timestamp"`
+					Type       string `json:"type"`
+					Text       struct {
 						Body string `json:"body"`
 					} `json:"text"`
 					Button struct {
@@ -134,14 +136,17 @@ func (c *Client) Parse(r *http.Request, body []byte) ([]whatsapp.Event, error) {
 				if m.ID == "" {
 					continue
 				}
-				text := m.Text.Body
+				text, from := m.Text.Body, plus(m.From)
+				if from == "" {
+					from = m.FromUserID
+				}
 				for _, alt := range []string{m.Button.Text, m.Interactive.ButtonReply.Title, m.Interactive.ListReply.Title} {
 					if text == "" {
 						text = alt
 					}
 				}
 				out = append(out, whatsapp.Event{Kind: whatsapp.EventMessage, Provider: Provider, Sender: v.Metadata.PhoneNumberID,
-					ID: m.ID, From: plus(m.From), ContactName: names[m.From], Type: m.Type, Text: text, At: unix(m.Timestamp)})
+					ID: m.ID, From: from, ContactName: names[m.From], Type: m.Type, Text: text, At: unix(m.Timestamp)})
 			}
 			for _, s := range v.Statuses {
 				if s.ID == "" {
@@ -150,6 +155,7 @@ func (c *Client) Parse(r *http.Request, body []byte) ([]whatsapp.Event, error) {
 				ev := whatsapp.Event{Kind: whatsapp.EventStatus, Provider: Provider, Sender: v.Metadata.PhoneNumberID,
 					ID: s.ID, Status: whatsapp.DeliveryState(s.Status), Recipient: plus(s.RecipientID), At: unix(s.Timestamp)}
 				if len(s.Errors) > 0 {
+					ev.OptedOut = s.Errors[0].Code == codeStoppedMarketing
 					ev.ErrorCode = strconv.Itoa(s.Errors[0].Code)
 					ev.ErrorText = strings.TrimSuffix(s.Errors[0].Title+": "+s.Errors[0].ErrorData.Details, ": ")
 				}

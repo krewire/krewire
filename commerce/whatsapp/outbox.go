@@ -4,6 +4,7 @@ import (
 	"context"
 	"slices"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 )
@@ -46,6 +47,19 @@ type Item struct {
 	UpdatedAt  time.Time `json:"updated_at"`
 }
 
+// Advance applies a delivery status and reports whether it moved the item
+// forward; late or out-of-order statuses change nothing.
+func (it *Item) Advance(e Event, now time.Time) bool {
+	if e.Status.rank() <= it.Delivery.rank() {
+		return false
+	}
+	it.Delivery, it.UpdatedAt = e.Status, now
+	if e.Status == DeliveryFailed {
+		it.State, it.Reason = ItemFailed, strings.TrimSpace(e.ErrorCode+" "+e.ErrorText)
+	}
+	return true
+}
+
 // ItemFilter narrows Outbox.List; empty fields match everything except
 // StoreID, which is required.
 type ItemFilter struct {
@@ -63,8 +77,12 @@ type Outbox interface {
 	// and returns them, earliest first.
 	Claim(ctx context.Context, now time.Time, limit int) ([]Item, error)
 	Update(ctx context.Context, it Item) error
-	// ByProviderID finds the item a delivery status refers to (ErrNotFound).
-	ByProviderID(ctx context.Context, providerID string) (Item, error)
+	// Recover returns items in sending whose UpdatedAt is before
+	// staleBefore to queued (the restart path after a stopped worker).
+	Recover(ctx context.Context, staleBefore time.Time) (int, error)
+	// ApplyStatus atomically advances the item sent as e.ID with
+	// Item.Advance and reports whether it changed (ErrNotFound: no item).
+	ApplyStatus(ctx context.Context, e Event, now time.Time) (Item, bool, error)
 	List(ctx context.Context, f ItemFilter) ([]Item, error)
 }
 
@@ -109,7 +127,7 @@ func (o *MemoryOutbox) Claim(_ context.Context, now time.Time, limit int) ([]Ite
 		due = due[:limit]
 	}
 	for i := range due {
-		due[i].State = ItemSending
+		due[i].State, due[i].UpdatedAt = ItemSending, now
 		o.items[due[i].ID] = due[i]
 	}
 	return due, nil
@@ -126,16 +144,33 @@ func (o *MemoryOutbox) Update(_ context.Context, it Item) error {
 	return nil
 }
 
-// ByProviderID implements Outbox.
-func (o *MemoryOutbox) ByProviderID(_ context.Context, id string) (Item, error) {
+// Recover implements Outbox.
+func (o *MemoryOutbox) Recover(_ context.Context, staleBefore time.Time) (int, error) {
 	o.mu.Lock()
 	defer o.mu.Unlock()
-	for _, it := range o.items {
-		if id != "" && it.ProviderID == id {
-			return it, nil
+	n := 0
+	for id, it := range o.items {
+		if it.State == ItemSending && it.UpdatedAt.Before(staleBefore) {
+			it.State = ItemQueued
+			o.items[id] = it
+			n++
 		}
 	}
-	return Item{}, ErrNotFound
+	return n, nil
+}
+
+// ApplyStatus implements Outbox.
+func (o *MemoryOutbox) ApplyStatus(_ context.Context, e Event, now time.Time) (Item, bool, error) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	for id, it := range o.items {
+		if e.ID != "" && it.ProviderID == e.ID && it.Sender == e.Sender {
+			changed := it.Advance(e, now)
+			o.items[id] = it
+			return it, changed, nil
+		}
+	}
+	return Item{}, false, ErrNotFound
 }
 
 // List implements Outbox, ordered by creation then ID.
@@ -153,19 +188,9 @@ func (o *MemoryOutbox) List(_ context.Context, f ItemFilter) ([]Item, error) {
 		if c := a.CreatedAt.Compare(b.CreatedAt); c != 0 {
 			return c
 		}
-		return compareStrings(a.ID, b.ID)
+		return strings.Compare(a.ID, b.ID)
 	})
 	return out, nil
-}
-
-func compareStrings(a, b string) int {
-	switch {
-	case a < b:
-		return -1
-	case a > b:
-		return 1
-	}
-	return 0
 }
 
 // DeliveryReport counts a broadcast's (or any item set's) outcomes.
