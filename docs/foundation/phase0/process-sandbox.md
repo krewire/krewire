@@ -35,6 +35,7 @@ Status: implemented for the toolchain gate and engine-command paths
 | `toolchain/adapter/client.go` `Spawn` | long-lived engine over stdio; env is caller-supplied; no production caller at snapshot | core maintainers (toolchain) |
 | krew `core/commands/orchestrator.go`, `run.go` (`sh -c`) | project-author build scripts, local developer context only | krew maintainers |
 | krew `core/commands/process.go`, `core/mcp/mcp.go`, `verify.go` | inherit `os.Environ()`; should adopt `sandbox.Run` in krew | krew maintainers |
+| `toolchain/mcpclient/transport.go` `newStdio` | long-lived MCP server over stdio pipes, which `sandbox.Run` cannot express; uses `sandbox.StartGroup`/`TerminateGroup`/`KillGroup` with an explicit environment (`PATH` + configured `env`) | core maintainers (toolchain) |
 
 ## Tests
 

@@ -36,7 +36,7 @@ Krewire's own MCP *server* (`krew mcp`) is unrelated and unchanged.
 
 - `name` is the identity and namespace (`[a-z0-9-]`, ≤ 32). Tools are exposed as `mcp__<server>__<tool>`; a clash with a reserved (built-in) name fails discovery.
 - Credentials must be `${env:NAME}` references; literal values for secret-looking headers or variables are rejected. Resolved values are redacted from results, errors, and events.
-- stdio servers see only `PATH` plus their configured `env`. HTTP servers must use `https` unless the host is loopback; redirects are not followed.
+- stdio servers see only `PATH` plus their configured `env`. They start in their own process group (`sandbox.StartGroup`); when the server stops or exits, its remaining descendants are killed (Unix). HTTP servers must use `https` unless the host is loopback; redirects are not followed.
 - `tools.allow` is required. Tools not on it are never exposed. `tools.sensitive` lists tools (or `*`) that need approval on every call.
 - Unknown fields are rejected so a typo cannot silently drop policy.
 
@@ -112,5 +112,5 @@ Conformance evidence: `go test ./toolchain/mcpclient/...` runs the client agains
 
 ## Follow-ups
 
-- Launch stdio servers through the `toolchain/sandbox` process sandbox once it lands on `main` (branch `fino-p0`), so external servers also get CPU/time/filesystem confinement.
+- Confine the CPU, memory, and filesystem access of stdio servers. `toolchain/sandbox` provides an explicit environment and process-group teardown, not resource limits.
 - Register `Descriptor`s in the `krewire/agent` tool registry and surface approvals through the shared approval/evidence contracts (#140).

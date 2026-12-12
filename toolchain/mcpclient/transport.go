@@ -9,11 +9,12 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 	"os/exec"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/krewire/krewire/toolchain/sandbox"
 )
 
 // message is a JSON-RPC 2.0 request, notification, or response.
@@ -49,6 +50,7 @@ type stdioTransport struct {
 	stdin   io.WriteCloser
 	wmu     sync.Mutex
 	doneCh  chan struct{}
+	exited  chan struct{} // closed once the process is reaped and its group killed
 	once    sync.Once
 	failure error
 	stderr  *boundedBuffer
@@ -65,12 +67,14 @@ func newStdio(ctx context.Context, s ServerConfig, env []string, maxMsg int, del
 	if err != nil {
 		return nil, err
 	}
-	t := &stdioTransport{cmd: cmd, stdin: stdin, doneCh: make(chan struct{}), stderr: &boundedBuffer{max: 8 << 10}}
+	t := &stdioTransport{cmd: cmd, stdin: stdin, doneCh: make(chan struct{}), exited: make(chan struct{}), stderr: &boundedBuffer{max: 8 << 10}}
 	cmd.Stderr = t.stderr
+	// A descendant holding stderr open must not block Wait after the leader exits.
+	cmd.WaitDelay = stdioGrace
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	if err := cmd.Start(); err != nil {
+	if err := sandbox.StartGroup(cmd); err != nil {
 		return nil, err
 	}
 	go func() {
@@ -86,7 +90,12 @@ func newStdio(ctx context.Context, s ServerConfig, env []string, maxMsg int, del
 			}
 		}
 	}()
-	go func() { werr := cmd.Wait(); t.fail(fmt.Errorf("server process exited: %v", werr)) }()
+	go func() {
+		werr := cmd.Wait()
+		sandbox.KillGroup(cmd) // descendants must not outlive the server
+		t.fail(fmt.Errorf("server process exited: %v", werr))
+		close(t.exited)
+	}()
 	return t, nil
 }
 
@@ -129,19 +138,22 @@ func (t *stdioTransport) setProtocolVersion(string) {}
 func (t *stdioTransport) done() <-chan struct{}     { return t.doneCh }
 func (t *stdioTransport) err() error                { <-t.doneCh; return t.failure }
 
+// stdioGrace bounds each step of the stdio shutdown sequence.
+const stdioGrace = 2 * time.Second
+
 // close follows the MCP stdio shutdown sequence: close stdin, wait, then
-// SIGTERM/kill if the server does not exit.
+// SIGTERM and finally SIGKILL the process group if the server does not exit.
 func (t *stdioTransport) close() error {
 	t.stdin.Close()
 	select {
-	case <-t.doneCh:
-	case <-time.After(2 * time.Second):
-		_ = t.cmd.Process.Signal(os.Interrupt)
+	case <-t.exited:
+	case <-time.After(stdioGrace):
+		sandbox.TerminateGroup(t.cmd)
 		select {
-		case <-t.doneCh:
-		case <-time.After(2 * time.Second):
-			_ = t.cmd.Process.Kill()
-			<-t.doneCh
+		case <-t.exited:
+		case <-time.After(stdioGrace):
+			sandbox.KillGroup(t.cmd)
+			<-t.exited
 		}
 	}
 	t.fail(errors.New("closed"))
