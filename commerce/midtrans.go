@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -25,11 +26,13 @@ const (
 	// DefaultMidtransTimeout is the standard HTTP request timeout for Midtrans API.
 	DefaultMidtransTimeout = 30 * time.Second
 
-	midtransSandboxSnapURL    = "https://app.sandbox.midtrans.com/snap/v1/transactions"
-	midtransProductionSnapURL = "https://app.midtrans.com/snap/v1/transactions"
+	midtransSandboxSnapBase    = "https://app.sandbox.midtrans.com"
+	midtransProductionSnapBase = "https://app.midtrans.com"
+	midtransSnapPath           = "/snap/v1/transactions"
 
-	midtransSandboxAPIURL    = "https://api.sandbox.midtrans.com/v2"
-	midtransProductionAPIURL = "https://api.midtrans.com/v2"
+	midtransSandboxAPIBase    = "https://api.sandbox.midtrans.com"
+	midtransProductionAPIBase = "https://api.midtrans.com"
+	midtransAPIPath           = "/v2"
 )
 
 // MidtransConfig contains credentials and options for the Midtrans provider.
@@ -38,6 +41,13 @@ type MidtransConfig struct {
 	ClientKey    string
 	IsProduction bool
 	HTTPClient   *http.Client
+	// APIBase overrides the Core API origin (default https://api.midtrans.com
+	// or its sandbox), e.g. from MIDTRANS_API_BASE to target a fake server or
+	// proxy. When SnapBase is empty it also overrides the Snap origin.
+	APIBase string
+	// SnapBase overrides the Snap API origin (default https://app.midtrans.com
+	// or its sandbox).
+	SnapBase string
 }
 
 // MidtransProvider implements Provider using Midtrans Snap & Core API.
@@ -56,12 +66,23 @@ func NewMidtransProvider(config MidtransConfig) (*MidtransProvider, error) {
 		config.HTTPClient = &http.Client{Timeout: DefaultMidtransTimeout}
 	}
 
-	snapURL := midtransSandboxSnapURL
-	apiURL := midtransSandboxAPIURL
+	snapBase, apiBase := midtransSandboxSnapBase, midtransSandboxAPIBase
 	if config.IsProduction {
-		snapURL = midtransProductionSnapURL
-		apiURL = midtransProductionAPIURL
+		snapBase, apiBase = midtransProductionSnapBase, midtransProductionAPIBase
 	}
+	if config.APIBase != "" {
+		apiBase, snapBase = config.APIBase, config.APIBase
+	}
+	if config.SnapBase != "" {
+		snapBase = config.SnapBase
+	}
+	for _, base := range []string{apiBase, snapBase} {
+		if u, err := url.Parse(base); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return nil, errs.UsageError(fmt.Sprintf("midtrans: invalid API base URL %q", base))
+		}
+	}
+	snapURL := strings.TrimRight(snapBase, "/") + midtransSnapPath
+	apiURL := strings.TrimRight(apiBase, "/") + midtransAPIPath
 
 	return &MidtransProvider{
 		serverKey:    config.ServerKey,
@@ -91,14 +112,25 @@ func (m *MidtransProvider) IsProduction() bool {
 type midtransSnapRequest struct {
 	TransactionDetails midtransTxDetails  `json:"transaction_details"`
 	CustomerDetails    *CustomerDetail    `json:"customer_details,omitempty"`
-	ItemDetails        []ItemDetail       `json:"item_details,omitempty"`
+	ItemDetails        []midtransItem     `json:"item_details,omitempty"`
 	CustomField1       string             `json:"custom_field1,omitempty"` // e.g. Tier
 	Callbacks          *midtransCallbacks `json:"callbacks,omitempty"`
 }
 
+// midtransTxDetails sends gross_amount as a JSON number in major units,
+// rendered from the integer Amount so no float rounding reaches the wire.
 type midtransTxDetails struct {
-	OrderID     string  `json:"order_id"`
-	GrossAmount float64 `json:"gross_amount"`
+	OrderID     string      `json:"order_id"`
+	GrossAmount json.Number `json:"gross_amount"`
+}
+
+// midtransItem mirrors the fields ItemDetail has always sent to Midtrans.
+type midtransItem struct {
+	ID       string      `json:"id"`
+	Name     string      `json:"name"`
+	Price    json.Number `json:"price"`
+	Quantity int         `json:"quantity"`
+	Category string      `json:"category,omitempty"`
 }
 
 type midtransCallbacks struct {
@@ -116,17 +148,34 @@ func (m *MidtransProvider) CreatePayment(ctx context.Context, req PaymentRequest
 	if strings.TrimSpace(req.OrderID) == "" {
 		return nil, errs.UsageError("order_id is required")
 	}
-	if req.GrossAmount <= 0 {
+	// RoundExact: a value finer than the currency's minor unit is rejected
+	// locally instead of being rounded silently.
+	amount, err := req.ResolveAmount(RoundExact)
+	if err != nil {
+		return nil, err
+	}
+	if amount.Minor <= 0 {
 		return nil, errs.UsageError("gross_amount must be greater than zero")
 	}
 
 	snapReq := midtransSnapRequest{
 		TransactionDetails: midtransTxDetails{
 			OrderID:     req.OrderID,
-			GrossAmount: req.GrossAmount,
+			GrossAmount: json.Number(amount.Decimal()),
 		},
-		ItemDetails:  req.Items,
 		CustomField1: string(req.Tier),
+	}
+	for _, it := range req.Items {
+		price, err := it.ResolveUnitPrice(amount.Currency, RoundExact)
+		if err != nil {
+			return nil, err
+		}
+		if price.Currency != amount.Currency {
+			return nil, errs.UsageError(fmt.Sprintf("item %s: currency %s differs from order currency %s",
+				it.ID, price.Currency, amount.Currency))
+		}
+		snapReq.ItemDetails = append(snapReq.ItemDetails, midtransItem{ID: it.ID, Name: it.Name,
+			Price: json.Number(price.Decimal()), Quantity: it.Quantity, Category: it.Category})
 	}
 
 	if req.Customer.Email != "" || req.Customer.FirstName != "" {
@@ -177,6 +226,7 @@ func (m *MidtransProvider) CreatePayment(ctx context.Context, req PaymentRequest
 		PaymentURL: snapRes.RedirectURL,
 		Token:      snapRes.Token,
 		Status:     StatusPending,
+		Amount:     amount,
 	}, nil
 }
 
@@ -186,6 +236,7 @@ type midtransStatusResponse struct {
 	TransactionID     string `json:"transaction_id"`
 	OrderID           string `json:"order_id"`
 	GrossAmount       string `json:"gross_amount"`
+	Currency          string `json:"currency"`
 	PaymentType       string `json:"payment_type"`
 	TransactionTime   string `json:"transaction_time"`
 	TransactionStatus string `json:"transaction_status"`
@@ -230,11 +281,26 @@ func (m *MidtransProvider) GetStatus(ctx context.Context, orderID string) (*Paym
 		return nil, errs.FailureError(fmt.Sprintf("failed to decode midtrans status response: %v", err))
 	}
 
+	amount, err := statusRes.amount()
+	if err != nil {
+		return nil, errs.FailureError(fmt.Sprintf("midtrans status: invalid gross_amount: %v", err))
+	}
+
 	return &PaymentResponse{
 		OrderID:       statusRes.OrderID,
 		TransactionID: statusRes.TransactionID,
 		Status:        mapMidtransStatus(statusRes.TransactionStatus, statusRes.FraudStatus),
+		Amount:        amount,
 	}, nil
+}
+
+// amount parses gross_amount (a decimal string such as "150000.00") exactly.
+// The currency defaults to IDR when the payload does not state one.
+func (r midtransStatusResponse) amount() (Amount, error) {
+	if r.GrossAmount == "" {
+		return Amount{}, nil
+	}
+	return ParseAmount(r.GrossAmount, currencyOrDefault(r.Currency), RoundExact)
 }
 
 // CancelPayment cancels a pending payment in Midtrans.
@@ -277,27 +343,34 @@ func (m *MidtransProvider) VerifyWebhook(payload []byte) (*WebhookEvent, error) 
 	}
 
 	// Verify SHA-512 signature key if server key is configured
+	verified := false
 	if m.serverKey != "" {
 		expectedSig := CalculateMidtransSignature(notif.OrderID, notif.StatusCode, notif.GrossAmount, m.serverKey)
 		if subtle.ConstantTimeCompare([]byte(notif.SignatureKey), []byte(expectedSig)) != 1 {
 			return nil, errs.FailureError("invalid webhook signature: signature mismatch")
 		}
+		verified = true
 	}
 
 	var amount float64
 	if notif.GrossAmount != "" {
 		amount, _ = strconv.ParseFloat(notif.GrossAmount, 64)
 	}
+	// An unparsable amount leaves Amount unset, as GrossAmount always has been
+	// lenient; Settle then relies on the status query's amount.
+	exact, _ := notif.amount()
 
 	return &WebhookEvent{
 		OrderID:           notif.OrderID,
 		TransactionID:     notif.TransactionID,
 		StatusCode:        notif.StatusCode,
 		GrossAmount:       amount,
+		Amount:            exact,
 		PaymentType:       notif.PaymentType,
 		TransactionStatus: mapMidtransStatus(notif.TransactionStatus, notif.FraudStatus),
 		FraudStatus:       notif.FraudStatus,
 		SignatureKey:      notif.SignatureKey,
+		SignatureVerified: verified,
 		RawPayload:        payload,
 	}, nil
 }
