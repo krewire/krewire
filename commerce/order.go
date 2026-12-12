@@ -236,7 +236,8 @@ var (
 )
 
 // HTTPStatus maps the package's typed errors to an HTTP status: ErrValidation
-// 422, ErrConflict and ErrInvalidTransition 409, ErrOrderNotFound 404,
+// 422, ErrConflict, ErrInvalidTransition and ErrInsufficientFunds 409,
+// ErrOrderNotFound and ErrEntryNotFound 404,
 // approval and entitlement (ErrNotEntitled) errors 403, nil 200 and anything
 // else 500. A uniqueness violation must surface as ErrConflict so it never
 // becomes a 500.
@@ -246,9 +247,9 @@ func HTTPStatus(err error) int {
 		return http.StatusOK
 	case errors.Is(err, ErrValidation):
 		return http.StatusUnprocessableEntity
-	case errors.Is(err, ErrConflict), errors.Is(err, ErrInvalidTransition):
+	case errors.Is(err, ErrConflict), errors.Is(err, ErrInvalidTransition), errors.Is(err, ErrInsufficientFunds):
 		return http.StatusConflict
-	case errors.Is(err, ErrOrderNotFound):
+	case errors.Is(err, ErrOrderNotFound), errors.Is(err, ErrEntryNotFound):
 		return http.StatusNotFound
 	case errors.Is(err, ErrApprovalRequired), errors.Is(err, ErrNotApproved), errors.Is(err, ErrNotEntitled):
 		return http.StatusForbidden

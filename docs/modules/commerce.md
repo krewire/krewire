@@ -34,6 +34,8 @@ Payment gateway integration, payment tokenization, and webhook notification veri
 - Message templates: `CompileTemplate(body, contexts...) *Template` (`Render(vars, RenderOptions{Format, Unknown})`, `Report()`), `TemplateContext` (`ContextOrder`, `ContextCustomer`, `ContextStore`, `ContextProduct`, `ContextPaymentLink`, `ContextSuccess`), `TemplateVariables`, `MessageTemplate` (`Validate`, `Compile`), `DefaultFollowUpTemplates`, `SampleTemplateValues`, `PreviewTemplate`, `BuildFollowUp`, `OutboundMessage`, `MessageSender` (interface only), `WaMeLink(phone, text)`.
 - Merchant plans: `LoadPlanCatalog(io.Reader) (*PlanCatalog, error)` (`Feature`, `Plan`, `AddOn`, `AddOnGrant`, `Limit`, `UnlimitedLimit`, `MaxLimit`), `Subscription`, `Purchase`, `PlanCatalog.NewTrial`, `PeriodEnd`.
 - Entitlements: `Entitlements{Catalog, Quotas, Now}.For(MerchantAccount)` → `Merchant` with `Can(feature)`, `Check(addOn)`, `CanPublish()`, `Usage(feature, used)`, `Quota(ctx, feature)`, `Reserve(ctx, feature, n)`; `Decision` (`Reason`, `Suggestions`, `Explain`), `QuotaDecision`; `QuotaStore`, `MemoryQuotaStore`; `SubscriptionLifecycle{Catalog, Policy, Hooks, Now}` with `Change` and `Expire`; errors `ErrNotEntitled`, `ErrTrialCannotPublish`, `ErrQuotaExceeded` (`*EntitlementError`).
+- Store wallet ledger: `Ledger{Store, Policy, Approve, Evidence, Now}` with `PostSettlement(SettlementPosting)` (`SettlementFromOrder`), `Release`, `PostRefund(RefundPosting)`, `RequestPayout(PayoutRequest)`, `CompletePayout`, `FailPayout`, `Adjust(Adjustment)`, `Reverse`, `Balance` (`WalletBalance`), `Statement`, `Finance` (`FinanceSeries`, `PeriodDay`/`PeriodWeek`/`PeriodMonth`), `Reconcile` (`ProviderSettlementLine`, `ReconcileIssue`); `JournalEntry` (`Validate`, `Debits`, `Credits`, `Amount`, `Digest`), `Posting`, `Account`, `EntryKind`, `LedgerKey`, `StorePolicy`, `LedgerApprover`; `LedgerStore` (`Append`, `Get`, `Entries`), `LedgerView`, `MemoryLedgerStore`; `*LedgerError` with `ErrUnbalanced`, `ErrInsufficientFunds`, `ErrEntryNotFound`.
+- Collaboration: `AffiliateProgram` (`Validate`, `Attribute`, `Commission`), `Affiliate`, `Referral`, `ReferralFromLink`, `Attribution`, `CommissionCalc`, `CommissionBase`; `DropfiliateListing` (`Validate(MinMargin)`), `MinMargin`, `MinSellingPrice`, `ApplyListing`, `Markup`, `DiscountBearer`; `Collab{Ledger, Commissions, FinalityWindow, Now}` with `Settle(Sale)`, `Release`, `Refund`, `PayPromoter(PromoterPayout)`; `Commission` (`Explain`, `Outstanding`), `CommissionState`, `CommissionTrace`, `CommissionStore`, `MemoryCommissionStore`; `CollabRules`, `CollabRuleTable`, `Ledger.PayPromoter`.
 - Typed errors: `ErrConflict` (`*ConflictError`), `ErrInvalidTransition` (`*TransitionError`), `ErrOrderNotFound`, `ErrApprovalRequired`, `ErrNotApproved`, `ErrNotEntitled`; `HTTPStatus(err)`.
 - Validation errors: `ErrValidation`, `*ValidationError{Fields []FieldError{Field, Code, Message}}`.
 - Test kit `commerce/commercetest`: `Provider` (in-memory fake with signed notifications, status faults and refunds) and `Server` (httptest fake API).
@@ -255,6 +257,71 @@ Rules:
 - **Decisions.** `Can`, `Check`, `CanPublish` and the quota calls return a `Decision`: `allowed`, `reason` (`granted_by_plan`, `granted_by_plan_rule`, `granted_by_purchase`, `expired`, `no_subscription`, `not_started`, `suspended`, `not_in_plan`, `not_purchased`, `trial`, `quota_exceeded`, `unknown`), the feature or add-on, plan, period, trial flag, the rule, the purchase ID, `expires_at`/`expired_at` and `suggestions` (plans by rank with the periods that would grant, and add-ons). `Explain()` renders it as a sentence, so an agent can answer "why can't I use X?" and name the exact upgrade or add-on. Every check runs on the server.
 - **Quotas.** `Usage(feature, used)` evaluates a count the application holds (such as its stores); `Quota` reads the `QuotaStore`; `Reserve(ctx, feature, n)` checks the entitlement, then holds `n` units atomically (`ErrQuotaExceeded`). `Commit` makes held units final, `Release` gives them back (also for committed units, when the counted thing is deleted) and is idempotent. Database stores must make `Reserve` one conditional update.
 - **Lifecycle.** `SubscriptionLifecycle.Change(ctx, from, to)` classifies `started` (from none or from a trial), `renewed` (same plan and period), `upgraded` or `downgraded` (by plan rank, then period with annual above monthly; at equal rank a change that loses something is a downgrade). A downgrade lists its `PlanImpact` (lost flags, lost plan-granted add-ons, lowered quotas) and asks the `DowngradePolicy`, which may refuse. `Expire` emits `expired` with the impact once `End` has passed. Hooks run after acceptance; persist the new subscription yourself. Plan billing goes through the same `Provider` and `Settler` path as checkouts; link the payment with `Subscription.OrderID` or `Purchase.OrderID`.
+
+## Store wallet and finance ledger
+
+Each store has a wallet backed by a double-entry money ledger in integer minor units. **This is not the audit ledger**: `model.VerificationLedger` and the tamper-evident audit ledgers (#325–#330, #494–#498) chain evidence blocks; this ledger records who is owed how much. A journal entry can point at an audit block through `EvidenceRef` (set by the optional `Ledger.Evidence` hook, which receives the entry and can record its `Digest()`).
+
+Rules enforced by the code:
+
+- **Balanced at write time.** A `Posting` amount is signed: positive credits the account, negative debits it. `JournalEntry.Validate` (run by every `LedgerStore.Append`) requires at least two non-zero postings and, per currency, total debits equal to total credits. An unbalanced entry fails with `ErrUnbalanced` (also `ErrValidation`) and nothing is written.
+- **Append-only.** There is no update or delete. `Reverse` posts a compensating entry (every posting negated, `Reverses` = original ID, key `reversal:<id>`); settlements, releases, refunds and adjustments are reversible, payouts are undone with `FailPayout`.
+- **Balances are derived.** `Balance`, `Statement` and `Finance` sum entries; no mutable balance is stored. Property tests check that all postings sum to zero and every balance equals its entries.
+- **Idempotent.** Every entry has a key unique per store: `settlement:<order>`, `release:<order>`, `refund:<refund>`, `payout_requested:<payout>`, `payout_completed:<payout>`, `payout_failed:<payout>`, `adjustment:<key>`, `reversal:<entry>` (parts query-escaped by `LedgerKey`). A replay returns the earlier entry with `Posted: false`; a replay with other amounts fails with a key conflict (`ErrConflict`). Durable stores back the key with a unique index and run the guard and insert in one transaction under a per-store lock.
+
+Accounts (all scoped to the store): `store:pending`, `store:available`, `store:payout_hold`, `gateway:clearing`, `fees:gateway`, `fees:gateway_vat`, `fees:platform`, `external:refunds`, `external:payouts`, `platform:adjustments`, and per promoter `promoter:pending:<id>`, `promoter:payable:<id>`, `promoter:paid:<id>` (#841).
+
+| Posting rule | Debit | Credit |
+|---|---|---|
+| Settlement | `gateway:clearing` (gross) | `fees:gateway`, `fees:gateway_vat`, `fees:platform`, `promoter:pending:*`, `store:pending` (net) |
+| Release (funds final) | `store:pending` | `store:available` |
+| Refund | `store:pending` first, then `store:available` | `external:refunds` |
+| Payout requested | `store:available` | `store:payout_hold` |
+| Payout completed / failed | `store:payout_hold` | `external:payouts` / `store:available` |
+| Adjustment (+/−) | `platform:adjustments` / `store:available` | `store:available` / `platform:adjustments` |
+
+Payment proceeds land in `store:pending`; call `Release` once the provider has settled the funds (each provider has its own timing). Refunds of an order never exceed its settled gross; gateway fees are not returned. When a refund, clawback or reversal would drive `store:available` negative (for example a refund after a payout), it fails with `ErrInsufficientFunds` (a `*LedgerError` with `Account`, `Balance` and `Shortfall`, HTTP 409) unless `StorePolicy.AllowNegativeAvailable` is set. Payout requests and manual adjustments never overdraw. Payouts and adjustments whose amount is above `StorePolicy.ApprovalThreshold` (or every one, when the threshold is zero) go through `Ledger.Approve`; it fails closed (`ErrApprovalRequired`, `ErrNotApproved`) and the approver, note and time are stored on the entry's `Approval`. Adjustments need an actor and a reason. Executing payouts and multi-currency conversion are out of scope.
+
+`Finance(ctx, store, currency, period, location, from, to)` returns one bucket per day, ISO week (Monday) or month, empty periods included, with boundaries at midnight in `location` (`Asia/Jakarta` and UTC are tested at day, week and month edges). Each bucket sums its entries — `gross` (−`gateway:clearing`), `fees`, `fee_vat`, `platform_fees`, `commissions` (all `promoter:` accounts), `refunds`, `adjustments`, `payouts` and `net` = gross − fees − fee VAT − platform fees − commissions − refunds + adjustments — and lists its `entry_ids`. `Statement` lists an account's movements with opening, running and closing balances, each line naming its entry. `Reconcile` compares settlements with a provider settlement report (`ProviderSettlementLine`) and returns `missing_in_ledger`, `missing_in_report` and `amount_mismatch` issues (per field: gross, fee, fee VAT) with the entry IDs involved, so an agent can point at the exact entries that differ.
+
+## Affiliates and dropfiliates
+
+Promoters sell a store's products in two ways. An **affiliate** earns a commission (basis points per product, falling back to the program default) on orders they referred. A **dropfiliate** resells a product from a `DropfiliateListing` at their own selling price and keeps the markup. Multi-level commissions, executing promoter payouts and fraud scoring beyond self-referral are out of scope.
+
+- **Attribution.** `AffiliateProgram.Attribute(referrals, customerKey, orderAt)` applies the attribution rules and returns an `Attribution` that explains every referral (counted or not, and the rule that decided).
+- **Commission.** `AffiliateProgram.Commission(order)` computes from the order's own lines and totals in integers. The base defaults to the total after discounts with payment fees excluded (`base` configures `customer_paid` or `merchant_net`). The rounding mode is required.
+- **Dropfiliate pricing.** `DropfiliateListing.Validate(MinMargin)` rejects a selling price below `base + ceil(base × percent_bps / 10000) + fixed` with field `selling_price`, code `below_min_margin`, and a message naming the minimum. The margin is store configuration with no core default; with the example `MinMargin{PercentBPS: 1000, Fixed: IDR(5000)}` (10% + Rp5,000), a base of Rp100,000 needs at least Rp115,000. `ApplyListing` prices a catalog at the listing's selling price for checkout, and `Markup(order, listingSnapshot, bearer)` computes the markup.
+- **Lifecycle on the wallet ledger.** Store the `Sale` (referrals and a copy of the listing) with the order at checkout. `Collab.Settle` posts the order's settlement with `promoter:pending:<id>` lines and records a `Commission` per promoter (`pending`, or `not_earned` with the reason). `Collab.Release` moves commissions whose `FinalityWindow` has passed to `promoter:payable:<id>` (`approved`). `Collab.Refund` posts the refund and, in the same entry, cancels pending commissions or claws back released ones in proportion to the amount refunded (`cancelled` or `reversed` once fully refunded). `Collab.PayPromoter` pays the payable balance with the store's payout approval (`paid`). Store funds are released separately with `Ledger.Release`.
+- **Trace.** Each `Commission` keeps a `CommissionTrace` (attribution with every referral, the line-by-line calculation or markup, and the deciding rule) and `Events` that name the ledger entry of every state change. `Commission.Explain()` answers "why didn't I get a commission for this order?" from that data.
+
+Rule table. `CollabRules` in `collab_rules.go` is the single source of this table. `TestCollabRuleTableMatchesDocs` fails if the table below differs from it, and `TestCollabRules` requires exactly one table-driven test case per rule.
+
+<!-- collab-rules:begin -->
+| Rule | Behaviour |
+|---|---|
+| `A1-referral-code` | A referral is a code typed at checkout or a link carrying the code (`ReferralFromLink`). Codes match case-insensitively; an unknown code is ignored. |
+| `A2-attribution-window` | A referral counts only if it happened at or before the order and no longer than the program's `Window` before it. |
+| `A3-last-click` | Of the referrals that count, the latest wins (last click); on a tie the one later in the list wins. |
+| `A4-self-referral` | A referral by an affiliate whose customer keys include the buyer's earns nothing. It is ignored and the remaining referrals compete. |
+| `A5-affiliate-disabled` | A referral by a disabled affiliate is ignored. |
+| `A6-no-referral` | Without a counting referral no commission is earned; a `not_earned` record keeps the trace. |
+| `C1-commission-base` | The base is the order total after discounts and before payment fees (`goods_after_discount`, default). `customer_paid` includes fees the customer bore; `merchant_net` is after fees. |
+| `C2-product-rate` | Each product's rate in basis points overrides the program default; a rate of 0 makes the product ineligible. |
+| `C3-base-allocation` | The base is split over the order lines in proportion to their totals, in integers, with leftover units going to the largest remainders (earlier line on a tie). |
+| `C4-rounding` | Each line's commission is `allocated × rate / 10000`, rounded with the program's explicit rounding mode; the commission is the sum of the lines. |
+| `C5-order-snapshot` | Commission and markup use the prices on the order and the listing snapshot taken at checkout; later price changes or deleted products do not change them. |
+| `D1-min-margin` | A dropfiliate selling price must be at least `base + ceil(base × pct_bps / 10000) + fixed`, from the store's `MinMargin`; otherwise it is rejected with `below_min_margin`. |
+| `D2-markup` | Markup = (selling price − dropfiliate base price) × quantity of the listed product on the order. |
+| `D3-listing-price-mismatch` | If the order line was not priced at the snapshot's selling price, no markup is earned. |
+| `D4-discount-bearer` | Coupon discounts on listed lines are borne by the store by default; with `dropfiliate` as bearer the line's share of the discount reduces the markup, never below zero. |
+| `D5-self-purchase` | A purchase by the listing's owner earns no markup; the store keeps the difference. |
+| `L1-pending-at-settlement` | Commissions and markups are posted as `promoter:pending:<id>` lines in the order's settlement entry, with state `pending`. |
+| `L2-release-after-finality` | After the finality window from payment, pending amounts move to `promoter:payable:<id>` (state `approved`). |
+| `L3-refund-before-release` | A refund before release cancels the pending commission (returned to `store:pending`) in the refund's own entry; a full refund makes it `cancelled`. |
+| `L4-refund-after-release` | A refund after release claws the commission back from `promoter:payable` to `store:available` in the refund's entry; a full refund makes it `reversed`. The payable balance may go negative and is offset against later commissions. |
+| `L5-proportional-reversal` | A partial refund reverses `round_half_up(amount × refunded / gross)` in total, cumulatively, so a full refund reverses exactly the commission. |
+| `L6-promoter-payout` | A promoter payout pays the positive payable balance, with the store's payout approval, and marks approved commissions `paid`. |
+<!-- collab-rules:end -->
 
 ## Refunds
 
