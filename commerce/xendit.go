@@ -89,6 +89,9 @@ type XenditConfig struct {
 	CallbackToken string
 	// Environment is required: XenditTest or XenditLive.
 	Environment XenditEnvironment
+	// Sessions links reference_id to payment_session_id. Required; use a
+	// durable store in production (MemoryXenditSessionStore loses it on restart).
+	Sessions XenditSessionStore
 	// SkipKeyPrefixCheck disables the key-prefix check, for keys whose prefix
 	// Xendit changes (verify against provider docs).
 	SkipKeyPrefixCheck bool
@@ -103,6 +106,10 @@ type XenditConfig struct {
 	// "QRIS", "DANA"); empty lets Xendit show every activated channel.
 	// XenditChannelsKey in PaymentRequest.Metadata may narrow it per payment.
 	AllowedChannels []string
+	// MethodChannels lists the channel codes offered for each generic
+	// PaymentRequest.Method. A requested method without an entry fails with
+	// ErrChannelNotEnabled (verify the codes against provider docs).
+	MethodChannels map[PaymentMethod][]string
 	// SessionTTL sets expires_at; zero keeps Xendit's default of 30 minutes.
 	SessionTTL time.Duration
 	// ItemType and ItemCategory fill the required items[].type and
@@ -177,6 +184,9 @@ func NewXenditProvider(cfg XenditConfig) (*XenditProvider, error) {
 	}
 	if strings.TrimSpace(cfg.CallbackToken) == "" {
 		problems = append(problems, "CallbackToken is empty; notifications could not be verified")
+	}
+	if cfg.Sessions == nil {
+		problems = append(problems, "Sessions is nil; a session store is required to query orders by reference_id")
 	}
 	prefix, ok := xenditKeyPrefixes[cfg.Environment]
 	if !ok {

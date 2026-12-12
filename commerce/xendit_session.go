@@ -3,6 +3,7 @@ package commerce
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -61,20 +62,19 @@ var xenditRefundReasons = []string{"FRAUDULENT", "DUPLICATE", "REQUESTED_BY_CUST
 
 // Wire format of POST /sessions (https://docs.xendit.co/apidocs/create-session).
 type xenditSessionRequest struct {
-	ReferenceID            string            `json:"reference_id"`
-	SessionType            string            `json:"session_type"`
-	Mode                   string            `json:"mode"`
-	Amount                 json.Number       `json:"amount"`
-	Currency               string            `json:"currency"`
-	Country                string            `json:"country"`
-	CaptureMethod          string            `json:"capture_method"`
-	AllowedPaymentChannels []string          `json:"allowed_payment_channels,omitempty"`
-	ExpiresAt              string            `json:"expires_at,omitempty"`
-	Description            string            `json:"description,omitempty"`
-	Items                  []xenditItem      `json:"items,omitempty"`
-	SuccessReturnURL       string            `json:"success_return_url,omitempty"`
-	CancelReturnURL        string            `json:"cancel_return_url,omitempty"`
-	Metadata               map[string]string `json:"metadata,omitempty"`
+	ReferenceID            string       `json:"reference_id"`
+	SessionType            string       `json:"session_type"`
+	Mode                   string       `json:"mode"`
+	Amount                 json.Number  `json:"amount"`
+	Currency               string       `json:"currency"`
+	Country                string       `json:"country"`
+	CaptureMethod          string       `json:"capture_method"`
+	AllowedPaymentChannels []string     `json:"allowed_payment_channels,omitempty"`
+	ExpiresAt              string       `json:"expires_at,omitempty"`
+	Description            string       `json:"description,omitempty"`
+	Items                  []xenditItem `json:"items,omitempty"`
+	SuccessReturnURL       string       `json:"success_return_url,omitempty"`
+	CancelReturnURL        string       `json:"cancel_return_url,omitempty"`
 }
 
 type xenditItem struct {
@@ -123,7 +123,7 @@ func (s xenditSession) response() (*PaymentResponse, error) {
 	if err != nil {
 		return nil, errs.FailureError("xendit: session amount is not exact in its currency")
 	}
-	out := &PaymentResponse{OrderID: s.PaymentSessionID, TransactionID: s.PaymentID, PaymentURL: s.PaymentLinkURL,
+	out := &PaymentResponse{OrderID: s.ReferenceID, TransactionID: s.PaymentSessionID, PaymentURL: s.PaymentLinkURL,
 		Status: st, Amount: amount}
 	if t, err := time.Parse(time.RFC3339, s.ExpiresAt); err == nil {
 		out.ExpiryTime = t
@@ -133,10 +133,13 @@ func (s xenditSession) response() (*PaymentResponse, error) {
 
 // CreatePayment creates a PAY session in PAYMENT_LINK mode with
 // reference_id = req.OrderID and returns the hosted payment_link_url.
-// PaymentResponse.OrderID is the payment_session_id: store it as the order's
-// OrderState.InvoiceID for GetStatus, Settle, CancelPayment and Refund.
-// Xendit documents no idempotency header for sessions, so this call is not
-// retried; an abandoned session expires on its own or can be cancelled.
+// PaymentResponse.OrderID stays the merchant's reference_id; TransactionID is
+// the payment_session_id.
+//
+// Xendit documents no idempotency header for sessions, so the adapter
+// deduplicates through XenditConfig.Sessions: an ACTIVE or COMPLETED session
+// of the same amount is returned again, and an ACTIVE session of another
+// amount is cancelled before a new one is created.
 func (p *XenditProvider) CreatePayment(ctx context.Context, req PaymentRequest) (*PaymentResponse, error) {
 	if p.cfg.ReadOnly {
 		return nil, fmt.Errorf("xendit create payment: %w", ErrProviderReadOnly)
@@ -158,6 +161,9 @@ func (p *XenditProvider) CreatePayment(ctx context.Context, req PaymentRequest) 
 	channels, err := p.channels(req)
 	if err != nil {
 		return nil, err
+	}
+	if prev, err := p.reusable(ctx, ref, amount); prev != nil || err != nil {
+		return prev, err
 	}
 	body := xenditSessionRequest{ReferenceID: ref, SessionType: "PAY", Mode: "PAYMENT_LINK",
 		Amount: json.Number(amount.Decimal()), Currency: string(amount.Currency), Country: p.cfg.Country,
@@ -189,8 +195,13 @@ func (p *XenditProvider) CreatePayment(ctx context.Context, req PaymentRequest) 
 	if !strings.HasPrefix(s.PaymentSessionID, xenditSessionPrefix) || s.PaymentLinkURL == "" {
 		return nil, errs.FailureError("xendit create session: response has no payment_session_id or payment_link_url")
 	}
-	if s.ReferenceID != "" && s.ReferenceID != ref {
+	if s.ReferenceID != ref {
 		return nil, errs.FailureError("xendit create session: response is for another reference_id")
+	}
+	if err := p.cfg.Sessions.AddSession(ctx, ref, s.PaymentSessionID); err != nil {
+		// An unrecorded session could be paid but never confirmed: cancel it.
+		_ = p.cancelSession(ctx, s.PaymentSessionID)
+		return nil, fmt.Errorf("xendit create session: session store: %w", err)
 	}
 	// Test-mode links are on checkout-staging.xendit.co or dev.xen.to (the
 	// payment_link_url example of create-session).
@@ -208,15 +219,48 @@ func (p *XenditProvider) CreatePayment(ctx context.Context, req PaymentRequest) 
 	return out, nil
 }
 
+// reusable returns the response to give for an existing session of ref, or
+// nil when a new session must be created.
+func (p *XenditProvider) reusable(ctx context.Context, ref string, amount Amount) (*PaymentResponse, error) {
+	s, err := p.find(ctx, ref)
+	if errors.Is(err, ErrXenditSessionUnknown) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	res, err := s.response()
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case res.Status == StatusSettled && res.Amount != amount:
+		return nil, errs.UsageError("xendit: this order_id was already paid with another amount")
+	case res.Status == StatusSettled, res.Status == StatusPending && res.Amount == amount:
+		return res, nil
+	case res.Status == StatusPending:
+		return nil, p.cancelSession(ctx, s.PaymentSessionID)
+	}
+	return nil, nil // expired or cancelled
+}
+
+// channels resolves allowed_payment_channels: XenditChannelsKey, else
+// MethodChannels for req.Method, else AllowedChannels.
 func (p *XenditProvider) channels(req PaymentRequest) ([]string, error) {
-	list := req.Metadata[XenditChannelsKey]
-	if list == "" {
+	var want []string
+	if list := req.Metadata[XenditChannelsKey]; list != "" {
+		want = strings.Split(list, ",")
+	} else if req.Method != "" {
+		if want = p.cfg.MethodChannels[req.Method]; len(want) == 0 {
+			return nil, fmt.Errorf("xendit payment method %q has no MethodChannels: %w", req.Method, ErrChannelNotEnabled)
+		}
+	} else {
 		return p.cfg.AllowedChannels, nil
 	}
 	var out []string
-	for _, ch := range strings.Split(list, ",") {
+	for _, ch := range want {
 		ch = strings.ToUpper(strings.TrimSpace(ch))
-		if len(p.cfg.AllowedChannels) > 0 && !containsString(p.cfg.AllowedChannels, ch) {
+		if ch == "" || len(p.cfg.AllowedChannels) > 0 && !containsString(p.cfg.AllowedChannels, ch) {
 			return nil, fmt.Errorf("xendit channel %q: %w", ch, ErrChannelNotEnabled)
 		}
 		out = append(out, ch)
@@ -224,31 +268,75 @@ func (p *XenditProvider) channels(req PaymentRequest) ([]string, error) {
 	return out, nil
 }
 
-func xenditSessionPath(sessionID string) (string, error) {
-	if !strings.HasPrefix(sessionID, xenditSessionPrefix) || len(sessionID) != xenditSessionIDLen {
-		return "", errs.UsageError("xendit: expected a payment_session_id (ps-…, 27 characters) as returned in PaymentResponse.OrderID")
-	}
-	return xenditSessionsPath + "/" + url.PathEscape(sessionID), nil
+func isXenditSessionID(id string) bool {
+	return strings.HasPrefix(id, xenditSessionPrefix) && len(id) == xenditSessionIDLen
 }
 
+func xenditSessionPath(sessionID string) string {
+	return xenditSessionsPath + "/" + url.PathEscape(sessionID)
+}
+
+// session reads one session and checks that it is the one asked for.
 func (p *XenditProvider) session(ctx context.Context, sessionID string) (xenditSession, error) {
 	var s xenditSession
-	path, err := xenditSessionPath(sessionID)
-	if err != nil {
-		return s, err
-	}
-	err = p.call(ctx, "get session", http.MethodGet, path, nil, nil, &s)
-	if err == nil && s.PaymentSessionID != "" && s.PaymentSessionID != sessionID {
+	err := p.call(ctx, "get session", http.MethodGet, xenditSessionPath(sessionID), nil, nil, &s)
+	if err == nil && s.PaymentSessionID != sessionID {
 		err = errs.FailureError("xendit get session: response is for another session")
 	}
 	return s, err
 }
 
-// GetStatus queries GET /sessions/{session_id}. orderID is the
-// payment_session_id. An undocumented status is an *UnknownStatusError, so
-// Settle retries instead of settling. It works in read-only mode.
+// find resolves a reference_id (or a payment_session_id) to a session. With
+// several sessions for one reference, a COMPLETED one wins, so a payment made
+// on an older link is not missed; otherwise the newest is returned. If any
+// session could not be read and none is COMPLETED, the error is returned.
+func (p *XenditProvider) find(ctx context.Context, id string) (xenditSession, error) {
+	if strings.TrimSpace(id) == "" {
+		return xenditSession{}, errs.UsageError("order_id is required")
+	}
+	if isXenditSessionID(id) {
+		return p.session(ctx, id)
+	}
+	ids, err := p.cfg.Sessions.Sessions(ctx, id)
+	if err != nil {
+		return xenditSession{}, fmt.Errorf("xendit session store: %w", err)
+	}
+	if len(ids) == 0 {
+		return xenditSession{}, ErrXenditSessionUnknown
+	}
+	var newest xenditSession
+	var firstErr error
+	for i := len(ids) - 1; i >= 0; i-- {
+		s, err := p.session(ctx, ids[i])
+		if err == nil && s.ReferenceID != id {
+			err = errs.FailureError("xendit get session: session belongs to another reference_id")
+		}
+		st, stErr := s.status()
+		if err == nil {
+			err = stErr
+		}
+		if err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if st == StatusSettled {
+			return s, nil
+		}
+		if newest.PaymentSessionID == "" {
+			newest = s
+		}
+	}
+	return newest, firstErr
+}
+
+// GetStatus queries GET /sessions/{session_id} for the sessions recorded for
+// orderID (the reference_id; a payment_session_id is accepted too). An
+// undocumented status is an *UnknownStatusError, so Settle retries instead of
+// settling. It works in read-only mode.
 func (p *XenditProvider) GetStatus(ctx context.Context, orderID string) (*PaymentResponse, error) {
-	s, err := p.session(ctx, orderID)
+	s, err := p.find(ctx, orderID)
 	var out *PaymentResponse
 	if err == nil {
 		out, err = s.response()
@@ -257,15 +345,19 @@ func (p *XenditProvider) GetStatus(ctx context.Context, orderID string) (*Paymen
 	return out, err
 }
 
-// CancelPayment cancels an ACTIVE session with POST
+// CancelPayment cancels the order's ACTIVE session with POST
 // /sessions/{session_id}/cancel. Xendit answers 422 INVALID_SESSION_STATUS
 // for sessions that are no longer ACTIVE.
 func (p *XenditProvider) CancelPayment(ctx context.Context, orderID string) error {
-	path, err := xenditSessionPath(orderID)
+	s, err := p.find(ctx, orderID)
 	if err != nil {
 		return err
 	}
-	return p.call(ctx, "cancel session", http.MethodPost, path+"/cancel", nil, nil, nil)
+	return p.cancelSession(ctx, s.PaymentSessionID)
+}
+
+func (p *XenditProvider) cancelSession(ctx context.Context, sessionID string) error {
+	return p.call(ctx, "cancel session", http.MethodPost, xenditSessionPath(sessionID)+"/cancel", nil, nil, nil)
 }
 
 type xenditRefundRequest struct {
@@ -283,7 +375,8 @@ type xenditRefund struct {
 }
 
 // Refund refunds a completed session's payment with POST /v3/refunds. The
-// payment_id is req.TransactionID or, when empty, read from the session.
+// payment_id is read from the order's COMPLETED session; req.TransactionID
+// may name that payment_session_id, or a payment_id directly.
 // req.IdempotencyKey is required and becomes the refund reference_id. Xendit
 // supports refunds for eligible card, e-wallet, direct debit and QR payments;
 // other channels fail with an error matching ErrRefundUnsupported.
@@ -305,8 +398,12 @@ func (p *XenditProvider) Refund(ctx context.Context, req RefundRequest) (*Refund
 		return nil, errs.UsageError(fmt.Sprintf("xendit refund: reason must be one of %s", strings.Join(xenditRefundReasons, ", ")))
 	}
 	paymentID := req.TransactionID
-	if paymentID == "" {
-		s, err := p.session(ctx, req.OrderID)
+	if paymentID == "" || isXenditSessionID(paymentID) {
+		id := paymentID
+		if id == "" {
+			id = req.OrderID
+		}
+		s, err := p.find(ctx, id)
 		if err != nil {
 			return nil, err
 		}

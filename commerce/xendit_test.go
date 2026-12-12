@@ -29,8 +29,8 @@ func newXendit(t *testing.T, mutate ...func(*commerce.XenditConfig)) (*commerce.
 	srv := commercetest.NewXenditServer(t, xenditKey)
 	srv.Setenv(t, "XENDIT_API_BASE")
 	cfg := commerce.XenditConfig{SecretKey: xenditKey, CallbackToken: xenditToken, Environment: commerce.XenditTest,
-		APIBase: os.Getenv("XENDIT_API_BASE"),
-		Now:     func() time.Time { return time.Date(2026, 12, 12, 10, 0, 0, 0, time.UTC) }}
+		APIBase: os.Getenv("XENDIT_API_BASE"), Sessions: &commerce.MemoryXenditSessionStore{},
+		Now: func() time.Time { return time.Date(2026, 12, 12, 10, 0, 0, 0, time.UTC) }}
 	for _, m := range mutate {
 		m(&cfg)
 	}
@@ -60,7 +60,8 @@ func xenditPayload(t *testing.T, r *http.Request) []byte {
 }
 
 func TestXenditConfigValidation(t *testing.T) {
-	base := commerce.XenditConfig{SecretKey: xenditKey, CallbackToken: xenditToken, Environment: commerce.XenditTest}
+	base := commerce.XenditConfig{SecretKey: xenditKey, CallbackToken: xenditToken, Environment: commerce.XenditTest,
+		Sessions: &commerce.MemoryXenditSessionStore{}}
 	cases := []struct {
 		name   string
 		mutate func(*commerce.XenditConfig)
@@ -68,6 +69,7 @@ func TestXenditConfigValidation(t *testing.T) {
 	}{
 		{"empty key", func(c *commerce.XenditConfig) { c.SecretKey = " " }, "SecretKey is empty"},
 		{"empty token", func(c *commerce.XenditConfig) { c.CallbackToken = "" }, "CallbackToken is empty"},
+		{"no store", func(c *commerce.XenditConfig) { c.Sessions = nil }, "Sessions is nil"},
 		{"no env", func(c *commerce.XenditConfig) { c.Environment = "sandbox" }, "Environment must be"},
 		{"live key in test", func(c *commerce.XenditConfig) { c.SecretKey = "xnd_production_" + xenditKey }, `"xnd_development"`},
 		{"test key in live", func(c *commerce.XenditConfig) { c.Environment = commerce.XenditLive }, `"xnd_production"`},
@@ -168,8 +170,8 @@ func TestXenditCreatePaymentWire(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(res.OrderID, "ps-") || len(res.OrderID) != 27 || res.Status != commerce.StatusPending ||
-		res.Amount != commerce.IDR(150000) || !strings.Contains(res.PaymentURL, res.OrderID) || res.ExpiryTime.IsZero() {
+	if res.OrderID != "ORDER/2026-12/000123" || !strings.HasPrefix(res.TransactionID, "ps-") || res.Status != commerce.StatusPending ||
+		res.Amount != commerce.IDR(150000) || !strings.Contains(res.PaymentURL, res.TransactionID) || res.ExpiryTime.IsZero() {
 		t.Fatalf("response = %+v", res)
 	}
 	req := srv.Requests()[0]
@@ -205,7 +207,7 @@ func TestXenditCreatePaymentWire(t *testing.T) {
 func TestXenditLiveRejectsTestModeLink(t *testing.T) {
 	srv := commercetest.NewXenditServer(t, "xnd_production_k")
 	p, err := commerce.NewXenditProvider(commerce.XenditConfig{SecretKey: "xnd_production_k", CallbackToken: "t",
-		Environment: commerce.XenditLive, APIBase: srv.URL})
+		Environment: commerce.XenditLive, APIBase: srv.URL, Sessions: &commerce.MemoryXenditSessionStore{}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -220,10 +222,11 @@ func TestXenditLiveRejectsTestModeLink(t *testing.T) {
 }
 
 func TestXenditReadOnlyMode(t *testing.T) {
-	p, srv := newXendit(t)
+	store := &commerce.MemoryXenditSessionStore{}
+	p, srv := newXendit(t, func(c *commerce.XenditConfig) { c.Sessions = store })
 	inv := xenditCreate(t, p, "ORD-OLD", 20000)
 	ro, err := commerce.NewXenditProvider(commerce.XenditConfig{SecretKey: xenditKey, CallbackToken: xenditToken,
-		Environment: commerce.XenditTest, APIBase: srv.URL, ReadOnly: true})
+		Environment: commerce.XenditTest, APIBase: srv.URL, Sessions: store, ReadOnly: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -310,15 +313,16 @@ func TestXenditCancelStatusAndReadiness(t *testing.T) {
 		t.Error("readiness leaks credentials")
 	}
 	n := len(srv.Requests())
-	if _, err := p.GetStatus(ctx, "ORD-CANCEL"); err == nil || len(srv.Requests()) != n {
-		t.Error("an order code instead of a session ID must fail before any request")
+	if _, err := p.GetStatus(ctx, "NEVER-CREATED"); !errors.Is(err, commerce.ErrXenditSessionUnknown) || len(srv.Requests()) != n {
+		t.Errorf("an order without a recorded session must fail before any request: %v", err)
 	}
 	if _, err := p.GetStatus(ctx, "ps-000000000000000000000999"); err == nil || p.Readiness().LastStatusError == "" {
 		t.Error("unknown session must fail and be reported")
 	}
 	wrong, _ := commerce.NewXenditProvider(commerce.XenditConfig{SecretKey: "xnd_development_other", CallbackToken: "t",
-		Environment: commerce.XenditTest, APIBase: srv.URL})
-	if _, err := wrong.GetStatus(ctx, inv); !errors.Is(err, commerce.ErrXenditAuth) {
+		Environment: commerce.XenditTest, APIBase: srv.URL, Sessions: &commerce.MemoryXenditSessionStore{}})
+	s, _ := srv.Session(inv)
+	if _, err := wrong.GetStatus(ctx, s.ID); !errors.Is(err, commerce.ErrXenditAuth) {
 		t.Errorf("bad key: %v", err)
 	}
 }
@@ -388,7 +392,7 @@ func TestXenditErrorsNeverLeakSecrets(t *testing.T) {
 // Xendit documentation page it came from.
 func TestXenditEndpointsCiteDocs(t *testing.T) {
 	var src strings.Builder
-	for _, f := range []string{"xendit.go", "xendit_session.go", "xendit_notify.go"} {
+	for _, f := range []string{"xendit.go", "xendit_session.go", "xendit_notify.go", "xendit_store.go"} {
 		b, err := os.ReadFile(f)
 		if err != nil {
 			t.Fatal(err)

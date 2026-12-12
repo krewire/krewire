@@ -83,13 +83,13 @@ func (p *XenditProvider) VerifyWebhook(payload []byte) (*WebhookEvent, error) {
 	if w.Event != XenditEventSessionCompleted && w.Event != XenditEventSessionExpired {
 		return nil, errs.UsageError(fmt.Sprintf("xendit notification: unsupported event %q", w.Event))
 	}
-	if w.Data.PaymentSessionID == "" {
-		return nil, errs.UsageError("xendit notification: data.payment_session_id missing")
+	if w.Data.ReferenceID == "" || w.Data.PaymentSessionID == "" {
+		return nil, errs.UsageError("xendit notification: data.reference_id or data.payment_session_id missing")
 	}
 	st, err := w.Data.status()
 	if err != nil {
 		return nil, err
 	}
-	return &WebhookEvent{OrderID: w.Data.PaymentSessionID, TransactionID: w.Data.PaymentID, StatusCode: w.Data.Status,
+	return &WebhookEvent{OrderID: w.Data.ReferenceID, TransactionID: w.Data.PaymentSessionID, StatusCode: w.Data.Status,
 		PaymentType: w.Event, TransactionStatus: st, SignatureVerified: true, RawPayload: n.Body}, nil
 }

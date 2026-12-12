@@ -189,11 +189,26 @@ func (s *XenditServer) refund(w http.ResponseWriter, r *http.Request) {
 	WriteJSON(w, 200, out)
 }
 
-// Session returns a copy of the session with id.
+// lookup finds a session by payment_session_id or, for tests that only know
+// the merchant's order ID, the newest one with that reference_id. The HTTP
+// handlers accept session IDs only, as Xendit documents.
+func (s *XenditServer) lookup(id string) (*XenditSession, bool) {
+	if sess, ok := s.sessions[id]; ok {
+		return sess, true
+	}
+	for i := s.seq; i > 0; i-- {
+		if sess := s.sessions[fmt.Sprintf("ps-%024x", i)]; sess != nil && sess.ReferenceID == id {
+			return sess, true
+		}
+	}
+	return nil, false
+}
+
+// Session returns a copy of the session with id (session ID or reference_id).
 func (s *XenditServer) Session(id string) (XenditSession, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	sess, ok := s.sessions[id]
+	sess, ok := s.lookup(id)
 	if !ok {
 		return XenditSession{}, false
 	}
@@ -205,10 +220,10 @@ func (s *XenditServer) Session(id string) (XenditSession, bool) {
 func (s *XenditServer) SetStatus(id, status string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if sess, ok := s.sessions[id]; ok {
+	if sess, ok := s.lookup(id); ok {
 		sess.Status = status
 		if status == "COMPLETED" && sess.PaymentID == "" {
-			sess.PaymentID = "py-" + strings.TrimPrefix(id, "ps-")
+			sess.PaymentID = "py-" + strings.TrimPrefix(sess.ID, "ps-")
 		}
 	}
 }
@@ -217,7 +232,7 @@ func (s *XenditServer) SetStatus(id, status string) {
 func (s *XenditServer) SetPaymentID(id, paymentID string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if sess, ok := s.sessions[id]; ok {
+	if sess, ok := s.lookup(id); ok {
 		sess.PaymentID = paymentID
 	}
 }
@@ -228,8 +243,8 @@ func (s *XenditServer) SetPaymentID(id, paymentID string) {
 func (s *XenditServer) Notification(token, event, id, status string) *http.Request {
 	s.mu.Lock()
 	data := map[string]any{"payment_session_id": id, "session_type": "PAY", "mode": "PAYMENT_LINK"}
-	if sess, ok := s.sessions[id]; ok {
-		data["reference_id"], data["status"] = sess.ReferenceID, sess.Status
+	if sess, ok := s.lookup(id); ok {
+		data["payment_session_id"], data["reference_id"], data["status"] = sess.ID, sess.ReferenceID, sess.Status
 		if sess.PaymentID != "" {
 			data["payment_id"] = sess.PaymentID
 		}
