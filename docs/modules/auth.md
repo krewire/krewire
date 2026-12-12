@@ -14,6 +14,8 @@ auth/
 └── middleware.go   # Authentication middleware chain
 ```
 
+Resource-scoped authorization (tenant isolation, ownership, delegation, `sec`/`web` adapters) lives in the sub-package [`auth/authz`](./authz.md).
+
 For full details on defensive security, SSRF guards, and password hashing, see [Security & Authentication Guide](./system/security-and-auth.md).
 
 ---
