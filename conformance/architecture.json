@@ -1,6 +1,6 @@
 {
   "schema": "krewire.architecture/v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "layers": [
     {
       "id": 0,
@@ -246,6 +246,13 @@
     {
       "path": "github.com/krewire/krewire/storage",
       "dir": "storage",
+      "layer": 2,
+      "kind": "core",
+      "source": "go.work"
+    },
+    {
+      "path": "github.com/krewire/krewire/templates",
+      "dir": "templates",
       "layer": 2,
       "kind": "core",
       "source": "go.work"

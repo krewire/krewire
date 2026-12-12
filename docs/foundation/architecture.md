@@ -10,7 +10,7 @@ Krewire is an integrated, full-stack application and developer ecosystem built i
 
 The ecosystem spans twelve active repositories (8 public, 4 private). Visibility and licenses differ per repository; the verified inventory is in [GOV-001](./open-source-and-commercial-boundaries.md#2-repository-visibility-and-licensing-matrix).
 
-1. **`krewire`** (Core Monorepo): 35 modular domain packages without root `go.mod`, 100% Go Standard Library, CGO-free, autonomous AI engine at `ai`, `apps/`, `templates/`.
+1. **`krewire`** (Core Monorepo): 36 modular domain packages without root `go.mod`, 100% Go Standard Library, CGO-free, autonomous AI engine at `ai`, `apps/`, `templates/`.
 2. **`hub`**: Public Port & Adapter repository for third-party integrations, external database drivers (`hub/sqlite`, `hub/postgres`, `hub/mysql`, `hub/redis`), and frontend compiler adapters (`hub/svelte`, `hub/tailwind`, `hub/vue`) (`github.com/krewire/hub`).
 3. **`krew`**: Unified developer toolchain, CLI driver, and autonomous AI agent runtime (`github.com/krewire/krew`).
 4. **`tui`**: Lightweight, pure-Go TUI framework and terminal primitives with zero external dependencies (`github.com/krewire/tui`).
@@ -128,14 +128,14 @@ The canonical layer membership, rules, and exceptions live in the machine-readab
 [Architecture Contract](phase0/architecture-contract.md) for the data format and rule IDs.
 
 <!-- archcontract:layers:begin -->
-Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.2.0). Do not edit by hand.
 
 | Layer | Name | Intra-layer policy | Units |
 |---|---|---|---|
 | 5 | Unified Apex Portals & Workspaces | isolated | `github.com/krewire/dash` † |
 | 4 | Application Engines & PaaS | isolated | `github.com/krewire/cloud` †, `github.com/krewire/auth` † |
 | 3 | Universal Developer Driver & CLI | acyclic | `github.com/krewire/krew` † |
-| 2 | Modular Domain Libraries & Adapters | acyclic | `apicontract`, `app`, `assets`, `auth`, `book`, `cache`, `cloud`, `collab`, `commerce`, `config`, `conformance`, `file`, `fs`, `functional`, `i18n`, `mail`, `markdown`, `observe`, `orm`, `resilience`, `router`, `runtime`, `sec`, `storage`, `testing`, `toolchain`, `validation`, `web`, `workgraph`, `github.com/krewire/hub` †, `github.com/krewire/ui` †, `github.com/krewire/tui` †, `github.com/krewire/agent` † |
+| 2 | Modular Domain Libraries & Adapters | acyclic | `apicontract`, `app`, `assets`, `auth`, `book`, `cache`, `cloud`, `collab`, `commerce`, `config`, `conformance`, `file`, `fs`, `functional`, `i18n`, `mail`, `markdown`, `observe`, `orm`, `resilience`, `router`, `runtime`, `sec`, `storage`, `templates`, `testing`, `toolchain`, `validation`, `web`, `workgraph`, `github.com/krewire/hub` †, `github.com/krewire/ui` †, `github.com/krewire/tui` †, `github.com/krewire/agent` † |
 | 1 | Core Foundation & Kernel | ranked | `errs` (rank 0), `model` (rank 1), `version` (rank 1), `env` (rank 2), `lifecycle` (rank 2), `log` (rank 3) |
 | 0 | Go Standard Library & OS Primitives | acyclic | Go standard library |
 
@@ -202,7 +202,7 @@ Scope levels structure architecture and testing across the workspace.
 - **Declarative Models & Boundaries (`model`):** Scope hierarchy, licensing tiers, and project validation constraints.
 - **Versioning & Watermark (`version`):** Semantic version contracts, compatibility validation, and build signature watermarking.
 
-### B. Domain Modules (35 Modules in `krewire`)
+### B. Domain Modules (36 Modules in `krewire`)
 - **Web (`web`):** High-throughput HTTP routing, pipeline middleware, SSR templating, SSG asset pipeline, WebSocket-driven HMR, and API gateway routing.
 - **Runtime (`runtime`):** WebAssembly client engine compiled with `GOOS=js`, providing a lightweight Virtual DOM (VDOM), declarative component mounting, and reactive widget islands.
 - **Security (`sec`):** Secure defaults out-of-the-box: OWASP-compliant security headers, CSRF token generation/validation, CORS configuration, URL SSRF defense, and structured log sanitization.

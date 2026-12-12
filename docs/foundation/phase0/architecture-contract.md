@@ -1,6 +1,6 @@
 # Phase 0 · Step 02 — Architecture Contract
 
-Status: contract version 1.1.0 (krewire/krewire#161, #166). The canonical,
+Status: contract version 1.2.0 (krewire/krewire#161, #166). The canonical,
 machine-readable contract is [`conformance/architecture.json`](../../../conformance/architecture.json).
 Its semantics are implemented once, in
 [`conformance/archcheck`](../../../conformance/archcheck); the analyzer
@@ -63,7 +63,7 @@ exception fails the gate; an exception that no longer matches fails as stale.
 Existing violations recorded in the current contract:
 
 <!-- archcontract:exceptions:begin -->
-Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.2.0). Do not edit by hand.
 
 | ID | Rule | From | To | Scope | Owner | Review by | Tracking | Rationale |
 |---|---|---|---|---|---|---|---|---|
@@ -94,14 +94,14 @@ Generated from `conformance/architecture.json` (contract version 1.1.0). Do not 
 ## 5. Layers
 
 <!-- archcontract:layers:begin -->
-Generated from `conformance/architecture.json` (contract version 1.1.0). Do not edit by hand.
+Generated from `conformance/architecture.json` (contract version 1.2.0). Do not edit by hand.
 
 | Layer | Name | Intra-layer policy | Units |
 |---|---|---|---|
 | 5 | Unified Apex Portals & Workspaces | isolated | `github.com/krewire/dash` † |
 | 4 | Application Engines & PaaS | isolated | `github.com/krewire/cloud` †, `github.com/krewire/auth` † |
 | 3 | Universal Developer Driver & CLI | acyclic | `github.com/krewire/krew` † |
-| 2 | Modular Domain Libraries & Adapters | acyclic | `apicontract`, `app`, `assets`, `auth`, `book`, `cache`, `cloud`, `collab`, `commerce`, `config`, `conformance`, `file`, `fs`, `functional`, `i18n`, `mail`, `markdown`, `observe`, `orm`, `resilience`, `router`, `runtime`, `sec`, `storage`, `testing`, `toolchain`, `validation`, `web`, `workgraph`, `github.com/krewire/hub` †, `github.com/krewire/ui` †, `github.com/krewire/tui` †, `github.com/krewire/agent` † |
+| 2 | Modular Domain Libraries & Adapters | acyclic | `apicontract`, `app`, `assets`, `auth`, `book`, `cache`, `cloud`, `collab`, `commerce`, `config`, `conformance`, `file`, `fs`, `functional`, `i18n`, `mail`, `markdown`, `observe`, `orm`, `resilience`, `router`, `runtime`, `sec`, `storage`, `templates`, `testing`, `toolchain`, `validation`, `web`, `workgraph`, `github.com/krewire/hub` †, `github.com/krewire/ui` †, `github.com/krewire/tui` †, `github.com/krewire/agent` † |
 | 1 | Core Foundation & Kernel | ranked | `errs` (rank 0), `model` (rank 1), `version` (rank 1), `env` (rank 2), `lifecycle` (rank 2), `log` (rank 3) |
 | 0 | Go Standard Library & OS Primitives | acyclic | Go standard library |
 

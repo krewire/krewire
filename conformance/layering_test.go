@@ -56,6 +56,41 @@ func TestArchitectureAnalyzer(t *testing.T) {
 	t.Logf("%d files, %d edges, %d excepted, %d warnings", rep.Files, rep.Edges, rep.Excepted, rep.Warnings)
 }
 
+// TestPlantedWebImportsAreCaught proves the web isolation rules are live: the
+// guards they replaced matched a stale path prefix and passed on anything.
+func TestPlantedWebImportsAreCaught(t *testing.T) {
+	c, _ := loadContract(t)
+	root := t.TempDir()
+	for _, u := range c.CoreUnits() {
+		if err := os.MkdirAll(filepath.Join(root, u.Dir), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(root, "go.work"), []byte("go 1.27.3\n\nuse ./web\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	src := "package web\n\nimport (\n\t_ \"github.com/krewire/krewire/cloud\"\n\t_ \"github.com/krewire/krewire/orm/query\"\n)\n"
+	if err := os.WriteFile(filepath.Join(root, "web", "planted.go"), []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	c.Exceptions = nil // the cloud edge is excepted for web/gateway until EXC-021 is remediated
+	rep, err := c.Scan(root, archcheck.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]bool{}
+	for _, f := range rep.Findings {
+		if f.Rule == "ARCH-L004" && f.Severity == "error" && f.Pos.File == "web/planted.go" {
+			got[f.Target] = true
+		}
+	}
+	for _, want := range []string{"github.com/krewire/krewire/cloud", "github.com/krewire/krewire/orm/query"} {
+		if !got[want] {
+			t.Errorf("import of %s from web was not reported; findings: %v", want, got)
+		}
+	}
+}
+
 // modulePath is the import prefix shared by every core module.
 func modulePath(t *testing.T, _ string) string {
 	t.Helper()
