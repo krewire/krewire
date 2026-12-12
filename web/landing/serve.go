@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/krewire/krewire/web/pixel"
 	"github.com/krewire/krewire/web/ssg"
 )
 
@@ -41,6 +42,19 @@ type HandlerOptions struct {
 	// invalid or expired token, drafts are 404 like any missing page.
 	Drafts  DraftStore
 	Preview *PreviewSigner
+	// CSP, when set, is the base Content-Security-Policy (for example
+	// "default-src 'self'; img-src 'self' data:"). The handler sends it per
+	// response with a fresh nonce on script-src and style-src, and adds the
+	// pixel sources only when the page loads pixels. Do not also set a
+	// static CSP (web.SecurityHeaders) on these routes: browsers enforce
+	// both policies, and the static one would block the nonce'd scripts.
+	CSP string
+	// ConsentAction is the route of pixel.ConsentHandler; with pixels that
+	// need consent and no choice yet, the page shows a consent banner.
+	ConsentAction string
+	// Purchase returns the completed order on a success page (nil on other
+	// pages). It must verify the order belongs to the visitor.
+	Purchase func(*http.Request) *pixel.Order
 }
 
 var slugRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,127}$`)
@@ -101,12 +115,33 @@ func (r *Renderer) Handler(o HandlerOptions) http.Handler {
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}
-		body, err := r.Render(ctx, Request{Tenant: tenant, Viewer: viewer, Theme: storeTheme(ctx, o.Store, tenant)}, page)
+		rr := storeRequest(ctx, o.Store, tenant)
+		rr.Viewer, rr.Consent = viewer, pixel.FromRequest(req)
+		rr.ConsentAction, rr.Path = o.ConsentAction, req.URL.Path
+		if preview {
+			// Opening a draft must not count in the ad accounts.
+			rr.ConsentMode, rr.Consent, rr.ConsentAction = pixel.ModeOptIn, pixel.Consent{}, ""
+		}
+		if o.CSP != "" {
+			rr.Nonce = pixel.NewNonce()
+		}
+		if o.Purchase != nil && !preview {
+			rr.Purchase = o.Purchase(req)
+		}
+		res, err := r.RenderPage(ctx, rr, page)
 		if err != nil {
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}
 		h := w.Header()
+		if o.CSP != "" {
+			h.Set("Content-Security-Policy", pixel.CSP(o.CSP, rr.Nonce, res.Pixels.Platforms()))
+		}
+		if len(res.Pixels.Pixels) > 0 || rr.Purchase != nil {
+			// The HTML depends on the consent cookie (and the order).
+			h.Set("Cache-Control", "private, no-store")
+			h.Add("Vary", "Cookie")
+		}
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		h.Set("X-Content-Type-Options", "nosniff")
 		if preview {
@@ -121,7 +156,7 @@ func (r *Renderer) Handler(o HandlerOptions) http.Handler {
 		if req.Method == http.MethodHead {
 			return
 		}
-		_, _ = w.Write(body)
+		_, _ = w.Write(res.HTML)
 	})
 }
 
@@ -133,7 +168,7 @@ func (r *Renderer) Export(ctx context.Context, store PageStore, tenant string, s
 	if err != nil {
 		return nil, err
 	}
-	theme := storeTheme(ctx, store, tenant)
+	rr := storeRequest(ctx, store, tenant)
 	var files []string
 	for _, slug := range slugs {
 		if !slugRe.MatchString(slug) {
@@ -143,7 +178,7 @@ func (r *Renderer) Export(ctx context.Context, store PageStore, tenant string, s
 		if err != nil {
 			return nil, fmt.Errorf("landing: export %q: %w", slug, err)
 		}
-		body, err := r.Render(ctx, Request{Tenant: tenant, Theme: theme}, page)
+		body, err := r.Render(ctx, rr, page)
 		if err != nil {
 			return nil, err
 		}
@@ -154,13 +189,22 @@ func (r *Renderer) Export(ctx context.Context, store PageStore, tenant string, s
 	return files, nil
 }
 
-func storeTheme(ctx context.Context, store PageStore, tenant string) Theme {
-	if tp, ok := store.(ThemeProvider); ok {
+// storeRequest fills a Request with the store defaults: settings (theme,
+// pixels, consent mode) when the store is a SettingsSource, else the theme
+// of a ThemeProvider. A static export has no visitor consent, so with the
+// default opt-in mode it never contains pixels.
+func storeRequest(ctx context.Context, store PageStore, tenant string) Request {
+	req := Request{Tenant: tenant}
+	if ss, ok := store.(SettingsSource); ok {
+		if s, err := ss.StoreSettings(ctx, tenant); err == nil {
+			req.Theme, req.Pixels, req.ConsentMode = s.Theme, s.Pixels, s.ConsentMode
+		}
+	} else if tp, ok := store.(ThemeProvider); ok {
 		if t, err := tp.Theme(ctx, tenant); err == nil {
-			return t
+			req.Theme = t
 		}
 	}
-	return Theme{}
+	return req
 }
 
 func loginDependent(secs []Section) bool {

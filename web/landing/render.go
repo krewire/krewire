@@ -11,6 +11,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/krewire/krewire/web/pixel"
 	"github.com/krewire/ui/components"
 	kiwdsl "github.com/krewire/ui/kiw"
 	"github.com/krewire/ui/widget"
@@ -73,6 +74,11 @@ type Options struct {
 	Preview bool
 	// OrderAction is where order forms post; it defaults to "/order".
 	OrderAction string
+	// Dedupe makes the success-page purchase event fire once per order
+	// across reloads; without it only the browser guard dedupes.
+	Dedupe pixel.Deduper
+	// ConsentText is the copy of the consent banner.
+	ConsentText pixel.BannerText
 }
 
 // Request is the per-render input besides the page.
@@ -81,6 +87,27 @@ type Request struct {
 	Viewer Viewer
 	// Theme is the store default; the page's own theme overrides it.
 	Theme Theme
+	// Pixels are the store default pixel IDs and ConsentMode the store's
+	// consent policy; Consent is the visitor's choice.
+	Pixels      pixel.Set
+	ConsentMode pixel.Mode
+	Consent     pixel.Consent
+	// Nonce is the per-response CSP nonce put on every inline script and
+	// style; empty renders none (static export).
+	Nonce string
+	// Purchase marks the order success page.
+	Purchase *pixel.Order
+	// ConsentAction is where the consent banner posts (see
+	// pixel.ConsentHandler); empty renders no banner. Path is the page path
+	// the banner returns to.
+	ConsentAction, Path string
+}
+
+// Result is a rendered page and its pixel plan. The plan marshalled to JSON
+// is the page's pixel debug report.
+type Result struct {
+	HTML   []byte
+	Pixels pixel.Plan
 }
 
 // Renderer renders pages with the krewire/ui landing components. It is safe
@@ -140,17 +167,37 @@ type renderState struct {
 	req       Request
 	used      map[string]bool
 	templates map[string]bool
+	page      pixel.Set
+	elements  []pixel.Element
 }
 
 // Render validates p and renders it as a complete HTML document. The output
 // depends only on the page, the request and the options: SSR and SSG call
 // it alike, and it never looks at the user agent.
 func (r *Renderer) Render(ctx context.Context, req Request, p Page) ([]byte, error) {
+	res, err := r.RenderPage(ctx, req, p)
+	return res.HTML, err
+}
+
+// RenderPage is Render that also returns the pixel plan, from which the SSR
+// handler builds the response's Content-Security-Policy.
+func (r *Renderer) RenderPage(ctx context.Context, req Request, p Page) (Result, error) {
 	page, _ := r.opts.Registry.Validate(p)
-	st := &renderState{ctx: ctx, req: req, used: map[string]bool{}, templates: map[string]bool{}}
+	st := &renderState{ctx: ctx, req: req, used: map[string]bool{}, templates: map[string]bool{}, page: page.Pixels}
 	body, err := r.list(st, page.Sections, "s")
 	if err != nil {
-		return nil, err
+		return Result{}, err
+	}
+	plan := pixel.NewPlan(pixel.Input{Mode: req.ConsentMode, Consent: req.Consent, Store: req.Pixels, Page: page.Pixels, Elements: st.elements, Purchase: req.Purchase})
+	if req.Purchase != nil && plan.FiresOnLoad(pixel.Purchase) && r.opts.Dedupe != nil {
+		first, err := r.opts.Dedupe.First(ctx, req.Tenant+"\x00"+req.Purchase.DedupeKey())
+		if err != nil || !first {
+			plan.Suppress(pixel.Purchase, "purchase already sent for this order")
+		}
+	}
+	var banner template.HTML
+	if plan.NeedsConsent && req.ConsentAction != "" {
+		banner = pixel.Banner(req.ConsentAction, req.Path, r.opts.ConsentText)
 	}
 	names := make([]string, 0, len(st.used))
 	for n := range st.used {
@@ -158,6 +205,9 @@ func (r *Renderer) Render(ctx context.Context, req Request, p Page) ([]byte, err
 	}
 	sort.Strings(names)
 	css := []string{components.LandingCSS}
+	if banner != "" {
+		css = append(css, pixel.BannerCSS)
+	}
 	var scripts []template.JS
 	for _, n := range names {
 		if s := r.styles[n]; s != "" {
@@ -198,11 +248,20 @@ func (r *Renderer) Render(ctx context.Context, req Request, p Page) ([]byte, err
 		"Lang": lang, "Title": title, "Description": desc, "Slug": page.Slug, "SEO": page.SEO,
 		"CSS":  template.CSS(strings.Join(css, "\n")), // trusted component styles
 		"Main": main, "Body": body, "Scripts": scripts,
+		"Nonce": nonceAttr(req.Nonce), "Pixels": plan.Script(req.Nonce), "Banner": banner,
 	})
 	if err != nil {
-		return nil, err
+		return Result{}, err
 	}
-	return buf.Bytes(), nil
+	return Result{HTML: buf.Bytes(), Pixels: plan}, nil
+}
+
+// nonceAttr is the nonce attribute of inline scripts and styles, or nothing.
+func nonceAttr(n string) template.HTMLAttr {
+	if n == "" || !pixel.ValidNonce(n) {
+		return ""
+	}
+	return template.HTMLAttr(` nonce="` + n + `"`) // base64 alphabet only
 }
 
 var documentTemplate = template.Must(template.New("landing").Parse(`<!DOCTYPE html>
@@ -217,13 +276,14 @@ var documentTemplate = template.Must(template.New("landing").Parse(`<!DOCTYPE ht
 {{end}}{{if or .SEO.Title .SEO.Description .SEO.OGImage}}<meta property="og:title" content="{{.Title}}">
 {{if .Description}}<meta property="og:description" content="{{.Description}}">
 {{end}}{{with .SEO.OGImage}}<meta property="og:image" content="{{.}}">
-{{end}}{{end}}<style>{{.CSS}}</style>
-</head>
+{{end}}{{end}}<style{{.Nonce}}>{{.CSS}}</style>
+{{.Pixels}}</head>
 <body>
 <main class="{{.Main}}" data-kiw-page="{{.Slug}}">
 {{.Body}}
 </main>
-{{range .Scripts}}<script>{{.}}</script>
+{{with .Banner}}{{.}}
+{{end}}{{range .Scripts}}<script{{$.Nonce}}>{{.}}</script>
 {{end}}</body>
 </html>
 `))
@@ -279,6 +339,7 @@ func (r *Renderer) section(st *renderState, s Section, autoID string) (template.
 	if t.Type == "order_form" {
 		data["Action"] = r.opts.OrderAction
 	}
+	r.tracking(st, t, s, data, id)
 	switch t.Children {
 	case ChildrenBody:
 		body, err := r.list(st, s.Children, id)
@@ -399,6 +460,54 @@ func (r *Renderer) href(st *renderState, m map[string]any) string {
 		return safe
 	}
 	return FallbackHref
+}
+
+// tracking resolves the pixel IDs of buttons and forms that fire an event
+// (element, then page, then store) into their pixel props, which the ui
+// components render as data-kiw-px-* attributes, and records the element
+// for the pixel plan.
+func (r *Renderer) tracking(st *renderState, t *SectionType, s Section, data map[string]any, id string) {
+	apply := func(raw, out map[string]any, ref, trigger string) {
+		ev, _ := raw["event"].(string)
+		if ev == "" {
+			return
+		}
+		str := func(k string) string { v, _ := raw[k].(string); return v }
+		own := pixel.Set{Meta: str("pixelMeta"), TikTok: str("pixelTiktok"), GoogleAds: str("pixelGoogleAds")}
+		delete(out, "PixelMeta")
+		delete(out, "PixelTiktok")
+		delete(out, "PixelGoogleAds")
+		for _, c := range pixel.Resolve(st.req.Pixels, st.page, own) {
+			out[map[pixel.Platform]string{pixel.Meta: "PixelMeta", pixel.TikTok: "PixelTiktok", pixel.GoogleAds: "PixelGoogleAds"}[c.Platform]] = c.ID
+		}
+		st.elements = append(st.elements, pixel.Element{Ref: ref, Trigger: trigger, Event: pixel.Event(ev), Pixels: own})
+	}
+	if _, ok := t.Prop("event"); ok {
+		apply(s.Props, data, "#"+id, "submit")
+	}
+	for _, spec := range t.Props {
+		if spec.Kind != KindList || !hasItemProp(spec, "event") {
+			continue
+		}
+		raw, _ := s.Props[spec.Name].([]any)
+		out, _ := data[exportName(spec)].([]any)
+		for i := range out {
+			ro, _ := raw[i].(map[string]any)
+			oo, _ := out[i].(map[string]any)
+			if ro != nil && oo != nil {
+				apply(ro, oo, fmt.Sprintf("#%s/%s/%d", id, spec.Name, i), "click")
+			}
+		}
+	}
+}
+
+func hasItemProp(p Prop, name string) bool {
+	for _, f := range p.Item {
+		if f.Name == name {
+			return true
+		}
+	}
+	return false
 }
 
 // exportName is the template field a prop renders into: As or Name, with an
