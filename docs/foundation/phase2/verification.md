@@ -78,8 +78,8 @@ existing test suites, not the tool: survivors are concentrated in
 `sec/csrf.go` (45), `sec/pii.go` (41) and `model/ledger.go` (26),
 `model/task.go` (14). Typical survivors are unasserted summary strings and
 counters (`model/evidence.go` counts in the failure summary) and untested
-boundaries (`>` vs `>=`). `sec/safepath.go` is being rewritten on `fino-p0`
-(Phase 0), so tests for it should be written against that version. Raising
+boundaries (`>` vs `>=`). These scores predate the Phase 0
+rewrite of `sec/safepath.go`; the weekly full run measures the new version. Raising
 both packages above 85% is a test-writing backlog, recorded as Phase 3 input
 in [handoff.md](handoff.md); the committed `.krew/mutation-baseline.json`
 holds today's pruned scores (final rule) so drops are caught meanwhile.

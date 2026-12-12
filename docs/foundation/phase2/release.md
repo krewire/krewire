@@ -10,7 +10,7 @@ Status: core side delivered on branch `fino-p2` (krewire/krewire#182). The
 | Engines | `testing/synctime`, `testing/perturb`, `testing/quarantine`, `testing/mutate`, `testing/gotest` |
 | CI binary | `testing/cmd/testgate` |
 | Composite action | `.github/actions/test-gate/action.yml` |
-| Workflow | `.github/workflows/test-gate.yml`: `test-gate` (called by `ci.yaml`, required by `ci-ok`: lanes on every PR/push; diff-scoped 80% mutation gate for `sec`,`model` on PRs), `mutation-full` (weekly full run, report-only minimum, drop alerts against the baseline, report artifact), `cross-compile` (6-target matrix) |
+| Workflow | `.github/workflows/test-gate.yml`: `test-gate` (called by `ci.yaml`, required by `ci-ok`: lanes on every PR/push), `mutation-diff` (diff-scoped 80% mutation gate for `sec`,`model` on PRs, a separate check outside `ci-ok`), `mutation-full` (weekly full run, report-only minimum, drop alerts against the baseline, report artifact), `cross-compile` (6-target matrix) |
 | Mutation baseline | `.krew/mutation-baseline.json` (pruned scores measured 2026-12-11) |
 
 `testgate` commands:
@@ -125,8 +125,7 @@ packages that do not use `synctime` or `perturb` run unchanged.
   }
   ```
 
-  `sandbox.Run`'s exact signature is on branch `fino-p0`; adjust if it
-  changes before merge. `gotest.Local` is the fallback.
+  `sandbox.Run` is in `toolchain/sandbox`. `gotest.Local` is the fallback.
 * Tests: table tests for flag parsing, and one end-to-end test that runs
   `krew test --quarantine <file>` on a fixture module with a listed failing
   test and expects exit 0.

@@ -11,7 +11,7 @@ prints results. Core never imports `krew` (ADR-001). Engines:
 
 | Engine | Package | Module version to require |
 | :--- | :--- | :--- |
-| Hermetic build + CAS | `github.com/krewire/krewire/workgraph/hermetic`, `…/workgraph/cas` | `workgraph` at the commit that merges `fino-p1` |
+| Hermetic build + CAS | `github.com/krewire/krewire/workgraph/hermetic`, `…/workgraph/cas` | `workgraph` at the first release that contains `workgraph/cas` |
 | Socket handoff + reload runner | `github.com/krewire/krewire/lifecycle/handoff` | `lifecycle` (same) |
 | Pools, governor, supervisor (app runtime) | `github.com/krewire/krewire/runtime/{pool,governor,supervisor}` | `runtime` (same) |
 
