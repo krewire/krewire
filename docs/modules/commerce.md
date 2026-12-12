@@ -514,7 +514,6 @@ All incoming webhook payloads are verified using SHA-512 with the merchant's `Se
 - **Signature evidence**: `WebhookEvent.SignatureVerified` is true only when a server key was configured and the signature matched. Without a server key the Midtrans adapter accepts payloads unverified, so `Settle` never treats them as evidence.
 - **Amounts on the wire**: `gross_amount` and item prices are rendered from integer minor units; amounts finer than the currency's minor unit (for example fractional rupiah) are rejected locally with `RoundExact`.
 
-
 ## Store staff roles (`commerce/storeaccess`)
 
 Per-store staff roles, store memberships, break-glass support access and agent delegation for multi-tenant commerce applications live in the subpackage [`commerce/storeaccess`](storeaccess.md) (krewire#849). It builds on the core resource authorization contract [`auth/authz`](authz.md); the root `commerce` package keeps depending only on `errs` and `model`.
