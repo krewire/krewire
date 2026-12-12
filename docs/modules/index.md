@@ -102,7 +102,7 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `cache` | [`cache.md`](./cache.md) | Multi-driver caching (Memory, File, Redis/Valkey, Memcached) with TTL eviction |
 | `cloud` | [`cloud.md`](./cloud.md) | Cloud execution plane: runners, microservices, workers, infra blueprints; [`cloud/apphost`](./apphost.md) local topology orchestrator; [`cloud/infra`](../workloads/infra.md) plan/apply/drift engine with versioned provider contract |
 | `collab` | [`collab.md`](./collab.md) | Team membership, hierarchical roles, and per-environment deploy policies |
-| `commerce` | [`commerce.md`](./commerce.md) | Payment gateway integration (Midtrans), tokenization, and webhook verification |
+| `commerce` | [`commerce.md`](./commerce.md) | Provider-neutral payments: integer money, status-confirmed settlement, refunds, invoice IDs, Midtrans adapter |
 | `config` | [`config.md`](./config.md) | Declarative configuration loader (zero-configuration conventions), `.env`, environment overlays |
 | `env` | [`env.md`](./env.md) | Target environment resolution (`local`, `production`, `testing`) |
 | `errs` | [`errs.md`](./errs.md) | POSIX exit codes, diagnostic attributes, and stack traces |
