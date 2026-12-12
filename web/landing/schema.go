@@ -3,6 +3,8 @@ package landing
 import (
 	_ "embed"
 	"encoding/json"
+
+	"github.com/krewire/krewire/web/pixel"
 )
 
 // PageSchema is the published JSON Schema (draft 2020-12) of the page data
@@ -86,6 +88,11 @@ func (r *Registry) JSONSchema() []byte {
 				"ogImage":     map[string]any{"type": "string", "format": "uri-reference", "maxLength": 2048, "description": "og:image URL: relative, http or https."},
 				"noindex":     map[string]any{"type": "boolean", "description": "Emit <meta name=\"robots\" content=\"noindex\">."},
 			}, nil),
+			"pixels": obj(map[string]any{
+				"meta":      map[string]any{"type": "string", "pattern": pixel.Specs[pixel.Meta].IDPattern.String(), "description": "Meta Pixel ID; empty inherits the store default."},
+				"tiktok":    map[string]any{"type": "string", "pattern": pixel.Specs[pixel.TikTok].IDPattern.String(), "description": "TikTok Pixel ID; empty inherits the store default."},
+				"googleAds": map[string]any{"type": "string", "pattern": pixel.Specs[pixel.GoogleAds].IDPattern.String(), "description": "Google Ads AW-ID or AW-ID/LABEL; empty inherits the store default."},
+			}, nil),
 			"global":   map[string]any{"type": "string", "pattern": targetRe.String(), "description": "Id of the store's global settings record; empty uses the store default."},
 			"sections": map[string]any{"type": "array", "maxItems": MaxSections, "items": map[string]any{"$ref": "#/$defs/section"}},
 		},
@@ -133,6 +140,9 @@ func propSchema(p Prop) map[string]any {
 		s = map[string]any{"type": "array", "maxItems": max, "items": obj(props, required)}
 	default:
 		s = map[string]any{"type": "string", "maxLength": max}
+		if spec, ok := pixel.Specs[p.Pixel]; ok {
+			s["pattern"] = spec.IDPattern.String()
+		}
 	}
 	desc := p.Description
 	if p.Kind == KindRich {

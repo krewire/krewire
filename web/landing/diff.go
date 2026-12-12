@@ -43,7 +43,7 @@ func Diff(old, cur Page) Changes {
 	}{
 		{"title", old.Title, cur.Title}, {"description", old.Description, cur.Description},
 		{"lang", old.Lang, cur.Lang}, {"theme", old.Theme, cur.Theme},
-		{"seo", old.SEO, cur.SEO}, {"global", old.Global, cur.Global},
+		{"seo", old.SEO, cur.SEO}, {"global", old.Global, cur.Global}, {"pixels", old.Pixels, cur.Pixels},
 	} {
 		if !bytes.Equal(mustJSON(f.a), mustJSON(f.b)) {
 			c.Settings = append(c.Settings, f.name)

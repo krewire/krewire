@@ -24,11 +24,17 @@ func NewMemStore() *MemStore {
 
 func memKey(tenant, slug string) string { return tenant + "\x00" + slug }
 
-// SetStoreSettings sets the store defaults of a tenant.
-func (m *MemStore) SetStoreSettings(tenant string, s StoreSettings) {
+// SetStoreSettings validates and sets the store defaults of a tenant; it
+// returns a *ValidationError for invalid settings such as a malformed pixel
+// ID.
+func (m *MemStore) SetStoreSettings(tenant string, s StoreSettings) error {
+	if errs := s.Validate(); len(errs) > 0 {
+		return &ValidationError{Errors: errs}
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.settings[tenant] = s
+	return nil
 }
 
 // StoreSettings implements SettingsSource.

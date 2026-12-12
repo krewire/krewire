@@ -3,6 +3,8 @@ package landing
 import (
 	"fmt"
 	"sort"
+
+	"github.com/krewire/krewire/web/pixel"
 )
 
 // Kind is the value kind of a prop.
@@ -48,6 +50,9 @@ type Prop struct {
 	// As is the component prop the value is rendered into, when it differs
 	// from Name (a Link named "link" renders as "href").
 	As string
+	// Pixel marks a string prop holding a public pixel ID of the platform;
+	// it is validated against the platform's ID format.
+	Pixel pixel.Platform
 }
 
 // Children says how a container passes its children to its component.
@@ -147,7 +152,16 @@ var (
 	align = Prop{Name: "align", Kind: KindEnum, Enum: []string{"left", "center", "right"}, Description: "Horizontal alignment."}
 	cols  = Prop{Name: "cols", Kind: KindEnum, Enum: []string{"2", "3", "4"}, Description: "Columns from the breakpoint up."}
 	label = func(desc string) Prop { return Prop{Name: "label", Kind: KindString, Max: 120, Description: desc} }
-	link  = func(as string, required bool) Prop {
+	// tracking are the event attributes of buttons and forms
+	// (krewire/krewire#845). Empty pixel IDs inherit the page, then the
+	// store default.
+	tracking = []Prop{
+		{Name: "event", Kind: KindEnum, Enum: elementEvents(), Description: "Tracking event fired on click or submit, mapped to each platform's event name."},
+		{Name: "pixelMeta", Kind: KindString, Max: 64, Pixel: pixel.Meta, Description: "Meta Pixel ID for this element; empty inherits the page, then the store."},
+		{Name: "pixelTiktok", Kind: KindString, Max: 64, Pixel: pixel.TikTok, Description: "TikTok Pixel ID for this element; empty inherits the page, then the store."},
+		{Name: "pixelGoogleAds", Kind: KindString, Max: 100, Pixel: pixel.GoogleAds, Description: "Google Ads AW-ID/LABEL for this element; empty inherits the page, then the store."},
+	}
+	link = func(as string, required bool) Prop {
 		return Prop{Name: "link", Kind: KindLink, As: as, Required: required, Description: "Typed link: home, page, product, category or a manual url."}
 	}
 )
@@ -158,17 +172,17 @@ var DefaultSectionTypes = []SectionType{
 	{Type: "text", Component: "SectionText", Heading: true, Description: "Heading and rich text.", Props: []Prop{
 		{Name: "text", Kind: KindRich, Max: 20000, Description: "Rich text, sanitized before rendering."}, align}},
 	{Type: "buttons", Component: "SectionButtons", Description: "Call-to-action buttons.", Props: []Prop{
-		{Name: "items", Kind: KindList, Required: true, Max: 6, Description: "Buttons in order.", Item: []Prop{
+		{Name: "items", Kind: KindList, Required: true, Max: 6, Description: "Buttons in order.", Item: append([]Prop{
 			{Name: "label", Kind: KindString, Required: true, Max: 80, Description: "Button text."},
 			link("href", true),
 			{Name: "variant", Kind: KindEnum, Enum: []string{"primary", "secondary", "ghost"}, Description: "Button style."},
-			{Name: "newTab", Kind: KindBool, Description: "Open in a new tab."}}},
+			{Name: "newTab", Kind: KindBool, Description: "Open in a new tab."}}, tracking...)},
 		align, label("Accessible name of the group.")}},
 	{Type: "quote", Component: "SectionQuote", Description: "Pull quote.", Props: []Prop{
 		{Name: "quote", Kind: KindText, Required: true, Max: 2000, Description: "Quoted text."},
 		{Name: "author", Kind: KindString, Max: 120, Description: "Who said it."},
 		{Name: "source", Kind: KindString, Max: 200, Description: "Role, company or source."}, align}},
-	{Type: "order_form", Component: "SectionOrderForm", Heading: true, Description: "Order form posted to the store.", Props: []Prop{
+	{Type: "order_form", Component: "SectionOrderForm", Heading: true, Description: "Order form posted to the store.", Props: append([]Prop{
 		{Name: "text", Kind: KindText, Max: 2000, Description: "Intro text."},
 		{Name: "product", Kind: KindString, Max: 120, Description: "Fixed product id."},
 		{Name: "productLabel", Kind: KindString, Max: 120, Description: "Label of the product select."},
@@ -179,7 +193,7 @@ var DefaultSectionTypes = []SectionType{
 			{Name: "name", Kind: KindEnum, Required: true, Enum: []string{"name", "email", "phone", "address", "quantity", "note"}, Description: "Field kind."},
 			{Name: "label", Kind: KindString, Required: true, Max: 120, Description: "Visible label."},
 			{Name: "required", Kind: KindBool, Description: "Required field."}}},
-		{Name: "submitLabel", Kind: KindString, Max: 80, Description: "Submit button text."}}},
+		{Name: "submitLabel", Kind: KindString, Max: 80, Description: "Submit button text."}}, tracking...)},
 	{Type: "spacer", Component: "SectionSpacer", Description: "Vertical space.", Props: []Prop{
 		{Name: "size", Kind: KindEnum, Enum: []string{"sm", "md", "lg", "xl"}, Description: "Height."}}},
 	{Type: "divider", Component: "SectionDivider", Description: "Horizontal rule.", Props: []Prop{
@@ -238,6 +252,14 @@ var DefaultSectionTypes = []SectionType{
 		label("Accessible name of the carousel.")}},
 	{Type: "template", Component: "SectionTemplate", Description: "A reusable saved block, resolved through a TemplateStore.", Props: []Prop{
 		{Name: "templateId", Kind: KindString, Required: true, Max: 64, Description: "Id of the saved block."}}},
+}
+
+func elementEvents() []string {
+	out := make([]string, len(pixel.ElementEvents))
+	for i, e := range pixel.ElementEvents {
+		out[i] = string(e)
+	}
+	return out
 }
 
 // DefaultRegistry returns a registry of DefaultSectionTypes.

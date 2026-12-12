@@ -19,6 +19,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"github.com/krewire/krewire/web/pixel"
 )
 
 // SchemaVersion is the current version of the page data format. Decode
@@ -48,7 +50,10 @@ type Page struct {
 	SEO SEO `json:"seo,omitzero"`
 	// Global references the store's global settings record (header,
 	// footer, contact) the page uses; empty means the store default.
-	Global   string    `json:"global,omitempty"`
+	Global string `json:"global,omitempty"`
+	// Pixels are the page-level pixel IDs; empty ones inherit the store
+	// default (krewire/krewire#845).
+	Pixels   pixel.Set `json:"pixels,omitzero"`
 	Sections []Section `json:"sections"`
 }
 

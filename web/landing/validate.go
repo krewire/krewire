@@ -5,6 +5,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/krewire/krewire/web/pixel"
 )
 
 var (
@@ -48,6 +50,7 @@ func (r *Registry) Validate(p Page) (Page, Errors) {
 		out.Theme.Font = ""
 	}
 	out.SEO = v.seo(p.SEO)
+	out.Pixels = v.pixels(p.Pixels, "/pixels")
 	if p.Global != "" && !targetRe.MatchString(p.Global) {
 		v.add("/global", "invalid_id", "global must match "+targetRe.String()+"; removed")
 		out.Global = ""
@@ -245,6 +248,12 @@ func (v *validator) value(spec Prop, val any, path string) (any, bool) {
 			return nil, false
 		}
 	}
+	if spec.Pixel != "" {
+		if err := pixel.ValidateID(spec.Pixel, s); err != nil {
+			v.add(path, "invalid_pixel_id", err.Error()+"; dropped")
+			return nil, false
+		}
+	}
 	return s, true
 }
 
@@ -348,6 +357,23 @@ func (v *validator) seo(in SEO) SEO {
 		if len(*f.val) > defaultMax[KindURL] || !SafeResourceURL(*f.val) {
 			v.add("/seo/"+f.name, "unsafe_url", "URL must be relative, http or https; removed")
 			*f.val = ""
+		}
+	}
+	return out
+}
+
+// pixels drops pixel IDs that do not match their platform's format.
+func (v *validator) pixels(in pixel.Set, path string) pixel.Set {
+	out := in
+	for _, fe := range in.Validate() {
+		v.add(path+"/"+fe.Field, "invalid_pixel_id", fe.Message+"; removed")
+		switch fe.Field {
+		case "meta":
+			out.Meta = ""
+		case "tiktok":
+			out.TikTok = ""
+		case "googleAds":
+			out.GoogleAds = ""
 		}
 	}
 	return out

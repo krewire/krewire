@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"github.com/krewire/krewire/web/pixel"
 )
 
 // sampleValue returns a valid value for a prop spec.
@@ -29,6 +31,14 @@ func sampleValue(p Prop) any {
 		}
 		return []any{item}
 	default:
+		switch p.Pixel {
+		case pixel.Meta:
+			return "123456789012345"
+		case pixel.TikTok:
+			return "C4ABCDEFGHIJ12345678"
+		case pixel.GoogleAds:
+			return "AW-123456789/AbC-D_efG"
+		}
 		v := "sample " + p.Name
 		if p.Max > 0 && len(v) > p.Max {
 			v = v[:p.Max]
@@ -243,11 +253,12 @@ func TestPublishedSchema(t *testing.T) {
 func TestImportsStayLayered(t *testing.T) {
 	files, _ := filepath.Glob("*.go")
 	allowed := map[string]bool{
-		"github.com/krewire/krewire/web/ssg": true,
-		"github.com/krewire/krewire/web/qr":  true,
-		"github.com/krewire/ui/components":   true,
-		"github.com/krewire/ui/kiw":          true,
-		"github.com/krewire/ui/widget":       true,
+		"github.com/krewire/krewire/web/pixel": true,
+		"github.com/krewire/krewire/web/ssg":   true,
+		"github.com/krewire/krewire/web/qr":    true,
+		"github.com/krewire/ui/components":     true,
+		"github.com/krewire/ui/kiw":            true,
+		"github.com/krewire/ui/widget":         true,
 	}
 	for _, f := range files {
 		if strings.HasSuffix(f, "_test.go") {

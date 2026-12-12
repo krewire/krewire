@@ -127,6 +127,16 @@
               "items": {
                 "additionalProperties": false,
                 "properties": {
+                  "event": {
+                    "description": "Tracking event fired on click or submit, mapped to each platform's event name.",
+                    "enum": [
+                      "view_content",
+                      "add_to_cart",
+                      "begin_checkout",
+                      "lead"
+                    ],
+                    "type": "string"
+                  },
                   "label": {
                     "description": "Button text.",
                     "maxLength": 80,
@@ -139,6 +149,24 @@
                   "newTab": {
                     "description": "Open in a new tab.",
                     "type": "boolean"
+                  },
+                  "pixelGoogleAds": {
+                    "description": "Google Ads AW-ID/LABEL for this element; empty inherits the page, then the store.",
+                    "maxLength": 100,
+                    "pattern": "^AW-[0-9]{6,15}(/[A-Za-z0-9_-]{1,64})?$",
+                    "type": "string"
+                  },
+                  "pixelMeta": {
+                    "description": "Meta Pixel ID for this element; empty inherits the page, then the store.",
+                    "maxLength": 64,
+                    "pattern": "^[0-9]{10,20}$",
+                    "type": "string"
+                  },
+                  "pixelTiktok": {
+                    "description": "TikTok Pixel ID for this element; empty inherits the page, then the store.",
+                    "maxLength": 64,
+                    "pattern": "^[A-Z0-9]{20}$",
+                    "type": "string"
                   },
                   "variant": {
                     "description": "Button style.",
@@ -1128,6 +1156,16 @@
               ],
               "type": "string"
             },
+            "event": {
+              "description": "Tracking event fired on click or submit, mapped to each platform's event name.",
+              "enum": [
+                "view_content",
+                "add_to_cart",
+                "begin_checkout",
+                "lead"
+              ],
+              "type": "string"
+            },
             "fields": {
               "description": "Customer fields in order.",
               "items": {
@@ -1177,6 +1215,24 @@
                 "3",
                 "4"
               ],
+              "type": "string"
+            },
+            "pixelGoogleAds": {
+              "description": "Google Ads AW-ID/LABEL for this element; empty inherits the page, then the store.",
+              "maxLength": 100,
+              "pattern": "^AW-[0-9]{6,15}(/[A-Za-z0-9_-]{1,64})?$",
+              "type": "string"
+            },
+            "pixelMeta": {
+              "description": "Meta Pixel ID for this element; empty inherits the page, then the store.",
+              "maxLength": 64,
+              "pattern": "^[0-9]{10,20}$",
+              "type": "string"
+            },
+            "pixelTiktok": {
+              "description": "TikTok Pixel ID for this element; empty inherits the page, then the store.",
+              "maxLength": 64,
+              "pattern": "^[A-Z0-9]{20}$",
               "type": "string"
             },
             "product": {
@@ -1900,6 +1956,27 @@
     },
     "lang": {
       "type": "string"
+    },
+    "pixels": {
+      "additionalProperties": false,
+      "properties": {
+        "googleAds": {
+          "description": "Google Ads AW-ID or AW-ID/LABEL; empty inherits the store default.",
+          "pattern": "^AW-[0-9]{6,15}(/[A-Za-z0-9_-]{1,64})?$",
+          "type": "string"
+        },
+        "meta": {
+          "description": "Meta Pixel ID; empty inherits the store default.",
+          "pattern": "^[0-9]{10,20}$",
+          "type": "string"
+        },
+        "tiktok": {
+          "description": "TikTok Pixel ID; empty inherits the store default.",
+          "pattern": "^[A-Z0-9]{20}$",
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
     "schemaVersion": {
       "const": 2
