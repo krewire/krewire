@@ -11,7 +11,7 @@ Core architectural blueprint, canonical definitions, and system philosophy:
 - **[Canonical Definition & Identity](./foundation/canonical-definition.md)** — Canonical one-sentence definition, communication tiers (short, standard, extended), and taxonomy.
 - **[Vision, Mission, and The Three Pillars](./foundation/vision-mission-and-pillars.md)** — Strategic hierarchy, approved vision & mission statements, and the three pillars (Secure, Sustain, Scalable).
 - **[Market Positioning & Value Proposition](./foundation/market-positioning.md)** — Target audience segments, Fragmented SDLC Tax problem definition, and verifiable proof points.
-- **[Developer Value Validation & Empirical Benchmarks](./foundation/developer-value-validation.md)** — 16-participant empirical cohort research, workflow benchmarks, customer segment validation, and roadmap decision log.
+- **[Developer Value Validation & Empirical Benchmarks](./foundation/developer-value-validation.md)** — 16-participant cohort report (evidence status: unverified; aggregates reconciled), segment hypotheses, and roadmap decision log.
 - **[Competitive Differentiation Framework](./foundation/competitive-differentiation.md)** — Objective comparison matrix, defensible differentiators, and capability gap analysis.
 - **[Product & Brand Architecture](./foundation/product-and-brand-architecture.md)** — First-party component catalog, naming standards, and multi-repository boundaries.
 - **[Open-Source & Commercial Boundaries](./foundation/open-source-and-commercial-boundaries.md)** — Verified 12-repository visibility and license inventory, MIT open-core covenant scope, and self-hosting guarantees.
@@ -36,6 +36,7 @@ Dedicated guides for all eight unified software workload targets:
 
 ## 3. [Domain Packages Reference](./modules/index.md)
 Comprehensive technical documentation for all modular libraries:
+- **[Core Module Inventory](./modules/inventory.md)**: Generated from `go.work`; the single source for module and package counts.
 - **[Core & Control Plane](./modules/core/model.md)**: Kernel supervision, declarative models, exit codes, and logging.
 - **[Web & Client Runtime](./modules/web-runtime/web.md)**: HTTP router, SSG/SSR pipelines, client WASM engine, and UI/TUI toolkits.
 - **[System, Security & Storage](./modules/system/security-and-auth.md)**: Security defaults, authentication, configuration, validation, and object storage.
@@ -65,7 +66,7 @@ Scaffolding blueprints and autonomous multi-agent engineering workflows:
 
 ## 6. [Guides & Best Practices](./guides/security-best-practices.md)
 Operational and quality assurance playbooks:
-- **[First-Time Developer Onboarding](./guides/first-time-developer-onboarding.md)** — Clean-environment quickstart, empirical cohort benchmarks (5/5 personas, 100% completion, ~1,436ms TTFR), and actionable diagnostics.
+- **[First-Time Developer Onboarding](./guides/first-time-developer-onboarding.md)** — Clean-environment quickstart (exercised by executable documentation checks) and actionable diagnostics.
 - **[Reproducible AI Verification](./guides/reproducible-ai-verification.md)** — Verification evidence model, anti-fabrication invariants, execution sandboxing, and `krew verify`.
 - **[Package Health & Compatibility](./guides/package-health-and-compatibility.md)** — Stability tiers, metadata catalog, SemVer compatibility guarantees, breaking change policies, and upgrade workflows.
 - **[Operational Visibility & Recovery](./guides/operational-visibility-and-recovery.md)** — Production observability, distinct health/readiness probes, graceful shutdown, backup/restore, and rollback runbooks.

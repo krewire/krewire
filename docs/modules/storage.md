@@ -30,6 +30,7 @@ For detailed storage architecture and filesystem operations, see [Storage & File
 
 ## 3. Usage Example
 
+<!-- docs:compile id=storage-example -->
 ```go
 package main
 

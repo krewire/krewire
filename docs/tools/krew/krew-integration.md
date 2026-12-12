@@ -2,7 +2,7 @@
 
 How the `krewire/krew` repository adopts the
 [AI-native toolchain contract](./ai-native-contract.md)
-([ADR-005](../../../../internal/docs/adr/ADR-005-autonomous-agent-engine-and-toolchain-contract.md)).
+([ADR-005](https://github.com/krewire/internal/blob/main/docs/adr/ADR-005-autonomous-agent-engine-and-toolchain-contract.md)).
 The open core ships the contract, the context generator, the policy, the
 adapter transport, the orchestrator, the reference engine, and the conformance
 suite. Krew changes are listed here because the core does not modify the
@@ -38,6 +38,8 @@ Required:
    `projctx.Generate` only.
 
 ## 3. Command surface
+
+> **Implementation status:** `krew contract`, `krew task`, `krew report`, `krew engine`, `krew plan`, `krew review`, `krew flow`, and `krew agent --plan` below are planned and **not yet registered** in krew (see [`registry.json`](./registry.json)).
 
 Implement the catalog in `contract.Catalog()` in `internal/cli/app.go`:
 

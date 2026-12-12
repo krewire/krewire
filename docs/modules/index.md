@@ -75,7 +75,7 @@ Defensive security, configuration parsing, and persistence abstractions:
 
 ### D. [Platform, AI & Utilities](./platform/cloud.md)
 Cloud orchestration, AI capabilities, testing infrastructure, and modular utilities:
-- [Native AI SDK (`ai`)](./ai.md)
+- [Native AI SDK (`ai`, in `krewire/agent`)](./ai.md)
 - [AI-Native Toolchain Contract (`toolchain`)](./toolchain.md)
 - [Cloud Orchestration & Infra Blueprints (`cloud`)](./cloud.md)
   - [Local Application Host & Topology Orchestrator (`cloud/apphost`)](./apphost.md)
@@ -91,9 +91,10 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 
 ## 4. Comprehensive Core Module Catalog (35 Modules in `krewire`)
 
+One row per `go.work` Core module (subpackage rows such as `cloud/apphost` are allowed). Counts and import paths are generated in the [Core Module Inventory](./inventory.md); `conformance/docscheck` fails when this table and `go.work` disagree.
+
 | Package | Documentation | Focus |
 |---|---|---|
-| `ai` | [`ai.md`](./ai.md) | Native AI SDK: providers, streaming, tools, schema, object generation |
 | `apicontract` | [`apicontract.md`](./apicontract.md) | Typed service contracts, OpenAPI 3.1, typed clients, compatibility checks |
 | `app` | [`app.md`](./app.md) | Application container, dependency injection, and service provider lifecycle |
 | `assets` | [`assets.md`](./assets.md) | Static asset pipeline, bundling, minification, and fingerprinting |
@@ -106,12 +107,12 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `commerce` | [`commerce.md`](./commerce.md) | Provider-neutral payments: integer money, status-confirmed settlement, refunds, invoice IDs, Midtrans adapter |
 | `commerce/whatsapp` | [`whatsapp.md`](./whatsapp.md) | WhatsApp customer-service channel: Cloud API adapter, shared inbox, opt-in broadcasts, outbox with dead-letter |
 | `config` | [`config.md`](./config.md) | Declarative configuration loader (zero-configuration conventions), `.env`, environment overlays |
+| `conformance` | [`conformance.md`](./conformance.md) | Test-only module: layering, pure-Go, toolchain-contract, and documentation drift checks |
 | `env` | [`env.md`](./env.md) | Target environment resolution (`local`, `production`, `testing`) |
 | `errs` | [`errs.md`](./errs.md) | POSIX exit codes, diagnostic attributes, and stack traces |
 | `file` | [`file.md`](./file.md) | File-oriented operations, safe paths, and atomic replacement |
 | `fs` | [`fs.md`](./fs.md) | Testable filesystem abstraction boundary |
 | `functional` | [`functional.md`](./functional.md) | Generic closure-based utilities (`Map`, `Filter`, `Reduce`, `Chunk`, `Find`) |
-| `hub` | [`hub.md`](./hub.md) | Dynamic capability loader, plugin interface, and package resolver |
 | `i18n` | [`i18n.md`](./i18n.md) | Internationalization, localized message catalogs, pluralization, middleware |
 | `lifecycle` | [`lifecycle.md`](./lifecycle.md) | Workload execution dispatch, registry resolution, and supervisor lifecycle |
 | `log` | [`log.md`](./log.md) | Structured `slog` logging tailored to environments and source tagging |
@@ -120,8 +121,8 @@ Cloud orchestration, AI capabilities, testing infrastructure, and modular utilit
 | `model` | [`model.md`](./model.md) | Pure data models, workload matrix, scopes, tiers, and opt-in rules |
 | `observe` | [`observe.md`](./observe.md) | Cross-workload observability contract: W3C trace context, redacting logs, bounded metrics, health probes, diagnostics bundle |
 | `orm` | [`orm.md`](./orm.md) | Pure-Go multi-driver ORM & SQL Query Builder (SQLite, Postgres, MySQL); opt-in SQLite driver (`orm/sqlite`) and migration runner (`orm/migrate`) |
-| `redis` | [`redis.md`](./redis.md) | Pure-Go Redis client: RESP protocol, Strings, Hashes, Lists, Sets, and Pub/Sub |
 | `resilience` | [`resilience.md`](./resilience.md) | Retry policies with exponential backoff and circuit breakers |
+| `router` | [`router.md`](./router.md) | Standalone stdlib HTTP router: params, groups, middleware, named routes |
 | `runtime` | [`runtime.md`](./runtime.md) | Client WebAssembly VDOM engine, component mounting, reactive widgets |
 | `sec` | [`sec.md`](./sec.md) | Security middleware, policies, SSRF validation, and PII masking |
 | `storage` | [`storage.md`](./storage.md) | Backend-independent object storage (disk, memory, cloud) |
@@ -140,7 +141,9 @@ Domain components maintained in dedicated sibling repositories:
 
 | Component | Repository | Focus |
 |---|---|---|
-| **UI Components** | [`github.com/krewire/ui`](../../../ui) | 66 clean, modern `.kiw` UI components, Model C Go package distribution (`ui/components`, `ui/styles`) |
-| **.kiw Compiler** | [`github.com/krewire/ui/kiw`](../../../ui) | Single-File Component (.kiw) AST parser, desugarer, and template engine |
-| **Terminal UI** | [`github.com/krewire/tui`](../../../tui) | Lightweight pure-Go TUI toolkit and command dispatching (`tui`, `tui/term`) |
-| **Developer Toolchain** | [`github.com/krewire/krew`](../../../krew) | Unified developer CLI, code generator, migrations, and autonomous agent runtime |
+| **UI Components** | [`github.com/krewire/ui`](https://github.com/krewire/ui) | 66 clean, modern `.kiw` UI components, Model C Go package distribution (`ui/components`, `ui/styles`) |
+| **.kiw Compiler** | [`github.com/krewire/ui/kiw`](https://github.com/krewire/ui) | Single-File Component (.kiw) AST parser, desugarer, and template engine |
+| **Terminal UI** | [`github.com/krewire/tui`](https://github.com/krewire/tui) | Lightweight pure-Go TUI toolkit and command dispatching (`tui`, `tui/term`) |
+| **AI SDK** ([`ai.md`](./ai.md)) | [`github.com/krewire/agent/core`](https://github.com/krewire/agent) | Native AI SDK: providers, streaming, tools, schema, object generation |
+| **Hub Adapters** ([`hub.md`](./hub.md), [`redis.md`](./redis.md)) | [`github.com/krewire/hub`](https://github.com/krewire/hub) | Third-party drivers and plugins (`hub/mysql`, `hub/postgres`, `hub/sqlite`, `hub/redis`, compiler plugins) |
+| **Developer Toolchain** | [`github.com/krewire/krew`](https://github.com/krewire/krew) | Unified developer CLI, code generator, migrations, and autonomous agent runtime |

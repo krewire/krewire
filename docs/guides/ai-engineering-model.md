@@ -180,7 +180,7 @@ The AI engineering model enforces Krewire's Three Pillars:
 1. **Secure**:
    - Agents operate under least-privilege sandboxes with SafePath traversal guards and zero stored secrets.
 2. **Sustain**:
-   - Agent workflows enforce lean footprints (10–30 MB RAM) and prevent dependency bloat from creeping into repositories.
+   - Agent workflows enforce lean footprints and prevent dependency bloat from creeping into repositories.
 3. **Scalable**:
    - Code produced by agents adheres strictly to the 7-stage progressive pipeline and 6-layer pyramid architecture, preventing monolithic rot.
 
