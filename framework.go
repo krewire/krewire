@@ -19,6 +19,8 @@ import (
 	"github.com/krewire/krewire/container"
 	"github.com/krewire/krewire/data"
 	fwhttp "github.com/krewire/krewire/http"
+	"github.com/krewire/krewire/infra"
+	"github.com/krewire/krewire/worker"
 	"go.krewire.com/core/log"
 	observe "go.krewire.com/observability/telemetry"
 	"go.krewire.com/web/router"
@@ -58,6 +60,8 @@ type Application struct {
 	container *container.Container
 	kernel    *fwhttp.Kernel
 	cache     data.Cache
+	workers   *worker.Manager
+	infraReg  *infra.Registry
 	modules   []Module
 	providers []Provider
 	onStart   []func(context.Context) error
@@ -89,6 +93,8 @@ func New(cfg Config) *Application {
 		container: cont,
 		kernel:    kernel,
 		cache:     memCache,
+		workers:   worker.NewManager(logger),
+		infraReg:  infra.NewRegistry(),
 	}
 	cont.Bind("config", cfg)
 	cont.Bind("logger", logger)
@@ -195,14 +201,16 @@ func (a *Application) Boot(ctx context.Context) error {
 			return err
 		}
 	}
+	a.workers.Start(ctx)
 	a.kernel.Health.MarkStarted()
 	a.booted = true
 	return nil
 }
 
-// Shutdown runs all registered stop hooks and module shutdowns in reverse order.
+// Shutdown runs all registered stop hooks, drains workers, and shuts down modules in reverse order.
 func (a *Application) Shutdown(ctx context.Context) error {
 	a.kernel.Health.MarkDraining()
+	a.workers.Stop()
 	for i := len(a.onStop) - 1; i >= 0; i-- {
 		if err := a.onStop[i](ctx); err != nil {
 			return err

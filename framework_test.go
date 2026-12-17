@@ -3,16 +3,22 @@ package krewire_test
 import (
 	"bytes"
 	"context"
+	"flag"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/krewire/krewire"
+	"github.com/krewire/krewire/infra"
 	"github.com/krewire/krewire/testkit"
 	krewtest "github.com/krewire/test"
+	"go.krewire.com/core/errors"
+	tuicore "go.krewire.com/tui/core"
 	"go.krewire.com/ui/node"
 	"go.krewire.com/web/router"
 )
@@ -129,6 +135,59 @@ func TestUnifiedCompositeFramework(t *testing.T) {
 			home := client.Get("/")
 			client.AssertStatus(home, http.StatusOK)
 			client.AssertContains(home, "Hello Krewire")
+		})
+
+		s.It("composes worker, gateway proxy, infra, and CLI capabilities on one Application without kind restrictions", func(t *testing.T) {
+			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				_, _ = w.Write([]byte("upstream:" + r.URL.Path))
+			}))
+			defer upstream.Close()
+
+			app := krewire.New(krewire.Config{Name: "all-in-one", Environment: "test"})
+
+			// Worker capability
+			var workerRan atomic.Bool
+			app.AddWorker("sync", func(ctx context.Context) error {
+				workerRan.Store(true)
+				<-ctx.Done()
+				return nil
+			})
+
+			// Infra capability
+			app.DeclareInfra(infra.Resource{Name: "cache-store", Type: "memory", Endpoint: "local"}, func(context.Context) error {
+				return nil
+			})
+
+			// Gateway proxy capability
+			if err := app.Proxy("/gw", upstream.URL); err != nil {
+				t.Fatalf("Proxy: %v", err)
+			}
+
+			// CLI capability
+			cliRan := false
+			cliApp := app.NewCLI("All-in-one CLI")
+			cliApp.Command(tuicore.NewCommand("status", "print status", nil, func(_ *flag.FlagSet) errs.ExitCode {
+				cliRan = true
+				return errs.ExitCodeSuccess
+			}))
+			krewtest.Expect(t, app.RunCLI(cliApp, []string{"status"})).ToEqual(0)
+			krewtest.Expect(t, cliRan).ToBeTrue()
+
+			client := testkit.New(t, app)
+			gw := client.Get("/gw/ping")
+			client.AssertStatus(gw, http.StatusOK)
+			client.AssertContains(gw, "upstream:/ping")
+
+			ready := client.Get("/readyz")
+			client.AssertStatus(ready, http.StatusOK)
+
+			deadline := time.Now().Add(time.Second)
+			for !workerRan.Load() && time.Now().Before(deadline) {
+				time.Sleep(5 * time.Millisecond)
+			}
+			krewtest.Expect(t, workerRan.Load()).ToBeTrue()
+			krewtest.Expect(t, len(app.Infra().Resources())).ToEqual(1)
+			krewtest.Expect(t, app.Shutdown(context.Background()) == nil).ToBeTrue()
 		})
 	})
 }
