@@ -1,4 +1,4 @@
-import { createApp, describe, el, expect, it } from "./index.ts";
+import { createApp, describe, el, expect, it } from "../dist/index.js";
 
 describe("@krewire/framework", () => {
   it("composes Libraries, TUI, UI, and Test", async () => {

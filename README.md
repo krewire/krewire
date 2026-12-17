@@ -1,13 +1,20 @@
 # Krewire Framework (`github.com/krewire/krewire`)
 
-> **Unified composite application framework built on Krewire: Libraries + TUI + UI + Test — flexible and zero vendor lock-in.**
+> **Production-ready, modular composite application framework built on Krewire Libraries, UI, TUI, and Testing — flexible and zero vendor lock-in.**
 
-Krewire Framework composes the four core open-source pillars into a cohesive, swappable application runtime:
+Krewire Framework composes existing ecosystem libraries into a cohesive application runtime without duplicating them:
 
-- **Libraries** ([krewire/go](https://github.com/krewire/go), [krewire/ts](https://github.com/krewire/ts)): `core/env`, `core/log`, `security/http`, `web/router`, `@krewire/config`, `@krewire/errors`, `@krewire/log`.
-- **TUI** ([krewire/tui](https://github.com/krewire/tui)): `go.krewire.com/tui/core/prompt`, `go.krewire.com/tui/term`, `@krewire/tui` via `app.Prompt(...)` and `app.Banner(...)`.
-- **UI** ([krewire/ui](https://github.com/krewire/ui), `go.krewire.com/web/server/ssg`): `.kiw` static/SSR site mounting (`app.MountSite`, `krewire.BuildSite`) and `node.Node` rendering (`krewire.RenderNode`, `@krewire/ui`).
-- **Test** ([krewire/test](https://github.com/krewire/test)): `github.com/krewire/krewire/testkit` and `@krewire/test` for BDD & HTTP assertions (`Describe`, `Expect`, `testkit.New`).
+| Package | Responsibility | Underlying Krewire Modules |
+|---|---|---|
+| `krewire` (root) | `Application`, `Module` & `Provider` lifecycle (`Boot`, `Run`, `Shutdown`) | Composes all framework subsystems |
+| `container/` | Typed & named DI container | `go.krewire.com/core/app` |
+| `config/` | Normalized runtime config & env parsing | `go.krewire.com/core/env` |
+| `http/` | Hardened HTTP kernel, Request ID, panic recovery, CORS, security headers, `/healthz`, `/readyz`, `/metrics` | `go.krewire.com/web/router`, `go.krewire.com/security/http`, `go.krewire.com/observability/telemetry`, `go.krewire.com/core/app` |
+| `data/` | Swappable cache/data ports without driver lock-in | `go.krewire.com/data/cache` |
+| `ui/` | `.kiw` SSG/SSR mounting, static FS, and `node.Node` rendering | `go.krewire.com/web/server/ssg`, `go.krewire.com/ui/node` |
+| `tui/` | Terminal capability detection, prompts, and startup banners | `go.krewire.com/tui/core/prompt`, `go.krewire.com/tui/term` |
+| `testkit/` | BDD & HTTP integration test harness | `github.com/krewire/test` |
+| `ts/` (`@krewire/framework`) | Modular TypeScript framework (`container.ts`, `http.ts`, `bridges.ts`, `index.ts`) | `@krewire/config`, `@krewire/errors`, `@krewire/log`, `@krewire/ui`, `@krewire/tui`, `@krewire/test` |
 
 ## Quality Gates
 

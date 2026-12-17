@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/krewire/krewire"
 	"github.com/krewire/krewire/testkit"
@@ -16,21 +17,38 @@ import (
 	"go.krewire.com/web/router"
 )
 
+type demoModule struct {
+	registered bool
+	booted     bool
+	stopped    bool
+}
+
+func (m *demoModule) Name() string { return "demo-module" }
+func (m *demoModule) Register(app *krewire.Application) error {
+	m.registered = true
+	app.Bind("greeting", "hello unified krewire")
+	return nil
+}
+func (m *demoModule) Boot(_ context.Context, _ *krewire.Application) error {
+	m.booted = true
+	return nil
+}
+func (m *demoModule) Shutdown(_ context.Context) error {
+	m.stopped = true
+	return nil
+}
+
 func TestUnifiedCompositeFramework(t *testing.T) {
-	testkit.Describe(t, "Krewire Unified Framework", func(s *krewtest.Suite) {
-		s.It("composes Libraries, TUI, UI, and Test without vendor lock-in", func(t *testing.T) {
+	testkit.Describe(t, "Krewire Production Framework", func(s *krewtest.Suite) {
+		s.It("composes Libraries, Observability, Cache, TUI, UI, and Test without vendor lock-in", func(t *testing.T) {
 			app := krewire.New(krewire.Config{
 				Name:        "unified-app",
 				Environment: "test",
+				CORSOrigins: []string{"https://krewire.com"},
 			})
 
-			app.Use(krewire.ProviderFunc{
-				ProviderName: "demo",
-				Fn: func(a *krewire.Application) error {
-					a.Bind("greeting", "hello unified krewire")
-					return nil
-				},
-			})
+			mod := &demoModule{}
+			app.RegisterModule(mod)
 
 			app.Route(func(r *router.Router) {
 				r.Get("/ui", func(w http.ResponseWriter, req *http.Request, _ router.Params) {
@@ -45,27 +63,47 @@ func TestUnifiedCompositeFramework(t *testing.T) {
 			})
 
 			client := testkit.New(t, app)
+			krewtest.Expect(t, mod.registered).ToBeTrue()
+			krewtest.Expect(t, mod.booted).ToBeTrue()
 
-			// 1. Libraries + Router + Security Headers
+			// 1. Liveness, Readiness, Metrics, Security Headers, and Request ID
 			health := client.Get("/healthz")
 			client.AssertStatus(health, http.StatusOK)
 			client.AssertContains(health, `"status":"ok"`)
 			krewtest.Expect(t, health.Header().Get("X-Content-Type-Options")).ToEqual("nosniff")
+			krewtest.Expect(t, health.Header().Get("X-Request-Id") != "").ToBeTrue()
 
-			// 2. UI rendering
+			ready := client.Get("/readyz")
+			client.AssertStatus(ready, http.StatusOK)
+
+			metrics := client.Get("/metrics")
+			client.AssertStatus(metrics, http.StatusOK)
+			client.AssertContains(metrics, "http_requests_total")
+
+			// 2. Pluggable Cache Port
+			err := app.Cache().SetString(context.Background(), "k", "v", time.Minute)
+			krewtest.Expect(t, err == nil).ToBeTrue()
+			got, err := app.Cache().GetString(context.Background(), "k")
+			krewtest.Expect(t, err == nil).ToBeTrue()
+			krewtest.Expect(t, got).ToEqual("v")
+
+			// 3. UI rendering
 			uiRes := client.Get("/ui")
 			client.AssertStatus(uiRes, http.StatusOK)
 			client.AssertContains(uiRes, "Krewire UI")
 
-			// 3. TUI banner
+			// 4. TUI banner
 			var tuiBuf bytes.Buffer
 			app.Banner(&tuiBuf, "Composite runtime ready")
 			krewtest.Expect(t, strings.Contains(tuiBuf.String(), "unified-app")).ToBeTrue()
 
-			// 4. DI container
+			// 5. DI container & Module Shutdown
 			val, ok := app.Resolve("greeting")
 			krewtest.Expect(t, ok).ToBeTrue()
 			krewtest.Expect(t, val.(string)).ToEqual("hello unified krewire")
+
+			krewtest.Expect(t, app.Shutdown(context.Background()) == nil).ToBeTrue()
+			krewtest.Expect(t, mod.stopped).ToBeTrue()
 		})
 
 		s.It("builds and mounts a .kiw site via MountSite and BuildSite", func(t *testing.T) {
@@ -93,6 +131,4 @@ func TestUnifiedCompositeFramework(t *testing.T) {
 			client.AssertContains(home, "Hello Krewire")
 		})
 	})
-
-	_ = context.Background()
 }

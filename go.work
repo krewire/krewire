@@ -2,6 +2,7 @@ go 1.27.3
 
 use (
 	.
+	../go/cloud
 	../go/core/app
 	../go/core/config
 	../go/core/env
@@ -9,7 +10,10 @@ use (
 	../go/core/lifecycle
 	../go/core/log
 	../go/core/model
+	../go/data/cache
+	../go/data/file
 	../go/data/fs
+	../go/data/redis
 	../go/data/storage
 	../go/observability/telemetry
 	../go/runtime/wasm
