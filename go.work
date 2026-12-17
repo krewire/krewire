@@ -1,0 +1,18 @@
+go 1.27.3
+
+use (
+	.
+	../go/core/app
+	../go/core/config
+	../go/core/env
+	../go/core/errors
+	../go/core/lifecycle
+	../go/core/log
+	../go/core/model
+	../go/observability/telemetry
+	../go/security/auth
+	../go/security/http
+	../go/tui/core
+	../go/tui/term
+	../go/web/router
+)
