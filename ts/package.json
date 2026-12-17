@@ -1,0 +1,28 @@
+{
+  "name": "@krewire/framework",
+  "version": "0.1.0",
+  "description": "Opinionated composite TypeScript application framework built on @krewire/* libraries",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test src/index.test.ts"
+  },
+  "dependencies": {
+    "@krewire/config": "file:../../ts/core/config",
+    "@krewire/errors": "file:../../ts/core/errors",
+    "@krewire/log": "file:../../ts/core/log"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
