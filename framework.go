@@ -20,8 +20,10 @@ import (
 	"github.com/krewire/krewire/data"
 	fwhttp "github.com/krewire/krewire/http"
 	"github.com/krewire/krewire/infra"
+	fwmail "github.com/krewire/krewire/mail"
 	"github.com/krewire/krewire/worker"
 	"go.krewire.com/core/log"
+	"go.krewire.com/data/orm"
 	observe "go.krewire.com/observability/telemetry"
 	"go.krewire.com/web/router"
 )
@@ -60,6 +62,9 @@ type Application struct {
 	container *container.Container
 	kernel    *fwhttp.Kernel
 	cache     data.Cache
+	db        *orm.DB
+	storage   data.Storage
+	mailer    fwmail.Mailer
 	workers   *worker.Manager
 	infraReg  *infra.Registry
 	modules   []Module
@@ -93,12 +98,14 @@ func New(cfg Config) *Application {
 		container: cont,
 		kernel:    kernel,
 		cache:     memCache,
+		mailer:    fwmail.NewMemory(),
 		workers:   worker.NewManager(logger),
 		infraReg:  infra.NewRegistry(),
 	}
 	cont.Bind("config", cfg)
 	cont.Bind("logger", logger)
 	cont.Bind("cache", memCache)
+	cont.Bind("mailer", a.mailer)
 	return a
 }
 
@@ -223,6 +230,9 @@ func (a *Application) Shutdown(ctx context.Context) error {
 	}
 	if a.cache != nil {
 		_ = a.cache.Close()
+	}
+	if a.db != nil {
+		_ = a.db.Close()
 	}
 	return nil
 }

@@ -13,8 +13,13 @@ use (
 	../go/data/cache
 	../go/data/file
 	../go/data/fs
+	../go/data/mysql
+	../go/data/orm
+	../go/data/postgres
 	../go/data/redis
+	../go/data/sqlite
 	../go/data/storage
+	../go/messaging/mail
 	../go/observability/telemetry
 	../go/runtime/wasm
 	../go/security/auth
