@@ -1,24 +1,20 @@
-import { describe, it } from "node:test";
-import assert from "node:assert/strict";
-import { createApp } from "./index.ts";
+import { createApp, describe, el, expect, it } from "./index.ts";
 
 describe("@krewire/framework", () => {
-  it("boots providers, binds services, and handles healthz & routes", async () => {
-    const app = createApp({ name: "orders-api", env: "test" })
-      .use((a) => {
-        a.bind("version", "1.0.0");
-      })
-      .route("GET", "/version", (req) => {
-        void req;
-        return Response.json({ version: app.resolve<string>("version") });
-      });
+  it("composes Libraries, TUI, UI, and Test", async () => {
+    const app = createApp({ name: "unified-ts", env: "test" });
+    app.bind("mode", "unified");
+    app.html("/", el("main", {}, el("h1", {}, "Krewire Unified TS")));
 
-    const health = await app.handle(new Request("https://krewire.com/healthz"));
-    assert.equal(health.status, 200);
-    assert.deepEqual(await health.json(), { status: "ok", app: "orders-api", env: "test" });
+    const health = await app.handle(new Request("http://localhost/healthz"));
+    expect(health.status).toBe(200);
+    const body = (await health.json()) as { status: string; app: string };
+    expect(body.status).toBe("ok");
 
-    const ver = await app.handle(new Request("https://krewire.com/version"));
-    assert.equal(ver.status, 200);
-    assert.deepEqual(await ver.json(), { version: "1.0.0" });
+    const home = await app.handle(new Request("http://localhost/"));
+    expect(home.status).toBe(200);
+    expect(await home.text()).toContain("Krewire Unified TS");
+    expect(app.resolve<string>("mode")).toBe("unified");
+    expect(app.tui.name).toBe("unified-ts");
   });
 });

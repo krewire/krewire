@@ -1,7 +1,7 @@
 {
   "name": "@krewire/framework",
   "version": "0.1.0",
-  "description": "Opinionated composite TypeScript application framework built on @krewire/* libraries",
+  "description": "Unified composite TypeScript application framework combining @krewire/* Libraries, TUI, UI, and Test",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -19,7 +19,10 @@
   "dependencies": {
     "@krewire/config": "file:../../ts/core/config",
     "@krewire/errors": "file:../../ts/core/errors",
-    "@krewire/log": "file:../../ts/core/log"
+    "@krewire/log": "file:../../ts/core/log",
+    "@krewire/test": "file:../../test/ts",
+    "@krewire/tui": "file:../../ts/tui/core",
+    "@krewire/ui": "file:../../ts/ui/core"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
