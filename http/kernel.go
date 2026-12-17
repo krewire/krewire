@@ -120,18 +120,22 @@ func NewKernel(opts Options) *Kernel {
 	if healthPath == "" {
 		healthPath = "/healthz"
 	}
-	r.Get(healthPath, func(w http.ResponseWriter, _ *http.Request, _ router.Params) {
+	healthHandler := func(w http.ResponseWriter, _ *http.Request, _ router.Params) {
 		JSON(w, http.StatusOK, map[string]string{
 			"status": "ok",
 			"app":    opts.AppName,
 			"env":    opts.Environment,
 		})
-	})
+	}
+	r.Get(healthPath, healthHandler)
+	r.Head(healthPath, healthHandler)
 
 	if opts.ReadyPath != "" {
-		r.Get(opts.ReadyPath, func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+		readyHandler := func(w http.ResponseWriter, req *http.Request, _ router.Params) {
 			health.Handler(observe.ProbeReadiness).ServeHTTP(w, req)
-		})
+		}
+		r.Get(opts.ReadyPath, readyHandler)
+		r.Head(opts.ReadyPath, readyHandler)
 	}
 
 	if opts.MetricsPath != "" {
