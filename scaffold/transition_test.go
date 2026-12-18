@@ -41,9 +41,9 @@ func TestWorkloadTransitions(t *testing.T) {
 			t.Fatalf("Equip(VariantWorker) failed: %v", err)
 		}
 
-		// Verify worker entrypoint was created alongside app go.mod
-		if _, err := os.Stat(filepath.Join(workerDir, "internal", "worker", "worker.go")); err != nil {
-			t.Errorf("expected internal/worker/worker.go to exist: %v", err)
+		// Verify worker jobs entrypoint was created alongside app go.mod
+		if _, err := os.Stat(filepath.Join(workerDir, "internal", "jobs", "jobs.go")); err != nil {
+			t.Errorf("expected internal/jobs/jobs.go to exist: %v", err)
 		}
 	})
 
