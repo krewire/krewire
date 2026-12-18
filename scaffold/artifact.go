@@ -41,8 +41,10 @@ func MakeArtifact(root, kind, name string) error {
 		return generateJob(root, name)
 	case "chapter", "doc", "docs":
 		return generateChapter(root, name)
+	case "module", "feature":
+		return generateModule(root, name)
 	default:
-		return fmt.Errorf("%w %q — supported: component, page, handler, migration, model, seeder, factory, repository, middleware, service, job, chapter, doc", ErrUnknownKind, kind)
+		return fmt.Errorf("%w %q — supported: component, page, handler, migration, model, seeder, factory, repository, middleware, service, job, chapter, doc, module", ErrUnknownKind, kind)
 	}
 }
 
