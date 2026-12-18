@@ -9,11 +9,11 @@ import (
 
 	rvapp "go.krewire.com/core/app"
 	rvweb "go.krewire.com/web/server"
+	"todo-app/app/modules/tasks"
 	"todo-app/assets"
 	"todo-app/internal/config"
 	"todo-app/internal/db"
 	"todo-app/internal/http"
-	"todo-app/internal/tasks"
 	"todo-app/web/components"
 	"todo-app/web/layouts"
 	"todo-app/web/pages"

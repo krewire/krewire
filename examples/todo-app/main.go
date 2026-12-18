@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"todo-app/internal/app"
+	"todo-app/app"
 	"todo-app/internal/config"
 )
 
