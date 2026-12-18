@@ -39,4 +39,5 @@ use (
 	../go/web/router
 	../go/web/server
 	../test
+	./examples/todo-app
 )
