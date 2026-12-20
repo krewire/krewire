@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Krewire Package Registry</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-<link rel="stylesheet" href="/assets/krewire.css"/><script src="/assets/krewire.js"></script></head>
+<link rel="stylesheet" href="/assets/krewire.css?v=3da15714"/><script src="/assets/krewire.js?v=96410d09"></script></head>
 <body class="min-h-screen flex flex-col">
   <header class="navbar" data-kiw-component="Navbar">
   <div class="container-site flex items-center justify-between gap-3 py-3.5">
@@ -258,9 +258,22 @@
 </section>
 
 
-<div id="registry-sections" class="grid gap-10">
+<div id="registry-sections" class="grid gap-10 min-w-0">
   <p class="text-muted">Loading packages...</p>
 </div>
+
+<template id="pkg-terminal-template">
+  <div class="terminal w-full min-w-0 max-w-full" data-kiw-component="Terminal">
+  
+  <div class="terminal-body flex items-center gap-2 sm:gap-2.5 px-3 py-2 sm:px-3.5 sm:py-2.5 lg:px-4 lg:py-3 overflow-x-auto min-w-0">
+    <span class="terminal-prompt font-mono font-black text-[#10b981] text-sm shrink-0 select-none">$</span>
+    <code class="terminal-code font-mono text-xs sm:text-[13px] font-bold text-[#fafaf9] whitespace-nowrap overflow-x-auto flex-1 min-w-0">go get pkg.krewire.com/go/core/env@v0.1.0</code>
+    
+      <button type="button" class="terminal-copy-btn shrink-0 ml-auto" aria-label="Copy command to clipboard" onclick="copyTerminal(this)">Copy</button>
+    
+  </div>
+</div>
+</template>
   </main>
 
   
