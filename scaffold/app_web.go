@@ -13,23 +13,22 @@ func webLayoutsShellTemplate() string {
 		"\"<meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n\" +\n" +
 		"\"<meta name=\\\"color-scheme\\\" content=\\\"light dark\\\">\\n\" +\n" +
 		"\"<title>{{.Title}}</title>\\n\" +\n" +
-		"\"<link rel=\\\"stylesheet\\\" href=\\\"/assets/ui.css\\\">\\n\" +\n" +
-		"\"<link rel=\\\"stylesheet\\\" href=\\\"/assets/theme.css\\\">\\n\" +\n" +
+		"\"<link rel=\\\"stylesheet\\\" href=\\\"/assets/krewire.css\\\">\\n\" +\n" +
+		"\"<script src=\\\"/assets/krewire.js\\\" defer></script>\\n\" +\n" +
 		"\"{{themeHead}}\\n\" +\n" +
 		"\"</head>\\n\" +\n" +
-		"\"<body>\\n\" +\n" +
-		"\"<header class=\\\"topbar\\\"><strong>Krewire App</strong><span class=\\\"spacer\\\"></span>{{themeButton}}</header>\\n\" +\n" +
-		"\"<main>{{.Content}}</main>\\n\" +\n" +
-		"\"<footer class=\\\"footer\\\">Served by a single krewire binary.</footer>\\n\" +\n" +
+		"\"<body class=\\\"kui-bg-bg kui-text-fg\\\">\\n\" +\n" +
+		"\"<header class=\\\"kui-navbar\\\"><div class=\\\"kui-container kui-flex kui-items-center kui-justify-between kui-py-3\\\"><strong>Krewire App</strong>{{themeButton}}</div></header>\\n\" +\n" +
+		"\"<main class=\\\"kui-container kui-py-8\\\">{{.Content}}</main>\\n\" +\n" +
+		"\"<footer class=\\\"kui-footer\\\"><div class=\\\"kui-footer-inner\\\">Built with Krewire.</div></footer>\\n\" +\n" +
 		"\"</body>\\n\" +\n" +
 		"\"</html>\"\n\n" +
-		"// Shell is the default application layout: topbar with theme toggle, content,\n" +
-		"// footer.\n" +
+		"// Shell is the default application layout consuming the unified Krewire UI\n" +
+		"// design system (/assets/krewire.css and /assets/krewire.js).\n" +
 		"func Shell() ssg.Layout {\n" +
 		"\treturn ssg.Layout{\n" +
-		"\t\tName:  \"Shell\",\n" +
-		"\t\tBody:  shellBody,\n" +
-		"\t\tStyle: \".topbar{display:flex;align-items:center;gap:1rem}.spacer{flex:1}\",\n" +
+		"\t\tName: \"Shell\",\n" +
+		"\t\tBody: shellBody,\n" +
 		"\t}\n" +
 		"}\n"
 }
@@ -92,11 +91,11 @@ package theme
 
 import "go.krewire.com/ui/core"
 
-// New returns the application theme with the default Krewire palette.
+// New returns the application theme with the canonical Krewire palette.
 func New() *ui.Theme {
 	return &ui.Theme{
-		Light: ui.Palette{Primary: "#ff6b00"},
-		Dark:  ui.Palette{Primary: "#ff8c42"},
+		Light: ui.DefaultLightPalette,
+		Dark:  ui.DefaultDarkPalette,
 	}
 }
 `
@@ -111,19 +110,18 @@ import "go.krewire.com/web/server/ssg"
 
 // heroBody is the default landing component. It expects a map with the keys
 // badge, title, subtitle, and an optional cta_left map of label/href.
-const heroBody = @@BT@@<section class="hero">
-  {{if .badge}}<span class="hero-badge">{{.badge}}</span>{{end}}
-  <h1>{{.title}}</h1>
-  {{if .subtitle}}<p class="hero-subtitle">{{.subtitle}}</p>{{end}}
-  {{if .cta_left}}<a class="hero-cta" href="{{.cta_left.href}}">{{.cta_left.label}}</a>{{end}}
+const heroBody = @@BT@@<section class="kui-hero kui-flex kui-flex-col kui-gap-4">
+  {{if .badge}}<span class="kui-badge kui-badge-primary">{{.badge}}</span>{{end}}
+  <h1 class="kui-text-4xl kui-font-black kui-tracking-tight kui-m-0">{{.title}}</h1>
+  {{if .subtitle}}<p class="kui-text-base kui-text-muted kui-m-0">{{.subtitle}}</p>{{end}}
+  {{if .cta_left}}<div><a class="kui-btn kui-btn-primary" href="{{.cta_left.href}}">{{.cta_left.label}}</a></div>{{end}}
 </section>@@BT@@
 
-// Hero returns the default page component used by the scaffolded routes.
+// Hero returns the default page component using canonical Krewire UI classes.
 func Hero() ssg.Component {
 	return ssg.Component{
-		Name:  "Hero",
-		Body:  heroBody,
-		Style: ".hero{display:grid;gap:.75rem;padding:3rem 0}.hero h1{margin:0;font-size:2.25rem}.hero-subtitle{opacity:.75}.hero-badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6}.hero-cta{margin-top:1rem;padding:.6rem 1.1rem;border-radius:.5rem;background:var(--color-primary,#39D353);color:#000;text-decoration:none;font-weight:600}",
+		Name: "Hero",
+		Body: heroBody,
 	}
 }
 `, "@@BT@@", "`")

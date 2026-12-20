@@ -32,17 +32,10 @@ func componentTemplate(pascal, slug string) string {
      Props are read lower-camel ({title}, {variant}); callers may write
      title= or Title=, aria-label= or ariaLabel= (lenient prop casing).
      {body} is the child content of a paired tag. */}}
-<div class="{{class "%[2]s" .Variant "default" .Class}}">
-  {#if title}<h3 class="%[2]s-title">{title}</h3>{/if}
-  {#if body}<div class="%[2]s-body">{body}</div>{/if}
+<div class="{{class "kui-card" .Variant "default" .Class}} kui-%[2]s" data-kiw-component="%[1]s">
+  {#if title}<h3 class="kui-card-title">{title}</h3>{/if}
+  {#if body}<div class="kui-card-body">{body}</div>{/if}
 </div>
-
-<style>
-.%[2]s {
-  display: block;
-  padding: 1rem;
-}
-</style>
 `, pascal, slug)
 }
 
@@ -52,19 +45,11 @@ title: "%s"
 layout: "Base"
 ---
 
-<div class="%s-page">
-  <h1>{{.Title}}</h1>
-  <p>Content for %s page.</p>
-</div>
-
-<style>
-.%s-page {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-</style>
-`, title, slug, title, slug)
+<section class="kui-container kui-py-8 kui-page-%s">
+  <h1 class="kui-text-3xl kui-font-black kui-tracking-tight kui-mb-3">{{.Title}}</h1>
+  <p class="kui-text-sm kui-text-muted">Content for %s page.</p>
+</section>
+`, title, slug, title)
 }
 
 func handlerTemplate(pascal, name string) string {

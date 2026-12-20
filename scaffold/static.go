@@ -55,30 +55,11 @@ title: %s
 layout: Base
 ---
 
-<div class="hero-container">
-  <h1>Welcome to {{.Title}}</h1>
-  <p>A fast, modern static site built with Go and Krewire.</p>
+<section class="kui-hero kui-text-center kui-max-w-3xl kui-mx-auto">
+  <h1 class="kui-text-4xl kui-font-black kui-tracking-tight kui-text-primary kui-mb-3">Welcome to {{.Title}}</h1>
+  <p class="kui-text-lg kui-text-muted kui-mb-6">A fast, modern site built with Go and Krewire UI.</p>
   <Hero />
-</div>
-
-<style>
-  .hero-container {
-    max-width: 680px;
-    margin: 4rem auto;
-    text-align: center;
-  }
-  .hero-container h1 {
-    font-size: 2.75rem;
-    color: #39D353;
-    margin-bottom: 0.75rem;
-    font-weight: 800;
-  }
-  .hero-container p {
-    font-size: 1.15rem;
-    color: #8b949e;
-    line-height: 1.6;
-  }
-</style>
+</section>
 `, title)
 }
 
@@ -90,68 +71,23 @@ func staticBaseLayoutTemplate() string {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{.Title}}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/krewire.css">
+  <script src="/assets/krewire.js" defer></script>
 </head>
-<body>
-  <main>
+<body class="kui-bg-bg kui-text-fg">
+  <main class="kui-container kui-py-8">
     {{.Content}}
   </main>
 </body>
 </html>
-
-<style>
-  :root {
-    color-scheme: dark;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    margin: 0;
-    padding: 2rem;
-    background: #0d1117;
-    color: #e6edf3;
-  }
-  a {
-    color: #39D353;
-    text-decoration: none;
-  }
-  a:hover {
-    text-decoration: underline;
-  }
-</style>
 `
 }
 
 func staticHeroComponentTemplate() string {
-	return `<div class="card">
-  <h3>Getting Started</h3>
-  <p>Edit <code>pages/index.kiw</code> to customize this page, or run <code>krew dev</code> to preview changes with instant rebuild.</p>
+	return `<div class="kui-card kui-p-6 kui-text-left">
+  <h3 class="kui-card-title">Getting Started</h3>
+  <p class="kui-text-sm kui-text-muted kui-m-0">Edit <code class="kui-code-inline">pages/index.kiw</code> to customize this page, or run <code class="kui-code-inline">krew dev</code> to preview changes with instant rebuild.</p>
 </div>
-
-<style>
-  .card {
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    padding: 1.5rem;
-    margin-top: 2rem;
-    background: #161b22;
-    text-align: left;
-  }
-  .card h3 {
-    margin-top: 0;
-    color: #f0f6fc;
-  }
-  .card p {
-    margin-bottom: 0;
-    color: #8b949e;
-  }
-  code {
-    background: #21262d;
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    color: #39D353;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.9em;
-  }
-</style>
 `
 }
 
