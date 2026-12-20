@@ -1,0 +1,24 @@
+name: Deploy
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Format, vet, test & build
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...
+          CGO_ENABLED=0 go build ./...
+      - name: Deployment ready
+        run: echo "Artifact verified for deployment (${{ github.ref_name }})"
