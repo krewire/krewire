@@ -19,5 +19,6 @@
   </main>
 
   <Footer variant="simple" />
+  <script src="/assets/registry.js" defer></script>
 </body>
 </html>
