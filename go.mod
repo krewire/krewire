@@ -3,27 +3,27 @@ module github.com/krewire/krewire
 go 1.27.3
 
 require (
-	github.com/krewire/test v0.0.0
-	go.krewire.com/core/app v0.0.0
-	go.krewire.com/core/env v0.0.0
-	go.krewire.com/core/errors v0.0.0
-	go.krewire.com/core/lifecycle v0.0.0
-	go.krewire.com/core/log v0.0.0
-	go.krewire.com/data/cache v0.0.0
-	go.krewire.com/data/fs v0.0.0
-	go.krewire.com/data/orm v0.0.0
-	go.krewire.com/data/sqlite v0.0.0
-	go.krewire.com/data/storage v0.0.0
-	go.krewire.com/messaging/mail v0.0.0
-	go.krewire.com/observability/telemetry v0.0.0
-	go.krewire.com/security/auth v0.0.0
-	go.krewire.com/security/http v0.0.0
-	go.krewire.com/security/validation v0.0.0
-	go.krewire.com/tui/core v0.0.0
-	go.krewire.com/tui/term v0.0.0
-	go.krewire.com/ui/node v0.0.0
-	go.krewire.com/web/router v0.0.0
-	go.krewire.com/web/server v0.0.0
+	github.com/krewire/test v0.1.0
+	go.krewire.com/core/app v0.1.0
+	go.krewire.com/core/env v0.1.0
+	go.krewire.com/core/errors v0.1.0
+	go.krewire.com/core/lifecycle v0.1.0
+	go.krewire.com/core/log v0.1.0
+	go.krewire.com/data/cache v0.1.0
+	go.krewire.com/data/fs v0.1.0
+	go.krewire.com/data/orm v0.1.0
+	go.krewire.com/data/sqlite v0.1.0
+	go.krewire.com/data/storage v0.1.0
+	go.krewire.com/messaging/mail v0.1.0
+	go.krewire.com/observability/telemetry v0.1.0
+	go.krewire.com/security/auth v0.1.0
+	go.krewire.com/security/http v0.1.0
+	go.krewire.com/security/validation v0.1.0
+	go.krewire.com/tui/core v0.1.0
+	go.krewire.com/tui/term v0.1.0
+	go.krewire.com/ui/node v0.1.0
+	go.krewire.com/web/router v0.1.0
+	go.krewire.com/web/server v0.1.0
 )
 
 replace (
