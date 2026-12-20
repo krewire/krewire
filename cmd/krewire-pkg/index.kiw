@@ -48,7 +48,7 @@
           </div>
           <h3 class="font-bold text-base break-all">{{.Name}}</h3>
           <p class="text-sm text-muted">{{.Description}}</p>
-          <pre class="text-xs font-mono p-2 rounded border overflow-x-auto"><code>{{.Install}}</code></pre>
+          <pre class="log-viewer text-xs overflow-x-auto"><code>$ {{.Install}}</code></pre>
         </article>
         {{end}}
       </div>
