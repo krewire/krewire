@@ -9,13 +9,14 @@ import (
 	"strings"
 	"time"
 
+	"pkg.krewire.com/go/ui/styles"
 	"pkg.krewire.com/go/web/registry"
 )
 
 func main() {
 	addr := strings.TrimSpace(os.Getenv("KREWIRE_PKG_ADDR"))
 	if addr == "" {
-		addr = ":8095"
+		addr = ":8096"
 	}
 	domain := strings.TrimSpace(os.Getenv("KREWIRE_PKG_DOMAIN"))
 	if domain == "" {
@@ -23,7 +24,9 @@ func main() {
 	}
 
 	srv := registry.NewServer(registry.Config{
-		Domain: domain,
+		Domain:    domain,
+		StylesCSS: styles.CSS,
+		Packages:  defaultPackages(domain),
 	})
 
 	httpSrv := &http.Server{
@@ -39,5 +42,32 @@ func main() {
 	if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		slog.Error("krewire-pkg stopped", "err", err)
 		os.Exit(1)
+	}
+}
+
+func defaultPackages(domain string) []registry.Package {
+	goRepo := "https://github.com/krewire/go"
+	tsRepo := "https://github.com/krewire/ts"
+	return []registry.Package{
+		{Lang: "go", Name: "core/errors", Version: "v0.1.0", ImportPath: domain + "/go/core/errors", RepoURL: goRepo, Description: "Structured errors and exit codes."},
+		{Lang: "go", Name: "core/model", Version: "v0.1.0", ImportPath: domain + "/go/core/model", RepoURL: goRepo, Description: "Shared domain contracts (stdlib + errors only)."},
+		{Lang: "go", Name: "core/env", Version: "v0.1.0", ImportPath: domain + "/go/core/env", RepoURL: goRepo, Description: "Environment variable parsing and secret resolution."},
+		{Lang: "go", Name: "core/config", Version: "v0.1.0", ImportPath: domain + "/go/core/config", RepoURL: goRepo, Description: "Typed configuration loader."},
+		{Lang: "go", Name: "core/log", Version: "v0.1.0", ImportPath: domain + "/go/core/log", RepoURL: goRepo, Description: "Structured logging helpers."},
+		{Lang: "go", Name: "security/auth", Version: "v0.1.0", ImportPath: domain + "/go/security/auth", RepoURL: goRepo, Description: "Unified identity, SSO, MFA, RBAC, and webauth."},
+		{Lang: "go", Name: "security/http", Version: "v0.1.0", ImportPath: domain + "/go/security/http", RepoURL: goRepo, Description: "SafePath, SafeHTTPClient, CSRF, and CORS guards."},
+		{Lang: "go", Name: "data/orm", Version: "v0.1.0", ImportPath: domain + "/go/data/orm", RepoURL: goRepo, Description: "Portable ORM and driver adapters."},
+		{Lang: "go", Name: "web/router", Version: "v0.1.0", ImportPath: domain + "/go/web/router", RepoURL: goRepo, Description: "Fast HTTP router with middleware composition."},
+		{Lang: "go", Name: "web/registry", Version: "v0.1.0", ImportPath: domain + "/go/web/registry", RepoURL: goRepo, Description: "Unified polyglot package registry server."},
+		{Lang: "go", Name: "ui/styles", Version: "v0.1.0", ImportPath: domain + "/go/ui/styles", RepoURL: goRepo, Description: "Prefix-free @layer CSS engine with Tailwind compat."},
+		{Lang: "go", Name: "ui/components", Version: "v0.1.0", ImportPath: domain + "/go/ui/components", RepoURL: goRepo, Description: "101 accessible universal .kiw UI components."},
+		{Lang: "go", Name: "ui/ts", Version: "v0.1.0", ImportPath: domain + "/go/ui/ts", RepoURL: goRepo, Description: "Pure-Go TypeScript transpiler and runtime behaviors."},
+		{Lang: "go", Name: "tui/core", Version: "v0.1.0", ImportPath: domain + "/go/tui/core", RepoURL: goRepo, Description: "Terminal UI app framework and command runner."},
+		{Lang: "go", Name: "runtime/wasm", Version: "v0.1.0", ImportPath: domain + "/go/runtime/wasm", RepoURL: goRepo, Description: "WASM runtime and multi-target Go/TinyGo compiler."},
+		{Lang: "npm", Name: "@krewire/core", Version: "0.1.0", RepoURL: tsRepo, Description: "Zero-dependency TypeScript core utilities."},
+		{Lang: "npm", Name: "@krewire/ui-runtime", Version: "0.1.0", RepoURL: tsRepo, Description: "Interactive visual physics and DOM runtime."},
+		{Lang: "rs", Name: "krewire-core", Version: "0.1.0", RepoURL: "https://github.com/krewire/rs", Description: "Core Rust libraries for Krewire."},
+		{Lang: "php", Name: "krewire/core", Version: "0.1.0", RepoURL: "https://github.com/krewire/php", Description: "Core PHP libraries for Krewire."},
+		{Lang: "py", Name: "krewire-core", Version: "0.1.0", RepoURL: "https://github.com/krewire/py", Description: "Core Python libraries for Krewire."},
 	}
 }

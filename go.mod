@@ -22,6 +22,7 @@ require (
 	pkg.krewire.com/go/tui/core v0.1.0
 	pkg.krewire.com/go/tui/term v0.1.0
 	pkg.krewire.com/go/ui/node v0.1.0
+	pkg.krewire.com/go/ui/styles v0.1.0
 	pkg.krewire.com/go/web/registry v0.1.0
 	pkg.krewire.com/go/web/router v0.1.0
 	pkg.krewire.com/go/web/server v0.1.0
@@ -47,6 +48,7 @@ replace (
 	pkg.krewire.com/go/tui/core => ../go/tui/core
 	pkg.krewire.com/go/tui/term => ../go/tui/term
 	pkg.krewire.com/go/ui/node => ../go/ui/node
+	pkg.krewire.com/go/ui/styles => ../go/ui/styles
 	pkg.krewire.com/go/web/registry => ../go/web/registry
 	pkg.krewire.com/go/web/router => ../go/web/router
 	pkg.krewire.com/go/web/server => ../go/web/server
