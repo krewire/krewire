@@ -32,7 +32,7 @@ func main() {
 		"border", "border-b", "border-t", "rounded", "overflow-x-auto",
 		"text-xs", "text-sm", "text-base", "text-lg", "text-2xl", "text-4xl", "text-center",
 		"font-bold", "font-semibold", "font-mono", "tracking-tight", "break-all",
-	})
+	}, styles.WithPrefix(""))
 
 	srv := registry.NewServer(registry.Config{
 		Domain:    domain,
