@@ -1,0 +1,4 @@
+FROM alpine:3.21
+COPY .krewire/build/bin/krewire-pkg /usr/local/bin/krewire-pkg
+EXPOSE 8096
+ENTRYPOINT ["/usr/local/bin/krewire-pkg"]

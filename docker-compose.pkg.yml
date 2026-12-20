@@ -1,0 +1,17 @@
+services:
+  krewire-pkg:
+    build:
+      context: .
+      dockerfile: Dockerfile.pkg
+    container_name: krewire-pkg
+    restart: unless-stopped
+    environment:
+      KREWIRE_PKG_ADDR: ":8096"
+      KREWIRE_PKG_DOMAIN: "pkg.krewire.com"
+    ports:
+      - "127.0.0.1:8096:8096"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8096/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
