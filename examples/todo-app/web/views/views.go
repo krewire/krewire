@@ -7,10 +7,10 @@ import (
 	"io/fs"
 	"strings"
 
-	"go.krewire.com/ui/core"
-	"go.krewire.com/ui/kiw"
-	"go.krewire.com/web/server"
-	"go.krewire.com/web/server/ssg"
+	"pkg.krewire.com/go/ui/core"
+	"pkg.krewire.com/go/ui/kiw"
+	"pkg.krewire.com/go/web/server"
+	"pkg.krewire.com/go/web/server/ssg"
 )
 
 //go:embed *.kiw

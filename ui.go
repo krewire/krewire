@@ -5,8 +5,8 @@ import (
 	"io/fs"
 
 	fwui "github.com/krewire/krewire/ui"
-	"go.krewire.com/ui/node"
-	"go.krewire.com/web/server/ssg"
+	"pkg.krewire.com/go/ui/node"
+	"pkg.krewire.com/go/web/server/ssg"
 )
 
 // MountSite loads a .kiw site from root and mounts it as the application's UI fallback handler.

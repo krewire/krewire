@@ -1,5 +1,5 @@
-// Package security composes go.krewire.com/security/auth and
-// go.krewire.com/security/validation into ready-to-use guards and request validators
+// Package security composes pkg.krewire.com/go/security/auth and
+// pkg.krewire.com/go/security/validation into ready-to-use guards and request validators
 // for Krewire Framework applications.
 package security
 
@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"go.krewire.com/security/auth"
-	"go.krewire.com/security/validation"
+	"pkg.krewire.com/go/security/auth"
+	"pkg.krewire.com/go/security/validation"
 )
 
 // JWTGuard returns an HTTP middleware verifying Bearer JWT tokens using secret.
@@ -21,7 +21,7 @@ func BasicGuard(realm string, verify auth.BasicVerifier) func(http.Handler) http
 	return auth.BasicAuth(realm, verify)
 }
 
-// ValidateStruct validates struct fields using go.krewire.com/security/validation tags.
+// ValidateStruct validates struct fields using pkg.krewire.com/go/security/validation tags.
 func ValidateStruct(v any) error {
 	return validation.Struct(v)
 }

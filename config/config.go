@@ -1,4 +1,4 @@
-// Package config composes go.krewire.com/core/env into typed runtime
+// Package config composes pkg.krewire.com/go/core/env into typed runtime
 // configuration for Krewire Framework applications.
 package config
 
@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"go.krewire.com/core/env"
+	"pkg.krewire.com/go/core/env"
 )
 
 // Config configures a production Krewire Framework application.
@@ -61,7 +61,7 @@ func (c Config) Normalize() Config {
 	return c
 }
 
-// ParsedEnv returns the validated go.krewire.com/core/env environment value.
+// ParsedEnv returns the validated pkg.krewire.com/go/core/env environment value.
 func (c Config) ParsedEnv() env.Env {
 	parsed, err := env.ParseEnv(c.Environment)
 	if err != nil {

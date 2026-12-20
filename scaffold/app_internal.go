@@ -11,8 +11,8 @@ package app
 import (
 	"io/fs"
 
-	rvapp "go.krewire.com/core/app"
-	rvweb "go.krewire.com/web/server"
+	rvapp "pkg.krewire.com/go/core/app"
+	rvweb "pkg.krewire.com/go/web/server"
 	"%s"
 	"%s"
 	"%s"
@@ -90,8 +90,8 @@ func internalConfigTemplate() string {
 		"import (\n" +
 		"\t\"fmt\"\n" +
 		"\t\"os\"\n\n" +
-		"\trconfig \"go.krewire.com/config\"\n" +
-		"\tvalidation \"go.krewire.com/validation\"\n" +
+		"\trconfig \"pkg.krewire.com/go/config\"\n" +
+		"\tvalidation \"pkg.krewire.com/go/validation\"\n" +
 		")\n\n" +
 		"// Metadata holds zero-config application metadata.\n" +
 		"type Metadata struct {\n" +
@@ -147,9 +147,9 @@ func internalHttpTemplate() string {
 		"package http\n\n" +
 		"import (\n" +
 		"\t\"net/http\"\n\n" +
-		"\trvapp \"go.krewire.com/app\"\n" +
-		"\trvweb \"go.krewire.com/web\"\n" +
-		"\tvalidation \"go.krewire.com/validation\"\n" +
+		"\trvapp \"pkg.krewire.com/go/app\"\n" +
+		"\trvweb \"pkg.krewire.com/go/web\"\n" +
+		"\tvalidation \"pkg.krewire.com/go/validation\"\n" +
 		")\n\n" +
 		"// Handler serves the JSON API endpoints.\n" +
 		"type Handler struct{}\n\n" +

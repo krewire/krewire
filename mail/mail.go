@@ -1,15 +1,15 @@
-// Package mail composes go.krewire.com/messaging/mail into the Krewire Framework
+// Package mail composes pkg.krewire.com/go/messaging/mail into the Krewire Framework
 // mailer port with swappable memory and SMTP drivers.
 package mail
 
 import (
-	"go.krewire.com/messaging/mail"
+	"pkg.krewire.com/go/messaging/mail"
 )
 
-// Mailer is re-exported from go.krewire.com/messaging/mail Driver interface for swappable mail backends.
+// Mailer is re-exported from pkg.krewire.com/go/messaging/mail Driver interface for swappable mail backends.
 type Mailer = mail.Driver
 
-// Message is re-exported from go.krewire.com/messaging/mail.
+// Message is re-exported from pkg.krewire.com/go/messaging/mail.
 type Message = mail.Message
 
 // NewMessage constructs an empty fluent email Message.

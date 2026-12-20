@@ -49,7 +49,7 @@ import (
 	"fmt"
 	"os"
 
-	"go.krewire.com/tui/core"
+	"pkg.krewire.com/go/tui/core"
 	"%s/internal/commands"
 	"%s/internal/config"
 )
@@ -79,7 +79,7 @@ import (
 	"flag"
 	"fmt"
 
-	"go.krewire.com/core/errors"
+	"pkg.krewire.com/go/core/errors"
 )
 
 // Hello prints a friendly greeting.
@@ -118,8 +118,8 @@ func cliConfigTemplate() string {
 		"import (\n" +
 		"\t\"fmt\"\n" +
 		"\t\"os\"\n\n" +
-		"\trconfig \"go.krewire.com/config\"\n" +
-		"\tvalidation \"go.krewire.com/validation\"\n" +
+		"\trconfig \"pkg.krewire.com/go/config\"\n" +
+		"\tvalidation \"pkg.krewire.com/go/validation\"\n" +
 		")\n\n" +
 		"// Metadata holds zero-config CLI metadata.\n" +
 		"type Metadata struct {\n" +

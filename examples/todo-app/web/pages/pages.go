@@ -5,7 +5,7 @@ package pages
 import (
 	"net/http"
 
-	"go.krewire.com/web/server"
+	"pkg.krewire.com/go/web/server"
 )
 
 // Register wires all application pages into the web app. board computes the

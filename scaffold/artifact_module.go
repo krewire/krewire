@@ -182,7 +182,7 @@ import (
 	"net/http"
 
 	"github.com/krewire/krewire"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/web/router"
 )
 
 // Handler exposes HTTP/JSON endpoints for the %s module.

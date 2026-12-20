@@ -1,6 +1,6 @@
 // Package http provides the production HTTP kernel for Krewire Framework,
-// composing go.krewire.com/web/router, go.krewire.com/security/http,
-// go.krewire.com/core/app (hardened http.Server), and go.krewire.com/observability/telemetry.
+// composing pkg.krewire.com/go/web/router, pkg.krewire.com/go/security/http,
+// pkg.krewire.com/go/core/app (hardened http.Server), and pkg.krewire.com/go/observability/telemetry.
 package http
 
 import (
@@ -12,10 +12,10 @@ import (
 	"runtime/debug"
 	"time"
 
-	"go.krewire.com/core/app"
-	observe "go.krewire.com/observability/telemetry"
-	sec "go.krewire.com/security/http"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/core/app"
+	observe "pkg.krewire.com/go/observability/telemetry"
+	sec "pkg.krewire.com/go/security/http"
+	"pkg.krewire.com/go/web/router"
 )
 
 // Kernel owns the HTTP router, observability probes, and production middleware pipeline.
@@ -84,7 +84,7 @@ func NewKernel(opts Options) *Kernel {
 		})
 	})
 
-	// 2. Security headers from go.krewire.com/security/http
+	// 2. Security headers from pkg.krewire.com/go/security/http
 	secMW := sec.SecurityHeaders()
 	r.Use(func(next http.Handler) http.Handler { return secMW(next) })
 
@@ -152,7 +152,7 @@ func NewKernel(opts Options) *Kernel {
 	}
 }
 
-// NewServer constructs a Slowloris-hardened *http.Server using go.krewire.com/core/app.
+// NewServer constructs a Slowloris-hardened *http.Server using pkg.krewire.com/go/core/app.
 func (k *Kernel) NewServer(addr string) *http.Server {
 	return app.NewHttpServer(k.Router, addr)
 }

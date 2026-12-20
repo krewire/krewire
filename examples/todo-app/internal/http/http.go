@@ -5,9 +5,9 @@ package http
 import (
 	"net/http"
 
-	rvapp "go.krewire.com/core/app"
-	validation "go.krewire.com/security/validation"
-	rvweb "go.krewire.com/web/server"
+	rvapp "pkg.krewire.com/go/core/app"
+	validation "pkg.krewire.com/go/security/validation"
+	rvweb "pkg.krewire.com/go/web/server"
 )
 
 // Handler serves the JSON API endpoints.

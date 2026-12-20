@@ -1,7 +1,7 @@
 package tui
 
 import (
-	tui "go.krewire.com/tui/core"
+	tui "pkg.krewire.com/go/tui/core"
 )
 
 // NewCLI constructs a composable Krewire TUI CLI application.

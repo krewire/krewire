@@ -17,10 +17,10 @@ import (
 	"github.com/krewire/krewire/infra"
 	"github.com/krewire/krewire/testkit"
 	krewtest "github.com/krewire/test"
-	"go.krewire.com/core/errors"
-	tuicore "go.krewire.com/tui/core"
-	"go.krewire.com/ui/node"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/core/errors"
+	tuicore "pkg.krewire.com/go/tui/core"
+	"pkg.krewire.com/go/ui/node"
+	"pkg.krewire.com/go/web/router"
 )
 
 type demoModule struct {

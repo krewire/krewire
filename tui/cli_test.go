@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	fwtui "github.com/krewire/krewire/tui"
-	"go.krewire.com/core/errors"
-	tuicore "go.krewire.com/tui/core"
+	"pkg.krewire.com/go/core/errors"
+	tuicore "pkg.krewire.com/go/tui/core"
 )
 
 func TestNewCLIAndRunCLI(t *testing.T) {

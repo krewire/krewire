@@ -6,7 +6,7 @@ import (
 	"context"
 	"sync"
 
-	observe "go.krewire.com/observability/telemetry"
+	observe "pkg.krewire.com/go/observability/telemetry"
 )
 
 // Resource describes an external or internal infrastructure dependency (database, cache, queue, storage).

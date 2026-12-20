@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/krewire/krewire/infra"
-	observe "go.krewire.com/observability/telemetry"
+	observe "pkg.krewire.com/go/observability/telemetry"
 )
 
 func TestInfraRegistryAndReadinessCheck(t *testing.T) {

@@ -1,4 +1,4 @@
-// Package ui composes go.krewire.com/web/server/ssg and go.krewire.com/ui/node
+// Package ui composes pkg.krewire.com/go/web/server/ssg and pkg.krewire.com/go/ui/node
 // into the Krewire Framework UI layer.
 package ui
 
@@ -7,9 +7,9 @@ import (
 	"io/fs"
 	"net/http"
 
-	"go.krewire.com/ui/node"
-	"go.krewire.com/web/router"
-	"go.krewire.com/web/server/ssg"
+	"pkg.krewire.com/go/ui/node"
+	"pkg.krewire.com/go/web/router"
+	"pkg.krewire.com/go/web/server/ssg"
 )
 
 // MountSite loads a .kiw site from root and mounts it as the router's fallback handler.

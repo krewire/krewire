@@ -1,4 +1,4 @@
-// Package tui composes go.krewire.com/tui/core/prompt and go.krewire.com/tui/term
+// Package tui composes pkg.krewire.com/go/tui/core/prompt and pkg.krewire.com/go/tui/term
 // into the Krewire Framework TUI runtime.
 package tui
 
@@ -6,8 +6,8 @@ import (
 	"io"
 	"os"
 
-	"go.krewire.com/tui/core/prompt"
-	"go.krewire.com/tui/term"
+	"pkg.krewire.com/go/tui/core/prompt"
+	"pkg.krewire.com/go/tui/term"
 )
 
 // Terminal detects terminal capabilities for stdout.

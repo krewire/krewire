@@ -22,10 +22,10 @@ import (
 	"github.com/krewire/krewire/infra"
 	fwmail "github.com/krewire/krewire/mail"
 	"github.com/krewire/krewire/worker"
-	"go.krewire.com/core/log"
-	"go.krewire.com/data/orm"
-	observe "go.krewire.com/observability/telemetry"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/core/log"
+	"pkg.krewire.com/go/data/orm"
+	observe "pkg.krewire.com/go/observability/telemetry"
+	"pkg.krewire.com/go/web/router"
 )
 
 // Config configures a Krewire Framework application.
@@ -115,10 +115,10 @@ func (a *Application) Config() Config { return a.cfg }
 // Logger returns the structured slog.Logger.
 func (a *Application) Logger() *slog.Logger { return a.logger }
 
-// Container returns the Framework DI container backed by go.krewire.com/core/app.
+// Container returns the Framework DI container backed by pkg.krewire.com/go/core/app.
 func (a *Application) Container() *container.Container { return a.container }
 
-// Router returns the HTTP router backed by go.krewire.com/web/router.
+// Router returns the HTTP router backed by pkg.krewire.com/go/web/router.
 func (a *Application) Router() *router.Router { return a.kernel.Router }
 
 // Health returns the observability health registry.
@@ -127,7 +127,7 @@ func (a *Application) Health() *observe.Health { return a.kernel.Health }
 // Metrics returns the observability metrics registry.
 func (a *Application) Metrics() *observe.Registry { return a.kernel.Metrics }
 
-// Cache returns the configured swappable cache port (go.krewire.com/data/cache).
+// Cache returns the configured swappable cache port (pkg.krewire.com/go/data/cache).
 func (a *Application) Cache() data.Cache { return a.cache }
 
 // UseCache swaps the active cache driver at runtime without vendor lock-in.

@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	fwhttp "github.com/krewire/krewire/http"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/web/router"
 )
 
 func TestKernelProbesSecurityCORSAndPanicRecovery(t *testing.T) {

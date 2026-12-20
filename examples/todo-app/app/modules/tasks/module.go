@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/krewire/krewire"
-	rvweb "go.krewire.com/web/server"
+	rvweb "pkg.krewire.com/go/web/server"
 	"todo-app/web/pages"
 )
 

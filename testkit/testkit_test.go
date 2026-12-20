@@ -7,7 +7,7 @@ import (
 	"github.com/krewire/krewire"
 	"github.com/krewire/krewire/testkit"
 	krewtest "github.com/krewire/test"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/web/router"
 )
 
 func TestTestkitClientAndAssertions(t *testing.T) {

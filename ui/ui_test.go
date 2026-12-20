@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	fwui "github.com/krewire/krewire/ui"
-	"go.krewire.com/ui/node"
-	"go.krewire.com/web/router"
+	"pkg.krewire.com/go/ui/node"
+	"pkg.krewire.com/go/web/router"
 )
 
 func TestUIBuildMountAndRender(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 	fwmail "github.com/krewire/krewire/mail"
 	fwtui "github.com/krewire/krewire/tui"
 	"github.com/krewire/krewire/worker"
-	"go.krewire.com/data/orm"
-	tuicore "go.krewire.com/tui/core"
+	"pkg.krewire.com/go/data/orm"
+	tuicore "pkg.krewire.com/go/tui/core"
 )
 
 // DB returns the active ORM database handle, if configured.

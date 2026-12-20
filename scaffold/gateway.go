@@ -73,8 +73,8 @@ import (
 	"syscall"
 	"time"
 
-	"go.krewire.com/cloud/service/registry"
-	"go.krewire.com/web/server/gateway"
+	"pkg.krewire.com/go/cloud/service/registry"
+	"pkg.krewire.com/go/web/server/gateway"
 	"%s/internal/config"
 )
 
@@ -136,8 +136,8 @@ import (
 	"os"
 	"time"
 
-	rconfig "go.krewire.com/core/config"
-	"go.krewire.com/web/server/gateway"
+	rconfig "pkg.krewire.com/go/core/config"
+	"pkg.krewire.com/go/web/server/gateway"
 )
 
 // Config holds the gateway configuration sections.

@@ -3,7 +3,7 @@
 // default.
 package theme
 
-import "go.krewire.com/ui/core"
+import "pkg.krewire.com/go/ui/core"
 
 // New returns the application theme with the default Krewire palette.
 func New() *ui.Theme {

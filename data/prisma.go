@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"go.krewire.com/data/orm"
+	"pkg.krewire.com/go/data/orm"
 )
 
 // FindArgs configures Prisma-style query filtering, ordering, and pagination.
@@ -18,7 +18,7 @@ type FindArgs struct {
 	Preload []string
 }
 
-// ModelClient provides a Prisma-inspired, type-safe CRUD facade over go.krewire.com/data/orm.
+// ModelClient provides a Prisma-inspired, type-safe CRUD facade over pkg.krewire.com/go/data/orm.
 type ModelClient[T any] struct {
 	db *orm.DB
 }

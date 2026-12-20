@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"go.krewire.com/web/registry"
+	"pkg.krewire.com/go/web/registry"
 )
 
 func main() {

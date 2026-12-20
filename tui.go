@@ -4,8 +4,8 @@ import (
 	"io"
 
 	fwtui "github.com/krewire/krewire/tui"
-	"go.krewire.com/tui/core/prompt"
-	"go.krewire.com/tui/term"
+	"pkg.krewire.com/go/tui/core/prompt"
+	"pkg.krewire.com/go/tui/term"
 )
 
 // Terminal returns a terminal capability detector for stdout.

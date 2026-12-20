@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	"github.com/krewire/krewire/security"
-	"go.krewire.com/security/auth"
+	"pkg.krewire.com/go/security/auth"
 )
 
 type createUserInput struct {

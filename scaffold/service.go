@@ -65,7 +65,7 @@ import (
 	"syscall"
 	"time"
 
-	"go.krewire.com/cloud/service/registry"
+	"pkg.krewire.com/go/cloud/service/registry"
 	"%s/internal/handler"
 )
 
