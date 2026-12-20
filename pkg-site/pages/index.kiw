@@ -1,0 +1,22 @@
+---
+title: "Krewire Package Registry"
+description: "Unified polyglot package registry for Go, TypeScript/npm, Rust, PHP, and Python."
+layout: Base
+---
+
+<section class="grid gap-4 mb-8">
+  <h1 class="text-4xl font-bold tracking-tight">Krewire Package Registry</h1>
+  <p class="text-muted">Official packages for every language in the Krewire ecosystem — install directly with your native package manager.</p>
+  <div id="registry-filters" class="flex items-center gap-2 flex-wrap">
+    <button type="button" class="btn btn-primary btn-sm" data-lang="">All</button>
+    <button type="button" class="btn btn-outline btn-sm" data-lang="go">Go Modules</button>
+    <button type="button" class="btn btn-outline btn-sm" data-lang="npm">TypeScript / npm</button>
+    <button type="button" class="btn btn-outline btn-sm" data-lang="rs">Rust Crates</button>
+    <button type="button" class="btn btn-outline btn-sm" data-lang="php">PHP Composer</button>
+    <button type="button" class="btn btn-outline btn-sm" data-lang="py">Python Packages</button>
+  </div>
+</section>
+
+<div id="registry-sections" class="grid gap-10">
+  <p class="text-muted">Loading packages...</p>
+</div>

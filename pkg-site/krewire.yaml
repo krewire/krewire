@@ -1,0 +1,5 @@
+title: "Krewire Package Registry"
+base: "/"
+styles:
+  prefix: ""
+  tailwind: "false"
