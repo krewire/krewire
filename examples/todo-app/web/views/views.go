@@ -1,5 +1,5 @@
 // Package views turns the .kiw files in this directory into components the
-// web app can render, the same way `kiw build` loads components/ for a site.
+// web app can render, the same way `krew build` loads components/ for a site.
 package views
 
 import (
