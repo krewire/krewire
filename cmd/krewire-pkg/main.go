@@ -23,9 +23,20 @@ func main() {
 		domain = registry.DefaultDomain
 	}
 
+	utilCSS := styles.CompileClasses([]string{
+		"min-h-screen", "flex", "flex-col", "flex-1", "flex-wrap",
+		"items-center", "justify-between", "gap-2", "gap-3", "gap-4", "gap-10",
+		"w-full", "max-w-[1920px]", "mx-auto",
+		"px-4", "sm:px-6", "lg:px-8", "py-4", "py-6", "py-10", "pb-3", "p-2", "p-5",
+		"grid", "grid-cols-1", "sm:grid-cols-2", "md:grid-cols-3", "lg:grid-cols-4", "xl:grid-cols-5", "2xl:grid-cols-6",
+		"border", "border-b", "border-t", "rounded", "overflow-x-auto",
+		"text-xs", "text-sm", "text-base", "text-lg", "text-2xl", "text-4xl", "text-center",
+		"font-bold", "font-semibold", "font-mono", "tracking-tight", "break-all",
+	})
+
 	srv := registry.NewServer(registry.Config{
 		Domain:    domain,
-		StylesCSS: styles.CSS,
+		StylesCSS: styles.CSS + "\n" + utilCSS,
 		Packages:  defaultPackages(domain),
 	})
 
