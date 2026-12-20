@@ -4,12 +4,15 @@ package main
 
 import (
 	_ "embed"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"os"
 	"strings"
 	"time"
 
+	"pkg.krewire.com/go/ui/core"
+	"pkg.krewire.com/go/ui/kiw"
 	"pkg.krewire.com/go/ui/styles"
 	"pkg.krewire.com/go/web/registry"
 )
@@ -41,9 +44,11 @@ func main() {
 		"font-bold", "font-semibold", "font-mono", "tracking-tight", "break-all",
 	}, styles.WithPrefix(""))
 
+	componentCSS := loadComponentStyles("Badge.kiw", "Card.kiw", "Terminal.kiw")
+
 	srv := registry.NewServer(registry.Config{
 		Domain:        domain,
-		StylesCSS:     styles.CSS + "\n" + utilCSS,
+		StylesCSS:     styles.CSS + "\n" + componentCSS + "\n" + utilCSS,
 		IndexTemplate: indexKiw,
 		FaviconSVG:    faviconSVG,
 		Packages:      defaultPackages(domain),
@@ -63,6 +68,25 @@ func main() {
 		slog.Error("krewire-pkg stopped", "err", err)
 		os.Exit(1)
 	}
+}
+
+func loadComponentStyles(names ...string) string {
+	var b strings.Builder
+	for _, name := range names {
+		raw, err := fs.ReadFile(ui.ComponentsFS, name)
+		if err != nil {
+			continue
+		}
+		mod, err := kiw.ParseKiw(string(raw))
+		if err != nil {
+			continue
+		}
+		for _, s := range mod.Styles {
+			b.WriteString(s)
+			b.WriteByte('\n')
+		}
+	}
+	return b.String()
 }
 
 func defaultPackages(domain string) []registry.Package {
