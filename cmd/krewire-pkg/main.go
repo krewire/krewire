@@ -3,6 +3,7 @@
 package main
 
 import (
+	_ "embed"
 	"log/slog"
 	"net/http"
 	"os"
@@ -12,6 +13,12 @@ import (
 	"pkg.krewire.com/go/ui/styles"
 	"pkg.krewire.com/go/web/registry"
 )
+
+//go:embed index.kiw
+var indexKiw string
+
+//go:embed favicon.svg
+var faviconSVG []byte
 
 func main() {
 	addr := strings.TrimSpace(os.Getenv("KREWIRE_PKG_ADDR"))
@@ -35,9 +42,11 @@ func main() {
 	}, styles.WithPrefix(""))
 
 	srv := registry.NewServer(registry.Config{
-		Domain:    domain,
-		StylesCSS: styles.CSS + "\n" + utilCSS,
-		Packages:  defaultPackages(domain),
+		Domain:        domain,
+		StylesCSS:     styles.CSS + "\n" + utilCSS,
+		IndexTemplate: indexKiw,
+		FaviconSVG:    faviconSVG,
+		Packages:      defaultPackages(domain),
 	})
 
 	httpSrv := &http.Server{
