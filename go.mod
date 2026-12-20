@@ -47,8 +47,8 @@ replace (
 	pkg.krewire.com/go/security/auth => ../go/security/auth
 	pkg.krewire.com/go/security/http => ../go/security/http
 	pkg.krewire.com/go/security/validation => ../go/security/validation
-	pkg.krewire.com/go/tui/core => ../go/tui/core
-	pkg.krewire.com/go/tui/term => ../go/tui/term
+	pkg.krewire.com/go/tui/core => ../tui/core
+	pkg.krewire.com/go/tui/term => ../tui/term
 	pkg.krewire.com/go/ui/core => ../ui/core
 	pkg.krewire.com/go/ui/kiw => ../ui/kiw
 	pkg.krewire.com/go/ui/node => ../ui/node

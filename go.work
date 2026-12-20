@@ -26,8 +26,8 @@ use (
 	../go/security/crypto
 	../go/security/http
 	../go/security/validation
-	../go/tui/core
-	../go/tui/term
+	../tui/core
+	../tui/term
 	../ui/components
 	../ui/core
 	../ui/kiw
