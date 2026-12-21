@@ -46,7 +46,7 @@
   --primary-hover: #2ecc50;
   --primary-subtle: rgba(57, 211, 83, 0.14);
 
-  --secondary: #2563EB;
+  --secondary: #0F766E;
   --secondary-content: #0B1F3B;
   --secondary-hover: #00b8aa;
   --secondary-subtle: rgba(0, 209, 193, 0.14);
@@ -66,7 +66,7 @@
   --surface-glass: rgba(255, 255, 255, 0.78);
   --border-glass: rgba(226, 222, 212, 0.75);
   --glass-blur: blur(12px);
-  --accent-cyan: #2563EB;
+  --accent-cyan: #0F766E;
 }
 
 [data-theme="dark"],
@@ -87,7 +87,7 @@ html.dark,
   --primary-hover: #5eed75;
   --primary-subtle: rgba(57, 211, 83, 0.18);
 
-  --secondary: #2563EB;
+  --secondary: #0F766E;
   --secondary-content: #0B1F3B;
   --secondary-hover: #33ddd0;
   --secondary-subtle: rgba(0, 209, 193, 0.18);
@@ -162,20 +162,20 @@ body::after {
   pointer-events: none;
   background:
     radial-gradient(640px circle at 12% 6%, color-mix(in srgb, var(--primary, #39D353) 9%, transparent), transparent 65%),
-    radial-gradient(680px circle at 88% 10%, color-mix(in srgb, var(--secondary, #2563EB) 8%, transparent), transparent 65%);
+    radial-gradient(680px circle at 88% 10%, color-mix(in srgb, var(--secondary, #0F766E) 8%, transparent), transparent 65%);
 }
 
 header,
 nav.navbar {
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid color-mix(in srgb, var(--secondary, #2563EB) 24%, var(--border-subtle, var(--border)));
+  border-bottom: 1px solid color-mix(in srgb, var(--secondary, #0F766E) 24%, var(--border-subtle, var(--border)));
   transition: box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
 }
 
 header[data-kui-scrolled="true"],
 nav.navbar[data-kui-scrolled="true"] {
-  border-bottom-color: color-mix(in srgb, var(--secondary, #2563EB) 46%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--secondary, #0F766E) 46%, transparent);
   box-shadow: 0 10px 30px rgba(2, 9, 20, 0.16);
 }
 
@@ -203,7 +203,7 @@ nav.navbar[data-kui-scrolled="true"] {
   transition: opacity 220ms ease;
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--secondary, #2563EB) 16%, transparent),
+    color-mix(in srgb, var(--secondary, #0F766E) 16%, transparent),
     transparent 70%
   );
 }
@@ -212,7 +212,7 @@ nav.navbar[data-kui-scrolled="true"] {
 .metric-card:hover,
 .stat-card:hover {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px);
-  border-color: color-mix(in srgb, var(--secondary, #2563EB) 52%, transparent);
+  border-color: color-mix(in srgb, var(--secondary, #0F766E) 52%, transparent);
   box-shadow: var(--kui-glow-secondary), var(--shadow-md);
 }
 
@@ -257,7 +257,7 @@ nav.navbar[data-kui-scrolled="true"] {
 
 h1 span.kui-text-primary,
 h1 span.text-primary {
-  background: linear-gradient(120deg, var(--primary, #39D353), var(--secondary, #2563EB), var(--primary, #39D353));
+  background: linear-gradient(120deg, var(--primary, #39D353), var(--secondary, #0F766E), var(--primary, #39D353));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -488,16 +488,16 @@ a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
 }
 
 .btn-secondary, button.btn-secondary, a.btn-secondary {
-  background: var(--secondary, #00D1C1);
-  color: var(--secondary-content, #0B1F3B) !important;
-  border-color: var(--secondary, #00D1C1);
+  background: var(--secondary, #F8FAFC);
+  color: var(--secondary-content, #0A0F1A) !important;
+  border: 1.5px solid var(--primary, #39D353);
 }
 .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--secondary-hover, #00b8aa);
-  border-color: var(--secondary-hover, #00b8aa);
-  color: var(--secondary-content, #0B1F3B) !important;
+  background: var(--secondary-hover, #ECFDF0);
+  border-color: var(--primary-hover, #2FC449);
+  color: var(--secondary-content, #0A0F1A) !important;
 }
 
 .btn-accent, .btn-danger, .btn-error,
@@ -1375,15 +1375,15 @@ html.sidebar-collapsed .app-sidebar-wrap {
   --primary-active: #26A93E;
   --primary-subtle: rgba(57, 211, 83, 0.12);
 
-  --secondary: #2563EB;
-  --secondary-content: #FFFFFF;
-  --secondary-hover: #1D4ED8;
-  --secondary-subtle: rgba(37, 99, 235, 0.12);
+  --secondary: #F8FAFC;
+  --secondary-content: #0A0F1A;
+  --secondary-hover: #ECFDF0;
+  --secondary-subtle: rgba(15, 23, 42, 0.06);
 
-  --accent: #6D28D9;
-  --accent-content: #FFFFFF;
-  --accent-hover: #5B21B6;
-  --accent-subtle: rgba(109, 40, 217, 0.12);
+  --accent: #115E59;
+  --accent-content: #F8FAFC;
+  --accent-hover: #0F4C48;
+  --accent-subtle: rgba(17, 94, 89, 0.10);
 
   --success: #39D353;
   --success-content: #06130B;
@@ -1472,15 +1472,15 @@ html.dark,
   --primary-active: #39D353;
   --primary-subtle: rgba(57, 211, 83, 0.16);
 
-  --secondary: #3B82F6;
-  --secondary-content: #FFFFFF;
-  --secondary-hover: #2563EB;
-  --secondary-subtle: rgba(59, 130, 246, 0.20);
+  --secondary: #121A24;
+  --secondary-content: #F1F5F9;
+  --secondary-hover: #17261E;
+  --secondary-subtle: rgba(148, 163, 184, 0.12);
 
-  --accent: #7C3AED;
-  --accent-content: #FFFFFF;
-  --accent-hover: #6D28D9;
-  --accent-subtle: rgba(124, 58, 237, 0.22);
+  --accent: #0F766E;
+  --accent-content: #F0FDFA;
+  --accent-hover: #115E59;
+  --accent-subtle: rgba(15, 118, 110, 0.20);
 
   --success: #39D353;
   --success-content: #06130B;
@@ -2718,16 +2718,16 @@ a.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
 }
 
 .btn-secondary, button.btn-secondary, a.btn-secondary {
-  background: var(--secondary, #0d9488);
-  color: var(--secondary-content, #ffffff) !important;
-  border-color: var(--secondary, #0d9488);
+  background: var(--secondary, #F8FAFC);
+  color: var(--secondary-content, #0A0F1A) !important;
+  border: 1.5px solid var(--primary, #39D353);
 }
 .btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 button.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]),
 a.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--secondary-hover, #0f766e);
-  border-color: var(--secondary-hover, #0f766e);
-  color: var(--secondary-content, #ffffff) !important;
+  background: var(--secondary-hover, #ECFDF0);
+  border-color: var(--primary-hover, #2FC449);
+  color: var(--secondary-content, #0A0F1A) !important;
 }
 
 .btn-accent, .btn-danger, .btn-error,
