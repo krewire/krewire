@@ -367,9 +367,6 @@ func main() {
 
 A `GET /tasks/` request runs `Index` and renders `views/tasks/index.kiw`.
 
-> [!TIP]
-> When shipping a single compiled binary, embed your views with `//go:embed *.kiw` and chain `.WithViews(views.Files)` on `app.New(...)`.
-
 ### 4.3 Mount the page
 
 Replace `web/pages/pages.go`:

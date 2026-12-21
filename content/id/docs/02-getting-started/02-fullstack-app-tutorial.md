@@ -367,9 +367,6 @@ func main() {
 
 Permintaan `GET /tasks/` akan menjalankan `Index` dan merender `views/tasks/index.kiw`.
 
-> [!TIP]
-> Saat mendistribusikan aplikasi sebagai satu file binary, sematkan folder view dengan `//go:embed *.kiw` lalu tambahkan `.WithViews(views.Files)` pada `app.New(...)`.
-
 ### 4.3 Pasang halaman
 
 Ganti `web/pages/pages.go`:
