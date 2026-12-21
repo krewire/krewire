@@ -313,20 +313,62 @@ Buat `web/views/TaskBoard.kiw`:
 
 > **Patokan untuk data dinamis:** kirimkan data request ke komponen **sebagai props** (`text={summary}`, `value={draft}`, `message={error}`). Konten *di antara* tag sebuah komponen (body-nya, seperti paragraf di dalam `<Card>`) dirender secara terpisah, tanpa akses ke data halaman — biarkan tetap statis. Itulah sebabnya form dan daftar tugas ditulis sebagai HTML biasa di sekitar komponen self-closing. [Panduan alur data](/architecture/data-flow) menjelaskan mekanismenya.
 
-### 4.2 Render view
+### 4.2 Render view dari controller
 
-Taruh file `.kiw` di folder `views/` (atau `web/views/`), lalu render berdasarkan namanya dari controller:
+Taruh file `.kiw` di folder `views/` (atau `web/views/`), buat controller yang meng-embed `web.BaseController`, lalu render view berdasarkan nama relatifnya:
 
 ```go
-func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {
-	c.Render(w, "tasks/index", map[string]any{"Tasks": tasks})
+// internal/tasks/controller.go
+package tasks
+
+import (
+	"net/http"
+
+	"pkg.krewire.com/go/web/router"
+	"pkg.krewire.com/go/web/server"
+)
+
+type Controller struct {
+	web.BaseController
+}
+
+func (c *Controller) Register(r *router.Router) {
+	r.Get("/", c.Index)
+}
+
+func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	c.Render(w, "tasks/index", map[string]any{"Tasks": loadTasks()})
 }
 ```
 
-Cukup tulis `"tasks/index"` untuk merender `views/tasks/index.kiw`. Daftarkan controller dengan `.RegisterController("/tasks", &tasksController{})` dan view langsung berjalan otomatis.
+Lalu pasang controller tersebut pada aplikasi di `main.go`:
+
+```go
+// cmd/server/main.go
+package main
+
+import (
+	"context"
+	"log"
+
+	app "pkg.krewire.com/go/app"
+	"todo-app/internal/tasks"
+)
+
+func main() {
+	a := app.New(app.Config{Name: "todo-app"}).
+		RegisterController("/tasks", &tasks.Controller{})
+
+	if err := a.Run(context.Background()); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+Permintaan `GET /tasks/` akan menjalankan `Index` dan merender `views/tasks/index.kiw`.
 
 > [!TIP]
-> Saat mendistribusikan aplikasi sebagai satu file binary, sematkan folder view dengan `//go:embed *.kiw` lalu oper `.WithViews(views.Files)` pada `app.New(...)`.
+> Saat mendistribusikan aplikasi sebagai satu file binary, sematkan folder view dengan `//go:embed *.kiw` lalu tambahkan `.WithViews(views.Files)` pada `app.New(...)`.
 
 ### 4.3 Pasang halaman
 

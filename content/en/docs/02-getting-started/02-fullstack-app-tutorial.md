@@ -313,20 +313,62 @@ Create `web/views/TaskBoard.kiw`:
 
 > **Rule of thumb for dynamic data:** pass request data to components **as props** (`text={summary}`, `value={draft}`, `message={error}`). The content *between* a component's tags (its body, like the paragraph inside `<Card>`) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The [data-flow guide](/architecture/data-flow) explains the mechanics.
 
-### 4.2 Render a view
+### 4.2 Render a view from a controller
 
-Drop any `.kiw` file in `views/` (or `web/views/`), then render it by name from your controller:
+Put your `.kiw` file inside `views/` (or `web/views/`), define a controller that embeds `web.BaseController`, and render the view by relative name:
 
 ```go
-func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {
-	c.Render(w, "tasks/index", map[string]any{"Tasks": tasks})
+// internal/tasks/controller.go
+package tasks
+
+import (
+	"net/http"
+
+	"pkg.krewire.com/go/web/router"
+	"pkg.krewire.com/go/web/server"
+)
+
+type Controller struct {
+	web.BaseController
+}
+
+func (c *Controller) Register(r *router.Router) {
+	r.Get("/", c.Index)
+}
+
+func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	c.Render(w, "tasks/index", map[string]any{"Tasks": loadTasks()})
 }
 ```
 
-Pass `"tasks/index"` to render `views/tasks/index.kiw`. Mount the controller on the app with `.RegisterController("/tasks", &tasksController{})` and views work automatically.
+Then mount the controller on your application in `main.go`:
+
+```go
+// cmd/server/main.go
+package main
+
+import (
+	"context"
+	"log"
+
+	app "pkg.krewire.com/go/app"
+	"todo-app/internal/tasks"
+)
+
+func main() {
+	a := app.New(app.Config{Name: "todo-app"}).
+		RegisterController("/tasks", &tasks.Controller{})
+
+	if err := a.Run(context.Background()); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+A `GET /tasks/` request runs `Index` and renders `views/tasks/index.kiw`.
 
 > [!TIP]
-> When shipping a single compiled binary, you can embed your views with `//go:embed *.kiw` and pass `.WithViews(views.Files)` on `app.New(...)`.
+> When shipping a single compiled binary, embed your views with `//go:embed *.kiw` and chain `.WithViews(views.Files)` on `app.New(...)`.
 
 ### 4.3 Mount the page
 
