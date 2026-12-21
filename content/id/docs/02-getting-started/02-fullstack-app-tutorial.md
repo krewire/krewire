@@ -1,33 +1,31 @@
 ---
-title: "Membangun Aplikasi Fullstack dalam 15 Menit"
-description: "Tutorial dari nol hingga mahir: scaffold aplikasi dengan krew new --app, simpan data di SQLite melalui orm beserta migrasi, render halaman .kiw dengan komponen Krewire UI, tangani form tervalidasi yang dilindungi CSRF, dan rilis satu binary."
-date: "2026-11-09"
+title: "Bangun Aplikasi Fullstack dalam 15 Menit"
+description: "Bangun aplikasi task manager dengan krew new --app, SQLite melalui Krewire ORM dan migrasi, view .kiw dengan komponen Krewire UI, form tervalidasi dengan proteksi CSRF, dan satu binary produksi."
+date: "2026-12-22"
 ---
 
-# Membangun Aplikasi Fullstack dalam 15 Menit
+# Bangun Aplikasi Fullstack dalam 15 Menit
 
 <nav class="track-crumbs" aria-label="Jalur pemula">
 <span class="track-crumbs-label">Jalur pemula</span>
 <ol>
-<li><a href="/">Pilih jalur</a></li>
-<li><a href="/getting-started">Memulai</a></li>
-<li><a href="/getting-started/quickstart">1 · Quickstart</a></li>
+<li><a href="/id/">Pilih jalur</a></li>
+<li><a href="/id/getting-started">Memulai</a></li>
+<li><a href="/id/getting-started/quickstart">1 · Quickstart</a></li>
 <li aria-current="step"><span>2 · Aplikasi fullstack</span></li>
-<li><a href="/getting-started/dsl">3 · DSL .kiw</a></li>
+<li><a href="/id/getting-started/dsl">3 · DSL .kiw</a></li>
 </ol>
 </nav>
 
-Anda akan membangun **todo-app**, sebuah pengelola tugas kecil: halaman yang menampilkan daftar tugas yang tersimpan di SQLite, form untuk menambah tugas dengan validasi di sisi server, tombol untuk menyelesaikan dan menghapus tugas, proteksi CSRF di setiap form, dan satu binary yang dapat Anda salin ke server.
+Anda akan membangun **todo-app**, aplikasi pengelola tugas dengan SQLite, validasi di sisi server, proteksi CSRF di setiap form, view `.kiw` dengan komponen Krewire UI, dan satu binary siap deploy.
 
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Yang Anda perlukan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/getting-started/quickstart">Quickstart</a>), dan akses jaringan untuk <code>go get</code>.<br><b>Yang Anda pelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrasi, view <code>.kiw</code>, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, <code>web.CSRF</code>, dan <code>krew build</code>.</p>
   </div>
 
 </div>
-
-Krewire menyediakan baterai fullstack lengkap: router HTTP, dependency injection, multi-driver database ORM, migrasi skema, validasi, middleware CSRF, dan tampilan komponen `.kiw`.
 
 ---
 
@@ -38,36 +36,27 @@ krew new todo-app --app
 cd todo-app
 ```
 
-```text
-INFO scaffolded Krewire project name=todo-app variant=app files=17
-created todo-app/go.mod
-created todo-app/konvensi zero-configuration
-created todo-app/main.go
-created todo-app/internal/app/app.go
-created todo-app/internal/config/config.go
-created todo-app/internal/http/http.go
-created todo-app/web/layouts/shell.go
-created todo-app/web/pages/pages.go
-created todo-app/web/components/components.go
-created todo-app/web/theme/theme.go
-created todo-app/assets/embed.go
-created todo-app/assets/public/app.css
-created todo-app/assets/public/app.js
-...
-```
-
-Bagian-bagian yang akan Anda ubah:
+Proyek menggunakan struktur *domain-first* di mana setiap fitur memiliki model, repository, dan controller sendiri:
 
 ```text
 todo-app/
-├── main.go                 # loads konvensi zero-configuration, builds the app, runs it — unchanged
-├── internal/app/app.go     # wiring: providers registered in the app container
-├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
-├── web/layouts/shell.go    # the HTML shell around every page — unchanged
-└── web/pages/pages.go      # the pages and their data
+├── main.go                           # bootstrap aplikasi, route, dan startup server
+├── krewire.yaml                      # konfigurasi proyek
+├── .env                              # variabel lingkungan (DATABASE_URL, PORT)
+├── migrations/                       # migrasi SQL bertimestamp
+│   └── embed.go
+├── views/
+│   └── tasks/
+│       └── index.kiw                 # template papan tugas
+└── app/
+    └── modules/
+        └── tasks/
+            ├── model.go              # struct domain Task
+            ├── repository.go         # query database melalui Krewire ORM
+            └── controller.go         # handler HTTP dan render view
 ```
 
-Jalankan sekali untuk melihat hasil scaffold:
+Jalankan scaffold sekali untuk memastikan lingkungan siap:
 
 ```bash
 krew dev
@@ -77,7 +66,7 @@ Buka <http://localhost:8080>, lalu hentikan server dengan `Ctrl+C`.
 
 ---
 
-## Langkah 2: Definisikan Model Data dan Migrasi
+## Langkah 2: Model, Repository, dan Migrasi
 
 ### 2.1 Tambahkan driver SQLite
 
@@ -85,22 +74,23 @@ Buka <http://localhost:8080>, lalu hentikan server dengan `Ctrl+C`.
 go get modernc.org/sqlite@latest
 ```
 
-### 2.2 Buat model
+### 2.2 Scaffold modul domain
+
+Buat model, repository, dan migrasi SQL dalam satu perintah:
 
 ```bash
-krew make model Task
+krew make resource Task
 ```
 
-Perintah ini membuat `internal/models/task.go`. Ganti isinya dengan:
+Perintah ini membuat `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, dan file migrasi bertimestamp di `migrations/`.
+
+Perbarui `app/modules/tasks/model.go`:
 
 ```go
-package models
+package tasks
 
-import (
-	"time"
-)
+import "time"
 
-// Task is one row of the tasks table.
 type Task struct {
 	ID        int64     `json:"id"`
 	Title     string    `json:"title"`
@@ -109,10 +99,9 @@ type Task struct {
 }
 ```
 
-Jaga agar domain model bebas dari nama tabel maupun tag `db:`. Pada struktur **domain-first**, setiap domain punya foldernya sendiri (`app/modules/tasks/`, `app/modules/orders/`, `app/modules/customers/`), lengkap dengan `model.go` dan `repository.go` masing-masing:
+Perbarui `app/modules/tasks/repository.go`:
 
 ```go
-// app/modules/tasks/repository.go
 package tasks
 
 import (
@@ -122,12 +111,10 @@ import (
 
 const tasksTable = "tasks"
 
-// Repository menyediakan persistensi type-safe untuk Task menggunakan Krewire ORM.
 type Repository struct {
 	*repository.BaseRepository[Task]
 }
 
-// NewRepository mengikat Task ke tabel database "tasks".
 func NewRepository(db *orm.DB) *Repository {
 	return &Repository{
 		BaseRepository: repository.New[Task](db, tasksTable),
@@ -135,20 +122,11 @@ func NewRepository(db *orm.DB) *Repository {
 }
 ```
 
-Anda bisa men-scaffold model, repository, dan migration sekaligus dengan **`krew make model -m Task`** atau **`krew make resource Task`** — tanpa struct record duplikat maupun `toDomain()` manual. `repository.New[Task](db, tasksTable)` memetakan field yang diekspor ke kolom snake_case (`CreatedAt` → `created_at`), menyediakan `FindByID`, `FindAll`, `FindWhere`, `Paginate`, `Create`, `Update`, `Save`, `Delete`, dan `Transaction`, serta menjaga `model.go` tetap bebas dari tag database maupun `TableName()`.
-
 ### 2.3 Tulis migrasi
 
-```bash
-krew make migration create_tasks
-```
-
-`krew` membuat `migrations/<timestamp>_create_tasks.sql` dengan bagian `-- +up` dan `-- +down` yang masih kosong. Isi keduanya:
+Lengkapi file `migrations/<timestamp>_create_tasks.sql` yang dihasilkan:
 
 ```sql
--- Migration: create_tasks
--- Created at: 2026-11-09T12:38:54Z
-
 -- +up
 CREATE TABLE IF NOT EXISTS tasks (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -161,10 +139,9 @@ CREATE TABLE IF NOT EXISTS tasks (
 DROP TABLE IF EXISTS tasks;
 ```
 
-Sematkan folder migrasi ke dalam binary dengan `migrations/embed.go`:
+Sematkan direktori migrasi dengan `migrations/embed.go`:
 
 ```go
-// Package migrations embeds the SQL files created by `krew make migration`.
 package migrations
 
 import "embed"
@@ -173,65 +150,41 @@ import "embed"
 var Files embed.FS
 ```
 
-### 2.4 Atur database di `.env`
+### 2.4 Konfigurasi `.env`
 
-Atur `DATABASE_URL` di `.env` (atau environment):
+Atur `DATABASE_URL` di `.env`:
 
 ```env
 DATABASE_URL=sqlite://./todo.db
+PORT=8080
 ```
 
-Krewire otomatis membuka koneksi, mengikatnya ke container (`a.DB()`), menjalankan migrasi saat boot, dan menutupnya dengan rapi saat shutdown:
-
-```go
-package main
-
-import (
-	"context"
-	"log"
-
-	"pkg.krewire.com/go/app"
-	_ "modernc.org/sqlite"
-
-	"todo-app/migrations"
-)
-
-func main() {
-	a := app.New(app.Config{Name: "todo-app"}).
-		WithMigrations(migrations.Files)
-
-	log.Fatal(a.Run(context.Background()))
-}
-```
-
-**Mengelola migrasi dengan `krew`:**
+Kelola perubahan skema dengan `krew`:
 
 ```bash
 krew make migration add_due_date   # buat file migrasi baru bertimestamp
-krew migrate up                    # terapkan migrasi yang tertunda
-krew migrate status                # cek status migrasi
+krew migrate up                    # jalankan migrasi yang belum diterapkan
+krew migrate status                # lihat migrasi yang sudah dan belum diterapkan
 krew migrate down                  # rollback migrasi terakhir (alias: rollback)
-krew migrate reset                 # rollback semua migrasi yang diterapkan
+krew migrate reset                 # rollback semua migrasi yang telah diterapkan
 krew migrate refresh               # rollback semua lalu jalankan ulang migrasi
-krew migrate fresh                 # reset semua migrasi lalu jalankan dari awal
-krew migrate redo                  # rollback migrasi terakhir lalu terapkan ulang
+krew migrate fresh                 # hapus semua migrasi lalu jalankan ulang dari awal
+krew migrate redo                  # rollback lalu terapkan ulang migrasi terakhir
 ```
 
 ---
 
-## Langkah 3: Tambah Query Domain
+## Langkah 3: Tambahkan Query Domain
 
-`Repository` sudah menyediakan method CRUD, filter, paginasi, dan transaksi. Tambahkan hanya query spesifik domain di `app/modules/tasks/repository.go`:
+Tambahkan query khusus tugas pada `app/modules/tasks/repository.go`:
 
 ```go
-// List returns open tasks first, newest first.
 func (r *Repository) List(ctx context.Context) ([]*Task, error) {
 	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
 		return q.OrderBy("done", "ASC").OrderBy("id", "DESC")
 	})
 }
 
-// Toggle flips the done flag of one task.
 func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	t, err := r.FindByID(ctx, id)
 	if err != nil {
@@ -244,11 +197,9 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 
 ---
 
-## Langkah 4: Bangun Halaman dalam `.kiw` dengan Krewire UI
+## Langkah 4: Buat View `.kiw`
 
-### 4.1 View
-
-Buat `web/views/TaskBoard.kiw`:
+Buat `views/tasks/index.kiw`:
 
 ```html
 <main class="board">
@@ -263,8 +214,8 @@ Buat `web/views/TaskBoard.kiw`:
 
   <form method="post" action="/tasks" class="task-form">
     <input type="hidden" name="csrf_token" value="{token}">
-    <Input name="title" id="title" label="New task" placeholder="Write the release notes" value={draft} />
-    <Button type="submit" variant="primary" text="Add task" />
+    <Input name="title" id="title" label="Tugas baru" placeholder="Tulis catatan rilis" value={draft} />
+    <Button type="submit" variant="primary" text="Tambah tugas" />
   </form>
 
   <ul class="task-list">
@@ -272,23 +223,22 @@ Buat `web/views/TaskBoard.kiw`:
     <li class="task-row">
       <form method="post" action="/tasks/{task.ID}/toggle">
         <input type="hidden" name="csrf_token" value="{token}">
-        <button type="submit" class="task-check" aria-label="Toggle task">{#if task.Done}✓{:else}○{/if}</button>
+        <button type="submit" class="task-check" aria-label="Ubah status tugas">{#if task.Done}✓{:else}○{/if}</button>
       </form>
       <span class="task-title">{task.Title}</span>
-      {#if task.Done}<Badge variant="success" size="sm" text="done" />{/if}
+      {#if task.Done}<Badge variant="success" size="sm" text="selesai" />{/if}
       <form method="post" action="/tasks/{task.ID}/delete">
         <input type="hidden" name="csrf_token" value="{token}">
-        <Button type="submit" variant="ghost" size="sm" text="Delete" />
+        <Button type="submit" variant="ghost" size="sm" text="Hapus" />
       </form>
     </li>
     {:else}
-    <li class="task-empty">No tasks yet. Add your first one above.</li>
+    <li class="task-empty">Belum ada tugas. Tambahkan tugas pertama Anda di atas.</li>
     {/each}
   </ul>
 
-  <Card title="How this page works" variant="default">
-    <p>GET / runs a Go function that queries SQLite and passes the rows to this .kiw view.
-    Every form posts back to a Go handler that validates the input and redirects.</p>
+  <Card title="Cara kerja halaman ini" variant="default">
+    <p>GET /tasks mengambil data dari SQLite lalu merender view ini. Setiap form dikirim ke aksi controller yang tervalidasi.</p>
   </Card>
 </main>
 
@@ -307,330 +257,199 @@ Buat `web/views/TaskBoard.kiw`:
 </style>
 ```
 
-- `{title}`, `{token}`, `{draft}` membaca field dari data halaman (`Title`, `Token`, `Draft`) — huruf pertamanya otomatis dijadikan kapital.
-- `{#each tasks as task} … {:else} … {/each}` melakukan perulangan atas baris-baris data dan menampilkan bagian `{:else}` jika tidak ada data; `{task.ID}` dan `{task.Title}` membaca baris yang sedang diproses.
-- `<Badge>`, `<Alert>`, `<Input>`, `<Button>`, dan `<Card>` adalah komponen Krewire UI. Jelajahi props-nya di [katalog UI](/ui/components).
+- `{title}`, `{summary}`, `{token}`, dan `{draft}` membaca field yang diekspor pada data view (`Title`, `Summary`, `Token`, `Draft`).
+- `{#each tasks as task} … {:else} … {/each}` melakukan iterasi atas daftar tugas dan menampilkan kondisi kosong saat belum ada data.
+- Oper data request ke komponen Krewire UI melalui props (`text={summary}`, `value={draft}`, `message={error}`). Lihat semua komponen di [katalog UI](/id/ui/components).
 
-> **Patokan untuk data dinamis:** kirimkan data request ke komponen **sebagai props** (`text={summary}`, `value={draft}`, `message={error}`). Konten *di antara* tag sebuah komponen (body-nya, seperti paragraf di dalam `<Card>`) dirender secara terpisah, tanpa akses ke data halaman — biarkan tetap statis. Itulah sebabnya form dan daftar tugas ditulis sebagai HTML biasa di sekitar komponen self-closing. [Panduan alur data](/architecture/data-flow) menjelaskan mekanismenya.
+---
 
-### 4.2 Render view dari controller
+## Langkah 5: Controller, Validasi, CSRF, dan Wiring Aplikasi
 
-Taruh file `.kiw` di folder `views/` (atau `web/views/`), buat controller yang meng-embed `web.BaseController`, lalu render view berdasarkan nama relatifnya:
+### 5.1 Buat controller
+
+Buat `app/modules/tasks/controller.go`:
 
 ```go
-// internal/tasks/controller.go
 package tasks
 
 import (
 	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
+	"time"
 
+	"pkg.krewire.com/go/core/validation"
 	"pkg.krewire.com/go/web/router"
-	"pkg.krewire.com/go/web/server"
+	web "pkg.krewire.com/go/web/server"
 )
 
 type Controller struct {
 	web.BaseController
+	repo *Repository
+}
+
+func NewController(repo *Repository) *Controller {
+	return &Controller{repo: repo}
 }
 
 func (c *Controller) Register(r *router.Router) {
+	r.Use(web.CSRF())
 	r.Get("/", c.Index)
+	r.Post("/", c.Create)
+	r.Post("/{id}/toggle", c.Toggle)
+	r.Post("/{id}/delete", c.Delete)
+}
+
+type viewData struct {
+	Title   string
+	Tasks   []*Task
+	Summary string
+	Token   string
+	Error   string
+	Draft   string
+}
+
+type createInput struct {
+	Title string `validate:"required,max=120"`
 }
 
 func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
-	c.Render(w, "tasks/index", map[string]any{"Tasks": loadTasks()})
+	list, err := c.repo.List(r.Context())
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	open := 0
+	for _, t := range list {
+		if !t.Done {
+			open++
+		}
+	}
+	c.Render(w, "tasks/index", viewData{
+		Title:   "Tasks",
+		Tasks:   list,
+		Summary: strconv.Itoa(open) + " terbuka",
+		Token:   web.CSRFFrom(r.Context()),
+		Error:   r.URL.Query().Get("error"),
+		Draft:   r.URL.Query().Get("title"),
+	})
+}
+
+func (c *Controller) Create(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	in := createInput{Title: strings.TrimSpace(r.PostFormValue("title"))}
+	if err := validation.Struct(&in); err != nil {
+		msg := "Judul wajib diisi."
+		if in.Title != "" {
+			msg = "Judul maksimal 120 karakter."
+		}
+		q := url.Values{"error": {msg}, "title": {in.Title}}
+		http.Redirect(w, r, "/tasks?"+q.Encode(), http.StatusSeeOther)
+		return
+	}
+	t := &Task{Title: in.Title, CreatedAt: time.Now().UTC()}
+	if err := c.repo.Create(r.Context(), t); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
+}
+
+func (c *Controller) Toggle(w http.ResponseWriter, r *http.Request, p router.Params) {
+	id, err := strconv.ParseInt(p["id"], 10, 64)
+	if err != nil {
+		http.Error(w, "id tugas tidak valid", http.StatusBadRequest)
+		return
+	}
+	if err := c.repo.Toggle(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
+}
+
+func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Params) {
+	id, err := strconv.ParseInt(p["id"], 10, 64)
+	if err != nil {
+		http.Error(w, "id tugas tidak valid", http.StatusBadRequest)
+		return
+	}
+	if err := c.repo.Delete(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
 }
 ```
 
-Lalu pasang controller tersebut pada aplikasi di `main.go`:
+- **Validasi:** `validation.Struct` memeriksa aturan `required,max=120`. Input dipangkas dengan `strings.TrimSpace` agar input berisi spasi saja ditolak.
+- **Post/Redirect/Get:** Setiap `POST` merespons dengan `303 See Other`, mengembalikan pesan error dan draf judul melalui parameter query.
+- **CSRF:** `web.CSRF()` mengatur cookie `XSRF-TOKEN` pada request `GET` dan mewajibkan field `csrf_token` (atau header `X-CSRF-Token`) yang cocok pada setiap `POST`, dengan respons `403 Forbidden` jika tidak valid.
+
+### 5.2 Hubungkan aplikasi di `main.go`
+
+Ganti isi `main.go`:
 
 ```go
-// cmd/server/main.go
 package main
 
 import (
 	"context"
 	"log"
+	"net/http"
 
+	_ "modernc.org/sqlite"
 	app "pkg.krewire.com/go/app"
-	"todo-app/internal/tasks"
+	"pkg.krewire.com/go/web/router"
+
+	"todo-app/app/modules/tasks"
+	"todo-app/migrations"
 )
 
-func main() {
+func buildApp(ctx context.Context) (*app.Application, error) {
 	a := app.New(app.Config{Name: "todo-app"}).
-		RegisterController("/tasks", &tasks.Controller{})
+		WithMigrations(migrations.Files)
 
-	if err := a.Run(context.Background()); err != nil {
+	if err := a.Boot(ctx); err != nil {
+		return nil, err
+	}
+
+	repo := tasks.NewRepository(a.DB())
+	a.RegisterController("/tasks", tasks.NewController(repo))
+	a.Route(func(r *router.Router) {
+		r.Get("/", func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+			http.Redirect(w, req, "/tasks", http.StatusFound)
+		})
+	})
+	return a, nil
+}
+
+func main() {
+	ctx := context.Background()
+	a, err := buildApp(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := a.Run(ctx); err != nil {
 		log.Fatal(err)
 	}
 }
 ```
 
-Permintaan `GET /tasks/` akan menjalankan `Index` dan merender `views/tasks/index.kiw`.
-
-### 4.3 Pasang halaman
-
-Ganti `web/pages/pages.go`:
-
-```go
-// Package pages defines the application's SSR page definitions.
-package pages
-
-import (
-	"net/http"
-
-	"pkg.krewire.com/go/web"
-)
-
-// Register wires all application pages into the web app. board computes the
-// TaskBoard data per request, so "/" is a dynamic (server-rendered) page.
-func Register(a *web.App, board func(*http.Request) (any, error)) {
-	a.Page(web.PageSpec{
-		Path:     "/",
-		Title:    "Tasks",
-		Layout:   "Shell",
-		Root:     "TaskBoard",
-		DataFunc: board,
-	})
-}
-```
-
-Halaman dengan `DataFunc` bersifat **dinamis**: fungsinya dijalankan pada setiap request, dan hasilnya itulah yang dilihat oleh `TaskBoard.kiw`. (Sebaliknya, halaman dengan `Data` tetap bersifat statis dan dapat diekspor ke HTML saat build.)
-
----
-
-## Langkah 5: Tangani Form dengan Validasi dan Proteksi CSRF
-
-### 5.1 Data halaman dan handler form
-
-Tambahkan sisa isi `internal/tasks/tasks.go`:
-
-```go
-// BoardData is the data the TaskBoard.kiw view renders.
-type BoardData struct {
-	Title   string
-	Tasks   []models.Task
-	Summary string // e.g. "2 open"
-	Token   string // CSRF token for the hidden form fields
-	Error   string
-	Draft   string
-}
-
-// Board loads the data for GET /. Validation errors come back from the POST
-// handler as query parameters (post/redirect/get).
-func (s *Store) Board(r *http.Request) (any, error) {
-	list, err := s.List(r.Context())
-	if err != nil {
-		return nil, err
-	}
-	remaining := 0
-	for _, t := range list {
-		if !t.Done {
-			remaining++
-		}
-	}
-	return BoardData{
-		Title:   "Tasks",
-		Tasks:   list,
-		Summary: strconv.Itoa(remaining) + " open",
-		Token:   web.CSRFFrom(r.Context()),
-		Error:   r.URL.Query().Get("error"),
-		Draft:   r.URL.Query().Get("title"),
-	}, nil
-}
-
-// newTask is the form input, validated with validation struct tags.
-type newTask struct {
-	Title string `validate:"required,max=120"`
-}
-
-// CreateHandler handles POST /tasks.
-func (s *Store) CreateHandler(w http.ResponseWriter, r *http.Request, _ web.Params) {
-	in := newTask{Title: strings.TrimSpace(r.PostFormValue("title"))}
-	if err := validation.Struct(&in); err != nil {
-		msg := "Title is required."
-		if in.Title != "" {
-			msg = "Title must be 120 characters or fewer."
-		}
-		q := url.Values{"error": {msg}, "title": {in.Title}}
-		web.Redirect(w, r, "/?"+q.Encode(), http.StatusSeeOther)
-		return
-	}
-	t := &models.Task{Title: in.Title, CreatedAt: time.Now().UTC()}
-	if err := s.Create(r.Context(), t); err != nil {
-		web.Error(w, err)
-		return
-	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
-}
-
-// ToggleHandler handles POST /tasks/{id}/toggle.
-func (s *Store) ToggleHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
-	id, err := strconv.ParseInt(p["id"], 10, 64)
-	if err != nil {
-		web.Error(w, web.BadRequest("invalid task id"))
-		return
-	}
-	if err := s.Toggle(r.Context(), id); err != nil {
-		web.Error(w, err)
-		return
-	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
-}
-
-// DeleteHandler handles POST /tasks/{id}/delete.
-func (s *Store) DeleteHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
-	id, err := strconv.ParseInt(p["id"], 10, 64)
-	if err != nil {
-		web.Error(w, web.BadRequest("invalid task id"))
-		return
-	}
-	if err := s.Delete(r.Context(), id); err != nil {
-		web.Error(w, err)
-		return
-	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
-}
-```
-
-- **Validasi:** `validation.Struct` memeriksa tag `validate:"required,max=120"`. Pangkas (trim) input terlebih dahulu — `required` saja masih menerima string yang hanya berisi spasi.
-- **Post/Redirect/Get:** setiap `POST` dijawab dengan `303 See Other`. Saat terjadi error validasi, pesan dan judul yang diketik dikirim balik sebagai parameter query, lalu `Board` menampilkannya di `<Alert>` dan `<Input>`.
-- **ID dari URL:** rute menggunakan placeholder `{id}`; nilainya tersedia di `p["id"]`.
-
-### 5.2 Hubungkan semuanya
-
-Perbarui `internal/app/app.go`. Dibandingkan dengan hasil scaffold, berkas ini menambahkan `dbProvider`, mendaftarkan view, memasang `rvweb.CSRF()`, dan memasang tiga rute `POST`:
-
-```go
-// Package app composes the application: it wires every
-// dependency through the app container and returns the ready
-// *web.App. cmd only calls this and runs.
-package app
-
-import (
-	"context"
-	"io/fs"
-
-	rvapp "pkg.krewire.com/go/app"
-	rvweb "pkg.krewire.com/go/web"
-	"todo-app/assets"
-	"todo-app/internal/config"
-	"todo-app/internal/db"
-	"todo-app/internal/http"
-	"todo-app/internal/tasks"
-	"todo-app/web/components"
-	"todo-app/web/layouts"
-	"todo-app/web/pages"
-	"todo-app/web/theme"
-	"todo-app/web/views"
-)
-
-type Config struct {
-	Meta *config.Metadata
-}
-
-// webProvider assembles the SSR side of the app: theme, layout, pages, and
-// embedded static assets.
-type webProvider struct{}
-
-// Register binds the web app singleton.
-func (p *webProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*rvweb.App](c, func() *rvweb.App { return rvweb.NewApp() })
-}
-
-// Boot configures the app once the container can resolve it.
-func (p *webProvider) Boot(c *rvapp.Container) error {
-	a, err := rvapp.Resolve[*rvweb.App](c)
-	if err != nil {
-		return err
-	}
-	store, err := rvapp.Resolve[*tasks.Store](c)
-	if err != nil {
-		return err
-	}
-	a.Theme(theme.New())
-	a.Layout(layouts.Shell())
-	a.Component(components.Hero())
-	if err := views.Register(a); err != nil {
-		return err
-	}
-
-	// CSRF: GET requests receive an XSRF-TOKEN cookie, every POST must echo
-	// it back in the csrf_token form field (or X-CSRF-Token header).
-	a.Use(rvweb.CSRF())
-
-	sub, err := fs.Sub(assets.Files, "public")
-	if err != nil {
-		return err
-	}
-	a.Static("/static", sub)
-	pages.Register(a, store.Board)
-	a.Router().Post("/tasks", store.CreateHandler)
-	a.Router().Post("/tasks/{id}/toggle", store.ToggleHandler)
-	a.Router().Post("/tasks/{id}/delete", store.DeleteHandler)
-	return nil
-}
-
-// dbProvider opens the SQLite database, applies migrations, and binds the
-// task store into the container.
-type dbProvider struct{ path string }
-
-// Register opens the database and binds the store.
-func (p *dbProvider) Register(c *rvapp.Container) error {
-	conn, err := db.Open(context.Background(), p.path)
-	if err != nil {
-		return err
-	}
-	return rvapp.Singleton[*tasks.Store](c, func() *tasks.Store {
-		return &tasks.Store{DB: conn}
-	})
-}
-
-// Boot does nothing for the database.
-func (p *dbProvider) Boot(c *rvapp.Container) error { return nil }
-
-// New assembles the full application and returns the ready *web.App
-func New(meta *config.Metadata) (*rvweb.App, error) {
-	container, err := rvapp.NewApp(
-		&configProvider{meta: meta},
-		&dbProvider{path: config.Env("TODO_DB", "todo.db")},
-		&webProvider{},
-		&http.Provider{},
-	).Build()
-	if err != nil {
-		return nil, err
-	}
-	return rvapp.Resolve[*rvweb.App](container)
-}
-
-type configProvider struct {
-	meta *config.Metadata
-}
-
-// Register binds the loaded config into the container.
-func (p *configProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*Config](c, func() *Config {
-		return &Config{Meta: p.meta}
-	})
-}
-
-// Boot does nothing for config.
-func (p *configProvider) Boot(c *rvapp.Container) error { return nil }
-```
-
-Cara kerja proteksi CSRF di sini: pada `GET`, `web.CSRF()` menetapkan cookie `XSRF-TOKEN` dan mengekspos token yang sama melalui `web.CSRFFrom(r.Context())`, yang dimasukkan `Board` ke field tersembunyi `csrf_token` di setiap form. Pada `POST`, middleware membandingkan field tersebut (atau header `X-CSRF-Token`) dengan cookie dan menjawab `403` jika keduanya berbeda — sebelum handler Anda dijalankan.
-
 ---
 
 ## Langkah 6: Jalankan dan Uji
+
+Jalankan aplikasi:
 
 ```bash
 go mod tidy
 krew dev
 ```
 
-Buka <http://localhost:8080>: tambahkan tugas, kirim judul kosong untuk melihat error validasi, ubah status tugas, dan hapus salah satunya. Data tersimpan di `todo.db` (atur `TODO_DB` untuk menggunakan berkas lain).
+Buka <http://localhost:8080>, tambahkan tugas, kirim judul kosong untuk menguji validasi, ubah status tugas, lalu hapus tugas.
 
-Periksa pelindung CSRF dari terminal kedua — `POST` tanpa token akan ditolak:
+Uji proteksi CSRF dari terminal lain:
 
 ```bash
 curl -i -d title=Hack http://localhost:8080/tasks
@@ -642,12 +461,13 @@ HTTP/1.1 403 Forbidden
 {"code":"forbidden","message":"csrf token mismatch"}
 ```
 
-Kunci perilaku ini dengan tes, `internal/app/app_test.go`:
+Tambahkan pengujian end-to-end pada `main_test.go`:
 
 ```go
-package app
+package main
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -655,25 +475,23 @@ import (
 	"regexp"
 	"strings"
 	"testing"
-
-	"todo-app/internal/config"
 )
 
-// TestTaskFlow drives the real handler: GET issues a CSRF token, a POST
-// without it is rejected, a valid POST stores a task that GET then lists.
 func TestTaskFlow(t *testing.T) {
-	t.Setenv("TODO_DB", filepath.Join(t.TempDir(), "test.db"))
-	a, err := New(&config.Metadata{Project: config.Project{Name: "todo-app", Kind: "app"}})
+	t.Setenv("DATABASE_URL", "sqlite://"+filepath.Join(t.TempDir(), "test.db"))
+
+	a, err := buildApp(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := a.Handler()
+	defer a.Shutdown(context.Background())
 
 	get := httptest.NewRecorder()
-	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/", nil))
+	a.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/tasks", nil))
 	if get.Code != http.StatusOK {
-		t.Fatalf("GET / = %d", get.Code)
+		t.Fatalf("GET /tasks = %d", get.Code)
 	}
+
 	cookie := get.Result().Cookies()[0]
 	token := regexp.MustCompile(`name="csrf_token" value="([^"]+)"`).FindStringSubmatch(get.Body.String())[1]
 
@@ -682,100 +500,75 @@ func TestTaskFlow(t *testing.T) {
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		req.AddCookie(cookie)
 		rec := httptest.NewRecorder()
-		h.ServeHTTP(rec, req)
+		a.ServeHTTP(rec, req)
 		return rec
 	}
 
 	if rec := post(url.Values{"title": {"no token"}}); rec.Code != http.StatusForbidden {
-		t.Fatalf("POST without CSRF token = %d, want 403", rec.Code)
+		t.Fatalf("POST tanpa token CSRF = %d, harapannya 403", rec.Code)
 	}
-	if rec := post(url.Values{"csrf_token": {token}, "title": {"  "}}); !strings.Contains(rec.Header().Get("Location"), "error=") {
-		t.Fatalf("blank title should redirect with an error, got %q", rec.Header().Get("Location"))
+	if rec := post(url.Values{"csrf_token": {token}, "title": {"   "}}); !strings.Contains(rec.Header().Get("Location"), "error=") {
+		t.Fatalf("judul kosong seharusnya redirect dengan error, hasil %q", rec.Header().Get("Location"))
 	}
-	if rec := post(url.Values{"csrf_token": {token}, "title": {"Write the tutorial"}}); rec.Code != http.StatusSeeOther {
-		t.Fatalf("valid POST = %d, want 303", rec.Code)
+	if rec := post(url.Values{"csrf_token": {token}, "title": {"Tulis tutorial"}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf("POST valid = %d, harapannya 303", rec.Code)
 	}
 
 	list := httptest.NewRecorder()
-	h.ServeHTTP(list, httptest.NewRequest(http.MethodGet, "/", nil))
-	if !strings.Contains(list.Body.String(), "Write the tutorial") {
-		t.Fatal("new task not listed on GET /")
+	a.ServeHTTP(list, httptest.NewRequest(http.MethodGet, "/tasks", nil))
+	if !strings.Contains(list.Body.String(), "Tulis tutorial") {
+		t.Fatal("tugas baru tidak tampil di GET /tasks")
 	}
 }
 ```
+
+Jalankan pengujian:
 
 ```bash
 krew test
 ```
 
-```text
-INFO running tests module=todo-app
-INFO go test args="test ./..."
-ok  	todo-app/internal/app	0.552s
-```
-
 ---
 
-## Langkah 7: Build Satu Binary dan Deploy
+## Langkah 7: Build dan Deploy
+
+Kompilasi binary produksi:
 
 ```bash
 krew build
 ```
 
-```text
-INFO building binary kind=app entry=. output=.../todo-app/.krewire/build/bin/todo-app
-created .../todo-app/.krewire/build/bin/todo-app
-```
-
-Binary ini menyematkan view, komponen Krewire UI, migrasi, dan aset statis. Driver SQLite-nya Go murni, sehingga Anda dapat melakukan cross-compile untuk server Linux dari mesin mana pun:
+Cross-compile untuk Linux:
 
 ```bash
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 krew build
-file .krewire/build/bin/todo-app
 ```
 
-```text
-.krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
-```
-
-Deploy dengan menyalin **dua berkas** — `main.go` hasil scaffold membaca konvensi *zero-configuration* dari direktori kerja saat startup:
+Salin binary, `krewire.yaml`, dan `views/` ke server Anda lalu jalankan:
 
 ```bash
-scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
-ssh user@server 'cd /opt/todo-app && APP_ADDR=:8080 TODO_DB=/opt/todo-app/data.db ./todo-app'
+scp -r .krewire/build/bin/todo-app krewire.yaml views user@server:/opt/todo-app/
+ssh user@server 'cd /opt/todo-app && PORT=8080 DATABASE_URL=sqlite:///opt/todo-app/data.db ./todo-app'
 ```
 
-Saat pertama kali dijalankan, binary akan membuat berkas database dan menerapkan migrasi. Untuk unit systemd, reverse proxy dengan TLS, atau image kontainer, lanjutkan ke [Deployment & Operasi](/guides/deployment-and-operations).
+Untuk systemd unit, reverse proxy dengan TLS, dan image container, lanjutkan ke [Deployment & Operations](/id/guides/deployment-and-operations).
 
 ---
 
-## Proyek Pendamping
+## Ringkasan
 
-Kode lengkap dan teruji dari tutorial ini ada di repositori krewire.com:
-
-```bash
-git clone --depth 1 https://github.com/krewire/krewire.com
-cd krewire/examples/todo-app
-go test ./...
-go run .
-```
-
-`go.mod`-nya mengunci versi inti persis yang digunakan untuk memverifikasi tutorial ini.
-
-## Rangkuman
-
-| Yang Anda gunakan | Untuk |
+| Alat / Paket | Fungsi |
 | :--- | :--- |
-| `krew new --app`, `krew make model`, `krew make migration` | Scaffold aplikasi, model, dan migrasi SQL |
-| `orm` + `modernc.org/sqlite` | Akses SQLite dengan API query fluent yang terparameterisasi |
-| `.kiw` + Krewire UI | Halaman, dengan `Badge`, `Alert`, `Input`, `Button`, dan `Card` |
-| `web.PageSpec{DataFunc}` | Data per request untuk halaman |
-| `validation` + post/redirect/get | Validasi sisi server dengan pesan error yang ramah |
-| `web.CSRF()` | Proteksi CSRF berbasis token di setiap form |
-| `krew dev`, `krew test`, `krew build` | Mengembangkan, memverifikasi, dan merilis satu binary |
+| `krew new --app`, `krew make resource` | Scaffold aplikasi, model, repository, dan migrasi SQL |
+| `DATABASE_URL` + `krew migrate` | Koneksi database dan perubahan skema berversi |
+| `orm/repository` | Query dan CRUD type-safe untuk model domain |
+| `.kiw` + Krewire UI | View server-rendered dengan komponen siap pakai |
+| `web.BaseController` + `RegisterController` | Pengelompokan route, middleware, dan `c.Render` |
+| `validation` + `web.CSRF()` | Validasi input dan proteksi CSRF berbasis token |
+| `krew dev`, `krew test`, `krew build` | Pengembangan, pengujian, dan build produksi |
 
-## Langkah Selanjutnya
+## Langkah Berikutnya
 
-- Pahami kapan data di-resolve saat build dan kapan per request: [Alur Data: SSG vs Runtime](/architecture/data-flow).
-- Pelajari bagian-bagiannya lebih dalam: [Workload App](/workloads/app), [`web`](/web-ui/web), [Database & ORM](/data-services/database-and-orm), [Kontrol keamanan](/security-platforms/security).
-- Pelajari setiap fitur `.kiw`: [**2.7 DSL `.kiw` →**](/getting-started/dsl)
+- Pahami alur rendering saat build dan per request: [Alur Data: SSG vs Runtime](/id/architecture/data-flow).
+- Pelajari lebih dalam: [App workload](/id/workloads/app), [`web`](/id/web-ui/web), [Database & ORM](/id/data-services/database-and-orm), dan [Kontrol keamanan](/id/security-platforms/security).
+- Lanjut ke [**2.7 DSL `.kiw` →**](/id/getting-started/dsl).

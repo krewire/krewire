@@ -1,7 +1,7 @@
 ---
 title: "Build a Fullstack App in 15 Minutes"
-description: "Zero-to-hero tutorial: scaffold an app with krew new --app, store data in SQLite through orm with migrations, render .kiw pages with Krewire UI components, handle validated CSRF-protected forms, and ship a single binary."
-date: "2026-11-09"
+description: "Build a task manager with krew new --app, SQLite via Krewire ORM and migrations, .kiw views with Krewire UI components, validated CSRF-protected forms, and a single production binary."
+date: "2026-12-22"
 ---
 
 # Build a Fullstack App in 15 Minutes
@@ -17,17 +17,15 @@ date: "2026-11-09"
 </ol>
 </nav>
 
-You will build **todo-app**, a small task manager: a page that lists tasks stored in SQLite, a form to add a task with server-side validation, buttons to complete and delete tasks, CSRF protection on every form, and a single binary you can copy to a server.
+You will build **todo-app**, a task manager backed by SQLite with server-side validation, CSRF protection on every form, `.kiw` views styled with Krewire UI components, and a single binary ready to deploy.
 
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrations, <code>.kiw</code> views, controllers, <code>validation</code>, <code>web.CSRF</code>, and <code>krew build</code>.</p>
   </div>
 
 </div>
-
-Krewire provides the fullstack battery: HTTP router, dependency injection, multi-driver database ORM, schema migrations, validation, CSRF middleware, and `.kiw` component views.
 
 ---
 
@@ -38,36 +36,27 @@ krew new todo-app --app
 cd todo-app
 ```
 
-```text
-INFO scaffolded Krewire project name=todo-app variant=app files=17
-created todo-app/go.mod
-created todo-app/krewire.yaml
-created todo-app/main.go
-created todo-app/internal/app/app.go
-created todo-app/internal/config/config.go
-created todo-app/internal/http/http.go
-created todo-app/web/layouts/shell.go
-created todo-app/web/pages/pages.go
-created todo-app/web/components/components.go
-created todo-app/web/theme/theme.go
-created todo-app/assets/embed.go
-created todo-app/assets/public/app.css
-created todo-app/assets/public/app.js
-...
-```
-
-The parts you will touch:
+The project uses a domain-first structure where each feature owns its model, repository, and controller:
 
 ```text
 todo-app/
-├── main.go                 # loads `krewire.yaml`, builds the app, runs it — unchanged
-├── internal/app/app.go     # wiring: providers registered in the app container
-├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
-├── web/layouts/shell.go    # the HTML shell around every page — unchanged
-└── web/pages/pages.go      # the pages and their data
+├── main.go                           # app bootstrap, routes, and server startup
+├── krewire.yaml                      # project configuration
+├── .env                              # environment variables (DATABASE_URL, PORT)
+├── migrations/                       # timestamped SQL migrations
+│   └── embed.go
+├── views/
+│   └── tasks/
+│       └── index.kiw                 # task board template
+└── app/
+    └── modules/
+        └── tasks/
+            ├── model.go              # Task domain struct
+            ├── repository.go         # database queries via Krewire ORM
+            └── controller.go         # HTTP handlers and view rendering
 ```
 
-Run it once to see the scaffold:
+Run the scaffold once to confirm your environment:
 
 ```bash
 krew dev
@@ -77,7 +66,7 @@ Open <http://localhost:8080>, then stop the server with `Ctrl+C`.
 
 ---
 
-## Step 2: Define the Data Model and Migration
+## Step 2: Model, Repository, and Migration
 
 ### 2.1 Add the SQLite driver
 
@@ -85,22 +74,23 @@ Open <http://localhost:8080>, then stop the server with `Ctrl+C`.
 go get modernc.org/sqlite@latest
 ```
 
-### 2.2 Generate the model
+### 2.2 Scaffold the domain module
+
+Generate the model, repository, and SQL migration in one command:
 
 ```bash
-krew make model Task
+krew make resource Task
 ```
 
-This creates `internal/models/task.go`. Replace its contents with:
+This creates `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, and a timestamped migration in `migrations/`.
+
+Update `app/modules/tasks/model.go`:
 
 ```go
-package models
+package tasks
 
-import (
-	"time"
-)
+import "time"
 
-// Task is one row of the tasks table.
 type Task struct {
 	ID        int64     `json:"id"`
 	Title     string    `json:"title"`
@@ -109,10 +99,9 @@ type Task struct {
 }
 ```
 
-Keep the domain model free of database table names or `db:` tags. In a **domain-first** layout, each domain lives in its own folder (`app/modules/tasks/`, `app/modules/orders/`, `app/modules/customers/`), with its own `model.go` and `repository.go`:
+Update `app/modules/tasks/repository.go`:
 
 ```go
-// app/modules/tasks/repository.go
 package tasks
 
 import (
@@ -122,12 +111,10 @@ import (
 
 const tasksTable = "tasks"
 
-// Repository provides type-safe persistence for Task using Krewire ORM.
 type Repository struct {
 	*repository.BaseRepository[Task]
 }
 
-// NewRepository binds Task to the "tasks" database table.
 func NewRepository(db *orm.DB) *Repository {
 	return &Repository{
 		BaseRepository: repository.New[Task](db, tasksTable),
@@ -135,20 +122,11 @@ func NewRepository(db *orm.DB) *Repository {
 }
 ```
 
-You can scaffold the model, repository, and migration in one command using either **`krew make model -m Task`** or **`krew make resource Task`** — no duplicate record struct or manual `toDomain()` needed. `repository.New[Task](db, tasksTable)` maps exported fields to snake_case columns (`CreatedAt` → `created_at`), gives you `FindByID`, `FindAll`, `FindWhere`, `Paginate`, `Create`, `Update`, `Save`, `Delete`, and `Transaction`, and keeps `model.go` completely free of database tags or `TableName()`.
-
 ### 2.3 Write the migration
 
-```bash
-krew make migration create_tasks
-```
-
-`krew` creates `migrations/<timestamp>_create_tasks.sql` with empty `-- +up` and `-- +down` sections. Fill them in:
+Fill in the generated `migrations/<timestamp>_create_tasks.sql`:
 
 ```sql
--- Migration: create_tasks
--- Created at: 2026-11-09T12:38:54Z
-
 -- +up
 CREATE TABLE IF NOT EXISTS tasks (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -161,10 +139,9 @@ CREATE TABLE IF NOT EXISTS tasks (
 DROP TABLE IF EXISTS tasks;
 ```
 
-Embed the migrations folder into the binary with `migrations/embed.go`:
+Embed the migrations directory with `migrations/embed.go`:
 
 ```go
-// Package migrations embeds the SQL files created by `krew make migration`.
 package migrations
 
 import "embed"
@@ -173,65 +150,41 @@ import "embed"
 var Files embed.FS
 ```
 
-### 2.4 Configure the database in `.env`
+### 2.4 Configure `.env`
 
-Set `DATABASE_URL` in your `.env` (or environment):
+Set `DATABASE_URL` in `.env`:
 
 ```env
 DATABASE_URL=sqlite://./todo.db
+PORT=8080
 ```
 
-Krewire opens the connection, binds it in the container (`a.DB()`), runs migrations on boot, and closes it gracefully on shutdown:
-
-```go
-package main
-
-import (
-	"context"
-	"log"
-
-	"pkg.krewire.com/go/app"
-	_ "modernc.org/sqlite"
-
-	"todo-app/migrations"
-)
-
-func main() {
-	a := app.New(app.Config{Name: "todo-app"}).
-		WithMigrations(migrations.Files)
-
-	log.Fatal(a.Run(context.Background()))
-}
-```
-
-**Managing migrations with `krew`:**
+Manage schema changes with `krew`:
 
 ```bash
-krew make migration add_due_date   # create a new timestamped migration file
+krew make migration add_due_date   # create a new timestamped migration
 krew migrate up                    # apply pending migrations
 krew migrate status                # inspect applied and pending migrations
-krew migrate down                  # roll back the last applied migration (alias: rollback)
+krew migrate down                  # roll back the last migration (alias: rollback)
 krew migrate reset                 # roll back all applied migrations
 krew migrate refresh               # roll back all and re-run migrations
 krew migrate fresh                 # drop all migrations and re-run from scratch
-krew migrate redo                  # roll back the last migration and re-apply it
+krew migrate redo                  # roll back and re-apply the last migration
 ```
 
 ---
 
 ## Step 3: Add Domain Queries
 
-`Repository` includes built-in CRUD, filtering, pagination, and transaction methods. Add only domain-specific queries in `app/modules/tasks/repository.go`:
+Add task-specific queries to `app/modules/tasks/repository.go`:
 
 ```go
-// List returns open tasks first, newest first.
 func (r *Repository) List(ctx context.Context) ([]*Task, error) {
 	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
 		return q.OrderBy("done", "ASC").OrderBy("id", "DESC")
 	})
 }
 
-// Toggle flips the done flag of one task.
 func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	t, err := r.FindByID(ctx, id)
 	if err != nil {
@@ -244,11 +197,9 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 
 ---
 
-## Step 4: Build the Page in `.kiw` with Krewire UI
+## Step 4: Create the `.kiw` View
 
-### 4.1 The view
-
-Create `web/views/TaskBoard.kiw`:
+Create `views/tasks/index.kiw`:
 
 ```html
 <main class="board">
@@ -287,8 +238,7 @@ Create `web/views/TaskBoard.kiw`:
   </ul>
 
   <Card title="How this page works" variant="default">
-    <p>GET / runs a Go function that queries SQLite and passes the rows to this .kiw view.
-    Every form posts back to a Go handler that validates the input and redirects.</p>
+    <p>GET /tasks loads rows from SQLite and renders this view. Each form submits to a validated controller action.</p>
   </Card>
 </main>
 
@@ -307,330 +257,199 @@ Create `web/views/TaskBoard.kiw`:
 </style>
 ```
 
-- `{title}`, `{token}`, `{draft}` read fields of the page data (`Title`, `Token`, `Draft`) — the first letter is capitalized for you.
-- `{#each tasks as task} … {:else} … {/each}` loops over the rows and shows the `{:else}` part when there are none; `{task.ID}` and `{task.Title}` read the current row.
-- `<Badge>`, `<Alert>`, `<Input>`, `<Button>`, and `<Card>` are Krewire UI components. Browse their props in the [UI catalog](/ui/components).
+- `{title}`, `{summary}`, `{token}`, and `{draft}` map to exported fields on the view data (`Title`, `Summary`, `Token`, `Draft`).
+- `{#each tasks as task} … {:else} … {/each}` iterates over tasks and renders the empty state when the slice is empty.
+- Pass request data to Krewire UI components as props (`text={summary}`, `value={draft}`, `message={error}`). Browse all available components in the [UI catalog](/ui/components).
 
-> **Rule of thumb for dynamic data:** pass request data to components **as props** (`text={summary}`, `value={draft}`, `message={error}`). The content *between* a component's tags (its body, like the paragraph inside `<Card>`) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The [data-flow guide](/architecture/data-flow) explains the mechanics.
+---
 
-### 4.2 Render a view from a controller
+## Step 5: Controller, Validation, CSRF, and App Wiring
 
-Put your `.kiw` file inside `views/` (or `web/views/`), define a controller that embeds `web.BaseController`, and render the view by relative name:
+### 5.1 Create the controller
+
+Create `app/modules/tasks/controller.go`:
 
 ```go
-// internal/tasks/controller.go
 package tasks
 
 import (
 	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
+	"time"
 
+	"pkg.krewire.com/go/core/validation"
 	"pkg.krewire.com/go/web/router"
-	"pkg.krewire.com/go/web/server"
+	web "pkg.krewire.com/go/web/server"
 )
 
 type Controller struct {
 	web.BaseController
+	repo *Repository
+}
+
+func NewController(repo *Repository) *Controller {
+	return &Controller{repo: repo}
 }
 
 func (c *Controller) Register(r *router.Router) {
+	r.Use(web.CSRF())
 	r.Get("/", c.Index)
+	r.Post("/", c.Create)
+	r.Post("/{id}/toggle", c.Toggle)
+	r.Post("/{id}/delete", c.Delete)
 }
 
-func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
-	c.Render(w, "tasks/index", map[string]any{"Tasks": loadTasks()})
-}
-```
-
-Then mount the controller on your application in `main.go`:
-
-```go
-// cmd/server/main.go
-package main
-
-import (
-	"context"
-	"log"
-
-	app "pkg.krewire.com/go/app"
-	"todo-app/internal/tasks"
-)
-
-func main() {
-	a := app.New(app.Config{Name: "todo-app"}).
-		RegisterController("/tasks", &tasks.Controller{})
-
-	if err := a.Run(context.Background()); err != nil {
-		log.Fatal(err)
-	}
-}
-```
-
-A `GET /tasks/` request runs `Index` and renders `views/tasks/index.kiw`.
-
-### 4.3 Mount the page
-
-Replace `web/pages/pages.go`:
-
-```go
-// Package pages defines the application's SSR page definitions.
-package pages
-
-import (
-	"net/http"
-
-	"pkg.krewire.com/go/web"
-)
-
-// Register wires all application pages into the web app. board computes the
-// TaskBoard data per request, so "/" is a dynamic (server-rendered) page.
-func Register(a *web.App, board func(*http.Request) (any, error)) {
-	a.Page(web.PageSpec{
-		Path:     "/",
-		Title:    "Tasks",
-		Layout:   "Shell",
-		Root:     "TaskBoard",
-		DataFunc: board,
-	})
-}
-```
-
-A page with `DataFunc` is **dynamic**: the function runs on every request, and its result is what `TaskBoard.kiw` sees. (A page with fixed `Data` instead is static and can be exported to HTML at build time.)
-
----
-
-## Step 5: Handle Forms with Validation and CSRF Protection
-
-### 5.1 Page data and form handlers
-
-Append the rest of `internal/tasks/tasks.go`:
-
-```go
-// BoardData is the data the TaskBoard.kiw view renders.
-type BoardData struct {
+type viewData struct {
 	Title   string
-	Tasks   []models.Task
-	Summary string // e.g. "2 open"
-	Token   string // CSRF token for the hidden form fields
+	Tasks   []*Task
+	Summary string
+	Token   string
 	Error   string
 	Draft   string
 }
 
-// Board loads the data for GET /. Validation errors come back from the POST
-// handler as query parameters (post/redirect/get).
-func (s *Store) Board(r *http.Request) (any, error) {
-	list, err := s.List(r.Context())
-	if err != nil {
-		return nil, err
-	}
-	remaining := 0
-	for _, t := range list {
-		if !t.Done {
-			remaining++
-		}
-	}
-	return BoardData{
-		Title:   "Tasks",
-		Tasks:   list,
-		Summary: strconv.Itoa(remaining) + " open",
-		Token:   web.CSRFFrom(r.Context()),
-		Error:   r.URL.Query().Get("error"),
-		Draft:   r.URL.Query().Get("title"),
-	}, nil
-}
-
-// newTask is the form input, validated with validation struct tags.
-type newTask struct {
+type createInput struct {
 	Title string `validate:"required,max=120"`
 }
 
-// CreateHandler handles POST /tasks.
-func (s *Store) CreateHandler(w http.ResponseWriter, r *http.Request, _ web.Params) {
-	in := newTask{Title: strings.TrimSpace(r.PostFormValue("title"))}
+func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	list, err := c.repo.List(r.Context())
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	open := 0
+	for _, t := range list {
+		if !t.Done {
+			open++
+		}
+	}
+	c.Render(w, "tasks/index", viewData{
+		Title:   "Tasks",
+		Tasks:   list,
+		Summary: strconv.Itoa(open) + " open",
+		Token:   web.CSRFFrom(r.Context()),
+		Error:   r.URL.Query().Get("error"),
+		Draft:   r.URL.Query().Get("title"),
+	})
+}
+
+func (c *Controller) Create(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	in := createInput{Title: strings.TrimSpace(r.PostFormValue("title"))}
 	if err := validation.Struct(&in); err != nil {
 		msg := "Title is required."
 		if in.Title != "" {
 			msg = "Title must be 120 characters or fewer."
 		}
 		q := url.Values{"error": {msg}, "title": {in.Title}}
-		web.Redirect(w, r, "/?"+q.Encode(), http.StatusSeeOther)
+		http.Redirect(w, r, "/tasks?"+q.Encode(), http.StatusSeeOther)
 		return
 	}
-	t := &models.Task{Title: in.Title, CreatedAt: time.Now().UTC()}
-	if err := s.Create(r.Context(), t); err != nil {
-		web.Error(w, err)
+	t := &Task{Title: in.Title, CreatedAt: time.Now().UTC()}
+	if err := c.repo.Create(r.Context(), t); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
 }
 
-// ToggleHandler handles POST /tasks/{id}/toggle.
-func (s *Store) ToggleHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
+func (c *Controller) Toggle(w http.ResponseWriter, r *http.Request, p router.Params) {
 	id, err := strconv.ParseInt(p["id"], 10, 64)
 	if err != nil {
-		web.Error(w, web.BadRequest("invalid task id"))
+		http.Error(w, "invalid task id", http.StatusBadRequest)
 		return
 	}
-	if err := s.Toggle(r.Context(), id); err != nil {
-		web.Error(w, err)
+	if err := c.repo.Toggle(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
 }
 
-// DeleteHandler handles POST /tasks/{id}/delete.
-func (s *Store) DeleteHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
+func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Params) {
 	id, err := strconv.ParseInt(p["id"], 10, 64)
 	if err != nil {
-		web.Error(w, web.BadRequest("invalid task id"))
+		http.Error(w, "invalid task id", http.StatusBadRequest)
 		return
 	}
-	if err := s.Delete(r.Context(), id); err != nil {
-		web.Error(w, err)
+	if err := c.repo.Delete(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, "/", http.StatusSeeOther)
+	http.Redirect(w, r, "/tasks", http.StatusSeeOther)
 }
 ```
 
-- **Validation:** `validation.Struct` checks the `validate:"required,max=120"` tags. Trim input first — `required` alone accepts a string of spaces.
-- **Post/Redirect/Get:** every `POST` answers `303 See Other`. On a validation error the message and the typed title travel back as query parameters, and `Board` shows them in the `<Alert>` and the `<Input>`.
-- **IDs from the URL:** routes use `{id}` placeholders; the value arrives in `p["id"]`.
+- **Validation:** `validation.Struct` enforces `required,max=120`. Input is trimmed so whitespace-only submissions are rejected.
+- **Post/Redirect/Get:** Every `POST` responds with `303 See Other`, returning validation messages and the draft title in query parameters.
+- **CSRF:** `web.CSRF()` sets an `XSRF-TOKEN` cookie on `GET` requests and requires the matching `csrf_token` field (or `X-CSRF-Token` header) on every `POST`, returning `403 Forbidden` when missing or mismatched.
 
-### 5.2 Wire everything together
+### 5.2 Wire the app in `main.go`
 
-Update `internal/app/app.go`. Compared with the scaffold, it adds a `dbProvider`, registers the views, installs `rvweb.CSRF()`, and mounts the three `POST` routes:
+Replace `main.go`:
 
 ```go
-// Package app composes the application: it wires every
-// dependency through the app container and returns the ready
-// *web.App. cmd only calls this and runs.
-package app
+package main
 
 import (
 	"context"
-	"io/fs"
+	"log"
+	"net/http"
 
-	rvapp "pkg.krewire.com/go/app"
-	rvweb "pkg.krewire.com/go/web"
-	"todo-app/assets"
-	"todo-app/internal/config"
-	"todo-app/internal/db"
-	"todo-app/internal/http"
-	"todo-app/internal/tasks"
-	"todo-app/web/components"
-	"todo-app/web/layouts"
-	"todo-app/web/pages"
-	"todo-app/web/theme"
-	"todo-app/web/views"
+	_ "modernc.org/sqlite"
+	app "pkg.krewire.com/go/app"
+	"pkg.krewire.com/go/web/router"
+
+	"todo-app/app/modules/tasks"
+	"todo-app/migrations"
 )
 
-type Config struct {
-	Meta *config.Metadata
-}
+func buildApp(ctx context.Context) (*app.Application, error) {
+	a := app.New(app.Config{Name: "todo-app"}).
+		WithMigrations(migrations.Files)
 
-// webProvider assembles the SSR side of the app: theme, layout, pages, and
-// embedded static assets.
-type webProvider struct{}
-
-// Register binds the web app singleton.
-func (p *webProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*rvweb.App](c, func() *rvweb.App { return rvweb.NewApp() })
-}
-
-// Boot configures the app once the container can resolve it.
-func (p *webProvider) Boot(c *rvapp.Container) error {
-	a, err := rvapp.Resolve[*rvweb.App](c)
-	if err != nil {
-		return err
-	}
-	store, err := rvapp.Resolve[*tasks.Store](c)
-	if err != nil {
-		return err
-	}
-	a.Theme(theme.New())
-	a.Layout(layouts.Shell())
-	a.Component(components.Hero())
-	if err := views.Register(a); err != nil {
-		return err
-	}
-
-	// CSRF: GET requests receive an XSRF-TOKEN cookie, every POST must echo
-	// it back in the csrf_token form field (or X-CSRF-Token header).
-	a.Use(rvweb.CSRF())
-
-	sub, err := fs.Sub(assets.Files, "public")
-	if err != nil {
-		return err
-	}
-	a.Static("/static", sub)
-	pages.Register(a, store.Board)
-	a.Router().Post("/tasks", store.CreateHandler)
-	a.Router().Post("/tasks/{id}/toggle", store.ToggleHandler)
-	a.Router().Post("/tasks/{id}/delete", store.DeleteHandler)
-	return nil
-}
-
-// dbProvider opens the SQLite database, applies migrations, and binds the
-// task store into the container.
-type dbProvider struct{ path string }
-
-// Register opens the database and binds the store.
-func (p *dbProvider) Register(c *rvapp.Container) error {
-	conn, err := db.Open(context.Background(), p.path)
-	if err != nil {
-		return err
-	}
-	return rvapp.Singleton[*tasks.Store](c, func() *tasks.Store {
-		return &tasks.Store{DB: conn}
-	})
-}
-
-// Boot does nothing for the database.
-func (p *dbProvider) Boot(c *rvapp.Container) error { return nil }
-
-// New assembles the full application and returns the ready *web.App
-func New(meta *config.Metadata) (*rvweb.App, error) {
-	container, err := rvapp.NewApp(
-		&configProvider{meta: meta},
-		&dbProvider{path: config.Env("TODO_DB", "todo.db")},
-		&webProvider{},
-		&http.Provider{},
-	).Build()
-	if err != nil {
+	if err := a.Boot(ctx); err != nil {
 		return nil, err
 	}
-	return rvapp.Resolve[*rvweb.App](container)
-}
 
-type configProvider struct {
-	meta *config.Metadata
-}
-
-// Register binds the loaded config into the container.
-func (p *configProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*Config](c, func() *Config {
-		return &Config{Meta: p.meta}
+	repo := tasks.NewRepository(a.DB())
+	a.RegisterController("/tasks", tasks.NewController(repo))
+	a.Route(func(r *router.Router) {
+		r.Get("/", func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+			http.Redirect(w, req, "/tasks", http.StatusFound)
+		})
 	})
+	return a, nil
 }
 
-// Boot does nothing for config.
-func (p *configProvider) Boot(c *rvapp.Container) error { return nil }
+func main() {
+	ctx := context.Background()
+	a, err := buildApp(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := a.Run(ctx); err != nil {
+		log.Fatal(err)
+	}
+}
 ```
-
-How CSRF protection works here: on a `GET`, `web.CSRF()` sets an `XSRF-TOKEN` cookie and exposes the same token through `web.CSRFFrom(r.Context())`, which `Board` puts in every form's hidden `csrf_token` field. On a `POST`, the middleware compares the field (or an `X-CSRF-Token` header) with the cookie and answers `403` when they differ — before your handler runs.
 
 ---
 
-## Step 6: Run and Test It
+## Step 6: Run and Test
+
+Start the app:
 
 ```bash
 go mod tidy
 krew dev
 ```
 
-Open <http://localhost:8080>: add a task, submit an empty title to see the validation error, toggle a task, delete one. The data lands in `todo.db` (set `TODO_DB` to use another file).
+Open <http://localhost:8080>, add a task, submit an empty title to verify validation, toggle a task, and delete it.
 
-Check the CSRF guard from a second terminal — a `POST` without the token is rejected:
+Verify CSRF protection from a second terminal:
 
 ```bash
 curl -i -d title=Hack http://localhost:8080/tasks
@@ -642,12 +461,13 @@ HTTP/1.1 403 Forbidden
 {"code":"forbidden","message":"csrf token mismatch"}
 ```
 
-Lock the behaviour in with a test, `internal/app/app_test.go`:
+Add an end-to-end test in `main_test.go`:
 
 ```go
-package app
+package main
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -655,25 +475,23 @@ import (
 	"regexp"
 	"strings"
 	"testing"
-
-	"todo-app/internal/config"
 )
 
-// TestTaskFlow drives the real handler: GET issues a CSRF token, a POST
-// without it is rejected, a valid POST stores a task that GET then lists.
 func TestTaskFlow(t *testing.T) {
-	t.Setenv("TODO_DB", filepath.Join(t.TempDir(), "test.db"))
-	a, err := New(&config.Metadata{Project: config.Project{Name: "todo-app", Kind: "app"}})
+	t.Setenv("DATABASE_URL", "sqlite://"+filepath.Join(t.TempDir(), "test.db"))
+
+	a, err := buildApp(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := a.Handler()
+	defer a.Shutdown(context.Background())
 
 	get := httptest.NewRecorder()
-	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/", nil))
+	a.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/tasks", nil))
 	if get.Code != http.StatusOK {
-		t.Fatalf("GET / = %d", get.Code)
+		t.Fatalf("GET /tasks = %d", get.Code)
 	}
+
 	cookie := get.Result().Cookies()[0]
 	token := regexp.MustCompile(`name="csrf_token" value="([^"]+)"`).FindStringSubmatch(get.Body.String())[1]
 
@@ -682,100 +500,75 @@ func TestTaskFlow(t *testing.T) {
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 		req.AddCookie(cookie)
 		rec := httptest.NewRecorder()
-		h.ServeHTTP(rec, req)
+		a.ServeHTTP(rec, req)
 		return rec
 	}
 
 	if rec := post(url.Values{"title": {"no token"}}); rec.Code != http.StatusForbidden {
 		t.Fatalf("POST without CSRF token = %d, want 403", rec.Code)
 	}
-	if rec := post(url.Values{"csrf_token": {token}, "title": {"  "}}); !strings.Contains(rec.Header().Get("Location"), "error=") {
-		t.Fatalf("blank title should redirect with an error, got %q", rec.Header().Get("Location"))
+	if rec := post(url.Values{"csrf_token": {token}, "title": {"   "}}); !strings.Contains(rec.Header().Get("Location"), "error=") {
+		t.Fatalf("blank title should redirect with error, got %q", rec.Header().Get("Location"))
 	}
 	if rec := post(url.Values{"csrf_token": {token}, "title": {"Write the tutorial"}}); rec.Code != http.StatusSeeOther {
 		t.Fatalf("valid POST = %d, want 303", rec.Code)
 	}
 
 	list := httptest.NewRecorder()
-	h.ServeHTTP(list, httptest.NewRequest(http.MethodGet, "/", nil))
+	a.ServeHTTP(list, httptest.NewRequest(http.MethodGet, "/tasks", nil))
 	if !strings.Contains(list.Body.String(), "Write the tutorial") {
-		t.Fatal("new task not listed on GET /")
+		t.Fatal("new task not listed on GET /tasks")
 	}
 }
 ```
+
+Run the test suite:
 
 ```bash
 krew test
 ```
 
-```text
-INFO running tests module=todo-app
-INFO go test args="test ./..."
-ok  	todo-app/internal/app	0.552s
-```
-
 ---
 
-## Step 7: Build a Single Binary and Deploy
+## Step 7: Build and Deploy
+
+Compile a production binary:
 
 ```bash
 krew build
 ```
 
-```text
-INFO building binary kind=app entry=. output=.../todo-app/.krewire/build/bin/todo-app
-created .../todo-app/.krewire/build/bin/todo-app
-```
-
-The binary embeds the views, the Krewire UI components, the migrations, and the static assets. The SQLite driver is pure Go, so you can cross-compile for a Linux server from any machine:
+Cross-compile for Linux:
 
 ```bash
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 krew build
-file .krewire/build/bin/todo-app
 ```
 
-```text
-.krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
-```
-
-Deploy by copying **two files** — the scaffolded `main.go` reads `krewire.yaml` from the working directory at start-up:
+Copy the binary, `krewire.yaml`, and `views/` to your server and start it:
 
 ```bash
-scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
-ssh user@server 'cd /opt/todo-app && APP_ADDR=:8080 TODO_DB=/opt/todo-app/data.db ./todo-app'
+scp -r .krewire/build/bin/todo-app krewire.yaml views user@server:/opt/todo-app/
+ssh user@server 'cd /opt/todo-app && PORT=8080 DATABASE_URL=sqlite:///opt/todo-app/data.db ./todo-app'
 ```
 
-On first start the binary creates the database file and applies the migrations. For a systemd unit, a reverse proxy with TLS, or a container image, continue with [Deployment & Operations](/guides/deployment-and-operations).
+For systemd units, TLS reverse proxies, and container images, see [Deployment & Operations](/guides/deployment-and-operations).
 
 ---
 
-## The Companion Project
-
-The complete, tested code of this tutorial lives in the krewire.com repository:
-
-```bash
-git clone --depth 1 https://github.com/krewire/krewire.com
-cd krewire/examples/todo-app
-go test ./...
-go run .
-```
-
-Its `go.mod` pins the exact core version this tutorial was verified with.
-
 ## Recap
 
-| You used | For |
+| Tool / Package | Purpose |
 | :--- | :--- |
-| `krew new --app`, `krew make model`, `krew make migration` | Scaffolding the app, the model, and the SQL migration |
-| `orm` + `modernc.org/sqlite` | SQLite access with a fluent, parameterized query API |
-| `.kiw` + Krewire UI | The page, with `Badge`, `Alert`, `Input`, `Button`, and `Card` |
-| `web.PageSpec{DataFunc}` | Per-request data for the page |
-| `validation` + post/redirect/get | Server-side validation with friendly errors |
-| `web.CSRF()` | Token-based CSRF protection on every form |
-| `krew dev`, `krew test`, `krew build` | Develop, verify, and ship one binary |
+| `krew new --app`, `krew make resource` | Scaffold app, model, repository, and SQL migration |
+| `DATABASE_URL` + `krew migrate` | Database connection and versioned schema changes |
+| `orm/repository` | Type-safe queries and CRUD bound to a domain model |
+| `.kiw` + Krewire UI | Server-rendered views with ready-made components |
+| `web.BaseController` + `RegisterController` | Route grouping, middleware, and `c.Render` |
+| `validation` + `web.CSRF()` | Input validation and token-based CSRF protection |
+| `krew dev`, `krew test`, `krew build` | Develop, test, and build for deployment |
 
 ## Next Steps
 
-- Understand when data is resolved at build time and when per request: [Data Flow: SSG vs Runtime](/architecture/data-flow).
-- Go deeper into the pieces: [App workload](/workloads/app), [`web`](/web-ui/web), [Database & ORM](/data-services/database-and-orm), [Security controls](/security-platforms/security).
-- Learn every `.kiw` feature: [**2.7 The `.kiw` DSL →**](/getting-started/dsl)
+- Learn how build-time and per-request rendering fit together: [Data Flow: SSG vs Runtime](/architecture/data-flow).
+- Explore [App workload](/workloads/app), [`web`](/web-ui/web), [Database & ORM](/data-services/database-and-orm), and [Security controls](/security-platforms/security).
+- Continue to [**2.7 The `.kiw` DSL →**](/getting-started/dsl).
