@@ -178,7 +178,7 @@ Pelajari panduan lengkap untuk ekosistem Krewire:
 | **2.** | [**Memulai (Getting Started)**](/getting-started) | Jalur pemula: quickstart, tutorial aplikasi fullstack, instalasi, default zero-config, dan DSL `.kiw`. |
 | **3.** | [**Workload Mendalam**](/workloads) | Arsitektur rinci untuk 8 jenis workload (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
 | **4.** | [**Pustaka Inti & Fondasi**](/core-libraries) | Model domain dasar, supervisor siklus hidup kernel, konfigurasi, validasi, resiliensi, dan pengujian. |
-| **5.** | [**Framework Web & UI**](/web-ui) | Router radix HTTP, wadah aplikasi monolit, runtime WebAssembly, dan toolkit TUI. |
+| **5.** | [**Pustaka Web & UI**](/web-ui) | Router radix HTTP, wadah aplikasi monolit, runtime WebAssembly, dan TUI Library. |
 | **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireTS, design tokens, dan seluruh 66 komponen `.kiw` dengan pratinjau langsung. |
 | **7.** | [**Data, Penyimpanan & Layanan**](/data-services) | ORM multi-driver (adapter `hub/*`), penyimpanan objek, sistem berkas virtual, caching, email transaksional, dan pembayaran. |
 | **8.** | [**Keamanan & Platform Ekosistem**](/security-platforms) | Kontrol keamanan, platform identitas `auth`, PaaS hybrid `cloud`, engine AI `agent`, dan workspace `dash`. |

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Building Applications with Krewire Framework — krewire</title>
+<title>Building Applications with Krewire Libraries — krewire</title>
 <link rel="stylesheet" href="/assets/krewire.css?v=63615c0d">
 <style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
 <body>
@@ -157,7 +157,7 @@
             
           
             
-            <a href="/getting-started/krewire-framework" class="toc-sub active"><span class="num">2.9</span> <span class="toc-text">Building Applications with Krewire Framework</span></a>
+            <a href="/getting-started/krewire-libraries" class="toc-sub active"><span class="num">2.9</span> <span class="toc-text">Building Applications with Krewire Libraries</span></a>
             
           
         </div>
@@ -251,8 +251,8 @@
       
       <div class="toc-group" data-group>
         <div class="toc-parent-row">
-          <a href="/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Web &amp; UI Framework</span></a>
-          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Web &amp; UI Framework">
+          <a href="/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Web &amp; UI Libraries</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Web &amp; UI Libraries">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
           </button>
         </div>
@@ -499,7 +499,7 @@
   <main>
     
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span class="sep">/</span><a href="/getting-started">Getting Started</a><span class="sep">/</span><span class="current">Building Applications with Krewire Framework</span>
+      <a href="/">Home</a><span class="sep">/</span><a href="/getting-started">Getting Started</a><span class="sep">/</span><span class="current">Building Applications with Krewire Libraries</span>
     </nav>
     
     
@@ -513,7 +513,7 @@
           
         </div>
         
-        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/getting-started/krewire-framework" data-progress-toggle="/getting-started/krewire-framework" data-progress-title="Building Applications with Krewire Framework" aria-pressed="false">
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/getting-started/krewire-libraries" data-progress-toggle="/getting-started/krewire-libraries" data-progress-title="Building Applications with Krewire Libraries" aria-pressed="false">
           <span class="check-icon" aria-hidden="true">○</span>
           <span class="label-text">Mark as completed</span>
         </button>
@@ -528,7 +528,7 @@
             <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/5</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-create-a-new-application" class="lg-section-link" data-section-id="1-create-a-new-application">1. Create a New Application</a></li><li><a href="#2-implement-a-krewiremodule" class="lg-section-link" data-section-id="2-implement-a-krewiremodule">2. Implement a krewire.Module</a></li><li><a href="#3-wire-the-application-composition-root" class="lg-section-link" data-section-id="3-wire-the-application-composition-root">3. Wire the Application Composition Root</a></li><li><a href="#4-add-persistence-and-kiw-ui" class="lg-section-link" data-section-id="4-add-persistence-and-kiw-ui">4. Add Persistence and .kiw UI</a></li><li><a href="#5-test-and-build-for-production" class="lg-section-link" data-section-id="5-test-and-build-for-production">5. Test and Build for Production</a></li>
+            <li><a href="#1-create-a-new-application" class="lg-section-link" data-section-id="1-create-a-new-application">1. Create a New Application</a></li><li><a href="#2-implement-an-appmodule" class="lg-section-link" data-section-id="2-implement-an-appmodule">2. Implement an app.Module</a></li><li><a href="#3-wire-the-application-composition-root" class="lg-section-link" data-section-id="3-wire-the-application-composition-root">3. Wire the Application Composition Root</a></li><li><a href="#4-add-persistence-and-kiw-ui" class="lg-section-link" data-section-id="4-add-persistence-and-kiw-ui">4. Add Persistence and .kiw UI</a></li><li><a href="#5-test-and-build-for-production" class="lg-section-link" data-section-id="5-test-and-build-for-production">5. Test and Build for Production</a></li>
           </ol>
         </div>
         
@@ -538,8 +538,8 @@
       
     </section>
     
-    <article class="chapter"><h1 id="building-applications-with-krewire-framework">Building Applications with Krewire Framework</h1>
-<p><strong>Krewire Framework</strong> (<code>github.com/krewire/krewire</code>) is the composite application framework of the Krewire ecosystem. It composes Krewire Libraries (<code>pkg.krewire.com/go/*</code>), <code>.kiw</code> UI, TUI, and BDD testing into a single cohesive application lifecycle with zero vendor lock-in.</p>
+    <article class="chapter"><h1 id="building-applications-with-krewire-libraries">Building Applications with Krewire Libraries</h1>
+<p><strong>Krewire Libraries</strong> (<code>pkg.krewire.com/go/app</code> and <code>pkg.krewire.com/go/*</code>) compose the application runtime, <strong>UI Library</strong> (<code>.kiw</code> UI), <strong>TUI Library</strong>, and <strong>Testing Library</strong> into a single cohesive application lifecycle with zero vendor lock-in.</p>
 <hr>
 <h2 id="1-create-a-new-application">1. Create a New Application</h2>
 <p>Scaffold a new project and generate your first domain vertical slice using <code>krew</code>:</p>
@@ -549,12 +549,12 @@ krew make module orders
 </code></pre>
 <p>Your application follows the <strong>Pragmatic Modular Monolith</strong> layout:</p>
 <pre><code class="language-text">myapp/
-├── main.go                  # Minimal entrypoint: boot and run Krewire Framework
+├── main.go                  # Minimal entrypoint: boot and run your app with pkg.krewire.com/go/app
 ├── config/                  # Typed runtime configuration
 ├── app/
 │   ├── app.go               # Module registration and shared middleware
 │   └── modules/
-│       └── orders/          # Cohesive domain vertical slice (krewire.Module)
+│       └── orders/          # Cohesive domain vertical slice (app.Module)
 │           ├── module.go
 │           ├── model.go
 │           ├── store.go
@@ -566,14 +566,14 @@ krew make module orders
 └── web/                     # .kiw layouts, pages, components, and public assets
 </code></pre>
 <hr>
-<h2 id="2-implement-a-krewiremodule">2. Implement a <code>krewire.Module</code></h2>
-<p>Every feature under <code>app/modules/&lt;feature&gt;/</code> implements <code>krewire.Module</code> (<code>Name</code>, <code>Register</code>, <code>Boot</code>, <code>Shutdown</code>). Keep business logic in <code>Service</code> depending on a <code>Store</code> interface so database or external drivers can be swapped at any time:</p>
+<h2 id="2-implement-an-appmodule">2. Implement an <code>app.Module</code></h2>
+<p>Every feature under <code>app/modules/&lt;feature&gt;/</code> implements <code>app.Module</code> (<code>Name</code>, <code>Register</code>, <code>Boot</code>, <code>Shutdown</code>). Keep business logic in <code>Service</code> depending on a <code>Store</code> interface so database or external drivers can be swapped at any time:</p>
 <pre><code class="language-go">package orders
 
 import (
 	&#34;context&#34;
 
-	&#34;github.com/krewire/krewire&#34;
+	&#34;pkg.krewire.com/go/app&#34;
 )
 
 type Module struct {
@@ -592,17 +592,17 @@ func NewModule() *Module {
 
 func (m *Module) Name() string { return &#34;orders&#34; }
 
-func (m *Module) Register(app *krewire.Application) error {
+func (m *Module) Register(a *app.Application) error {
 	m.handler.RegisterRoutes(app)
 	return nil
 }
 
-func (m *Module) Boot(_ context.Context, _ *krewire.Application) error { return nil }
+func (m *Module) Boot(_ context.Context, _ *app.Application) error { return nil }
 func (m *Module) Shutdown(_ context.Context) error                    { return nil }
 </code></pre>
 <hr>
 <h2 id="3-wire-the-application-composition-root">3. Wire the Application Composition Root</h2>
-<p>In <code>app/app.go</code> (and <code>main.go</code>), initialize <code>krewire.New</code>, register feature modules, boot, and run with graceful shutdown:</p>
+<p>In <code>app/app.go</code> (and <code>main.go</code>), initialize <code>app.New</code>, register feature modules, boot, and run with graceful shutdown:</p>
 <pre><code class="language-go">package main
 
 import (
@@ -611,7 +611,7 @@ import (
 	&#34;os/signal&#34;
 	&#34;syscall&#34;
 
-	&#34;github.com/krewire/krewire&#34;
+	&#34;pkg.krewire.com/go/app&#34;
 	&#34;myapp/app/modules/orders&#34;
 )
 
@@ -619,7 +619,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	fw := krewire.New(krewire.Config{
+	a := app.New(app.Config{
 		Name: &#34;myapp&#34;,
 		Addr: &#34;:8080&#34;,
 	})
@@ -653,7 +653,7 @@ CGO_ENABLED=0 go build -o bin/myapp .
     
     <div class="learning-chapter-footer">
       <span class="lcf-hint">Finished this lesson?</span>
-      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/getting-started/krewire-framework" data-progress-toggle="/getting-started/krewire-framework" data-progress-title="Building Applications with Krewire Framework" aria-pressed="false">
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/getting-started/krewire-libraries" data-progress-toggle="/getting-started/krewire-libraries" data-progress-title="Building Applications with Krewire Libraries" aria-pressed="false">
         <span class="check-icon" aria-hidden="true">○</span>
         <span class="label-text">Mark as completed</span>
       </button>

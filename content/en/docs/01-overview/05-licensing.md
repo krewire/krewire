@@ -6,7 +6,7 @@ date: "2026-12-02"
 
 # Licensing
 
-Krewire is structured around an **open-core** boundary: its foundational libraries, UI system, TUI framework, agent runtime, and public portals are released under the **MIT License**, while enterprise platform services and future commercial tiers are classified separately.
+Krewire is structured around an **open-core** boundary: its foundational libraries, UI Library, TUI Library, Testing Library, agent runtime, and public portals are released under the **MIT License**, while enterprise platform services and future commercial tiers are classified separately.
 
 ---
 

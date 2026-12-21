@@ -127,5 +127,5 @@ The complete list is in the [CLI Command Reference](/cli-reference/commands).
 ## Next Steps
 
 - Start the track: [**2.1 Quickstart →**](/getting-started/quickstart)
-- Build with the composite framework: [**2.9 Krewire Framework Guide →**](/getting-started/krewire-framework)
+- Build with Krewire Libraries: [**2.9 Krewire Libraries Guide →**](/getting-started/krewire-libraries)
 - Prefer to read the big picture first? See [**1. Overview →**](/overview).

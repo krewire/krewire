@@ -120,12 +120,12 @@
           "title": "Server Model Context Protocol (MCP)",
           "path": "/id/getting-started/mcp-server",
           "prev": "/id/getting-started/dsl",
-          "next": "/id/getting-started/krewire-framework"
+          "next": "/id/getting-started/krewire-libraries"
         },
         {
           "label": "2.9",
-          "title": "Membangun Aplikasi dengan Krewire Framework",
-          "path": "/id/getting-started/krewire-framework",
+          "title": "Membangun Aplikasi dengan Krewire Libraries",
+          "path": "/id/getting-started/krewire-libraries",
           "prev": "/id/getting-started/mcp-server",
           "next": "/id/workloads"
         }
@@ -135,7 +135,7 @@
       "label": "3",
       "title": "Workload Mendalam",
       "path": "/id/workloads",
-      "prev": "/id/getting-started/krewire-framework",
+      "prev": "/id/getting-started/krewire-libraries",
       "next": "/id/workloads/app",
       "subs": [
         {
@@ -249,7 +249,7 @@
     },
     {
       "label": "5",
-      "title": "Framework Web \u0026 UI",
+      "title": "Pustaka Web \u0026 UI",
       "path": "/id/web-ui",
       "prev": "/id/core-libraries/testing",
       "next": "/id/web-ui/web",

@@ -127,5 +127,5 @@ Daftar lengkapnya ada di [Referensi Perintah CLI](/cli-reference/commands).
 ## Langkah Selanjutnya
 
 - Mulai jalurnya: [**2.1 Quickstart →**](/getting-started/quickstart)
-- Membangun dengan framework komposit: [**2.9 Panduan Krewire Framework →**](/getting-started/krewire-framework)
+- Membangun dengan Krewire Libraries: [**2.9 Panduan Krewire Libraries →**](/getting-started/krewire-libraries)
 - Ingin membaca gambaran besarnya terlebih dahulu? Lihat [**1. Ringkasan →**](/overview).

@@ -1,14 +1,14 @@
 ---
-title: "Web & UI Framework"
+title: "Web & UI Libraries"
 description: "Reference catalog for Krewire's web and user interface libraries: HTTP radix routing, application container, WebAssembly runtime, .kiw UI components, and TUI."
 date: "2026-10-25"
 ---
 
-# Web & UI Framework
+# Web & UI Libraries
 
 Krewire provides a complete, cohesive web and presentation layer designed for sub-millisecond latency, minimal memory footprints (~15MB RAM), and pure Go execution.
 
-The framework supports both server-rendered and interactive experiences:
+These libraries support both server-rendered and interactive experiences:
 
 - **Radix Tree Routing:** Zero-allocation routing engine with parameter extraction and middleware pipelines.
 - **Unified Monolith Architecture:** Application container with automatic dependency injection and lifecycle supervision.
@@ -77,7 +77,7 @@ The framework supports both server-rendered and interactive experiences:
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Terminal user interface framework built on Elm/Bubble Tea architecture, featuring ANSI styling, viewport scrolling, and interactive prompts.
+      TUI Library built on Elm/Bubble Tea architecture, featuring ANSI styling, viewport scrolling, and interactive prompts.
     </p>
   </div>
 

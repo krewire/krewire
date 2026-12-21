@@ -1,14 +1,14 @@
 ---
-title: "Framework Web & UI"
+title: "Pustaka Web & UI"
 description: "Katalog referensi pustaka web dan antarmuka pengguna Krewire: perutean HTTP radix, wadah aplikasi, runtime WebAssembly, komponen .kiw UI, dan TUI."
 date: "2026-10-25"
 ---
 
-# Framework Web & UI
+# Pustaka Web & UI
 
 Krewire menyediakan lapisan web dan presentasi yang kohesif, dirancang untuk latensi sub-milidetik, jejak memori minimal (~15MB RAM), dan eksekusi Go murni.
 
-Framework ini mendukung pengalaman render di sisi server maupun interaktivitas sisi klien:
+Pustaka ini mendukung pengalaman render di sisi server maupun interaktivitas sisi klien:
 
 - **Perutean Radix Tree:** Mesin perutean tanpa alokasi dengan ekstraksi parameter dan pipeline middleware.
 - **Arsitektur Monolit Terpadu:** Wadah aplikasi dengan injeksi dependensi otomatis dan supervisi siklus hidup.
@@ -77,7 +77,7 @@ Framework ini mendukung pengalaman render di sisi server maupun interaktivitas s
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Framework antarmuka terminal yang dibangun di atas arsitektur Elm/Bubble Tea, menampilkan pewarnaan ANSI, viewport scrolling, dan prompt interaktif.
+      TUI Library yang dibangun di atas arsitektur Elm/Bubble Tea, menampilkan pewarnaan ANSI, viewport scrolling, dan prompt interaktif.
     </p>
   </div>
 

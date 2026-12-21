@@ -6,7 +6,7 @@ date: "2026-12-02"
 
 # Lisensi
 
-Krewire disusun dengan batas **open-core**: pustaka fondasi, sistem UI, framework TUI, runtime agen, serta portal publiknya dirilis di bawah **MIT License**, sementara layanan platform enterprise dan tier komersial masa depan diklasifikasikan secara terpisah.
+Krewire disusun dengan batas **open-core**: pustaka fondasi, UI Library, TUI Library, Testing Library, runtime agen, serta portal publiknya dirilis di bawah **MIT License**, sementara layanan platform enterprise dan tier komersial masa depan diklasifikasikan secara terpisah.
 
 ---
 

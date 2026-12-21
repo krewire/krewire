@@ -120,12 +120,12 @@
           "title": "Model Context Protocol (MCP) Server",
           "path": "/getting-started/mcp-server",
           "prev": "/getting-started/dsl",
-          "next": "/getting-started/krewire-framework"
+          "next": "/getting-started/krewire-libraries"
         },
         {
           "label": "2.9",
-          "title": "Building Applications with Krewire Framework",
-          "path": "/getting-started/krewire-framework",
+          "title": "Building Applications with Krewire Libraries",
+          "path": "/getting-started/krewire-libraries",
           "prev": "/getting-started/mcp-server",
           "next": "/workloads"
         }
@@ -135,7 +135,7 @@
       "label": "3",
       "title": "Workloads",
       "path": "/workloads",
-      "prev": "/getting-started/krewire-framework",
+      "prev": "/getting-started/krewire-libraries",
       "next": "/workloads/app",
       "subs": [
         {
@@ -249,7 +249,7 @@
     },
     {
       "label": "5",
-      "title": "Web \u0026 UI Framework",
+      "title": "Web \u0026 UI Libraries",
       "path": "/web-ui",
       "prev": "/core-libraries/testing",
       "next": "/web-ui/web",

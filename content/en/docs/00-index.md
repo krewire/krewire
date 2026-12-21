@@ -22,7 +22,7 @@ You do **not** need to read about architecture to use it. Follow the stages belo
 | **1. First success** | Install `krew`, scaffold a project, and build something runnable. | [2. Getting Started](/getting-started) |
 | **2. Build products** | Choose the right workload and learn its lifecycle and commands. | [3. Workloads](/workloads) |
 | **3. Learn the foundations** | Understand the domain model, lifecycle, config, validation, and resilience. | [4. Core & Foundation Libraries](/core-libraries) |
-| **4. Build interfaces** | Add HTTP routing, application containers, WASM, and a design system. | [5. Web & UI Framework](/web-ui) · [6. Krewire UI](/ui) |
+| **4. Build interfaces** | Add HTTP routing, application containers, WASM, and a design system. | [5. Web & UI Libraries](/web-ui) · [6. Krewire UI](/ui) |
 | **5. Add data and services** | Persist data, cache, store files, send mail, and integrate payments. | [7. Data, Storage & Services](/data-services) |
 | **6. Secure and scale** | Apply security controls, identity, cloud, and AI platform capabilities. | [8. Security & Ecosystem Platforms](/security-platforms) |
 | **7. Operate and reference** | Look up commands, configuration, and production playbooks. | [9. CLI Reference](/cli-reference) · [10. Guides & Best Practices](/guides) |
@@ -122,7 +122,7 @@ You do **not** need to read about architecture to use it. Follow the stages belo
 | [2. Getting Started](/getting-started) | **Beginner track**: quickstart, fullstack tutorial, installation, configuration, `.kiw` DSL. |
 | [3. Workloads](/workloads) | One guide per workload: `app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`. |
 | [4. Core & Foundation Libraries](/core-libraries) | Model, lifecycle, config, validation, resilience, testing. |
-| [5. Web & UI Framework](/web-ui) | Router, application container, WASM runtime, and TUI. |
+| [5. Web & UI Libraries](/web-ui) | Router, application container, WASM runtime, and TUI Library. |
 | [6. Krewire UI](/ui) | The design system and all 66 components, with live previews. |
 | [7. Data, Storage & Services](/data-services) | ORM, object storage, filesystem, cache, mail, payments. |
 | [8. Security & Ecosystem Platforms](/security-platforms) | Security controls, auth, identity, cloud, AI agents. |

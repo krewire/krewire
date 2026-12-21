@@ -178,7 +178,7 @@ Explore the comprehensive manual for the Krewire ecosystem:
 | **2.** | [**Getting Started**](/getting-started) | The beginner track: quickstart, fullstack app tutorial, installation, zero-config defaults, and `.kiw` DSL. |
 | **3.** | [**Workloads in Depth**](/workloads) | Detailed architecture and guides for all 8 workloads (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
 | **4.** | [**Core & Foundation Libraries**](/core-libraries) | Fundamental domain model, kernel lifecycle supervisor, config, validation, resilience, and testing. |
-| **5.** | [**Web & UI Framework**](/web-ui) | Radix HTTP router, application container, WebAssembly runtime, and TUI toolkit. |
+| **5.** | [**Web & UI Libraries**](/web-ui) | Radix HTTP router, application container, WebAssembly runtime, and TUI Library. |
 | **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireTS, design tokens, and all 66 `.kiw` components with live previews. |
 | **7.** | [**Data, Storage & Services**](/data-services) | Multi-driver ORM (`hub/*` adapters), object storage, virtual filesystem, caching, transactional mail, and payments. |
 | **8.** | [**Security & Ecosystem Platforms**](/security-platforms) | Security controls, `auth` IAM platform, `cloud` hybrid PaaS, `agent` AI engine, and `dash` virtual workspace. |

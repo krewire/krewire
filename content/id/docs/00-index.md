@@ -22,7 +22,7 @@ Anda **tidak** perlu membaca tentang arsitektur untuk menggunakannya. Ikuti taha
 | **1. Sukses pertama** | Instal `krew`, scaffold proyek, dan build sesuatu yang bisa dijalankan. | [2. Memulai](/getting-started) |
 | **2. Bangun produk** | Pilih workload yang tepat dan pelajari siklus hidup serta perintahnya. | [3. Workload](/workloads) |
 | **3. Pelajari fondasi** | Pahami model domain, siklus hidup, konfigurasi, validasi, dan resiliensi. | [4. Pustaka Inti & Fondasi](/core-libraries) |
-| **4. Bangun antarmuka** | Tambahkan routing HTTP, wadah aplikasi, WASM, dan design system. | [5. Framework Web & UI](/web-ui) · [6. Krewire UI](/ui) |
+| **4. Bangun antarmuka** | Tambahkan routing HTTP, wadah aplikasi, WASM, dan design system. | [5. Pustaka Web & UI](/web-ui) · [6. Krewire UI](/ui) |
 | **5. Tambahkan data dan layanan** | Simpan data, cache, berkas, kirim email, dan integrasikan pembayaran. | [7. Data, Penyimpanan & Layanan](/data-services) |
 | **6. Amankan dan skalakan** | Terapkan kontrol keamanan, identitas, cloud, dan kapabilitas platform AI. | [8. Keamanan & Platform Ekosistem](/security-platforms) |
 | **7. Operasikan dan referensi** | Cari perintah, konfigurasi, dan playbook produksi. | [9. Referensi CLI](/cli-reference) · [10. Panduan & Praktik Terbaik](/guides) |
@@ -122,7 +122,7 @@ Anda **tidak** perlu membaca tentang arsitektur untuk menggunakannya. Ikuti taha
 | [2. Memulai](/getting-started) | **Jalur pemula**: quickstart, tutorial fullstack, instalasi, konfigurasi, DSL `.kiw`. |
 | [3. Workload](/workloads) | Satu panduan per workload: `app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`. |
 | [4. Pustaka Inti & Fondasi](/core-libraries) | Model, siklus hidup, konfigurasi, validasi, resiliensi, pengujian. |
-| [5. Framework Web & UI](/web-ui) | Router, wadah aplikasi, runtime WASM, dan TUI. |
+| [5. Pustaka Web & UI](/web-ui) | Router, wadah aplikasi, runtime WASM, dan TUI Library. |
 | [6. Krewire UI](/ui) | Design system dan seluruh 66 komponen, dengan pratinjau langsung. |
 | [7. Data, Penyimpanan & Layanan](/data-services) | ORM, penyimpanan objek, sistem berkas, cache, email, pembayaran. |
 | [8. Keamanan & Platform Ekosistem](/security-platforms) | Kontrol keamanan, auth, identitas, cloud, agen AI. |
