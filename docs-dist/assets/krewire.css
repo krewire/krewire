@@ -6895,3 +6895,21 @@ body, body::before {
     display: none !important;
   }
 }
+
+.sidebar-search-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  margin-bottom: 0.9rem !important;
+}
+.sidebar-search-row .sidebar-search {
+  flex: 1 !important;
+  min-width: 0 !important;
+  margin-bottom: 0 !important;
+}
+.sidebar-search-row .toc-action-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+}
