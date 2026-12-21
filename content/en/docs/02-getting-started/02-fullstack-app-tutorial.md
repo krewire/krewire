@@ -313,9 +313,9 @@ Create `web/views/TaskBoard.kiw`:
 
 > **Rule of thumb for dynamic data:** pass request data to components **as props** (`text={summary}`, `value={draft}`, `message={error}`). The content *between* a component's tags (its body, like the paragraph inside `<Card>`) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The [data-flow guide](/architecture/data-flow) explains the mechanics.
 
-### 4.2 Load `.kiw` views into the app
+### 4.2 Point the app to your views root
 
-Expose the embedded `.kiw` folder and pass it to `.WithViews(...)` on your app:
+You do not register individual pages or view files. Point the app to your views root directory once, and resolve any `.kiw` file by relative path (for example, `app.View("tasks/index", data)` reads `tasks/index.kiw`):
 
 ```go
 // web/views/embed.go
@@ -330,8 +330,11 @@ var Files embed.FS
 ```go
 a := app.New(app.Config{Name: "todo-app"}).
 	WithMigrations(migrations.Files).
-	WithViews(views.Files)
+	WithViews(views.Files). // or .WithViewsDir("web/views") when serving from disk
+	RegisterController("/tasks", &tasksController{})
 ```
+
+When mounting a controller with `.RegisterController(prefix, ctrl)`, the app wires its routes and automatically attaches `app.View` to any controller implementing `SetViewRenderer`. If you also use service providers, implement `BootableProvider` (`Register` followed by `Boot`) so bindings are ready before startup logic runs.
 
 ### 4.3 Mount the page
 
