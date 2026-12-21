@@ -102,17 +102,38 @@ import (
 
 // Task is one row of the tasks table.
 type Task struct {
-	ID        int64     `json:"id" db:"id"`
-	Title     string    `json:"title" db:"title"`
-	Done      bool      `json:"done" db:"done"`
-	CreatedAt time.Time `json:"created_at" db:"created_at"`
+	ID        int64     `json:"id"`
+	Title     string    `json:"title"`
+	Done      bool      `json:"done"`
+	CreatedAt time.Time `json:"created_at"`
 }
-
-// TableName maps Task to the "tasks" table (orm would default to "task").
-func (Task) TableName() string { return "tasks" }
 ```
 
-`orm` maps exported fields to snake_case columns (`CreatedAt` → `created_at`), treats an integer `ID` as an auto-increment primary key, and uses `TableName()` when the model defines it.
+Keep the domain model free of database table names or `db:` tags. Put the table mapping in a dedicated **repository** (`repository.go`) so storage details never leak into your domain layer:
+
+```go
+// repository.go
+package task
+
+import "time"
+
+const tasksTable = "tasks"
+
+type taskRecord struct {
+	ID        int64     `db:"id"`
+	Title     string    `db:"title"`
+	Done      bool      `db:"done"`
+	CreatedAt time.Time `db:"created_at"`
+}
+
+func (taskRecord) TableName() string { return tasksTable }
+
+func (r taskRecord) toDomain() Task {
+	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+}
+```
+
+`orm` maps exported fields to snake_case columns (`CreatedAt` → `created_at`), treats an integer `ID` as an auto-increment primary key, and uses `TableName()` on the repository record rather than the domain model.
 
 ### 2.3 Write the migration
 

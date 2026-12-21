@@ -102,17 +102,38 @@ import (
 
 // Task is one row of the tasks table.
 type Task struct {
-	ID        int64     `json:"id" db:"id"`
-	Title     string    `json:"title" db:"title"`
-	Done      bool      `json:"done" db:"done"`
-	CreatedAt time.Time `json:"created_at" db:"created_at"`
+	ID        int64     `json:"id"`
+	Title     string    `json:"title"`
+	Done      bool      `json:"done"`
+	CreatedAt time.Time `json:"created_at"`
 }
-
-// TableName maps Task to the "tasks" table (orm would default to "task").
-func (Task) TableName() string { return "tasks" }
 ```
 
-`orm` memetakan field yang diekspor ke kolom snake_case (`CreatedAt` → `created_at`), memperlakukan `ID` bertipe integer sebagai primary key auto-increment, dan menggunakan `TableName()` jika model mendefinisikannya.
+Jaga agar domain model bebas dari nama tabel maupun tag `db:`. Letakkan pemetaan tabel di **repository** terpisah (`repository.go`) agar detail penyimpanan tidak bocor ke lapisan domain:
+
+```go
+// repository.go
+package task
+
+import "time"
+
+const tasksTable = "tasks"
+
+type taskRecord struct {
+	ID        int64     `db:"id"`
+	Title     string    `db:"title"`
+	Done      bool      `db:"done"`
+	CreatedAt time.Time `db:"created_at"`
+}
+
+func (taskRecord) TableName() string { return tasksTable }
+
+func (r taskRecord) toDomain() Task {
+	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+}
+```
+
+`orm` memetakan field yang diekspor ke kolom snake_case (`CreatedAt` → `created_at`), memperlakukan `ID` bertipe integer sebagai primary key auto-increment, dan membaca `TableName()` dari record repository, bukan dari domain model.
 
 ### 2.3 Tulis migrasi
 

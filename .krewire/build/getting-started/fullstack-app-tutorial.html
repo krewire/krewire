@@ -606,16 +606,34 @@ import (
 
 // Task is one row of the tasks table.
 type Task struct {
-	ID        int64     `json:&#34;id&#34; db:&#34;id&#34;`
-	Title     string    `json:&#34;title&#34; db:&#34;title&#34;`
-	Done      bool      `json:&#34;done&#34; db:&#34;done&#34;`
-	CreatedAt time.Time `json:&#34;created_at&#34; db:&#34;created_at&#34;`
+	ID        int64     `json:&#34;id&#34;`
+	Title     string    `json:&#34;title&#34;`
+	Done      bool      `json:&#34;done&#34;`
+	CreatedAt time.Time `json:&#34;created_at&#34;`
+}
+</code></pre>
+<p>Keep the domain model free of database table names or <code>db:</code> tags. Put the table mapping in a dedicated <strong>repository</strong> (<code>repository.go</code>) so storage details never leak into your domain layer:</p>
+<pre><code class="language-go">// repository.go
+package task
+
+import &#34;time&#34;
+
+const tasksTable = &#34;tasks&#34;
+
+type taskRecord struct {
+	ID        int64     `db:&#34;id&#34;`
+	Title     string    `db:&#34;title&#34;`
+	Done      bool      `db:&#34;done&#34;`
+	CreatedAt time.Time `db:&#34;created_at&#34;`
 }
 
-// TableName maps Task to the &#34;tasks&#34; table (orm would default to &#34;task&#34;).
-func (Task) TableName() string { return &#34;tasks&#34; }
+func (taskRecord) TableName() string { return tasksTable }
+
+func (r taskRecord) toDomain() Task {
+	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+}
 </code></pre>
-<p><code>orm</code> maps exported fields to snake<em>case columns (<code>CreatedAt</code> → `created</em>at<code>), treats an integer </code>ID<code>as an auto-increment primary key, and uses</code>TableName()` when the model defines it.</p>
+<p><code>orm</code> maps exported fields to snake<em>case columns (<code>CreatedAt</code> → `created</em>at<code>), treats an integer </code>ID<code>as an auto-increment primary key, and uses</code>TableName()` on the repository record rather than the domain model.</p>
 <h3 id="23-write-the-migration">2.3 Write the migration</h3>
 <pre><code class="language-bash">krew make migration create_tasks
 </code></pre>
