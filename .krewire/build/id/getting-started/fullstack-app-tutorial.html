@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
           <span class="lg-pill lg-step">Pelajaran 11 dari 141</span>
-          <span class="lg-pill lg-time">~17 menit baca</span>
+          <span class="lg-pill lg-time">~16 menit baca</span>
           
           
         </div>
@@ -694,9 +694,6 @@ krew migrate up                    # terapkan migrasi yang tertunda
 krew migrate status                # cek status migrasi
 krew migrate down                  # rollback migrasi terakhir
 </code></pre>
-<blockquote>
-<p><strong>Jalan pintas untuk prototipe:</strong> <code>db.AutoMigrate(ctx, &amp;models.Task{})</code> membuat tabel langsung dari struct (<code>CREATE TABLE IF NOT EXISTS</code>). Perintah ini tidak pernah mengubah tabel yang sudah ada, jadi beralihlah ke berkas migrasi begitu Anda memiliki data yang perlu dipertahankan.</p>
-</blockquote>
 <hr>
 <h2 id="langkah-3-tulis-query-crud">Langkah 3: Tulis Query CRUD</h2>
 <p>Buat <code>internal/tasks/tasks.go</code> berisi store. Daftar impornya sudah mencakup apa yang ditambahkan Langkah 5 ke berkas yang sama, sehingga proyek dapat dikompilasi kembali di akhir Langkah 5:</p>

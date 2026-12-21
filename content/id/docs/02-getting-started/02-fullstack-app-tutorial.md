@@ -211,8 +211,6 @@ krew migrate status                # cek status migrasi
 krew migrate down                  # rollback migrasi terakhir
 ```
 
-> **Jalan pintas untuk prototipe:** `db.AutoMigrate(ctx, &models.Task{})` membuat tabel langsung dari struct (`CREATE TABLE IF NOT EXISTS`). Perintah ini tidak pernah mengubah tabel yang sudah ada, jadi beralihlah ke berkas migrasi begitu Anda memiliki data yang perlu dipertahankan.
-
 ---
 
 ## Langkah 3: Tulis Query CRUD

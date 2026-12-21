@@ -694,9 +694,6 @@ krew migrate up                    # apply pending migrations
 krew migrate status                # inspect applied and pending migrations
 krew migrate down                  # roll back the last applied migration
 </code></pre>
-<blockquote>
-<p><strong>Prototyping shortcut:</strong> <code>db.AutoMigrate(ctx, &amp;models.Task{})</code> creates a table straight from the struct (<code>CREATE TABLE IF NOT EXISTS</code>). It never alters existing tables, so switch to migration files once you have data to keep.</p>
-</blockquote>
 <hr>
 <h2 id="step-3-write-the-crud-queries">Step 3: Write the CRUD Queries</h2>
 <p>Create <code>internal/tasks/tasks.go</code> with the store. The imports already include what Step 5 adds to this same file, so the project compiles again at the end of Step 5:</p>

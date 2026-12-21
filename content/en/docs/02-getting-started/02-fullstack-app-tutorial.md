@@ -211,8 +211,6 @@ krew migrate status                # inspect applied and pending migrations
 krew migrate down                  # roll back the last applied migration
 ```
 
-> **Prototyping shortcut:** `db.AutoMigrate(ctx, &models.Task{})` creates a table straight from the struct (`CREATE TABLE IF NOT EXISTS`). It never alters existing tables, so switch to migration files once you have data to keep.
-
 ---
 
 ## Step 3: Write the CRUD Queries
