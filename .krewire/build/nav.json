@@ -1,5 +1,5 @@
 {
-  "title": "krewire",
+  "title": "Krewire Docs",
   "base_path": "/",
   "items": [
     {
@@ -55,6 +55,13 @@
           "title": "Sponsorship",
           "path": "/overview/sponsorship",
           "prev": "/overview/contributing",
+          "next": "/overview/release-notes"
+        },
+        {
+          "label": "1.8",
+          "title": "Release Notes",
+          "path": "/overview/release-notes",
+          "prev": "/overview/sponsorship",
           "next": "/getting-started"
         }
       ]
@@ -63,7 +70,7 @@
       "label": "2",
       "title": "Getting Started",
       "path": "/getting-started",
-      "prev": "/overview/sponsorship",
+      "prev": "/overview/release-notes",
       "next": "/getting-started/quickstart",
       "subs": [
         {

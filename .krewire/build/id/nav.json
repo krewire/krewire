@@ -1,5 +1,5 @@
 {
-  "title": "krewire",
+  "title": "Dokumentasi Krewire",
   "base_path": "/id/",
   "items": [
     {
@@ -55,6 +55,13 @@
           "title": "Sponsorship",
           "path": "/id/overview/sponsorship",
           "prev": "/id/overview/contributing",
+          "next": "/id/overview/release-notes"
+        },
+        {
+          "label": "1.8",
+          "title": "Catatan Rilis",
+          "path": "/id/overview/release-notes",
+          "prev": "/id/overview/sponsorship",
           "next": "/id/getting-started"
         }
       ]
@@ -63,7 +70,7 @@
       "label": "2",
       "title": "Memulai (Getting Started)",
       "path": "/id/getting-started",
-      "prev": "/id/overview/sponsorship",
+      "prev": "/id/overview/release-notes",
       "next": "/id/getting-started/quickstart",
       "subs": [
         {
@@ -75,7 +82,7 @@
         },
         {
           "label": "2.2",
-          "title": "Membangun Aplikasi Fullstack dalam 15 Menit",
+          "title": "Bangun Aplikasi Fullstack dalam 15 Menit",
           "path": "/id/getting-started/fullstack-app-tutorial",
           "prev": "/id/getting-started/quickstart",
           "next": "/id/getting-started/installation"

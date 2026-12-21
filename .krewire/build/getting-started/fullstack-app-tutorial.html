@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Build a Fullstack App in 15 Minutes — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=a3a688c9">
+<title>Build a Fullstack App in 15 Minutes — Krewire Docs</title>
+<link rel="stylesheet" href="/assets/krewire.css?v=04c0f755">
 <style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -16,8 +16,9 @@
       <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
     </button>
     <a class="brand" href="/">
-      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 1254 1254" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
-      <span class="brand-text">krewire</span>
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="323 412 614 433" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire</span>
+      <span class="brand-badge">Docs</span>
       
     </a>
     <div class="nav-links">
@@ -58,10 +59,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="141">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/141</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -108,6 +109,10 @@
           
             
             <a href="/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+            
+            <a href="/overview/release-notes" class="toc-sub"><span class="num">1.8</span> <span class="toc-text">Release Notes</span></a>
             
           
         </div>
@@ -507,8 +512,8 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 11 of 141</span>
-          <span class="lg-pill lg-time">~15 min read</span>
+          <span class="lg-pill lg-step">Lesson 12 of 142</span>
+          <span class="lg-pill lg-time">~10 min read</span>
           
           
         </div>
@@ -525,10 +530,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/10</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/9</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#step-1-scaffold-the-app" class="lg-section-link" data-section-id="step-1-scaffold-the-app">Step 1: Scaffold the App</a></li><li><a href="#step-2-define-the-data-model-and-migration" class="lg-section-link" data-section-id="step-2-define-the-data-model-and-migration">Step 2: Define the Data Model and Migration</a></li><li><a href="#step-3-add-domain-queries" class="lg-section-link" data-section-id="step-3-add-domain-queries">Step 3: Add Domain Queries</a></li><li><a href="#step-4-build-the-page-in-kiw-with-krewire-ui" class="lg-section-link" data-section-id="step-4-build-the-page-in-kiw-with-krewire-ui">Step 4: Build the Page in .kiw with Krewire UI</a></li><li><a href="#step-5-handle-forms-with-validation-and-csrf-protection" class="lg-section-link" data-section-id="step-5-handle-forms-with-validation-and-csrf-protection">Step 5: Handle Forms with Validation and CSRF Protection</a></li><li><a href="#step-6-run-and-test-it" class="lg-section-link" data-section-id="step-6-run-and-test-it">Step 6: Run and Test It</a></li><li><a href="#step-7-build-a-single-binary-and-deploy" class="lg-section-link" data-section-id="step-7-build-a-single-binary-and-deploy">Step 7: Build a Single Binary and Deploy</a></li><li><a href="#the-companion-project" class="lg-section-link" data-section-id="the-companion-project">The Companion Project</a></li><li><a href="#recap" class="lg-section-link" data-section-id="recap">Recap</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
+            <li><a href="#step-1-scaffold-the-app" class="lg-section-link" data-section-id="step-1-scaffold-the-app">Step 1: Scaffold the App</a></li><li><a href="#step-2-model-repository-and-migration" class="lg-section-link" data-section-id="step-2-model-repository-and-migration">Step 2: Model, Repository, and Migration</a></li><li><a href="#step-3-add-domain-queries" class="lg-section-link" data-section-id="step-3-add-domain-queries">Step 3: Add Domain Queries</a></li><li><a href="#step-4-create-the-kiw-view" class="lg-section-link" data-section-id="step-4-create-the-kiw-view">Step 4: Create the .kiw View</a></li><li><a href="#step-5-controller-validation-csrf-and-app-wiring" class="lg-section-link" data-section-id="step-5-controller-validation-csrf-and-app-wiring">Step 5: Controller, Validation, CSRF, and App Wiring</a></li><li><a href="#step-6-run-and-test" class="lg-section-link" data-section-id="step-6-run-and-test">Step 6: Run and Test</a></li><li><a href="#step-7-build-and-deploy" class="lg-section-link" data-section-id="step-7-build-and-deploy">Step 7: Build and Deploy</a></li><li><a href="#recap" class="lg-section-link" data-section-id="recap">Recap</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
           </ol>
         </div>
         
@@ -549,62 +554,53 @@
 <li><a href="/getting-started/dsl">3 · The .kiw DSL</a></li>
 </ol>
 </nav>
-<p>You will build <strong>todo-app</strong>, a small task manager: a page that lists tasks stored in SQLite, a form to add a task with server-side validation, buttons to complete and delete tasks, CSRF protection on every form, and a single binary you can copy to a server.</p>
+<p>You will build <strong>todo-app</strong>, a task manager backed by SQLite with server-side validation, CSRF protection on every form, <code>.kiw</code> views styled with Krewire UI components, and a single binary ready to deploy.</p>
 <div class="overview-grid">
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrations, <code>.kiw</code> views, controllers, <code>validation</code>, <code>web.CSRF</code>, and <code>krew build</code>.</p>
   </div>
 <p></div></p>
-<p>Krewire provides the fullstack battery: HTTP router, dependency injection, multi-driver database ORM, schema migrations, validation, CSRF middleware, and <code>.kiw</code> component views.</p>
 <hr>
 <h2 id="step-1-scaffold-the-app">Step 1: Scaffold the App</h2>
 <pre><code class="language-bash">krew new todo-app --app
 cd todo-app
 </code></pre>
-<pre><code class="language-text">INFO scaffolded Krewire project name=todo-app variant=app files=17
-created todo-app/go.mod
-created todo-app/krewire.yaml
-created todo-app/main.go
-created todo-app/internal/app/app.go
-created todo-app/internal/config/config.go
-created todo-app/internal/http/http.go
-created todo-app/web/layouts/shell.go
-created todo-app/web/pages/pages.go
-created todo-app/web/components/components.go
-created todo-app/web/theme/theme.go
-created todo-app/assets/embed.go
-created todo-app/assets/public/app.css
-created todo-app/assets/public/app.js
-...
-</code></pre>
-<p>The parts you will touch:</p>
+<p>Here is the final structure you will build across the next steps:</p>
 <pre><code class="language-text">todo-app/
-├── main.go                 # loads `krewire.yaml`, builds the app, runs it — unchanged
-├── internal/app/app.go     # wiring: providers registered in the app container
-├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
-├── web/layouts/shell.go    # the HTML shell around every page — unchanged
-└── web/pages/pages.go      # the pages and their data
+├── main.go                           # app bootstrap, routes, and server startup
+├── krewire.yaml                      # project configuration
+├── .env                              # environment variables (DATABASE_URL, PORT)
+├── migrations/                       # timestamped SQL migrations
+│   └── embed.go
+├── views/
+│   └── tasks/
+│       └── index.kiw                 # task board template
+└── app/
+    └── modules/
+        └── tasks/
+            ├── model.go              # Task domain struct
+            ├── repository.go         # database queries via Krewire ORM
+            └── controller.go         # HTTP handlers and view rendering
 </code></pre>
-<p>Run it once to see the scaffold:</p>
+<p>Run the scaffold once to confirm your environment:</p>
 <pre><code class="language-bash">krew dev
 </code></pre>
 <p>Open <a href="http://localhost:8080">http://localhost:8080</a>, then stop the server with <code>Ctrl+C</code>.</p>
 <hr>
-<h2 id="step-2-define-the-data-model-and-migration">Step 2: Define the Data Model and Migration</h2>
+<h2 id="step-2-model-repository-and-migration">Step 2: Model, Repository, and Migration</h2>
 <h3 id="21-add-the-sqlite-driver">2.1 Add the SQLite driver</h3>
 <pre><code class="language-bash">go get modernc.org/sqlite@latest
 </code></pre>
-<h3 id="22-generate-the-model">2.2 Generate the model</h3>
-<pre><code class="language-bash">krew make model Task
+<h3 id="22-scaffold-the-domain-module">2.2 Scaffold the domain module</h3>
+<p>Generate the model, repository, and SQL migration in one command:</p>
+<pre><code class="language-bash">krew make resource Task
 </code></pre>
-<p>This creates <code>internal/models/task.go</code>. Replace its contents with:</p>
-<pre><code class="language-go">package models
+<p>This generates <code>app/modules/tasks/model.go</code>, <code>app/modules/tasks/repository.go</code>, and a timestamped migration.</p>
+<p>Update <code>app/modules/tasks/model.go</code>:</p>
+<pre><code class="language-go">package tasks
 
-import (
-	&#34;time&#34;
-)
+import &#34;time&#34;
 
-// Task is one row of the tasks table.
 type Task struct {
 	ID        int64     `json:&#34;id&#34;`
 	Title     string    `json:&#34;title&#34;`
@@ -612,9 +608,8 @@ type Task struct {
 	CreatedAt time.Time `json:&#34;created_at&#34;`
 }
 </code></pre>
-<p>Keep the domain model free of database table names or <code>db:</code> tags. In a <strong>domain-first</strong> layout, each domain lives in its own folder (<code>app/modules/tasks/</code>, <code>app/modules/orders/</code>, <code>app/modules/customers/</code>), with its own <code>model.go</code> and <code>repository.go</code>:</p>
-<pre><code class="language-go">// app/modules/tasks/repository.go
-package tasks
+<p>Update <code>app/modules/tasks/repository.go</code>:</p>
+<pre><code class="language-go">package tasks
 
 import (
 	&#34;pkg.krewire.com/go/data/orm&#34;
@@ -623,27 +618,19 @@ import (
 
 const tasksTable = &#34;tasks&#34;
 
-// Repository provides type-safe persistence for Task using Krewire ORM.
 type Repository struct {
 	*repository.BaseRepository[Task]
 }
 
-// NewRepository binds Task to the &#34;tasks&#34; database table.
 func NewRepository(db *orm.DB) *Repository {
 	return &amp;Repository{
 		BaseRepository: repository.New[Task](db, tasksTable),
 	}
 }
 </code></pre>
-<p>You can scaffold the model, repository, and migration in one command using either <strong><code>krew make model -m Task</code></strong> or <strong><code>krew make resource Task</code></strong> — no duplicate record struct or manual <code>toDomain()</code> needed. <code>repository.New[Task](db, tasksTable)</code> maps exported fields to snake<em>case columns (<code>CreatedAt</code> → `created</em>at<code>), gives you </code>FindByID<code>, </code>FindAll<code>, </code>FindWhere<code>, </code>Paginate<code>, </code>Create<code>, </code>Update<code>, </code>Save<code>, </code>Delete<code>, and </code>Transaction<code>, and keeps </code>model.go<code>completely free of database tags or</code>TableName()`.</p>
 <h3 id="23-write-the-migration">2.3 Write the migration</h3>
-<pre><code class="language-bash">krew make migration create_tasks
-</code></pre>
-<p><code>krew</code> creates <code>migrations/&lt;timestamp&gt;_create_tasks.sql</code> with empty <code>-- +up</code> and <code>-- +down</code> sections. Fill them in:</p>
-<pre><code class="language-sql">-- Migration: create_tasks
--- Created at: 2026-11-09T12:38:54Z
-
--- +up
+<p>Fill in the generated <code>migrations/&lt;timestamp&gt;_create_tasks.sql</code>:</p>
+<pre><code class="language-sql">-- +up
 CREATE TABLE IF NOT EXISTS tasks (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   title      TEXT     NOT NULL,
@@ -654,60 +641,38 @@ CREATE TABLE IF NOT EXISTS tasks (
 -- +down
 DROP TABLE IF EXISTS tasks;
 </code></pre>
-<p>Embed the migrations folder into the binary with <code>migrations/embed.go</code>:</p>
-<pre><code class="language-go">// Package migrations embeds the SQL files created by `krew make migration`.
-package migrations
+<p>Embed the migrations directory with <code>migrations/embed.go</code>:</p>
+<pre><code class="language-go">package migrations
 
 import &#34;embed&#34;
 
 //go:embed *.sql
 var Files embed.FS
 </code></pre>
-<h3 id="24-configure-the-database-in-env">2.4 Configure the database in <code>.env</code></h3>
-<p>Set <code>DATABASE_URL</code> in your <code>.env</code> (or environment):</p>
+<h3 id="24-configure-env">2.4 Configure <code>.env</code></h3>
+<p>Set <code>DATABASE_URL</code> in <code>.env</code>:</p>
 <pre><code class="language-env">DATABASE_URL=sqlite://./todo.db
+PORT=8080
 </code></pre>
-<p>Krewire opens the connection, binds it in the container (<code>a.DB()</code>), runs migrations on boot, and closes it gracefully on shutdown:</p>
-<pre><code class="language-go">package main
-
-import (
-	&#34;context&#34;
-	&#34;log&#34;
-
-	&#34;pkg.krewire.com/go/app&#34;
-	_ &#34;modernc.org/sqlite&#34;
-
-	&#34;todo-app/migrations&#34;
-)
-
-func main() {
-	a := app.New(app.Config{Name: &#34;todo-app&#34;}).
-		WithMigrations(migrations.Files)
-
-	log.Fatal(a.Run(context.Background()))
-}
-</code></pre>
-<p><strong>Managing migrations with <code>krew</code>:</strong></p>
-<pre><code class="language-bash">krew make migration add_due_date   # create a new timestamped migration file
+<p>Manage schema changes with <code>krew</code>:</p>
+<pre><code class="language-bash">krew make migration add_due_date   # create a new timestamped migration
 krew migrate up                    # apply pending migrations
 krew migrate status                # inspect applied and pending migrations
-krew migrate down                  # roll back the last applied migration (alias: rollback)
+krew migrate down                  # roll back the last migration (alias: rollback)
 krew migrate reset                 # roll back all applied migrations
 krew migrate refresh               # roll back all and re-run migrations
 krew migrate fresh                 # drop all migrations and re-run from scratch
-krew migrate redo                  # roll back the last migration and re-apply it
+krew migrate redo                  # roll back and re-apply the last migration
 </code></pre>
 <hr>
 <h2 id="step-3-add-domain-queries">Step 3: Add Domain Queries</h2>
-<p><code>Repository</code> includes built-in CRUD, filtering, pagination, and transaction methods. Add only domain-specific queries in <code>app/modules/tasks/repository.go</code>:</p>
-<pre><code class="language-go">// List returns open tasks first, newest first.
-func (r *Repository) List(ctx context.Context) ([]*Task, error) {
+<p>Add task-specific queries to <code>app/modules/tasks/repository.go</code>:</p>
+<pre><code class="language-go">func (r *Repository) List(ctx context.Context) ([]*Task, error) {
 	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
 		return q.OrderBy(&#34;done&#34;, &#34;ASC&#34;).OrderBy(&#34;id&#34;, &#34;DESC&#34;)
 	})
 }
 
-// Toggle flips the done flag of one task.
 func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	t, err := r.FindByID(ctx, id)
 	if err != nil {
@@ -718,9 +683,8 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 }
 </code></pre>
 <hr>
-<h2 id="step-4-build-the-page-in-kiw-with-krewire-ui">Step 4: Build the Page in <code>.kiw</code> with Krewire UI</h2>
-<h3 id="41-the-view">4.1 The view</h3>
-<p>Create <code>web/views/TaskBoard.kiw</code>:</p>
+<h2 id="step-4-create-the-kiw-view">Step 4: Create the <code>.kiw</code> View</h2>
+<p>Create <code>views/tasks/index.kiw</code>:</p>
 <pre><code class="language-html">&lt;main class=&#34;board&#34;&gt;
   &lt;header class=&#34;board-head&#34;&gt;
     &lt;h1&gt;{title}&lt;/h1&gt;
@@ -757,8 +721,7 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
   &lt;/ul&gt;
 
   &lt;Card title=&#34;How this page works&#34; variant=&#34;default&#34;&gt;
-    &lt;p&gt;GET / runs a Go function that queries SQLite and passes the rows to this .kiw view.
-    Every form posts back to a Go handler that validates the input and redirects.&lt;/p&gt;
+    &lt;p&gt;GET /tasks loads rows from SQLite and renders this view. Each form submits to a validated controller action.&lt;/p&gt;
   &lt;/Card&gt;
 &lt;/main&gt;
 
@@ -777,282 +740,195 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 &lt;/style&gt;
 </code></pre>
 <ul>
-<li><code>{title}</code>, <code>{token}</code>, <code>{draft}</code> read fields of the page data (<code>Title</code>, <code>Token</code>, <code>Draft</code>) — the first letter is capitalized for you.</li>
-<li><code>{#each tasks as task} … {:else} … {/each}</code> loops over the rows and shows the <code>{:else}</code> part when there are none; <code>{task.ID}</code> and <code>{task.Title}</code> read the current row.</li>
-<li><code>&lt;Badge&gt;</code>, <code>&lt;Alert&gt;</code>, <code>&lt;Input&gt;</code>, <code>&lt;Button&gt;</code>, and <code>&lt;Card&gt;</code> are Krewire UI components. Browse their props in the <a href="/ui/components">UI catalog</a>.</li>
+<li><code>{title}</code>, <code>{summary}</code>, <code>{token}</code>, and <code>{draft}</code> map to exported fields on the view data (<code>Title</code>, <code>Summary</code>, <code>Token</code>, <code>Draft</code>).</li>
+<li><code>{#each tasks as task} … {:else} … {/each}</code> iterates over tasks and renders the empty state when the slice is empty.</li>
+<li>Pass request data to Krewire UI components as props (<code>text={summary}</code>, <code>value={draft}</code>, <code>message={error}</code>). Browse all available components in the <a href="/ui/components">UI catalog</a>.</li>
 </ul>
-<blockquote>
-<p><strong>Rule of thumb for dynamic data:</strong> pass request data to components <strong>as props</strong> (<code>text={summary}</code>, <code>value={draft}</code>, <code>message={error}</code>). The content <em>between</em> a component's tags (its body, like the paragraph inside <code>&lt;Card&gt;</code>) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The <a href="/architecture/data-flow">data-flow guide</a> explains the mechanics.</p>
-</blockquote>
-<h3 id="42-load-kiw-views-into-the-app">4.2 Load <code>.kiw</code> views into the app</h3>
-<p>Expose the embedded <code>.kiw</code> folder and pass it to <code>.WithViews(...)</code> on your app:</p>
-<pre><code class="language-go">// web/views/embed.go
-package views
-
-import &#34;embed&#34;
-
-//go:embed *.kiw
-var Files embed.FS
-</code></pre>
-<pre><code class="language-go">a := app.New(app.Config{Name: &#34;todo-app&#34;}).
-	WithMigrations(migrations.Files).
-	WithViews(views.Files)
-</code></pre>
-<h3 id="43-mount-the-page">4.3 Mount the page</h3>
-<p>Replace <code>web/pages/pages.go</code>:</p>
-<pre><code class="language-go">// Package pages defines the application&#39;s SSR page definitions
-// (FRK-STR-006): data + mounts registered at assembly time.
-package pages
+<hr>
+<h2 id="step-5-controller-validation-csrf-and-app-wiring">Step 5: Controller, Validation, CSRF, and App Wiring</h2>
+<h3 id="51-create-the-controller">5.1 Create the controller</h3>
+<p>Create <code>app/modules/tasks/controller.go</code>:</p>
+<pre><code class="language-go">package tasks
 
 import (
 	&#34;net/http&#34;
+	&#34;net/url&#34;
+	&#34;strconv&#34;
+	&#34;strings&#34;
+	&#34;time&#34;
 
-	&#34;pkg.krewire.com/go/web&#34;
+	&#34;pkg.krewire.com/go/security/validation&#34;
+	&#34;pkg.krewire.com/go/web/router&#34;
+	web &#34;pkg.krewire.com/go/web/server&#34;
 )
 
-// Register wires all application pages into the web app. board computes the
-// TaskBoard data per request, so &#34;/&#34; is a dynamic (server-rendered) page.
-func Register(a *web.App, board func(*http.Request) (any, error)) {
-	a.Page(web.PageSpec{
-		Path:     &#34;/&#34;,
-		Title:    &#34;Tasks&#34;,
-		Layout:   &#34;Shell&#34;,
-		Root:     &#34;TaskBoard&#34;,
-		DataFunc: board,
-	})
+type Controller struct {
+	web.BaseController
+	repo *Repository
 }
-</code></pre>
-<p>A page with <code>DataFunc</code> is <strong>dynamic</strong>: the function runs on every request, and its result is what <code>TaskBoard.kiw</code> sees. (A page with fixed <code>Data</code> instead is static and can be exported to HTML at build time.)</p>
-<hr>
-<h2 id="step-5-handle-forms-with-validation-and-csrf-protection">Step 5: Handle Forms with Validation and CSRF Protection</h2>
-<h3 id="51-page-data-and-form-handlers">5.1 Page data and form handlers</h3>
-<p>Append the rest of <code>internal/tasks/tasks.go</code>:</p>
-<pre><code class="language-go">// BoardData is the data the TaskBoard.kiw view renders.
-type BoardData struct {
+
+func NewController(repo *Repository) *Controller {
+	return &amp;Controller{repo: repo}
+}
+
+func (c *Controller) Register(r *router.Router) {
+	r.Use(web.CSRF())
+	r.Get(&#34;/&#34;, c.Index)
+	r.Post(&#34;/&#34;, c.Create)
+	r.Post(&#34;/{id}/toggle&#34;, c.Toggle)
+	r.Post(&#34;/{id}/delete&#34;, c.Delete)
+}
+
+type viewData struct {
 	Title   string
-	Tasks   []models.Task
-	Summary string // e.g. &#34;2 open&#34;
-	Token   string // CSRF token for the hidden form fields
+	Tasks   []*Task
+	Summary string
+	Token   string
 	Error   string
 	Draft   string
 }
 
-// Board loads the data for GET /. Validation errors come back from the POST
-// handler as query parameters (post/redirect/get).
-func (s *Store) Board(r *http.Request) (any, error) {
-	list, err := s.List(r.Context())
-	if err != nil {
-		return nil, err
-	}
-	remaining := 0
-	for _, t := range list {
-		if !t.Done {
-			remaining++
-		}
-	}
-	return BoardData{
-		Title:   &#34;Tasks&#34;,
-		Tasks:   list,
-		Summary: strconv.Itoa(remaining) + &#34; open&#34;,
-		Token:   web.CSRFFrom(r.Context()),
-		Error:   r.URL.Query().Get(&#34;error&#34;),
-		Draft:   r.URL.Query().Get(&#34;title&#34;),
-	}, nil
-}
-
-// newTask is the form input, validated with validation struct tags.
-type newTask struct {
+type createInput struct {
 	Title string `validate:&#34;required,max=120&#34;`
 }
 
-// CreateHandler handles POST /tasks.
-func (s *Store) CreateHandler(w http.ResponseWriter, r *http.Request, _ web.Params) {
-	in := newTask{Title: strings.TrimSpace(r.PostFormValue(&#34;title&#34;))}
+func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	list, err := c.repo.List(r.Context())
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	open := 0
+	for _, t := range list {
+		if !t.Done {
+			open++
+		}
+	}
+	c.Render(w, &#34;tasks/index&#34;, viewData{
+		Title:   &#34;Tasks&#34;,
+		Tasks:   list,
+		Summary: strconv.Itoa(open) + &#34; open&#34;,
+		Token:   web.CSRFFrom(r.Context()),
+		Error:   r.URL.Query().Get(&#34;error&#34;),
+		Draft:   r.URL.Query().Get(&#34;title&#34;),
+	})
+}
+
+func (c *Controller) Create(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	in := createInput{Title: strings.TrimSpace(r.PostFormValue(&#34;title&#34;))}
 	if err := validation.Struct(&amp;in); err != nil {
 		msg := &#34;Title is required.&#34;
 		if in.Title != &#34;&#34; {
 			msg = &#34;Title must be 120 characters or fewer.&#34;
 		}
 		q := url.Values{&#34;error&#34;: {msg}, &#34;title&#34;: {in.Title}}
-		web.Redirect(w, r, &#34;/?&#34;+q.Encode(), http.StatusSeeOther)
+		http.Redirect(w, r, &#34;/tasks?&#34;+q.Encode(), http.StatusSeeOther)
 		return
 	}
-	t := &amp;models.Task{Title: in.Title, CreatedAt: time.Now().UTC()}
-	if err := s.Create(r.Context(), t); err != nil {
-		web.Error(w, err)
+	t := &amp;Task{Title: in.Title, CreatedAt: time.Now().UTC()}
+	if err := c.repo.Create(r.Context(), t); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, &#34;/&#34;, http.StatusSeeOther)
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
 }
 
-// ToggleHandler handles POST /tasks/{id}/toggle.
-func (s *Store) ToggleHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
+func (c *Controller) Toggle(w http.ResponseWriter, r *http.Request, p router.Params) {
 	id, err := strconv.ParseInt(p[&#34;id&#34;], 10, 64)
 	if err != nil {
-		web.Error(w, web.BadRequest(&#34;invalid task id&#34;))
+		http.Error(w, &#34;invalid task id&#34;, http.StatusBadRequest)
 		return
 	}
-	if err := s.Toggle(r.Context(), id); err != nil {
-		web.Error(w, err)
+	if err := c.repo.Toggle(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, &#34;/&#34;, http.StatusSeeOther)
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
 }
 
-// DeleteHandler handles POST /tasks/{id}/delete.
-func (s *Store) DeleteHandler(w http.ResponseWriter, r *http.Request, p web.Params) {
+func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Params) {
 	id, err := strconv.ParseInt(p[&#34;id&#34;], 10, 64)
 	if err != nil {
-		web.Error(w, web.BadRequest(&#34;invalid task id&#34;))
+		http.Error(w, &#34;invalid task id&#34;, http.StatusBadRequest)
 		return
 	}
-	if err := s.Delete(r.Context(), id); err != nil {
-		web.Error(w, err)
+	if err := c.repo.Delete(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	web.Redirect(w, r, &#34;/&#34;, http.StatusSeeOther)
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
 }
 </code></pre>
 <ul>
-<li><strong>Validation:</strong> <code>validation.Struct</code> checks the <code>validate:&#34;required,max=120&#34;</code> tags. Trim input first — <code>required</code> alone accepts a string of spaces.</li>
-<li><strong>Post/Redirect/Get:</strong> every <code>POST</code> answers <code>303 See Other</code>. On a validation error the message and the typed title travel back as query parameters, and <code>Board</code> shows them in the <code>&lt;Alert&gt;</code> and the <code>&lt;Input&gt;</code>.</li>
-<li><strong>IDs from the URL:</strong> routes use <code>{id}</code> placeholders; the value arrives in <code>p[&#34;id&#34;]</code>.</li>
+<li><strong>Validation:</strong> <code>validation.Struct</code> enforces <code>required,max=120</code>. Input is trimmed so whitespace-only submissions are rejected.</li>
+<li><strong>Post/Redirect/Get:</strong> Every <code>POST</code> responds with <code>303 See Other</code>, returning validation messages and the draft title in query parameters.</li>
+<li><strong>CSRF:</strong> <code>web.CSRF()</code> sets an <code>XSRF-TOKEN</code> cookie on <code>GET</code> requests and requires the matching <code>csrf_token</code> field (or <code>X-CSRF-Token</code> header) on every <code>POST</code>, returning <code>403 Forbidden</code> when missing or mismatched.</li>
 </ul>
-<h3 id="52-wire-everything-together">5.2 Wire everything together</h3>
-<p>Update <code>internal/app/app.go</code>. Compared with the scaffold, it adds a <code>dbProvider</code>, registers the views, installs <code>rvweb.CSRF()</code>, and mounts the three <code>POST</code> routes:</p>
-<pre><code class="language-go">// Package app composes the application: it wires every
-// dependency through the app container and returns the ready
-// *web.App. cmd only calls this and runs.
-package app
+<h3 id="52-wire-the-app-in-maingo">5.2 Wire the app in <code>main.go</code></h3>
+<p>Replace <code>main.go</code>:</p>
+<pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
-	&#34;io/fs&#34;
+	&#34;log&#34;
+	&#34;net/http&#34;
 
-	rvapp &#34;pkg.krewire.com/go/app&#34;
-	rvweb &#34;pkg.krewire.com/go/web&#34;
-	&#34;todo-app/assets&#34;
-	&#34;todo-app/internal/config&#34;
-	&#34;todo-app/internal/db&#34;
-	&#34;todo-app/internal/http&#34;
-	&#34;todo-app/internal/tasks&#34;
-	&#34;todo-app/web/components&#34;
-	&#34;todo-app/web/layouts&#34;
-	&#34;todo-app/web/pages&#34;
-	&#34;todo-app/web/theme&#34;
-	&#34;todo-app/web/views&#34;
+	_ &#34;modernc.org/sqlite&#34;
+	app &#34;pkg.krewire.com/go/app&#34;
+	&#34;pkg.krewire.com/go/web/router&#34;
+
+	&#34;todo-app/app/modules/tasks&#34;
+	&#34;todo-app/migrations&#34;
 )
 
-type Config struct {
-	Meta *config.Metadata
-}
+func buildApp(ctx context.Context) (*app.Application, error) {
+	a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+		WithMigrations(migrations.Files)
 
-// webProvider assembles the SSR side of the app: theme, layout, pages, and
-// embedded static assets.
-type webProvider struct{}
-
-// Register binds the web app singleton.
-func (p *webProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*rvweb.App](c, func() *rvweb.App { return rvweb.NewApp() })
-}
-
-// Boot configures the app once the container can resolve it.
-func (p *webProvider) Boot(c *rvapp.Container) error {
-	a, err := rvapp.Resolve[*rvweb.App](c)
-	if err != nil {
-		return err
-	}
-	store, err := rvapp.Resolve[*tasks.Store](c)
-	if err != nil {
-		return err
-	}
-	a.Theme(theme.New())
-	a.Layout(layouts.Shell())
-	a.Component(components.Hero())
-	if err := views.Register(a); err != nil {
-		return err
-	}
-
-	// CSRF: GET requests receive an XSRF-TOKEN cookie, every POST must echo
-	// it back in the csrf_token form field (or X-CSRF-Token header).
-	a.Use(rvweb.CSRF())
-
-	sub, err := fs.Sub(assets.Files, &#34;public&#34;)
-	if err != nil {
-		return err
-	}
-	a.Static(&#34;/static&#34;, sub)
-	pages.Register(a, store.Board)
-	a.Router().Post(&#34;/tasks&#34;, store.CreateHandler)
-	a.Router().Post(&#34;/tasks/{id}/toggle&#34;, store.ToggleHandler)
-	a.Router().Post(&#34;/tasks/{id}/delete&#34;, store.DeleteHandler)
-	return nil
-}
-
-// dbProvider opens the SQLite database, applies migrations, and binds the
-// task store into the container.
-type dbProvider struct{ path string }
-
-// Register opens the database and binds the store.
-func (p *dbProvider) Register(c *rvapp.Container) error {
-	conn, err := db.Open(context.Background(), p.path)
-	if err != nil {
-		return err
-	}
-	return rvapp.Singleton[*tasks.Store](c, func() *tasks.Store {
-		return &amp;tasks.Store{DB: conn}
-	})
-}
-
-// Boot does nothing for the database.
-func (p *dbProvider) Boot(c *rvapp.Container) error { return nil }
-
-// New assembles the full application and returns the ready *web.App
-func New(meta *config.Metadata) (*rvweb.App, error) {
-	container, err := rvapp.NewApp(
-		&amp;configProvider{meta: meta},
-		&amp;dbProvider{path: config.Env(&#34;TODO_DB&#34;, &#34;todo.db&#34;)},
-		&amp;webProvider{},
-		&amp;http.Provider{},
-	).Build()
-	if err != nil {
+	if err := a.Boot(ctx); err != nil {
 		return nil, err
 	}
-	return rvapp.Resolve[*rvweb.App](container)
-}
 
-type configProvider struct {
-	meta *config.Metadata
-}
-
-// Register binds the loaded config into the container.
-func (p *configProvider) Register(c *rvapp.Container) error {
-	return rvapp.Singleton[*Config](c, func() *Config {
-		return &amp;Config{Meta: p.meta}
+	repo := tasks.NewRepository(a.DB())
+	a.RegisterController(&#34;/tasks&#34;, tasks.NewController(repo))
+	a.Route(func(r *router.Router) {
+		r.Get(&#34;/&#34;, func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+			http.Redirect(w, req, &#34;/tasks&#34;, http.StatusFound)
+		})
 	})
+	return a, nil
 }
 
-// Boot does nothing for config.
-func (p *configProvider) Boot(c *rvapp.Container) error { return nil }
+func main() {
+	ctx := context.Background()
+	a, err := buildApp(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := a.Run(ctx); err != nil {
+		log.Fatal(err)
+	}
+}
 </code></pre>
-<p>How CSRF protection works here: on a <code>GET</code>, <code>web.CSRF()</code> sets an <code>XSRF-TOKEN</code> cookie and exposes the same token through <code>web.CSRFFrom(r.Context())</code>, which <code>Board</code> puts in every form's hidden <code>csrf_token</code> field. On a <code>POST</code>, the middleware compares the field (or an <code>X-CSRF-Token</code> header) with the cookie and answers <code>403</code> when they differ — before your handler runs.</p>
 <hr>
-<h2 id="step-6-run-and-test-it">Step 6: Run and Test It</h2>
+<h2 id="step-6-run-and-test">Step 6: Run and Test</h2>
+<p>Start the app:</p>
 <pre><code class="language-bash">go mod tidy
 krew dev
 </code></pre>
-<p>Open <a href="http://localhost:8080">http://localhost:8080</a>: add a task, submit an empty title to see the validation error, toggle a task, delete one. The data lands in <code>todo.db</code> (set <code>TODO_DB</code> to use another file).</p>
-<p>Check the CSRF guard from a second terminal — a <code>POST</code> without the token is rejected:</p>
+<p>Open <a href="http://localhost:8080">http://localhost:8080</a>, add a task, submit an empty title to verify validation, toggle a task, and delete it.</p>
+<p>Verify CSRF protection from a second terminal:</p>
 <pre><code class="language-bash">curl -i -d title=Hack http://localhost:8080/tasks
 </code></pre>
 <pre><code class="language-text">HTTP/1.1 403 Forbidden
 ...
 {&#34;code&#34;:&#34;forbidden&#34;,&#34;message&#34;:&#34;csrf token mismatch&#34;}
 </code></pre>
-<p>Lock the behaviour in with a test, <code>internal/app/app_test.go</code>:</p>
-<pre><code class="language-go">package app
+<p>Add an end-to-end test in <code>main_test.go</code>:</p>
+<pre><code class="language-go">package main
 
 import (
+	&#34;context&#34;
 	&#34;net/http&#34;
 	&#34;net/http/httptest&#34;
 	&#34;net/url&#34;
@@ -1060,25 +936,23 @@ import (
 	&#34;regexp&#34;
 	&#34;strings&#34;
 	&#34;testing&#34;
-
-	&#34;todo-app/internal/config&#34;
 )
 
-// TestTaskFlow drives the real handler: GET issues a CSRF token, a POST
-// without it is rejected, a valid POST stores a task that GET then lists.
 func TestTaskFlow(t *testing.T) {
-	t.Setenv(&#34;TODO_DB&#34;, filepath.Join(t.TempDir(), &#34;test.db&#34;))
-	a, err := New(&amp;config.Metadata{Project: config.Project{Name: &#34;todo-app&#34;, Kind: &#34;app&#34;}})
+	t.Setenv(&#34;DATABASE_URL&#34;, &#34;sqlite://&#34;+filepath.Join(t.TempDir(), &#34;test.db&#34;))
+
+	a, err := buildApp(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := a.Handler()
+	defer a.Shutdown(context.Background())
 
 	get := httptest.NewRecorder()
-	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, &#34;/&#34;, nil))
+	a.ServeHTTP(get, httptest.NewRequest(http.MethodGet, &#34;/tasks&#34;, nil))
 	if get.Code != http.StatusOK {
-		t.Fatalf(&#34;GET / = %d&#34;, get.Code)
+		t.Fatalf(&#34;GET /tasks = %d&#34;, get.Code)
 	}
+
 	cookie := get.Result().Cookies()[0]
 	token := regexp.MustCompile(`name=&#34;csrf_token&#34; value=&#34;([^&#34;]+)&#34;`).FindStringSubmatch(get.Body.String())[1]
 
@@ -1087,104 +961,90 @@ func TestTaskFlow(t *testing.T) {
 		req.Header.Set(&#34;Content-Type&#34;, &#34;application/x-www-form-urlencoded&#34;)
 		req.AddCookie(cookie)
 		rec := httptest.NewRecorder()
-		h.ServeHTTP(rec, req)
+		a.ServeHTTP(rec, req)
 		return rec
 	}
 
 	if rec := post(url.Values{&#34;title&#34;: {&#34;no token&#34;}}); rec.Code != http.StatusForbidden {
 		t.Fatalf(&#34;POST without CSRF token = %d, want 403&#34;, rec.Code)
 	}
-	if rec := post(url.Values{&#34;csrf_token&#34;: {token}, &#34;title&#34;: {&#34;  &#34;}}); !strings.Contains(rec.Header().Get(&#34;Location&#34;), &#34;error=&#34;) {
-		t.Fatalf(&#34;blank title should redirect with an error, got %q&#34;, rec.Header().Get(&#34;Location&#34;))
+	if rec := post(url.Values{&#34;csrf_token&#34;: {token}, &#34;title&#34;: {&#34;   &#34;}}); !strings.Contains(rec.Header().Get(&#34;Location&#34;), &#34;error=&#34;) {
+		t.Fatalf(&#34;blank title should redirect with error, got %q&#34;, rec.Header().Get(&#34;Location&#34;))
 	}
 	if rec := post(url.Values{&#34;csrf_token&#34;: {token}, &#34;title&#34;: {&#34;Write the tutorial&#34;}}); rec.Code != http.StatusSeeOther {
 		t.Fatalf(&#34;valid POST = %d, want 303&#34;, rec.Code)
 	}
 
 	list := httptest.NewRecorder()
-	h.ServeHTTP(list, httptest.NewRequest(http.MethodGet, &#34;/&#34;, nil))
+	a.ServeHTTP(list, httptest.NewRequest(http.MethodGet, &#34;/tasks&#34;, nil))
 	if !strings.Contains(list.Body.String(), &#34;Write the tutorial&#34;) {
-		t.Fatal(&#34;new task not listed on GET /&#34;)
+		t.Fatal(&#34;new task not listed on GET /tasks&#34;)
 	}
 }
 </code></pre>
+<p>Run the test suite and inspect coverage:</p>
 <pre><code class="language-bash">krew test
+krew test coverage
 </code></pre>
-<pre><code class="language-text">INFO running tests module=todo-app
-INFO go test args=&#34;test ./...&#34;
-ok  	todo-app/internal/app	0.552s
-</code></pre>
+<p>For BDD suites (<code>Describe</code>, <code>It</code>) and fluent assertions (<code>Expect</code>), import <code>pkg.krewire.com/go/testing</code> (<code>package test</code>).</p>
 <hr>
-<h2 id="step-7-build-a-single-binary-and-deploy">Step 7: Build a Single Binary and Deploy</h2>
+<h2 id="step-7-build-and-deploy">Step 7: Build and Deploy</h2>
+<p>Compile a production binary:</p>
 <pre><code class="language-bash">krew build
 </code></pre>
-<pre><code class="language-text">INFO building binary kind=app entry=. output=.../todo-app/.krewire/build/bin/todo-app
-created .../todo-app/.krewire/build/bin/todo-app
-</code></pre>
-<p>The binary embeds the views, the Krewire UI components, the migrations, and the static assets. The SQLite driver is pure Go, so you can cross-compile for a Linux server from any machine:</p>
+<p>Cross-compile for Linux:</p>
 <pre><code class="language-bash">GOOS=linux GOARCH=amd64 CGO_ENABLED=0 krew build
-file .krewire/build/bin/todo-app
 </code></pre>
-<pre><code class="language-text">.krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
+<p>Copy the binary, <code>krewire.yaml</code>, and <code>views/</code> to your server and start it:</p>
+<pre><code class="language-bash">scp -r .krewire/build/bin/todo-app krewire.yaml views user@server:/opt/todo-app/
+ssh user@server &#39;cd /opt/todo-app &amp;&amp; PORT=8080 DATABASE_URL=sqlite:///opt/todo-app/data.db ./todo-app&#39;
 </code></pre>
-<p>Deploy by copying <strong>two files</strong> — the scaffolded <code>main.go</code> reads <code>krewire.yaml</code> from the working directory at start-up:</p>
-<pre><code class="language-bash">scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
-ssh user@server &#39;cd /opt/todo-app &amp;&amp; APP_ADDR=:8080 TODO_DB=/opt/todo-app/data.db ./todo-app&#39;
-</code></pre>
-<p>On first start the binary creates the database file and applies the migrations. For a systemd unit, a reverse proxy with TLS, or a container image, continue with <a href="/guides/deployment-and-operations">Deployment &amp; Operations</a>.</p>
+<p>For systemd units, TLS reverse proxies, and container images, see <a href="/guides/deployment-and-operations">Deployment &amp; Operations</a>.</p>
 <hr>
-<h2 id="the-companion-project">The Companion Project</h2>
-<p>The complete, tested code of this tutorial lives in the krewire.com repository:</p>
-<pre><code class="language-bash">git clone --depth 1 https://github.com/krewire/krewire.com
-cd krewire/examples/todo-app
-go test ./...
-go run .
-</code></pre>
-<p>Its <code>go.mod</code> pins the exact core version this tutorial was verified with.</p>
 <h2 id="recap">Recap</h2>
 <table>
 <thead>
 <tr>
-<th align="left">You used</th>
-<th align="left">For</th>
+<th align="left">Tool / Package</th>
+<th align="left">Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>krew new --app</code>, <code>krew make model</code>, <code>krew make migration</code></td>
-<td align="left">Scaffolding the app, the model, and the SQL migration</td>
+<td align="left"><code>krew new --app</code>, <code>krew make resource</code></td>
+<td align="left">Scaffold app, model, repository, and SQL migration</td>
 </tr>
 <tr>
-<td align="left"><code>orm</code> + <code>modernc.org/sqlite</code></td>
-<td align="left">SQLite access with a fluent, parameterized query API</td>
+<td align="left"><code>DATABASE_URL</code> + <code>krew migrate</code></td>
+<td align="left">Database connection and versioned schema changes</td>
+</tr>
+<tr>
+<td align="left"><code>orm/repository</code></td>
+<td align="left">Type-safe queries and CRUD bound to a domain model</td>
 </tr>
 <tr>
 <td align="left"><code>.kiw</code> + Krewire UI</td>
-<td align="left">The page, with <code>Badge</code>, <code>Alert</code>, <code>Input</code>, <code>Button</code>, and <code>Card</code></td>
+<td align="left">Server-rendered views with ready-made components</td>
 </tr>
 <tr>
-<td align="left"><code>web.PageSpec{DataFunc}</code></td>
-<td align="left">Per-request data for the page</td>
+<td align="left"><code>web.BaseController</code> + <code>RegisterController</code></td>
+<td align="left">Route grouping, middleware, and <code>c.Render</code></td>
 </tr>
 <tr>
-<td align="left"><code>validation</code> + post/redirect/get</td>
-<td align="left">Server-side validation with friendly errors</td>
-</tr>
-<tr>
-<td align="left"><code>web.CSRF()</code></td>
-<td align="left">Token-based CSRF protection on every form</td>
+<td align="left"><code>validation</code> + <code>web.CSRF()</code></td>
+<td align="left">Input validation and token-based CSRF protection</td>
 </tr>
 <tr>
 <td align="left"><code>krew dev</code>, <code>krew test</code>, <code>krew build</code></td>
-<td align="left">Develop, verify, and ship one binary</td>
+<td align="left">Develop, test, and build for deployment</td>
 </tr>
 </tbody>
 </table>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
-<li>Understand when data is resolved at build time and when per request: <a href="/architecture/data-flow">Data Flow: SSG vs Runtime</a>.</li>
-<li>Go deeper into the pieces: <a href="/workloads/app">App workload</a>, <a href="/web-ui/web"><code>web</code></a>, <a href="/data-services/database-and-orm">Database &amp; ORM</a>, <a href="/security-platforms/security">Security controls</a>.</li>
-<li>Learn every <code>.kiw</code> feature: <a href="/getting-started/dsl"><strong>2.7 The <code>.kiw</code> DSL →</strong></a></li>
+<li>Learn how build-time and per-request rendering fit together: <a href="/architecture/data-flow">Data Flow: SSG vs Runtime</a>.</li>
+<li>Explore <a href="/workloads/app">App workload</a>, <a href="/web-ui/web"><code>web</code></a>, <a href="/data-services/database-and-orm">Database &amp; ORM</a>, and <a href="/security-platforms/security">Security controls</a>.</li>
+<li>Continue to <a href="/getting-started/dsl"><strong>2.7 The <code>.kiw</code> DSL →</strong></a>.</li>
 </ul>
 </article>
     
