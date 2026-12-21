@@ -24,7 +24,7 @@
         },
         {
           "label": "1.3",
-          "title": "Workload Krewire",
+          "title": "Krewire Workloads",
           "path": "/id/overview/krewire-workloads",
           "prev": "/id/overview/philosophy",
           "next": "/id/overview/upgrade-guide"

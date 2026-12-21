@@ -1,202 +1,125 @@
 ---
-title: "Workload Krewire"
-description: "Panduan mendalam tentang 8 jenis workload resmi Krewire (app, cli, site, book, worker, service, gateway, infra) dan deteksi bentuk zero-configuration."
-date: "2026-12-02"
+title: "Krewire Workloads"
+description: "Ringkasan praktis pola workload yang didukung oleh Krewire Libraries dan CLI krew."
+date: "2026-12-22"
 ---
 
-# Workload Krewire
+# Krewire Workloads
 
-Krewire menyatukan delapan jenis arsitektur workload di bawah satu antarmuka baris perintah (**`krew`**) dengan **deteksi bentuk proyek zero-configuration**.
-
-Alih-alih mewajibkan berkas manifes boilerplate, `krew` memeriksa struktur repositori Anda (`pages/`, `content/`, `go.mod`, entrypoint Go) dan secara otomatis menyimpulkan identitas proyek, target build, mount dokumentasi hybrid (`/docs`), serta lokal i18n (`content/<locale>/docs`). Berkas konvensi *zero-configuration* bersifat opsional dan hanya diperlukan saat Anda ingin menimpa nilai bawaan (misalnya port khusus, base path, atau tabel rute gateway).
-
----
-
-## Matriks 8 Jenis Workload
-
-| Workload | Nama Kind | Kasus Penggunaan Utama | Eksekusi CLI | Paket Kunci |
-| :--- | :--- | :--- | :--- | :--- |
-| **Monolit Fullstack** | `app` | Aplikasi web, SSR, API JSON, sesi, akses database | `krew run`, `krew dev`, `krew build` | `web`, `app`, `orm`, `ui`, `hub/*` |
-| **CLI & TUI Terminal** | `cli` | Utilitas baris perintah, TUI pengembang interaktif | `krew run`, `krew new my-cli --cli` | `tui/core`, `tui/term`, `errs` |
-| **Situs Statis (SSG)** | `site` | Landing page, situs pemasaran, blog, portofolio | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts` |
-| **Buku Teknis & Dokumentasi** | `book` | Dokumentasi multi-bab, buku panduan, manual software | `krew build --target book`, `krew dev` | `book` |
-| **Worker Latar Belakang** | `worker` | Antrean tugas asinkron, jadwal cron, retry, DLQ | `krew worker` | `resilience`, `cloud` |
-| **Microservice** | `service` | API RPC/HTTP terdistribusi, registry layanan, tracing | `krew run`, `krew dash` | `cloud`, `resilience`, `observe` |
-| **Infrastruktur Cloud (IaC)** | `infra` | Provisi sumber daya cloud multi-provider (AWS/K8s) | `krew deploy --target infra` | `cloud` |
-| **Gateway API** | `gateway` | Reverse proxy deklaratif, middleware per rute, load balancing | `krew gateway`, `krew run` | `web/gateway` |
+Krewire menggunakan **satu CLI (`krew`)** dan **pustaka modular independen** (`pkg.krewire.com/go/*`, `@krewire/*`) untuk mencakup berbagai workload perangkat lunak tanpa mencampur banyak toolchain.
 
 ---
 
-## 1. Monolit Fullstack (`app`)
+## Matriks Workload
 
-Workload `app` menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) yang menyematkan aset web statis, template, migrasi database, dan routing HTTP:
+| Workload | Kegunaan Utama | Perintah CLI | Modul Utama |
+| :--- | :--- | :--- | :--- |
+| **`app`** | Aplikasi web fullstack, SSR, API JSON, sesi, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `go/ui` |
+| **`cli`** | Perkakas command-line dan antarmuka terminal interaktif | `krew run`, `krew new my-cli --cli` | `go/tui`, `go/core` |
+| **`site`** | Landing page statis, situs pemasaran, portofolio | `krew dev`, `krew build` | `go/ui`, `go/web`, `@krewire/ui` |
+| **`book`** | Dokumentasi Markdown multi-bab & manual dwibahasa | `krew build --target book` | `go/web/docs`, `go/ui` |
+| **`worker`** | Background job, antrean, retry, tugas terjadwal | `krew worker` | `go/async`, `go/messaging`, `go/app/worker` |
+| **`service`** | Microservice HTTP/API dengan tracing dan resiliensi | `krew run` | `go/api`, `go/cloud`, `go/observability` |
+| **`gateway`** | Reverse proxy & pintu masuk routing API | `krew gateway` | `go/web`, `go/cloud` |
+| **`infra`** | Deklarasi infrastruktur Go & deployment | `krew build --target infra`, `krew deploy` | `go/cloud`, `go/app/infra` |
 
-### Karakteristik
+---
 
-- **Nol Dependensi Eksternal:** Dibangun di atas `net/http` dan `embed.FS` bawaan Go. Tidak memerlukan server web eksternal (seperti Apache atau Nginx) untuk pengembangan lokal maupun deployment binary tunggal.
-- **Engine Template Terpadu:** Server-Side Rendering (SSR) via `html/template` atau komponen `.kiw` terkompilasi bersama **KrewireCSS** dan **KrewireTS**.
-- **API REST & JSON:** Routing radix ekspresif (`router`) dengan group, pengikatan parameter, dan format standar RFC 7807 Problem Details.
-- **Persistensi Fleksibel:** Tulis query dengan `orm` lalu tukar SQLite, PostgreSQL, MySQL, atau Redis melalui adapter `hub/*` tanpa mengubah logika bisnis.
+## 1. Aplikasi Web Fullstack (`app`)
 
-### Pembuatan & Menjalankan
+Menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) dengan template `.kiw`, aset CSS/JS terbundel, routing HTTP, dan akses database.
+
+- **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
+- **Persistensi:** `pkg.krewire.com/go/data/orm` dengan driver yang bisa ditukar (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
+- **UI Library:** 102 komponen `.kiw` (`pkg.krewire.com/go/ui/components`) dengan CSS tanpa prefix dan token glassmorphism.
+- **CLI Database:** `krew migrate` dan `krew seed`.
 
 ```bash
 krew new my-app --app
 cd my-app
-krew dev   # Live reload saat pengembangan
-krew run   # Jalankan aplikasi terkompilasi
+krew dev
+krew build
 ```
 
 ---
 
-## 2. CLI & TUI Terminal (`cli`)
+## 2. Terminal CLI & TUI (`cli`)
 
-Workload `cli` dirancang untuk membangun utilitas baris perintah, alat bantu pengembang, dan antarmuka pengguna terminal (TUI) yang interaktif:
-
-### Karakteristik
-
-- **Model Terminal Go Murni:** Ditenagai oleh `tui/core` dan `tui/term` tanpa dependensi eksternal, mendukung deteksi `NO_COLOR`/`TERM=dumb` serta sanitasi escape sequence CSI/OSC.
-- **Parsing Argumen & Saran Perintah:** Dispatch perintah/subperintah, bantuan `--help` bertahap, saran koreksi salah ketik (fuzzy suggestions), dan disiplin kode keluar POSIX (`errs`).
-- **Logging Terstruktur:** Terintegrasi dengan `log/slog` Go untuk keluaran terminal yang terstruktur dan berwarna.
-
-### Pembuatan & Menjalankan
+Membangun perkakas command-line Go dan antarmuka terminal interaktif menggunakan **TUI Library** (`pkg.krewire.com/go/tui`, `@krewire/tui`).
 
 ```bash
 krew new my-cli --cli
 cd my-cli
-krew run -- --verbose
+krew run -- --help
 ```
 
 ---
 
-## 3. Situs Statis / SSG (`site`)
+## 3. Situs Statis (`site`)
 
-Workload `site` menyediakan generator situs statis super cepat yang ditenagai oleh DSL komponen `.kiw`:
+Merender halaman dan komponen `.kiw` menjadi HTML, CSS, dan JS statis di `.krewire/build/`.
 
-### Karakteristik
-
-- **Routing Berbasis Berkas:** `pages/index.kiw` melayani `/`; `pages/about.kiw` melayani `/about`.
-- **Nol Beban Toolchain JS:** Menghasilkan HTML semantik, **KrewireCSS** ter-scope (`kui-*` token dan utilitas), serta **KrewireTS** opsional yang di-tree-shake (`data-kui-*` reaktivitas, transisi, dan scroll-reveal) tanpa memerlukan Node.js.
-- **Bridge Tailwind Opsional:** Menjembatani Tailwind CSS secara otomatis via `hub/tailwind` bila konfigurasi Tailwind tersedia.
-- **Build Inkremental:** Rebuild cepat selama `krew dev` dengan pemuatan ulang langsung ke `.krewire/build`.
-
-### Pembuatan & Menjalankan
+- **Satu bundle keluaran:** `assets/krewire.css` dan `assets/krewire.js` dibuat lewat `krew bundle` / `krew build`.
+- **Cache busting otomatis:** `krew build` otomatis menambahkan query hash SHA-256 8 karakter (`?v=<hash>`) ke link stylesheet dan script.
+- **Tanpa Node.js untuk pengguna akhir:** Build dan penyematan aset berjalan langsung di Go.
 
 ```bash
 krew new my-site --site
 cd my-site
-krew dev   # Menjalankan server dev di localhost:8080 dengan live reload
-krew build # Menghasilkan bundel statis di .krewire/build
+krew dev
+krew build
 ```
 
 ---
 
 ## 4. Buku Dokumentasi (`book`)
 
-Workload `book` mengompilasi direktori manuskrip Markdown multi-bab menjadi portal dokumentasi teknis yang responsif dan mudah dicari:
+Mengubah direktori Markdown bernomor (seperti `01-overview/01-why-krewire.md`) menjadi situs dokumentasi statis yang dapat dicari melalui `pkg.krewire.com/go/web/docs`.
 
-### Karakteristik
-
-- **Penomoran Bab Otomatis:** Prefiks direktori dan berkas bernomor (`01-overview/01-why-krewire.md`) dipetakan otomatis menjadi `1. Overview`, `1.1 Why Krewire?`, navigasi sidebar, dan tautan prev/next.
-- **Penemuan i18n Zero-Config:** Menempatkan pohon konten terlokalisasi di `content/<locale>/docs` (misalnya `content/en/docs`, `content/id/docs`) otomatis mengonfigurasi routing multibahasa dan tag `<html lang>`.
-- **Koeksistensi Situs Hybrid:** Ketika `pages/` dan `content/` sama-sama ada di proyek, `krew` otomatis memasang buku dokumentasi di `/docs/` dengan Daftar Isi (TOC) aktif sementara landing page `site` memegang `/`.
-- **Tema Terang & Gelap:** Pengalih tema persisten yang sinkron dengan preferensi OS via `localStorage`.
-
-### Pembuatan & Menjalankan
+- **i18n dwibahasa:** Jalankan `krew build --target book` per bahasa (misalnya EN di `/` dan ID di `/id/`).
+- **Fitur pembaca bawaan:** Navigasi sidebar, pencarian bab, tombol sebelum/sesudah, progres belajar, dan grid section pelajaran glassmorphic.
+- **Hash aset otomatis:** Menyematkan `?v=<8-char-sha256>` pada link `assets/krewire.css` dan `assets/krewire.js` secara otomatis.
 
 ```bash
-krew new my-docs --book
-cd my-docs
-krew dev
+krew build --target book --input content/en/docs --output .krewire/build --base /
+krew build --target book --input content/id/docs --output .krewire/build/id --base /id/
 ```
 
 ---
 
-## 5. Worker Latar Belakang (`worker`)
+## 5. Background Worker (`worker`)
 
-Workload `worker` menjalankan pemroses tugas asinkron di latar belakang, antrean tugas terdistribusi, dan penjadwal cron:
-
-### Karakteristik
-
-- **Retry & Backoff Tangguh:** Mendukung exponential backoff yang dapat dikonfigurasi, jitter, dan batas percobaan ulang maksimum.
-- **Dead-Letter Queue (DLQ):** Tugas yang gagal dikarantina secara aman untuk inspeksi dan pemutaran ulang (replay).
-- **Graceful Shutdown:** Menghormati sinyal OS (`SIGINT`, `SIGTERM`), menyelesaikan tugas aktif secara bersih via `lifecycle` sebelum keluar.
-
-### Pembuatan & Menjalankan
+Menjalankan pemroses tugas asinkron dan antrean menggunakan `pkg.krewire.com/go/async`, `pkg.krewire.com/go/messaging`, dan `pkg.krewire.com/go/app/worker`.
 
 ```bash
-krew new my-worker --worker
-cd my-worker
-krew worker --queue memory
+krew worker
 ```
 
 ---
 
 ## 6. Microservice (`service`)
 
-Workload `service` membekali microservice Go berthroughput tinggi dengan pola layanan terdistribusi cloud-native:
+Menggunakan `pkg.krewire.com/go/api`, `pkg.krewire.com/go/cloud`, `pkg.krewire.com/go/security`, dan `pkg.krewire.com/go/observability` untuk membangun layanan HTTP/API mandiri yang berkomunikasi melalui API, OIDC, atau events — tanpa ketergantungan lateral antar layanan.
 
-### Karakteristik
+---
 
-- **Service Registry & Discovery:** Integrasi penemuan layanan dan routing yang bersih di seluruh topologi terdistribusi.
-- **Primitif Resiliensi:** Circuit breaker, timeout permintaan, retry, dan concurrency bulkhead bawaan (`resilience`).
-- **Tracing & Metrik Terdistribusi:** Instrumentasi OpenTelemetry (OTel) bawaan (`observe`) dengan propagasi W3C `traceparent`.
+## 7. API Gateway (`gateway`)
 
-### Pembuatan & Menjalankan
+Menjalankan reverse proxy / pintu masuk API lewat `krew gateway` untuk merutekan trafik ke layanan upstream.
 
 ```bash
-krew new my-service --service
-cd my-service
-krew run
+krew gateway
 ```
 
 ---
 
-## 7. Infrastruktur Cloud (`infra`)
+## 8. Infrastruktur (`infra`)
 
-Workload `infra` memungkinkan pengembang mendeklarasikan arsitektur cloud langsung dalam bahasa Go:
-
-### Karakteristik
-
-- **Struct Go Deklaratif:** Definisikan klaster komputasi, jaringan, database, dan penyimpanan objek menggunakan deklarasi Go bertipe alih-alih HCL atau YAML.
-- **Perencanaan Deterministik:** `krew deploy --target infra --plan` menghasilkan grafik eksekusi tanpa efek samping sebelum diterapkan.
-- **Dukungan Multi-Provider:** Driver untuk topologi AWS dan Kubernetes.
-
-### Pembuatan & Menjalankan
-
-```bash
-krew new my-infra --infra
-cd my-infra
-krew deploy --target infra --plan
-krew deploy --target infra
-```
-
----
-
-## 8. Gateway API (`gateway`)
-
-Workload `gateway` adalah reverse proxy mandiri yang meneruskan lalu lintas ke satu atau lebih layanan upstream dengan tabel rute deklaratif:
-
-### Karakteristik
-
-- **Routing Deklaratif:** Rute exact dan prefix, pencocokan metode per rute, serta `target_url` tetap atau `service` yang diselesaikan via registry.
-- **Middleware Per Rute:** CORS, tracing, timeout, rate limiting, dan circuit breaking dikomposisikan per rute.
-- **Service Discovery:** Penyeimbangan beban round-robin di atas endpoint terdaftar; upstream yang tidak tersedia mengembalikan `502` dengan body Problem JSON terstruktur.
-- **Satu Tabel Rute, Dua Runner:** `krew run` mengeksekusi binary proyek; `krew gateway` menjalankan gateway secara langsung tanpa rebuild.
-
-### Menjalankan
-
-```bash
-krew gateway --port 8080 --routes "/api=user-service"
-```
+Menangani deklarasi infrastruktur via `krew build --target infra` dan `krew deploy` menggunakan `pkg.krewire.com/go/cloud` dan `pkg.krewire.com/go/app/infra`.
 
 > [!NOTE]
-> WebAssembly di sisi klien adalah sebuah **pustaka**, bukan tipe workload. `runtime` mengompilasi Go ke WASM di dalam proyek `app` atau `site` melalui `krew build --target wasm` — lihat [Web Runtime & WASM](/web-ui/web-runtime). Untuk interaktivitas DOM deklaratif yang ringan tanpa WASM, komponen `.kiw` menggunakan **KrewireTS** (`ui/ts`).
+> **WebAssembly** di sisi klien adalah target build di dalam proyek `app` atau `site` (`krew build --target wasm` memakai `pkg.krewire.com/go/runtime`), bukan jenis workload terpisah.
 
 ---
 
-## Rangkuman
-
-Dengan deteksi bentuk proyek zero-configuration, Krewire menyesuaikan diri secara otomatis terhadap direktori dan modul Go di repositori Anda sambil menjaga seluruh 8 tipe workload di bawah satu CLI (`krew`) dan toolchain Go murni yang konsisten.
-
-Lanjutkan ke [**1.4 Panduan Pembaruan →**](/overview/upgrade-guide) untuk memahami penomoran versi, migrasi zero-config, dan pembaruan dependensi.
+Lanjutkan ke: [**1.4 Panduan Upgrade →**](/overview/upgrade-guide).

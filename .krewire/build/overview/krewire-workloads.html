@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 4 of 141</span>
-          <span class="lg-pill lg-time">~7 min read</span>
+          <span class="lg-pill lg-time">~4 min read</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/10</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/9</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#the-8-workloads-matrix" class="lg-section-link" data-section-id="the-8-workloads-matrix">The 8 Workloads Matrix</a></li><li><a href="#1-fullstack-monolith-app" class="lg-section-link" data-section-id="1-fullstack-monolith-app">1. Fullstack Monolith (app)</a></li><li><a href="#2-terminal-cli-tui-cli" class="lg-section-link" data-section-id="2-terminal-cli-tui-cli">2. Terminal CLI &amp; TUI (cli)</a></li><li><a href="#3-static-site-generator-site" class="lg-section-link" data-section-id="3-static-site-generator-site">3. Static Site Generator (site)</a></li><li><a href="#4-technical-book-book" class="lg-section-link" data-section-id="4-technical-book-book">4. Technical Book (book)</a></li><li><a href="#5-background-worker-worker" class="lg-section-link" data-section-id="5-background-worker-worker">5. Background Worker (worker)</a></li><li><a href="#6-microservice-service" class="lg-section-link" data-section-id="6-microservice-service">6. Microservice (service)</a></li><li><a href="#7-cloud-infrastructure-as-code-infra" class="lg-section-link" data-section-id="7-cloud-infrastructure-as-code-infra">7. Cloud Infrastructure as Code (infra)</a></li><li><a href="#8-api-gateway-gateway" class="lg-section-link" data-section-id="8-api-gateway-gateway">8. API Gateway (gateway)</a></li><li><a href="#summary" class="lg-section-link" data-section-id="summary">Summary</a></li>
+            <li><a href="#workload-matrix" class="lg-section-link" data-section-id="workload-matrix">Workload Matrix</a></li><li><a href="#1-fullstack-web-app-app" class="lg-section-link" data-section-id="1-fullstack-web-app-app">1. Fullstack Web App (app)</a></li><li><a href="#2-terminal-cli-tui-cli" class="lg-section-link" data-section-id="2-terminal-cli-tui-cli">2. Terminal CLI &amp; TUI (cli)</a></li><li><a href="#3-static-site-site" class="lg-section-link" data-section-id="3-static-site-site">3. Static Site (site)</a></li><li><a href="#4-documentation-book-book" class="lg-section-link" data-section-id="4-documentation-book-book">4. Documentation Book (book)</a></li><li><a href="#5-background-worker-worker" class="lg-section-link" data-section-id="5-background-worker-worker">5. Background Worker (worker)</a></li><li><a href="#6-microservice-service" class="lg-section-link" data-section-id="6-microservice-service">6. Microservice (service)</a></li><li><a href="#7-api-gateway-gateway" class="lg-section-link" data-section-id="7-api-gateway-gateway">7. API Gateway (gateway)</a></li><li><a href="#8-infrastructure-infra" class="lg-section-link" data-section-id="8-infrastructure-infra">8. Infrastructure (infra)</a></li>
           </ol>
         </div>
         
@@ -539,204 +539,136 @@
     </section>
     
     <article class="chapter"><h1 id="krewire-workloads">Krewire Workloads</h1>
-<p>Krewire unifies eight distinct architectural workload kinds under one command-line interface (<strong><code>krew</code></strong>) with <strong>zero-configuration shape detection</strong>.</p>
-<p>Instead of requiring boilerplate manifest files, <code>krew</code> inspects your repository structure (<code>pages/</code>, <code>content/</code>, <code>go.mod</code>, entrypoints) and automatically infers project identity, build targets, hybrid documentation mounts (<code>/docs</code>), and i18n locales (<code>content/&lt;locale&gt;/docs</code>). An zero-configuration conventions is only needed when you want to override defaults (such as a custom port, base path, or gateway route table).</p>
+<p>Krewire uses <strong>one CLI (<code>krew</code>)</strong> and <strong>independent modular libraries</strong> (<code>pkg.krewire.com/go/*</code>, <code>@krewire/*</code>) to cover common software workloads without mixing unrelated toolchains.</p>
 <hr>
-<h2 id="the-8-workloads-matrix">The 8 Workloads Matrix</h2>
+<h2 id="workload-matrix">Workload Matrix</h2>
 <table>
 <thead>
 <tr>
 <th align="left">Workload</th>
-<th align="left">Kind Name</th>
 <th align="left">Primary Use Case</th>
-<th align="left">CLI Execution</th>
-<th align="left">Key Packages</th>
+<th align="left">CLI Command</th>
+<th align="left">Key Modules</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Fullstack Monolith</strong></td>
-<td align="left"><code>app</code></td>
-<td align="left">Web applications, SSR, JSON APIs, sessions, database access</td>
-<td align="left"><code>krew run</code>, <code>krew dev</code>, <code>krew build</code></td>
-<td align="left"><code>web</code>, <code>app</code>, <code>orm</code>, <code>ui</code>, <code>hub/*</code></td>
+<td align="left"><strong><code>app</code></strong></td>
+<td align="left">Fullstack web apps, SSR, JSON APIs, sessions, database</td>
+<td align="left"><code>krew dev</code>, <code>krew run</code>, <code>krew build</code></td>
+<td align="left"><code>go/app</code>, <code>go/web</code>, <code>go/data</code>, <code>go/ui</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Terminal CLI &amp; TUI</strong></td>
-<td align="left"><code>cli</code></td>
-<td align="left">Command-line utilities, interactive developer TUIs</td>
+<td align="left"><strong><code>cli</code></strong></td>
+<td align="left">Command-line tools and interactive terminal UIs</td>
 <td align="left"><code>krew run</code>, <code>krew new my-cli --cli</code></td>
-<td align="left"><code>tui/core</code>, <code>tui/term</code>, <code>errs</code></td>
+<td align="left"><code>go/tui</code>, <code>go/core</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Static Site (SSG)</strong></td>
-<td align="left"><code>site</code></td>
-<td align="left">Landing pages, marketing websites, blogs, portfolios</td>
-<td align="left"><code>krew build</code>, <code>krew dev</code></td>
-<td align="left"><code>web/ssg</code>, <code>ui/kiw</code>, <code>ui/styles</code>, <code>ui/ts</code></td>
+<td align="left"><strong><code>site</code></strong></td>
+<td align="left">Static landing pages, marketing sites, portfolios</td>
+<td align="left"><code>krew dev</code>, <code>krew build</code></td>
+<td align="left"><code>go/ui</code>, <code>go/web</code>, <code>@krewire/ui</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Technical Book</strong></td>
-<td align="left"><code>book</code></td>
-<td align="left">Multi-chapter documentation, books, software manuals</td>
-<td align="left"><code>krew build --target book</code>, <code>krew dev</code></td>
-<td align="left"><code>book</code></td>
+<td align="left"><strong><code>book</code></strong></td>
+<td align="left">Multi-chapter Markdown docs &amp; bilingual manuals</td>
+<td align="left"><code>krew build --target book</code></td>
+<td align="left"><code>go/web/docs</code>, <code>go/ui</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Background Worker</strong></td>
-<td align="left"><code>worker</code></td>
-<td align="left">Asynchronous job queues, cron schedules, retries, DLQ</td>
+<td align="left"><strong><code>worker</code></strong></td>
+<td align="left">Background jobs, queues, retries, scheduled tasks</td>
 <td align="left"><code>krew worker</code></td>
-<td align="left"><code>resilience</code>, <code>cloud</code></td>
+<td align="left"><code>go/async</code>, <code>go/messaging</code>, <code>go/app/worker</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Microservice</strong></td>
-<td align="left"><code>service</code></td>
-<td align="left">Distributed RPC/HTTP APIs, service registry, tracing</td>
-<td align="left"><code>krew run</code>, <code>krew dash</code></td>
-<td align="left"><code>cloud</code>, <code>resilience</code>, <code>observe</code></td>
+<td align="left"><strong><code>service</code></strong></td>
+<td align="left">HTTP/API microservices with tracing and resilience</td>
+<td align="left"><code>krew run</code></td>
+<td align="left"><code>go/api</code>, <code>go/cloud</code>, <code>go/observability</code></td>
 </tr>
 <tr>
-<td align="left"><strong>Cloud Infra (IaC)</strong></td>
-<td align="left"><code>infra</code></td>
-<td align="left">Provider-agnostic cloud resource provisioning (AWS/K8s)</td>
-<td align="left"><code>krew deploy --target infra</code></td>
-<td align="left"><code>cloud</code></td>
+<td align="left"><strong><code>gateway</code></strong></td>
+<td align="left">Reverse proxy &amp; API routing front door</td>
+<td align="left"><code>krew gateway</code></td>
+<td align="left"><code>go/web</code>, <code>go/cloud</code></td>
 </tr>
 <tr>
-<td align="left"><strong>API Gateway</strong></td>
-<td align="left"><code>gateway</code></td>
-<td align="left">Declarative reverse proxy, per-route middleware, load balancing</td>
-<td align="left"><code>krew gateway</code>, <code>krew run</code></td>
-<td align="left"><code>web/gateway</code></td>
+<td align="left"><strong><code>infra</code></strong></td>
+<td align="left">Go-declared infrastructure plans &amp; deployment</td>
+<td align="left"><code>krew build --target infra</code>, <code>krew deploy</code></td>
+<td align="left"><code>go/cloud</code>, <code>go/app/infra</code></td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="1-fullstack-monolith-app">1. Fullstack Monolith (<code>app</code>)</h2>
-<p>The <code>app</code> workload produces a single, self-contained static Go binary (<code>CGO_ENABLED=0</code>) that embeds static assets, templates, database migrations, and HTTP routing:</p>
-<h3 id="characteristics">Characteristics</h3>
+<h2 id="1-fullstack-web-app-app">1. Fullstack Web App (<code>app</code>)</h2>
+<p>Builds a self-contained static Go binary (<code>CGO_ENABLED=0</code>) with embedded <code>.kiw</code> templates, bundled CSS/JS, HTTP routing, and database access.</p>
 <ul>
-<li><strong>Zero External Dependencies:</strong> Built on Go's <code>net/http</code> and <code>embed.FS</code>. No external web servers (e.g., Apache, Nginx) required for local development or single-binary deployment.</li>
-<li><strong>Integrated Template Engine:</strong> Server-Side Rendering (SSR) via <code>html/template</code> or compiled <code>.kiw</code> components with <strong>KrewireCSS</strong> and <strong>KrewireTS</strong>.</li>
-<li><strong>REST &amp; JSON APIs:</strong> Expressive radix routing (<code>router</code>) with groups, parameter binding, and RFC 7807 Problem Details.</li>
-<li><strong>Pluggable Persistence:</strong> Write queries with <code>orm</code> and swap SQLite, PostgreSQL, MySQL, or Redis via <code>hub/*</code> adapters without changing business logic.</li>
+<li><strong>Routing &amp; SSR:</strong> <code>pkg.krewire.com/go/web/http</code>, <code>router</code>, <code>server</code>.</li>
+<li><strong>Persistence:</strong> <code>pkg.krewire.com/go/data/orm</code> with swappable drivers (<code>sqlite</code>, <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>cache</code>, <code>search</code>, <code>storage</code>).</li>
+<li><strong>UI Library:</strong> 102 <code>.kiw</code> components (<code>pkg.krewire.com/go/ui/components</code>) with prefix-free CSS and glassmorphism tokens.</li>
+<li><strong>Database CLI:</strong> <code>krew migrate</code> and <code>krew seed</code>.</li>
 </ul>
-<h3 id="scaffolding-running">Scaffolding &amp; Running</h3>
 <pre><code class="language-bash">krew new my-app --app
 cd my-app
-krew dev   # Live reload during development
-krew run   # Run the compiled application
+krew dev
+krew build
 </code></pre>
 <hr>
 <h2 id="2-terminal-cli-tui-cli">2. Terminal CLI &amp; TUI (<code>cli</code>)</h2>
-<p>The <code>cli</code> workload is tailored for building command-line utilities, developer tools, and rich interactive terminal user interfaces:</p>
-<h3 id="characteristics-1">Characteristics</h3>
-<ul>
-<li><strong>Pure-Go Terminal Model:</strong> Powered by <code>tui/core</code> and <code>tui/term</code> with zero external dependencies, <code>NO_COLOR</code>/<code>TERM=dumb</code> detection, and CSI/OSC escape sanitization.</li>
-<li><strong>Flag Parsing &amp; Suggestions:</strong> Command/subcommand dispatch, progressive disclosure <code>--help</code> generation, fuzzy command suggestions, and POSIX exit-code discipline (<code>errs</code>).</li>
-<li><strong>Structured Logging:</strong> Integrated with Go's <code>log/slog</code> for structured, colorized terminal output.</li>
-</ul>
-<h3 id="scaffolding-running-1">Scaffolding &amp; Running</h3>
+<p>Builds Go command-line utilities and interactive terminal interfaces using the <strong>TUI Library</strong> (<code>pkg.krewire.com/go/tui</code>, <code>@krewire/tui</code>).</p>
 <pre><code class="language-bash">krew new my-cli --cli
 cd my-cli
-krew run -- --verbose
+krew run -- --help
 </code></pre>
 <hr>
-<h2 id="3-static-site-generator-site">3. Static Site Generator (<code>site</code>)</h2>
-<p>The <code>site</code> workload provides an ultra-fast static site generator powered by the <code>.kiw</code> component DSL:</p>
-<h3 id="characteristics-2">Characteristics</h3>
+<h2 id="3-static-site-site">3. Static Site (<code>site</code>)</h2>
+<p>Renders <code>.kiw</code> pages and components into static HTML, CSS, and JS under <code>.krewire/build/</code>.</p>
 <ul>
-<li><strong>File-Based Routing:</strong> <code>pages/index.kiw</code> serves <code>/</code>; <code>pages/about.kiw</code> serves <code>/about</code>.</li>
-<li><strong>Zero Toolchain Overhead:</strong> Emits semantic HTML, scoped <strong>KrewireCSS</strong> (<code>kui-*</code> tokens and utilities), and optional tree-shaken <strong>KrewireTS</strong> (<code>data-kui-*</code> reactivity, transitions, and scroll-reveal) with no Node.js required.</li>
-<li><strong>Optional Tailwind Bridge:</strong> Automatically bridges Tailwind CSS via <code>hub/tailwind</code> when a Tailwind configuration is present.</li>
-<li><strong>Incremental Builds:</strong> Fast rebuilds during <code>krew dev</code> with live reload into <code>.krewire/build</code>.</li>
+<li><strong>Single bundled output:</strong> <code>assets/krewire.css</code> and <code>assets/krewire.js</code> generated via <code>krew bundle</code> / <code>krew build</code>.</li>
+<li><strong>Automatic cache busting:</strong> <code>krew build</code> appends 8-char SHA-256 <code>?v=&lt;hash&gt;</code> query strings to stylesheet and script links.</li>
+<li><strong>No Node.js required for consumers:</strong> Pure Go builds and embeds assets directly.</li>
 </ul>
-<h3 id="scaffolding-running-2">Scaffolding &amp; Running</h3>
 <pre><code class="language-bash">krew new my-site --site
 cd my-site
-krew dev   # Starts dev server at localhost:8080 with live reload
-krew build # Outputs static bundle to .krewire/build
+krew dev
+krew build
 </code></pre>
 <hr>
-<h2 id="4-technical-book-book">4. Technical Book (<code>book</code>)</h2>
-<p>The <code>book</code> workload transforms Markdown manuscripts into responsive, searchable documentation portals via the integrated <code>book</code> engine:</p>
-<h3 id="characteristics-3">Characteristics</h3>
+<h2 id="4-documentation-book-book">4. Documentation Book (<code>book</code>)</h2>
+<p>Converts numbered Markdown directories (such as <code>01-overview/01-why-krewire.md</code>) into a searchable static documentation site via <code>pkg.krewire.com/go/web/docs</code>.</p>
 <ul>
-<li><strong>Automated Chapter Numbering:</strong> Numbered directory and file prefixes (<code>01-overview/01-why-krewire.md</code>) map automatically to <code>1. Overview</code>, <code>1.1 Why Krewire?</code>, sidebar navigation, and prev/next pagers.</li>
-<li><strong>Zero-Config i18n Discovery:</strong> Placing localized trees under <code>content/&lt;locale&gt;/docs</code> (e.g., <code>content/en/docs</code>, <code>content/id/docs</code>) automatically configures multilingual routing and <code>&lt;html lang&gt;</code> tags.</li>
-<li><strong>Hybrid Site Coexistence:</strong> When both <code>pages/</code> and <code>content/</code> exist in a project, <code>krew</code> automatically mounts the book at <code>/docs/</code> with TOC enabled while the <code>site</code> landing page owns <code>/</code>.</li>
-<li><strong>Dark/Light Theming:</strong> Persistent theme switcher syncing with OS preferences via <code>localStorage</code>.</li>
+<li><strong>Bilingual i18n:</strong> Run <code>krew build --target book</code> per locale (for example EN at <code>/</code> and ID at <code>/id/</code>).</li>
+<li><strong>Built-in reader features:</strong> Sidebar navigation, chapter search, prev/next pagers, reading progress, and glassmorphic lesson-section grids.</li>
+<li><strong>Automatic asset hashing:</strong> Emits <code>?v=&lt;8-char-sha256&gt;</code> on <code>assets/krewire.css</code> and <code>assets/krewire.js</code> links automatically.</li>
 </ul>
-<h3 id="scaffolding-running-3">Scaffolding &amp; Running</h3>
-<pre><code class="language-bash">krew new my-docs --book
-cd my-docs
-krew dev
+<pre><code class="language-bash">krew build --target book --input content/en/docs --output .krewire/build --base /
+krew build --target book --input content/id/docs --output .krewire/build/id --base /id/
 </code></pre>
 <hr>
 <h2 id="5-background-worker-worker">5. Background Worker (<code>worker</code>)</h2>
-<p>The <code>worker</code> workload runs background asynchronous job processors, distributed task queues, and scheduled cron jobs:</p>
-<h3 id="characteristics-4">Characteristics</h3>
-<ul>
-<li><strong>Robust Retries &amp; Backoff:</strong> Configurable exponential backoff, jitter, and maximum retry attempts.</li>
-<li><strong>Dead-Letter Queues (DLQ):</strong> Failed jobs are safely quarantined for inspection and replay.</li>
-<li><strong>Graceful Shutdown:</strong> Respects OS signals (<code>SIGINT</code>, <code>SIGTERM</code>), draining active tasks cleanly via <code>lifecycle</code> before exit.</li>
-</ul>
-<h3 id="scaffolding-running-4">Scaffolding &amp; Running</h3>
-<pre><code class="language-bash">krew new my-worker --worker
-cd my-worker
-krew worker --queue memory
+<p>Runs asynchronous job processors and queues using <code>pkg.krewire.com/go/async</code>, <code>pkg.krewire.com/go/messaging</code>, and <code>pkg.krewire.com/go/app/worker</code>.</p>
+<pre><code class="language-bash">krew worker
 </code></pre>
 <hr>
 <h2 id="6-microservice-service">6. Microservice (<code>service</code>)</h2>
-<p>The <code>service</code> workload equips high-throughput Go microservices with cloud-native distributed service patterns:</p>
-<h3 id="characteristics-5">Characteristics</h3>
-<ul>
-<li><strong>Service Registry &amp; Discovery:</strong> Clean discovery and routing integrations across distributed topologies.</li>
-<li><strong>Resilience Primitives:</strong> Built-in circuit breakers, request timeouts, retries, and concurrency bulkheads (<code>resilience</code>).</li>
-<li><strong>Distributed Tracing &amp; Metrics:</strong> Native OpenTelemetry (OTel) instrumentation (<code>observe</code>) with W3C <code>traceparent</code> propagation.</li>
-</ul>
-<h3 id="scaffolding-running-5">Scaffolding &amp; Running</h3>
-<pre><code class="language-bash">krew new my-service --service
-cd my-service
-krew run
+<p>Uses <code>pkg.krewire.com/go/api</code>, <code>pkg.krewire.com/go/cloud</code>, <code>pkg.krewire.com/go/security</code>, and <code>pkg.krewire.com/go/observability</code> to build standalone HTTP/API services that communicate via API, OIDC, or events — with no lateral peer coupling.</p>
+<hr>
+<h2 id="7-api-gateway-gateway">7. API Gateway (<code>gateway</code>)</h2>
+<p>Runs a reverse proxy / API front door via <code>krew gateway</code> for routing traffic to upstream services.</p>
+<pre><code class="language-bash">krew gateway
 </code></pre>
 <hr>
-<h2 id="7-cloud-infrastructure-as-code-infra">7. Cloud Infrastructure as Code (<code>infra</code>)</h2>
-<p>The <code>infra</code> workload allows developers to declare cloud architecture directly in Go:</p>
-<h3 id="characteristics-6">Characteristics</h3>
-<ul>
-<li><strong>Declarative Go Structs:</strong> Define compute clusters, networking, databases, and object storage using typed Go declarations instead of HCL or YAML.</li>
-<li><strong>Deterministic Planning:</strong> <code>krew deploy --target infra --plan</code> generates an execution graph with zero side effects before applying.</li>
-<li><strong>Provider Support:</strong> Multi-cloud drivers covering AWS and Kubernetes topologies.</li>
-</ul>
-<h3 id="scaffolding-running-6">Scaffolding &amp; Running</h3>
-<pre><code class="language-bash">krew new my-infra --infra
-cd my-infra
-krew deploy --target infra --plan
-krew deploy --target infra
-</code></pre>
-<hr>
-<h2 id="8-api-gateway-gateway">8. API Gateway (<code>gateway</code>)</h2>
-<p>The <code>gateway</code> workload is a standalone reverse proxy that fronts one or more upstream services with a declarative route table:</p>
-<h3 id="characteristics-7">Characteristics</h3>
-<ul>
-<li><strong>Declarative Routing:</strong> Exact and prefix routes, per-route method matching, and either a fixed <code>target_url</code> or a registry-resolved <code>service</code>.</li>
-<li><strong>Per-Route Middleware:</strong> CORS, tracing, timeout, rate limiting, and circuit breaking composed per route.</li>
-<li><strong>Service Discovery:</strong> Round-robin balancing over registered endpoints; an unavailable upstream returns <code>502</code> with a structured Problem JSON body.</li>
-<li><strong>One Route Table, Two Runners:</strong> <code>krew run</code> executes the project binary; <code>krew gateway</code> runs the gateway directly without a rebuild.</li>
-</ul>
-<h3 id="running">Running</h3>
-<pre><code class="language-bash">krew gateway --port 8080 --routes &#34;/api=user-service&#34;
-</code></pre>
+<h2 id="8-infrastructure-infra">8. Infrastructure (<code>infra</code>)</h2>
+<p>Targets infrastructure declarations via <code>krew build --target infra</code> and <code>krew deploy</code> using <code>pkg.krewire.com/go/cloud</code> and <code>pkg.krewire.com/go/app/infra</code>.</p>
 <blockquote>
 <p>[!NOTE]
-Client-side WebAssembly is a <strong>library</strong>, not a workload kind. <code>runtime</code> compiles Go to WASM inside an <code>app</code> or <code>site</code> project via <code>krew build --target wasm</code> — see <a href="/web-ui/web-runtime">Web Runtime &amp; WASM</a>. For lightweight declarative DOM interactivity without WASM, <code>.kiw</code> components use <strong>KrewireTS</strong> (<code>ui/ts</code>).</p>
+Client-side <strong>WebAssembly</strong> is a build target inside an <code>app</code> or <code>site</code> project (<code>krew build --target wasm</code> using <code>pkg.krewire.com/go/runtime</code>), not a separate workload kind.</p>
 </blockquote>
 <hr>
-<h2 id="summary">Summary</h2>
-<p>With zero-configuration shape detection, Krewire adapts automatically to the directories and Go modules in your repository while keeping all 8 workload kinds under one consistent CLI (<code>krew</code>) and pure-Go toolchain.</p>
-<p>Proceed to <a href="/overview/upgrade-guide"><strong>1.4 Upgrade Guide →</strong></a> to understand versioning, zero-config migration, and dependency updates.</p>
+<p>Next: <a href="/overview/upgrade-guide"><strong>1.4 Upgrade Guide →</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">

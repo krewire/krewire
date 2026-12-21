@@ -1,202 +1,125 @@
 ---
 title: "Krewire Workloads"
-description: "In-depth guide to Krewire's 8 official workload kinds (app, cli, site, book, worker, service, gateway, infra) and zero-configuration shape detection."
-date: "2026-12-02"
+description: "Practical overview of the workload patterns supported by Krewire Libraries and the krew CLI."
+date: "2026-12-22"
 ---
 
 # Krewire Workloads
 
-Krewire unifies eight distinct architectural workload kinds under one command-line interface (**`krew`**) with **zero-configuration shape detection**.
-
-Instead of requiring boilerplate manifest files, `krew` inspects your repository structure (`pages/`, `content/`, `go.mod`, entrypoints) and automatically infers project identity, build targets, hybrid documentation mounts (`/docs`), and i18n locales (`content/<locale>/docs`). An zero-configuration conventions is only needed when you want to override defaults (such as a custom port, base path, or gateway route table).
+Krewire uses **one CLI (`krew`)** and **independent modular libraries** (`pkg.krewire.com/go/*`, `@krewire/*`) to cover common software workloads without mixing unrelated toolchains.
 
 ---
 
-## The 8 Workloads Matrix
+## Workload Matrix
 
-| Workload | Kind Name | Primary Use Case | CLI Execution | Key Packages |
-| :--- | :--- | :--- | :--- | :--- |
-| **Fullstack Monolith** | `app` | Web applications, SSR, JSON APIs, sessions, database access | `krew run`, `krew dev`, `krew build` | `web`, `app`, `orm`, `ui`, `hub/*` |
-| **Terminal CLI & TUI** | `cli` | Command-line utilities, interactive developer TUIs | `krew run`, `krew new my-cli --cli` | `tui/core`, `tui/term`, `errs` |
-| **Static Site (SSG)** | `site` | Landing pages, marketing websites, blogs, portfolios | `krew build`, `krew dev` | `web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts` |
-| **Technical Book** | `book` | Multi-chapter documentation, books, software manuals | `krew build --target book`, `krew dev` | `book` |
-| **Background Worker** | `worker` | Asynchronous job queues, cron schedules, retries, DLQ | `krew worker` | `resilience`, `cloud` |
-| **Microservice** | `service` | Distributed RPC/HTTP APIs, service registry, tracing | `krew run`, `krew dash` | `cloud`, `resilience`, `observe` |
-| **Cloud Infra (IaC)** | `infra` | Provider-agnostic cloud resource provisioning (AWS/K8s) | `krew deploy --target infra` | `cloud` |
-| **API Gateway** | `gateway` | Declarative reverse proxy, per-route middleware, load balancing | `krew gateway`, `krew run` | `web/gateway` |
+| Workload | Primary Use Case | CLI Command | Key Modules |
+| :--- | :--- | :--- | :--- |
+| **`app`** | Fullstack web apps, SSR, JSON APIs, sessions, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `go/ui` |
+| **`cli`** | Command-line tools and interactive terminal UIs | `krew run`, `krew new my-cli --cli` | `go/tui`, `go/core` |
+| **`site`** | Static landing pages, marketing sites, portfolios | `krew dev`, `krew build` | `go/ui`, `go/web`, `@krewire/ui` |
+| **`book`** | Multi-chapter Markdown docs & bilingual manuals | `krew build --target book` | `go/web/docs`, `go/ui` |
+| **`worker`** | Background jobs, queues, retries, scheduled tasks | `krew worker` | `go/async`, `go/messaging`, `go/app/worker` |
+| **`service`** | HTTP/API microservices with tracing and resilience | `krew run` | `go/api`, `go/cloud`, `go/observability` |
+| **`gateway`** | Reverse proxy & API routing front door | `krew gateway` | `go/web`, `go/cloud` |
+| **`infra`** | Go-declared infrastructure plans & deployment | `krew build --target infra`, `krew deploy` | `go/cloud`, `go/app/infra` |
 
 ---
 
-## 1. Fullstack Monolith (`app`)
+## 1. Fullstack Web App (`app`)
 
-The `app` workload produces a single, self-contained static Go binary (`CGO_ENABLED=0`) that embeds static assets, templates, database migrations, and HTTP routing:
+Builds a self-contained static Go binary (`CGO_ENABLED=0`) with embedded `.kiw` templates, bundled CSS/JS, HTTP routing, and database access.
 
-### Characteristics
-
-- **Zero External Dependencies:** Built on Go's `net/http` and `embed.FS`. No external web servers (e.g., Apache, Nginx) required for local development or single-binary deployment.
-- **Integrated Template Engine:** Server-Side Rendering (SSR) via `html/template` or compiled `.kiw` components with **KrewireCSS** and **KrewireTS**.
-- **REST & JSON APIs:** Expressive radix routing (`router`) with groups, parameter binding, and RFC 7807 Problem Details.
-- **Pluggable Persistence:** Write queries with `orm` and swap SQLite, PostgreSQL, MySQL, or Redis via `hub/*` adapters without changing business logic.
-
-### Scaffolding & Running
+- **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
+- **Persistence:** `pkg.krewire.com/go/data/orm` with swappable drivers (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
+- **UI Library:** 102 `.kiw` components (`pkg.krewire.com/go/ui/components`) with prefix-free CSS and glassmorphism tokens.
+- **Database CLI:** `krew migrate` and `krew seed`.
 
 ```bash
 krew new my-app --app
 cd my-app
-krew dev   # Live reload during development
-krew run   # Run the compiled application
+krew dev
+krew build
 ```
 
 ---
 
 ## 2. Terminal CLI & TUI (`cli`)
 
-The `cli` workload is tailored for building command-line utilities, developer tools, and rich interactive terminal user interfaces:
-
-### Characteristics
-
-- **Pure-Go Terminal Model:** Powered by `tui/core` and `tui/term` with zero external dependencies, `NO_COLOR`/`TERM=dumb` detection, and CSI/OSC escape sanitization.
-- **Flag Parsing & Suggestions:** Command/subcommand dispatch, progressive disclosure `--help` generation, fuzzy command suggestions, and POSIX exit-code discipline (`errs`).
-- **Structured Logging:** Integrated with Go's `log/slog` for structured, colorized terminal output.
-
-### Scaffolding & Running
+Builds Go command-line utilities and interactive terminal interfaces using the **TUI Library** (`pkg.krewire.com/go/tui`, `@krewire/tui`).
 
 ```bash
 krew new my-cli --cli
 cd my-cli
-krew run -- --verbose
+krew run -- --help
 ```
 
 ---
 
-## 3. Static Site Generator (`site`)
+## 3. Static Site (`site`)
 
-The `site` workload provides an ultra-fast static site generator powered by the `.kiw` component DSL:
+Renders `.kiw` pages and components into static HTML, CSS, and JS under `.krewire/build/`.
 
-### Characteristics
-
-- **File-Based Routing:** `pages/index.kiw` serves `/`; `pages/about.kiw` serves `/about`.
-- **Zero Toolchain Overhead:** Emits semantic HTML, scoped **KrewireCSS** (`kui-*` tokens and utilities), and optional tree-shaken **KrewireTS** (`data-kui-*` reactivity, transitions, and scroll-reveal) with no Node.js required.
-- **Optional Tailwind Bridge:** Automatically bridges Tailwind CSS via `hub/tailwind` when a Tailwind configuration is present.
-- **Incremental Builds:** Fast rebuilds during `krew dev` with live reload into `.krewire/build`.
-
-### Scaffolding & Running
+- **Single bundled output:** `assets/krewire.css` and `assets/krewire.js` generated via `krew bundle` / `krew build`.
+- **Automatic cache busting:** `krew build` appends 8-char SHA-256 `?v=<hash>` query strings to stylesheet and script links.
+- **No Node.js required for consumers:** Pure Go builds and embeds assets directly.
 
 ```bash
 krew new my-site --site
 cd my-site
-krew dev   # Starts dev server at localhost:8080 with live reload
-krew build # Outputs static bundle to .krewire/build
+krew dev
+krew build
 ```
 
 ---
 
-## 4. Technical Book (`book`)
+## 4. Documentation Book (`book`)
 
-The `book` workload transforms Markdown manuscripts into responsive, searchable documentation portals via the integrated `book` engine:
+Converts numbered Markdown directories (such as `01-overview/01-why-krewire.md`) into a searchable static documentation site via `pkg.krewire.com/go/web/docs`.
 
-### Characteristics
-
-- **Automated Chapter Numbering:** Numbered directory and file prefixes (`01-overview/01-why-krewire.md`) map automatically to `1. Overview`, `1.1 Why Krewire?`, sidebar navigation, and prev/next pagers.
-- **Zero-Config i18n Discovery:** Placing localized trees under `content/<locale>/docs` (e.g., `content/en/docs`, `content/id/docs`) automatically configures multilingual routing and `<html lang>` tags.
-- **Hybrid Site Coexistence:** When both `pages/` and `content/` exist in a project, `krew` automatically mounts the book at `/docs/` with TOC enabled while the `site` landing page owns `/`.
-- **Dark/Light Theming:** Persistent theme switcher syncing with OS preferences via `localStorage`.
-
-### Scaffolding & Running
+- **Bilingual i18n:** Run `krew build --target book` per locale (for example EN at `/` and ID at `/id/`).
+- **Built-in reader features:** Sidebar navigation, chapter search, prev/next pagers, reading progress, and glassmorphic lesson-section grids.
+- **Automatic asset hashing:** Emits `?v=<8-char-sha256>` on `assets/krewire.css` and `assets/krewire.js` links automatically.
 
 ```bash
-krew new my-docs --book
-cd my-docs
-krew dev
+krew build --target book --input content/en/docs --output .krewire/build --base /
+krew build --target book --input content/id/docs --output .krewire/build/id --base /id/
 ```
 
 ---
 
 ## 5. Background Worker (`worker`)
 
-The `worker` workload runs background asynchronous job processors, distributed task queues, and scheduled cron jobs:
-
-### Characteristics
-
-- **Robust Retries & Backoff:** Configurable exponential backoff, jitter, and maximum retry attempts.
-- **Dead-Letter Queues (DLQ):** Failed jobs are safely quarantined for inspection and replay.
-- **Graceful Shutdown:** Respects OS signals (`SIGINT`, `SIGTERM`), draining active tasks cleanly via `lifecycle` before exit.
-
-### Scaffolding & Running
+Runs asynchronous job processors and queues using `pkg.krewire.com/go/async`, `pkg.krewire.com/go/messaging`, and `pkg.krewire.com/go/app/worker`.
 
 ```bash
-krew new my-worker --worker
-cd my-worker
-krew worker --queue memory
+krew worker
 ```
 
 ---
 
 ## 6. Microservice (`service`)
 
-The `service` workload equips high-throughput Go microservices with cloud-native distributed service patterns:
+Uses `pkg.krewire.com/go/api`, `pkg.krewire.com/go/cloud`, `pkg.krewire.com/go/security`, and `pkg.krewire.com/go/observability` to build standalone HTTP/API services that communicate via API, OIDC, or events — with no lateral peer coupling.
 
-### Characteristics
+---
 
-- **Service Registry & Discovery:** Clean discovery and routing integrations across distributed topologies.
-- **Resilience Primitives:** Built-in circuit breakers, request timeouts, retries, and concurrency bulkheads (`resilience`).
-- **Distributed Tracing & Metrics:** Native OpenTelemetry (OTel) instrumentation (`observe`) with W3C `traceparent` propagation.
+## 7. API Gateway (`gateway`)
 
-### Scaffolding & Running
+Runs a reverse proxy / API front door via `krew gateway` for routing traffic to upstream services.
 
 ```bash
-krew new my-service --service
-cd my-service
-krew run
+krew gateway
 ```
 
 ---
 
-## 7. Cloud Infrastructure as Code (`infra`)
+## 8. Infrastructure (`infra`)
 
-The `infra` workload allows developers to declare cloud architecture directly in Go:
-
-### Characteristics
-
-- **Declarative Go Structs:** Define compute clusters, networking, databases, and object storage using typed Go declarations instead of HCL or YAML.
-- **Deterministic Planning:** `krew deploy --target infra --plan` generates an execution graph with zero side effects before applying.
-- **Provider Support:** Multi-cloud drivers covering AWS and Kubernetes topologies.
-
-### Scaffolding & Running
-
-```bash
-krew new my-infra --infra
-cd my-infra
-krew deploy --target infra --plan
-krew deploy --target infra
-```
-
----
-
-## 8. API Gateway (`gateway`)
-
-The `gateway` workload is a standalone reverse proxy that fronts one or more upstream services with a declarative route table:
-
-### Characteristics
-
-- **Declarative Routing:** Exact and prefix routes, per-route method matching, and either a fixed `target_url` or a registry-resolved `service`.
-- **Per-Route Middleware:** CORS, tracing, timeout, rate limiting, and circuit breaking composed per route.
-- **Service Discovery:** Round-robin balancing over registered endpoints; an unavailable upstream returns `502` with a structured Problem JSON body.
-- **One Route Table, Two Runners:** `krew run` executes the project binary; `krew gateway` runs the gateway directly without a rebuild.
-
-### Running
-
-```bash
-krew gateway --port 8080 --routes "/api=user-service"
-```
+Targets infrastructure declarations via `krew build --target infra` and `krew deploy` using `pkg.krewire.com/go/cloud` and `pkg.krewire.com/go/app/infra`.
 
 > [!NOTE]
-> Client-side WebAssembly is a **library**, not a workload kind. `runtime` compiles Go to WASM inside an `app` or `site` project via `krew build --target wasm` — see [Web Runtime & WASM](/web-ui/web-runtime). For lightweight declarative DOM interactivity without WASM, `.kiw` components use **KrewireTS** (`ui/ts`).
+> Client-side **WebAssembly** is a build target inside an `app` or `site` project (`krew build --target wasm` using `pkg.krewire.com/go/runtime`), not a separate workload kind.
 
 ---
 
-## Summary
-
-With zero-configuration shape detection, Krewire adapts automatically to the directories and Go modules in your repository while keeping all 8 workload kinds under one consistent CLI (`krew`) and pure-Go toolchain.
-
-Proceed to [**1.4 Upgrade Guide →**](/overview/upgrade-guide) to understand versioning, zero-config migration, and dependency updates.
+Next: [**1.4 Upgrade Guide →**](/overview/upgrade-guide).
