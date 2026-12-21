@@ -2201,23 +2201,6 @@ if (toggle) toggle.setAttribute('aria-expanded', 'true');
 }
 });
 } catch (_) {}
-var toggleAll = document.getElementById('toc-toggle-all');
-if (toggleAll && !toggleAll._docsGroupBound) {
-toggleAll._docsGroupBound = true;
-toggleAll.addEventListener('click', function (e) {
-e.preventDefault();
-var groups = document.querySelectorAll('[data-group], [data-subgroup]');
-var anyClosed = Array.from(groups).some(function (g) { return !g.classList.contains('open'); });
-groups.forEach(function (g) {
-g.classList.toggle('open', anyClosed);
-var b = g.querySelector('.toc-toggle');
-if (b) b.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
-var link = g.querySelector('.toc-link, .toc-sub');
-if (link) {
-try {
-localStorage.setItem('krewire-toc-' + link.getAttribute('href'), anyClosed ? '1' : '0');
-} catch (_) {}
-}
 });
 });
 }
