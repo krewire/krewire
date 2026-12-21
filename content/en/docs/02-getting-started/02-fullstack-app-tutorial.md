@@ -210,7 +210,11 @@ func main() {
 krew make migration add_due_date   # create a new timestamped migration file
 krew migrate up                    # apply pending migrations
 krew migrate status                # inspect applied and pending migrations
-krew migrate down                  # roll back the last applied migration
+krew migrate down                  # roll back the last applied migration (alias: rollback)
+krew migrate reset                 # roll back all applied migrations
+krew migrate refresh               # roll back all and re-run migrations
+krew migrate fresh                 # drop all migrations and re-run from scratch
+krew migrate redo                  # roll back the last migration and re-apply it
 ```
 
 ---

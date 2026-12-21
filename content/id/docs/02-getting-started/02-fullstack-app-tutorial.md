@@ -210,7 +210,11 @@ func main() {
 krew make migration add_due_date   # buat file migrasi baru bertimestamp
 krew migrate up                    # terapkan migrasi yang tertunda
 krew migrate status                # cek status migrasi
-krew migrate down                  # rollback migrasi terakhir
+krew migrate down                  # rollback migrasi terakhir (alias: rollback)
+krew migrate reset                 # rollback semua migrasi yang diterapkan
+krew migrate refresh               # rollback semua lalu jalankan ulang migrasi
+krew migrate fresh                 # reset semua migrasi lalu jalankan dari awal
+krew migrate redo                  # rollback migrasi terakhir lalu terapkan ulang
 ```
 
 ---
