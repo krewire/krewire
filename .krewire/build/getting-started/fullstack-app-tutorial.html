@@ -612,9 +612,9 @@ type Task struct {
 	CreatedAt time.Time `json:&#34;created_at&#34;`
 }
 </code></pre>
-<p>Keep the domain model free of database table names or <code>db:</code> tags. Put the table mapping in a dedicated <strong>repository</strong> (<code>repository.go</code>) so storage details never leak into your domain layer:</p>
-<pre><code class="language-go">// repository.go
-package task
+<p>Keep the domain model free of database table names or <code>db:</code> tags. In a <strong>domain-first</strong> layout, each domain lives in its own folder (<code>app/modules/tasks/</code>, <code>app/modules/orders/</code>, <code>app/modules/customers/</code>), with its own <code>model.go</code> and <code>repository.go</code>:</p>
+<pre><code class="language-go">// app/modules/tasks/repository.go
+package tasks
 
 import &#34;time&#34;
 

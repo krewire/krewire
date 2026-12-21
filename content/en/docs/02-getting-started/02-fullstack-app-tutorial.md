@@ -109,11 +109,11 @@ type Task struct {
 }
 ```
 
-Keep the domain model free of database table names or `db:` tags. Put the table mapping in a dedicated **repository** (`repository.go`) so storage details never leak into your domain layer:
+Keep the domain model free of database table names or `db:` tags. In a **domain-first** layout, each domain lives in its own folder (`app/modules/tasks/`, `app/modules/orders/`, `app/modules/customers/`), with its own `model.go` and `repository.go`:
 
 ```go
-// repository.go
-package task
+// app/modules/tasks/repository.go
+package tasks
 
 import "time"
 

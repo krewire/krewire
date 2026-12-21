@@ -109,11 +109,11 @@ type Task struct {
 }
 ```
 
-Jaga agar domain model bebas dari nama tabel maupun tag `db:`. Letakkan pemetaan tabel di **repository** terpisah (`repository.go`) agar detail penyimpanan tidak bocor ke lapisan domain:
+Jaga agar domain model bebas dari nama tabel maupun tag `db:`. Pada struktur **domain-first**, setiap domain punya foldernya sendiri (`app/modules/tasks/`, `app/modules/orders/`, `app/modules/customers/`), lengkap dengan `model.go` dan `repository.go` masing-masing:
 
 ```go
-// repository.go
-package task
+// app/modules/tasks/repository.go
+package tasks
 
 import "time"
 

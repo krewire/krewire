@@ -612,9 +612,9 @@ type Task struct {
 	CreatedAt time.Time `json:&#34;created_at&#34;`
 }
 </code></pre>
-<p>Jaga agar domain model bebas dari nama tabel maupun tag <code>db:</code>. Letakkan pemetaan tabel di <strong>repository</strong> terpisah (<code>repository.go</code>) agar detail penyimpanan tidak bocor ke lapisan domain:</p>
-<pre><code class="language-go">// repository.go
-package task
+<p>Jaga agar domain model bebas dari nama tabel maupun tag <code>db:</code>. Pada struktur <strong>domain-first</strong>, setiap domain punya foldernya sendiri (<code>app/modules/tasks/</code>, <code>app/modules/orders/</code>, <code>app/modules/customers/</code>), lengkap dengan <code>model.go</code> dan <code>repository.go</code> masing-masing:</p>
+<pre><code class="language-go">// app/modules/tasks/repository.go
+package tasks
 
 import &#34;time&#34;
 
