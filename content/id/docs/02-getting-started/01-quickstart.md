@@ -17,7 +17,7 @@ date: "2026-11-09"
 </ol>
 </nav>
 
-Dalam lima menit Anda akan menginstal CLI `krew`, membuat situs statis, mengubah halaman, menulis komponen pertama Anda, dan menghasilkan build produksi. Anda hanya memerlukan Go 1.27.1+ dan terminal — tanpa Node.js, tanpa npm, dan tanpa pengetahuan tentang internal Krewire.
+Dalam lima menit Anda akan menginstal CLI `krew`, membuat situs statis, mengubah halaman, menulis komponen pertama Anda, dan menghasilkan build produksi. Anda hanya memerlukan Go 1.27.3+ dan terminal — tanpa Node.js, tanpa npm, dan tanpa pengetahuan tentang internal Krewire.
 
 ---
 
@@ -29,7 +29,7 @@ Di Linux atau macOS:
 curl -fsSL https://krewire.com/scripts/install.sh | sh
 ```
 
-Di platform apa pun dengan Go 1.27.1+ (termasuk Windows):
+Di platform apa pun dengan Go 1.27.3+ (termasuk Windows):
 
 ```bash
 go install github.com/krewire/krew/cli@latest

@@ -601,6 +601,11 @@
 <td align="left"><a href="/id/getting-started/mcp-server">Server MCP</a></td>
 <td align="left">menghubungkan asisten koding AI ke <code>krew mcp</code> atau <code>https://krewire.com/mcp</code>.</td>
 </tr>
+<tr>
+<td align="left">2.9</td>
+<td align="left"><a href="/id/getting-started/krewire-libraries">Krewire Libraries</a></td>
+<td align="left">membangun aplikasi Go modular dengan <code>pkg.krewire.com/go/app</code> dan Krewire Libraries.</td>
+</tr>
 </tbody>
 </table>
 <hr>
@@ -616,7 +621,7 @@
 <tbody>
 <tr>
 <td align="left"><strong>Go</strong></td>
-<td align="left">1.27.1 atau lebih baru</td>
+<td align="left">1.27.3 atau lebih baru</td>
 <td align="left"><code>go version</code></td>
 </tr>
 <tr>
@@ -631,7 +636,7 @@
 </tr>
 </tbody>
 </table>
-<p>Krewire <strong>tidak memerlukan Node.js, npm, maupun bundler</strong>. Jika Go belum terpasang atau versinya lebih lama dari 1.27.1, instal terlebih dahulu dari <a href="https://go.dev/dl">go.dev/dl</a>.</p>
+<p>Krewire <strong>tidak memerlukan Node.js, npm, maupun bundler</strong>. Jika Go belum terpasang atau versinya lebih lama dari 1.27.3, instal terlebih dahulu dari <a href="https://go.dev/dl">go.dev/dl</a>.</p>
 <hr>
 <h2 id="3-workload-mana-yang-sebaiknya-saya-mulai">3. Workload Mana yang Sebaiknya Saya Mulai?</h2>
 <p>Setiap proyek Krewire memiliki satu <em>jenis</em> (kind). Pilih baris yang sesuai dengan apa yang Anda bangun — Anda dapat berkembang ke jenis lain nanti tanpa memindahkan komponen Anda.</p>
@@ -745,7 +750,7 @@
 <h2 id="5-kendala-umum-bagi-pemula">5. Kendala Umum bagi Pemula</h2>
 <p><strong><code>krew: command not found</code></strong> — direktori instalasi tidak ada di <code>PATH</code> Anda. Tambahkan <code>export PATH=&#34;$HOME/.local/bin:$PATH&#34;</code> (installer shell) atau <code>export PATH=&#34;$(go env GOPATH)/bin:$PATH&#34;</code> (<code>go install</code>) ke <code>~/.zshrc</code> atau <code>~/.bashrc</code>, lalu buka terminal baru.</p>
 <p><strong><code>address already in use</code></strong> — port 8080 sedang dipakai program lain. Override <code>dev.port</code> pada konvensi <em>zero-configuration</em>, atau pratinjau build di alamat lain dengan <code>krew serve --addr :3000</code>.</p>
-<p><strong><code>requires go &gt;= 1.27.1</code></strong> — versi Go Anda lebih lama dari yang ditargetkan Krewire. Instal Go terbaru dari <a href="https://go.dev/dl">go.dev/dl</a>; paket bawaan distribusi sering tertinggal beberapa versi.</p>
+<p><strong><code>requires go &gt;= 1.27.3</code></strong> — versi Go Anda lebih lama dari yang ditargetkan Krewire. Instal Go terbaru dari <a href="https://go.dev/dl">go.dev/dl</a>; paket bawaan distribusi sering tertinggal beberapa versi.</p>
 <hr>
 <h2 id="langkah-selanjutnya">Langkah Selanjutnya</h2>
 <ul>

@@ -539,7 +539,7 @@
     </section>
     
     <article class="chapter"><h1 id="dsl-kiw">DSL (.kiw)</h1>
-<p>The <strong><code>.kiw</code> Component DSL</strong> (<code>ui/kiw</code>) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of Astro, Svelte, or Vue—directly to the Go ecosystem without requiring Node.js, <code>npm</code>, webpack, or JavaScript build fatigue. Paired with <strong>KrewireCSS</strong> (<code>ui/styles</code>, scoped <code>kui-*</code> utilities and design tokens) and <strong>KrewireTS</strong> (<code>ui/ts</code>, zero-dependency <code>data-kui-*</code> reactivity, enter/leave transitions, and scroll-reveal), <code>.kiw</code> components cover both static rendering and lightweight client interactivity.</p>
+<p>The <strong><code>.kiw</code> Component DSL</strong> (<code>go/ui/kiw</code>) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of Astro, Svelte, or Vue—directly to the Go ecosystem without requiring Node.js, <code>npm</code>, webpack, or JavaScript build fatigue. Paired with <strong>KrewireCSS</strong> (<code>go/ui/styles</code>, prefix-free utilities and design tokens) and <strong>KrewireTS</strong> (<code>go/ui/ts</code>, zero-dependency <code>data-kui-*</code> reactivity, enter/leave transitions, and scroll-reveal), <code>.kiw</code> components cover both static rendering and lightweight client interactivity.</p>
 <p>Every <code>.kiw</code> file encapsulates its metadata, markup, scoped styles, and client interactions in a single, readable file that compiles down to high-performance Go template trees and static assets in milliseconds.</p>
 <hr>
 <h2 id="1-anatomy-of-a-kiw-file">1. Anatomy of a <code>.kiw</code> File</h2>
@@ -697,7 +697,7 @@ author:
 stylesheets into <code>&lt;head&gt;</code>, scripts into <code>&lt;head&gt;</code> — with a <code>?v=&lt;version&gt;</code>
 cache-busting query derived from the project version. Writing a tag by hand
 still works; the pipeline never adds a second copy of an asset you linked
-yourself. See <code>auto_assets:</code> in <a href="./04-configuration.md">zero-configuration conventions</a> to turn
+yourself. See <code>auto_assets:</code> in <a href="./04-configuration.md"><code>krewire.yaml</code></a> to turn
 injection off or exclude specific files.</p>
 <hr>
 <h2 id="4-reusable-component-composition">4. Reusable Component Composition</h2>
@@ -894,7 +894,7 @@ krew pkg list                       # Lists installed packages and exported comp
   &lt;/markdown&gt;
 &lt;/section&gt;
 </code></pre>
-<p>The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using <code>ui/kiw</code> and <code>markdown</code>.</p>
+<p>The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using <code>go/ui/kiw</code> and <code>markdown</code>.</p>
 <hr>
 <h2 id="8-built-in-helpers-internationalization">8. Built-in Helpers &amp; Internationalization</h2>
 <p>Krewire provides built-in template helper functions:</p>

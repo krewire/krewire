@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-The **`.kiw` Component DSL** (`ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of Astro, Svelte, or Vue—directly to the Go ecosystem without requiring Node.js, `npm`, webpack, or JavaScript build fatigue. Paired with **KrewireCSS** (`ui/styles`, scoped `kui-*` utilities and design tokens) and **KrewireTS** (`ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
+The **`.kiw` Component DSL** (`go/ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of Astro, Svelte, or Vue—directly to the Go ecosystem without requiring Node.js, `npm`, webpack, or JavaScript build fatigue. Paired with **KrewireCSS** (`go/ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`go/ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
 
 Every `.kiw` file encapsulates its metadata, markup, scoped styles, and client interactions in a single, readable file that compiles down to high-performance Go template trees and static assets in milliseconds.
 
@@ -167,7 +167,7 @@ No `<link>` or `<script>` tag is needed for site CSS/JS: every file in
 stylesheets into `<head>`, scripts into `<head>` — with a `?v=<version>`
 cache-busting query derived from the project version. Writing a tag by hand
 still works; the pipeline never adds a second copy of an asset you linked
-yourself. See `auto_assets:` in [zero-configuration conventions](./04-configuration.md) to turn
+yourself. See `auto_assets:` in [`krewire.yaml`](./04-configuration.md) to turn
 injection off or exclude specific files.
 
 ---
@@ -409,7 +409,7 @@ For content-heavy sections, you can write native Markdown directly within your `
 </section>
 ```
 
-The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using `ui/kiw` and `markdown`.
+The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using `go/ui/kiw` and `markdown`.
 
 ---
 

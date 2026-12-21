@@ -540,23 +540,23 @@
     
     <article class="chapter"><h1 id="configuration">Configuration</h1>
 <p>Krewire is <strong>zero-configuration by default</strong>. Standard projects (<code>site</code>, <code>book</code>, hybrid <code>site</code> + <code>/docs</code>, <code>app</code>, <code>cli</code>) build, run, and deploy without any zero-configuration layout.</p>
-<p>When you need custom overrides (such as a non-default port, output path, or <code>gateway</code> route table), you can provide an optional <strong>zero-configuration conventions</strong>.</p>
+<p>When you need custom overrides (such as a non-default port, output path, or <code>gateway</code> route table), you can provide an optional <strong><code>krewire.yaml</code></strong>.</p>
 <hr>
 <h2 id="1-zero-configuration-defaults">1. Zero-Configuration Defaults</h2>
-<p>When zero-configuration conventions is absent, <code>krew</code> automatically infers your configuration from your repository layout:</p>
+<p>When <code>krewire.yaml</code> is absent, <code>krew</code> automatically infers your configuration from your repository layout:</p>
 <ol>
 <li><strong>Project Name &amp; Title:</strong> Inferred from your <code>go.mod</code> module basename or workspace directory name.</li>
 <li><strong>Build Output &amp; Base URL:</strong> Defaults to <code>.krewire/build</code> and <code>/</code> (override anytime with <code>--output</code> or <code>--base</code>).</li>
 <li><strong>Hybrid Site + Docs Mounting:</strong> When both <code>pages/</code> and <code>content/</code> exist, <code>krew</code> automatically mounts the book at <code>/docs</code> with <code>book.toc: true</code>, while <code>pages/</code> owns <code>/</code>.</li>
 <li><strong>Multilingual i18n Discovery:</strong> Localized directories under <code>content/&lt;locale&gt;/docs</code> (e.g. <code>content/en/docs</code>, <code>content/id/docs</code>) are discovered automatically, preferring <code>en</code> as the default/fallback locale.</li>
-<li><strong>Scoped Asset Prefix:</strong> KrewireCSS and KrewireTS default to the <code>kui-</code> prefix.</li>
-<li><strong>Decoupled Toolchain:</strong> Go workloads compile cleanly with standard <code>go build</code> without needing zero-configuration conventions.</li>
+<li><strong>Scoped Asset Prefix:</strong> KrewireCSS and KrewireTS use prefix-free classes by default.</li>
+<li><strong>Decoupled Toolchain:</strong> Go workloads compile cleanly with standard <code>go build</code> without needing <code>krewire.yaml</code>.</li>
 </ol>
 <hr>
 <h2 id="2-complete-schema-reference">2. Complete Schema Reference</h2>
-<p>Below is the complete, canonical schema of zero-configuration conventions with production defaults:</p>
+<p>Below is the complete, canonical schema of <code>krewire.yaml</code> with production defaults:</p>
 <pre><code class="language-yaml"># =============================================================================
-# Krewire Devtool Configuration (zero-configuration conventions)
+# Krewire Devtool Configuration (`krewire.yaml`)
 # =============================================================================
 
 # Project Identity
@@ -747,7 +747,7 @@ krew run audit
 <p>Tasks are executed using the native operating system shell (<code>sh -c</code> on Unix/macOS, <code>cmd /C</code> on Windows).</p>
 <hr>
 <h2 id="4-environment-variables">4. Environment Variables</h2>
-<p>Runtime configuration can be overridden using environment variables without modifying zero-configuration conventions:</p>
+<p>Runtime configuration can be overridden using environment variables without modifying <code>krewire.yaml</code>:</p>
 <table>
 <thead>
 <tr>

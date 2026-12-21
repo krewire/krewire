@@ -63,6 +63,7 @@ When you finish the track, keep the reference pages of this chapter at hand:
 | 2.6 | [Agentic Development](/getting-started/agentic-development) | pair with AI coding agents on a Krewire project. |
 | 2.7 | [The `.kiw` DSL](/getting-started/dsl) | learn the full component syntax: props, slots, KrewireCSS, KrewireTS, scripts. |
 | 2.8 | [MCP Server](/getting-started/mcp-server) | connect AI coding assistants to `krew mcp` or `https://krewire.com/mcp`. |
+| 2.9 | [Krewire Libraries](/getting-started/krewire-libraries) | build modular Go apps using `pkg.krewire.com/go/app` and Krewire Libraries. |
 
 ---
 
@@ -70,11 +71,11 @@ When you finish the track, keep the reference pages of this chapter at hand:
 
 | Requirement | Version | Check with |
 | :--- | :--- | :--- |
-| **Go** | 1.27.1 or newer | `go version` |
+| **Go** | 1.27.3 or newer | `go version` |
 | **Git** | any recent version | `git --version` |
 | **OS** | Linux, macOS, or Windows (PowerShell or WSL2) | — |
 
-Krewire needs **no Node.js, no npm, and no bundler**. If Go is missing or older than 1.27.1, install it from [go.dev/dl](https://go.dev/dl) first.
+Krewire needs **no Node.js, no npm, and no bundler**. If Go is missing or older than 1.27.3, install it from [go.dev/dl](https://go.dev/dl) first.
 
 ---
 
@@ -118,9 +119,9 @@ The complete list is in the [CLI Command Reference](/cli-reference/commands).
 
 **`krew: command not found`** — the install directory is not on your `PATH`. Add `export PATH="$HOME/.local/bin:$PATH"` (shell installer) or `export PATH="$(go env GOPATH)/bin:$PATH"` (`go install`) to `~/.zshrc` or `~/.bashrc`, then open a new terminal.
 
-**`address already in use`** — another program owns port 8080. Override `dev.port` in an zero-configuration conventions, or preview a build on another address with `krew serve --addr :3000`.
+**`address already in use`** — another program owns port 8080. Override `dev.port` in a `krewire.yaml`, or preview a build on another address with `krew serve --addr :3000`.
 
-**`requires go >= 1.27.1`** — your Go is older than the one Krewire targets. Install a current Go from [go.dev/dl](https://go.dev/dl); distribution packages are often several versions behind.
+**`requires go >= 1.27.3`** — your Go is older than the one Krewire targets. Install a current Go from [go.dev/dl](https://go.dev/dl); distribution packages are often several versions behind.
 
 ---
 

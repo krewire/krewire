@@ -539,7 +539,7 @@
     </section>
     
     <article class="chapter"><h1 id="dsl-kiw">DSL (.kiw)</h1>
-<p><strong>DSL Komponen <code>.kiw</code></strong> (<code>ui/kiw</code>) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern—serupa dengan Astro, Svelte, atau Vue—langsung ke ekosistem Go tanpa memerlukan Node.js, <code>npm</code>, webpack, ataupun kerumitan build JavaScript. Dipadukan dengan <strong>KrewireCSS</strong> (<code>ui/styles</code>, utilitas ter-scope <code>kui-*</code> dan design tokens) serta <strong>KrewireTS</strong> (<code>ui/ts</code>, reaktivitas <code>data-kui-*</code> tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen <code>.kiw</code> mencakup rendering statis maupun interaktivitas klien yang ringan.</p>
+<p><strong>DSL Komponen <code>.kiw</code></strong> (<code>go/ui/kiw</code>) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern—serupa dengan Astro, Svelte, atau Vue—langsung ke ekosistem Go tanpa memerlukan Node.js, <code>npm</code>, webpack, ataupun kerumitan build JavaScript. Dipadukan dengan <strong>KrewireCSS</strong> (<code>go/ui/styles</code>, utilitas tanpa prefiks dan design tokens) serta <strong>KrewireTS</strong> (<code>go/ui/ts</code>, reaktivitas <code>data-kui-*</code> tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen <code>.kiw</code> mencakup rendering statis maupun interaktivitas klien yang ringan.</p>
 <p>Setiap berkas <code>.kiw</code> merangkum metadata, markup, scoped style, dan interaksi sisi klien di dalam satu berkas yang mudah dibaca, yang dikompilasi menjadi pohon template Go berkinerja tinggi serta aset statis hanya dalam hitungan milidetik.</p>
 <hr>
 <h2 id="1-anatomi-berkas-kiw">1. Anatomi Berkas <code>.kiw</code></h2>
@@ -888,7 +888,7 @@ krew pkg list                       # Menampilkan daftar paket dan komponen yang
   &lt;/markdown&gt;
 &lt;/section&gt;
 </code></pre>
-<p>Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan <code>ui/kiw</code> dan <code>markdown</code>.</p>
+<p>Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan <code>go/ui/kiw</code> dan <code>markdown</code>.</p>
 <hr>
 <h2 id="8-helper-bawaan-internasionalisasi-i18n">8. Helper Bawaan &amp; Internasionalisasi (i18n)</h2>
 <p>Krewire menyediakan fungsi-fungsi helper template bawaan:</p>

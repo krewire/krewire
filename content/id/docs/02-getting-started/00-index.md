@@ -63,6 +63,7 @@ Setelah menyelesaikan jalur ini, simpan halaman referensi bab ini agar mudah dij
 | 2.6 | [Pengembangan Berbantuan AI](/getting-started/agentic-development) | berkolaborasi dengan agen koding AI pada proyek Krewire. |
 | 2.7 | [DSL `.kiw`](/getting-started/dsl) | mempelajari sintaks komponen selengkapnya: props, slot, KrewireCSS, KrewireTS, skrip. |
 | 2.8 | [Server MCP](/getting-started/mcp-server) | menghubungkan asisten koding AI ke `krew mcp` atau `https://krewire.com/mcp`. |
+| 2.9 | [Krewire Libraries](/getting-started/krewire-libraries) | membangun aplikasi Go modular dengan `pkg.krewire.com/go/app` dan Krewire Libraries. |
 
 ---
 
@@ -70,11 +71,11 @@ Setelah menyelesaikan jalur ini, simpan halaman referensi bab ini agar mudah dij
 
 | Persyaratan | Versi | Periksa dengan |
 | :--- | :--- | :--- |
-| **Go** | 1.27.1 atau lebih baru | `go version` |
+| **Go** | 1.27.3 atau lebih baru | `go version` |
 | **Git** | versi terbaru apa pun | `git --version` |
 | **OS** | Linux, macOS, atau Windows (PowerShell atau WSL2) | — |
 
-Krewire **tidak memerlukan Node.js, npm, maupun bundler**. Jika Go belum terpasang atau versinya lebih lama dari 1.27.1, instal terlebih dahulu dari [go.dev/dl](https://go.dev/dl).
+Krewire **tidak memerlukan Node.js, npm, maupun bundler**. Jika Go belum terpasang atau versinya lebih lama dari 1.27.3, instal terlebih dahulu dari [go.dev/dl](https://go.dev/dl).
 
 ---
 
@@ -120,7 +121,7 @@ Daftar lengkapnya ada di [Referensi Perintah CLI](/cli-reference/commands).
 
 **`address already in use`** — port 8080 sedang dipakai program lain. Override `dev.port` pada konvensi *zero-configuration*, atau pratinjau build di alamat lain dengan `krew serve --addr :3000`.
 
-**`requires go >= 1.27.1`** — versi Go Anda lebih lama dari yang ditargetkan Krewire. Instal Go terbaru dari [go.dev/dl](https://go.dev/dl); paket bawaan distribusi sering tertinggal beberapa versi.
+**`requires go >= 1.27.3`** — versi Go Anda lebih lama dari yang ditargetkan Krewire. Instal Go terbaru dari [go.dev/dl](https://go.dev/dl); paket bawaan distribusi sering tertinggal beberapa versi.
 
 ---
 

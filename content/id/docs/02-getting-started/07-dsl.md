@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-**DSL Komponen `.kiw`** (`ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern—serupa dengan Astro, Svelte, atau Vue—langsung ke ekosistem Go tanpa memerlukan Node.js, `npm`, webpack, ataupun kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`ui/styles`, utilitas ter-scope `kui-*` dan design tokens) serta **KrewireTS** (`ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
+**DSL Komponen `.kiw`** (`go/ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern—serupa dengan Astro, Svelte, atau Vue—langsung ke ekosistem Go tanpa memerlukan Node.js, `npm`, webpack, ataupun kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`go/ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`go/ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
 
 Setiap berkas `.kiw` merangkum metadata, markup, scoped style, dan interaksi sisi klien di dalam satu berkas yang mudah dibaca, yang dikompilasi menjadi pohon template Go berkinerja tinggi serta aset statis hanya dalam hitungan milidetik.
 
@@ -403,7 +403,7 @@ Untuk bagian yang berfokus pada konten tekstual, Anda dapat menulis Markdown nat
 </section>
 ```
 
-Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan `ui/kiw` dan `markdown`.
+Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan `go/ui/kiw` dan `markdown`.
 
 ---
 

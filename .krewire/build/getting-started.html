@@ -601,6 +601,11 @@
 <td align="left"><a href="/getting-started/mcp-server">MCP Server</a></td>
 <td align="left">connect AI coding assistants to <code>krew mcp</code> or <code>https://krewire.com/mcp</code>.</td>
 </tr>
+<tr>
+<td align="left">2.9</td>
+<td align="left"><a href="/getting-started/krewire-libraries">Krewire Libraries</a></td>
+<td align="left">build modular Go apps using <code>pkg.krewire.com/go/app</code> and Krewire Libraries.</td>
+</tr>
 </tbody>
 </table>
 <hr>
@@ -616,7 +621,7 @@
 <tbody>
 <tr>
 <td align="left"><strong>Go</strong></td>
-<td align="left">1.27.1 or newer</td>
+<td align="left">1.27.3 or newer</td>
 <td align="left"><code>go version</code></td>
 </tr>
 <tr>
@@ -631,7 +636,7 @@
 </tr>
 </tbody>
 </table>
-<p>Krewire needs <strong>no Node.js, no npm, and no bundler</strong>. If Go is missing or older than 1.27.1, install it from <a href="https://go.dev/dl">go.dev/dl</a> first.</p>
+<p>Krewire needs <strong>no Node.js, no npm, and no bundler</strong>. If Go is missing or older than 1.27.3, install it from <a href="https://go.dev/dl">go.dev/dl</a> first.</p>
 <hr>
 <h2 id="3-which-workload-should-i-start-with">3. Which Workload Should I Start With?</h2>
 <p>Every Krewire project has one <em>kind</em>. Pick the row that matches what you are building — you can grow into the others later without moving your components.</p>
@@ -744,8 +749,8 @@
 <hr>
 <h2 id="5-common-beginner-pitfalls">5. Common Beginner Pitfalls</h2>
 <p><strong><code>krew: command not found</code></strong> — the install directory is not on your <code>PATH</code>. Add <code>export PATH=&#34;$HOME/.local/bin:$PATH&#34;</code> (shell installer) or <code>export PATH=&#34;$(go env GOPATH)/bin:$PATH&#34;</code> (<code>go install</code>) to <code>~/.zshrc</code> or <code>~/.bashrc</code>, then open a new terminal.</p>
-<p><strong><code>address already in use</code></strong> — another program owns port 8080. Override <code>dev.port</code> in an zero-configuration conventions, or preview a build on another address with <code>krew serve --addr :3000</code>.</p>
-<p><strong><code>requires go &gt;= 1.27.1</code></strong> — your Go is older than the one Krewire targets. Install a current Go from <a href="https://go.dev/dl">go.dev/dl</a>; distribution packages are often several versions behind.</p>
+<p><strong><code>address already in use</code></strong> — another program owns port 8080. Override <code>dev.port</code> in a <code>krewire.yaml</code>, or preview a build on another address with <code>krew serve --addr :3000</code>.</p>
+<p><strong><code>requires go &gt;= 1.27.3</code></strong> — your Go is older than the one Krewire targets. Install a current Go from <a href="https://go.dev/dl">go.dev/dl</a>; distribution packages are often several versions behind.</p>
 <hr>
 <h2 id="next-steps">Next Steps</h2>
 <ul>

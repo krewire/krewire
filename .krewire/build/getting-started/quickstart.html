@@ -549,13 +549,13 @@
 <li><a href="/getting-started/dsl">3 · The .kiw DSL</a></li>
 </ol>
 </nav>
-<p>In five minutes you will install the <code>krew</code> CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.1+ and a terminal — no Node.js, no npm, and no knowledge of Krewire's internals.</p>
+<p>In five minutes you will install the <code>krew</code> CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.3+ and a terminal — no Node.js, no npm, and no knowledge of Krewire's internals.</p>
 <hr>
 <h2 id="step-1-install-krew">Step 1: Install <code>krew</code></h2>
 <p>On Linux or macOS:</p>
 <pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | sh
 </code></pre>
-<p>On any platform with Go 1.27.1+ (including Windows):</p>
+<p>On any platform with Go 1.27.3+ (including Windows):</p>
 <pre><code class="language-bash">go install github.com/krewire/krew/cli@latest
 </code></pre>
 <p>Check that the shell can find it:</p>
@@ -568,7 +568,7 @@
 cd my-site
 </code></pre>
 <p><code>krew</code> prints the files it created:</p>
-<pre><code class="language-text">created my-site/zero-configuration conventions
+<pre><code class="language-text">created my-site/krewire.yaml
 created my-site/pages/index.kiw
 created my-site/layouts/Base.kiw
 created my-site/components/Hero.kiw

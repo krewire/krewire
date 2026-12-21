@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797882292,
+  "generated_at": 1797883140,
   "docs": [
     {
       "id": "/overview",
@@ -2563,7 +2563,6 @@
         "configuration",
         "connect",
         "contributors",
-        "conventions",
         "create",
         "csrf-protected",
         "current",
@@ -2664,6 +2663,7 @@
         "minutes",
         "missing",
         "model",
+        "modular",
         "more",
         "moving",
         "my-app",
@@ -2712,6 +2712,7 @@
         "picture",
         "pin",
         "pitfalls",
+        "pkg",
         "platform",
         "port",
         "powershell",
@@ -2786,6 +2787,7 @@
         "understand",
         "up",
         "use",
+        "using",
         "validated",
         "version",
         "versions",
@@ -2804,6 +2806,7 @@
         "workload",
         "workspace",
         "wsl2",
+        "yaml",
         "you",
         "your",
         "zero-configuration",
@@ -2993,7 +2996,6 @@
         "config",
         "configuring",
         "contents",
-        "conventions",
         "copied",
         "create",
         "created",
@@ -3206,9 +3208,9 @@
         "wraps",
         "write",
         "writing",
+        "yaml",
         "you",
-        "your",
-        "zero-configuration"
+        "your"
       ]
     },
     {
@@ -3516,7 +3518,6 @@
         "context",
         "continue",
         "controls",
-        "conventions",
         "cookie",
         "cookies",
         "copy",
@@ -3855,6 +3856,7 @@
         "pieces",
         "ping",
         "pins",
+        "pkg",
         "placeholder",
         "placeholders",
         "plain",
@@ -4145,10 +4147,10 @@
         "x-www-form-urlencoded",
         "x86-64",
         "xsrf-token",
+        "yaml",
         "yet",
         "you",
-        "your",
-        "zero-configuration"
+        "your"
       ]
     },
     {
@@ -5020,6 +5022,7 @@
         "can",
         "canonical",
         "cascade",
+        "classes",
         "cleanly",
         "cli",
         "client",
@@ -5172,7 +5175,6 @@
         "krewire",
         "krewirecss",
         "krewirets",
-        "kui-",
         "land",
         "lands",
         "last",
@@ -5271,6 +5273,7 @@
         "pre-scaffold",
         "preferring",
         "prefix",
+        "prefix-free",
         "previous",
         "private",
         "proceed",
@@ -5386,6 +5389,7 @@
         "unset",
         "until",
         "url",
+        "use",
         "uses",
         "using",
         "utilities",
@@ -5419,6 +5423,7 @@
         "workspace",
         "write",
         "wrong",
+        "yaml",
         "you",
         "your",
         "zero-configuration"
@@ -6608,10 +6613,10 @@
         "would",
         "writing",
         "written",
+        "yaml",
         "you",
         "your",
-        "zero",
-        "zero-configuration"
+        "zero"
       ]
     },
     {
@@ -6880,7 +6885,7 @@
         "8. Built-in Helpers \u0026 Internationalization",
         "Next Steps"
       ],
-      "snippet": "DSL (.kiw) The .kiw Component DSL ( ui/kiw ) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of...",
+      "snippet": "DSL (.kiw) The .kiw Component DSL ( go/ui/kiw ) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent...",
       "tokens": [
         "--",
         "---",
@@ -7039,7 +7044,6 @@
         "context-aware",
         "contextual",
         "contributor",
-        "conventions",
         "converts",
         "copy",
         "core",
@@ -7252,7 +7256,6 @@
         "krewire",
         "krewirecss",
         "krewirets",
-        "kui-",
         "kw-99",
         "label",
         "lang",
@@ -7364,6 +7367,7 @@
         "portals",
         "powers",
         "prefix",
+        "prefix-free",
         "preserved",
         "prevent",
         "preview",
@@ -7583,7 +7587,6 @@
         "your",
         "yourself",
         "zero",
-        "zero-configuration",
         "zero-dependency",
         "zero-javascript",
         "ℹ"

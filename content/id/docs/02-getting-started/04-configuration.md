@@ -20,7 +20,7 @@ Ketika konvensi *zero-configuration* tidak ada, `krew` menyimpulkan konfigurasi 
 2. **Output Build & Base URL:** Default ke `.krewire/build` dan `/` (dapat di-override kapan saja lewat `--output` atau `--base`).
 3. **Mounting Hybrid Site + Docs:** Jika `pages/` dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan `book.toc: true`, sementara `pages/` memegang `/`.
 4. **Penemuan i18n Multibahasa:** Direktori terlokalisasi di bawah `content/<locale>/docs` (mis. `content/en/docs`, `content/id/docs`) ditemukan otomatis, dengan `en` sebagai lokal default/fallback.
-5. **Prefiks Aset Ter-scope:** KrewireCSS dan KrewireTS menggunakan prefiks default `kui-`.
+5. **Kelas CSS Tanpa Prefiks:** KrewireCSS menggunakan kelas tanpa prefiks secara default.
 6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan konvensi *zero-configuration*.
 
 ---

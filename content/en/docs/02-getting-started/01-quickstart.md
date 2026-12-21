@@ -17,7 +17,7 @@ date: "2026-11-09"
 </ol>
 </nav>
 
-In five minutes you will install the `krew` CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.1+ and a terminal — no Node.js, no npm, and no knowledge of Krewire's internals.
+In five minutes you will install the `krew` CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.3+ and a terminal — no Node.js, no npm, and no knowledge of Krewire's internals.
 
 ---
 
@@ -29,7 +29,7 @@ On Linux or macOS:
 curl -fsSL https://krewire.com/scripts/install.sh | sh
 ```
 
-On any platform with Go 1.27.1+ (including Windows):
+On any platform with Go 1.27.3+ (including Windows):
 
 ```bash
 go install github.com/krewire/krew/cli@latest
@@ -55,7 +55,7 @@ cd my-site
 `krew` prints the files it created:
 
 ```text
-created my-site/zero-configuration conventions
+created my-site/krewire.yaml
 created my-site/pages/index.kiw
 created my-site/layouts/Base.kiw
 created my-site/components/Hero.kiw

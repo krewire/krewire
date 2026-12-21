@@ -540,7 +540,7 @@
     
     <article class="chapter"><h1 id="agentic-development">Agentic Development</h1>
 <p>Modern software engineering is rapidly shifting toward collaboration between human developers and autonomous AI coding agents. However, unguided AI agents frequently hallucinate architectures, break conventions, or introduce dependency bloat.</p>
-<p>Krewire solves this through <strong>Krewire Boost</strong> (<code>templates/boost</code> in <code>github.com/krewire/krewire</code>)—an embedded agentic framework and configuration standard that equips AI agents with deep, intrinsic knowledge of the Krewire ecosystem, its 8 workloads, the <code>krew</code> CLI, and strict automated quality gates.</p>
+<p>Krewire solves this through <strong>Krewire Boost</strong> (<code>templates/boost</code> in <code>github.com/krewire/krew</code>)—an embedded agentic framework and configuration standard that equips AI agents with deep, intrinsic knowledge of the Krewire ecosystem, its 8 workloads, the <code>krew</code> CLI, and strict automated quality gates.</p>
 <hr>
 <h2 id="1-what-is-krewire-boost">1. What is Krewire Boost?</h2>
 <p><strong>Krewire Boost</strong> is distributed as a Go module embedded directly inside the <code>krew</code> CLI. With a single command, you can bootstrap a complete agent system into any Krewire repository:</p>
@@ -693,7 +693,7 @@ created .agents/skills/quality-gate/SKILL.md
 <p>Open your project in OpenCode or your preferred AI-enabled environment and issue:</p>
 <pre><code class="language-text">/kickoff
 </code></pre>
-<p>The agent inspects the directory layout (and any zero-configuration conventions), checks Go dependencies, detects that the workload is <code>site</code>, and responds:</p>
+<p>The agent inspects the directory layout (and any <code>krewire.yaml</code>), checks Go dependencies, detects that the workload is <code>site</code>, and responds:</p>
 <pre><code class="language-text">✓ Identified Krewire project: &#34;my-first-app&#34; (workload: site)
 ✓ Build command: krew build
 ✓ Dev command: krew dev (port 8080)

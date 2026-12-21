@@ -8,7 +8,7 @@ date: "2026-09-29"
 
 Rekayasa perangkat lunak modern bergerak cepat menuju kolaborasi antara pengembang manusia dan agen coding AI otonom. Namun, agen AI tanpa panduan sering kali berhalusinasi tentang arsitektur, melanggar konvensi, atau memasukkan dependensi yang berlebihan (bloat).
 
-Krewire menyelesaikan tantangan ini melalui **Krewire Boost** (`templates/boost` di `github.com/krewire/krewire`)—sebuah framework agentik dan standar konfigurasi tersemat yang membekali agen AI dengan pengetahuan mendalam dan intrinsik tentang ekosistem Krewire, 8 workload-nya, CLI `krew`, serta quality gate otomatis yang ketat.
+Krewire menyelesaikan tantangan ini melalui **Krewire Boost** (`templates/boost` di `github.com/krewire/krew`)—sebuah perangkat agentik dan standar konfigurasi tersemat yang membekali agen AI dengan pengetahuan mendalam dan intrinsik tentang ekosistem Krewire, 8 workload-nya, CLI `krew`, serta quality gate otomatis yang ketat.
 
 ---
 

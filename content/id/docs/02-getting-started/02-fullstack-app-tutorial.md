@@ -22,7 +22,7 @@ Anda akan membangun **todo-app**, sebuah pengelola tugas kecil: halaman yang men
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Yang Anda perlukan:</b> Go 1.27.1+, <code>krew</code> (lihat <a href="/getting-started/quickstart">Quickstart</a>), dan akses jaringan untuk <code>go get</code>.<br><b>Yang Anda pelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrasi, view <code>.kiw</code>, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Yang Anda perlukan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/getting-started/quickstart">Quickstart</a>), dan akses jaringan untuk <code>go get</code>.<br><b>Yang Anda pelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrasi, view <code>.kiw</code>, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
   </div>
 
 </div>
@@ -166,7 +166,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/krewire/krewire/orm"
+	"pkg.krewire.com/go/data/orm"
 	_ "modernc.org/sqlite" // pure-Go SQLite driver, registers "sqlite"
 
 	"todo-app/migrations"
@@ -277,9 +277,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/krewire/krewire/orm"
-	"github.com/krewire/krewire/validation"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/data/orm"
+	"pkg.krewire.com/go/core/validation"
+	"pkg.krewire.com/go/web"
 
 	"todo-app/internal/models"
 )
@@ -410,8 +410,8 @@ import (
 
 	"github.com/krewire/ui/kiw"
 	"github.com/krewire/ui"
-	"github.com/krewire/krewire/web"
-	"github.com/krewire/krewire/web/ssg"
+	"pkg.krewire.com/go/web"
+	"pkg.krewire.com/go/web"
 )
 
 //go:embed *.kiw
@@ -472,7 +472,7 @@ package pages
 import (
 	"net/http"
 
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/web"
 )
 
 // Register wires all application pages into the web app. board computes the
@@ -604,8 +604,8 @@ import (
 	"context"
 	"io/fs"
 
-	rvapp "github.com/krewire/krewire/app"
-	rvweb "github.com/krewire/krewire/web"
+	rvapp "pkg.krewire.com/go/app"
+	rvweb "pkg.krewire.com/go/web"
 	"todo-app/assets"
 	"todo-app/internal/config"
 	"todo-app/internal/db"

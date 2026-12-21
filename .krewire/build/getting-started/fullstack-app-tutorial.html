@@ -552,7 +552,7 @@
 <p>You will build <strong>todo-app</strong>, a small task manager: a page that lists tasks stored in SQLite, a form to add a task with server-side validation, buttons to complete and delete tasks, CSRF protection on every form, and a single binary you can copy to a server.</p>
 <div class="overview-grid">
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.1+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
   </div>
 <p></div></p>
 <p>Krewire provides the fullstack battery: HTTP router, dependency injection, multi-driver database ORM, schema migrations, validation, CSRF middleware, and <code>.kiw</code> component views.</p>
@@ -563,7 +563,7 @@ cd todo-app
 </code></pre>
 <pre><code class="language-text">INFO scaffolded Krewire project name=todo-app variant=app files=17
 created todo-app/go.mod
-created todo-app/zero-configuration conventions
+created todo-app/krewire.yaml
 created todo-app/main.go
 created todo-app/internal/app/app.go
 created todo-app/internal/config/config.go
@@ -579,7 +579,7 @@ created todo-app/assets/public/app.js
 </code></pre>
 <p>The parts you will touch:</p>
 <pre><code class="language-text">todo-app/
-├── main.go                 # loads zero-configuration conventions, builds the app, runs it — unchanged
+├── main.go                 # loads `krewire.yaml`, builds the app, runs it — unchanged
 ├── internal/app/app.go     # wiring: providers registered in the app container
 ├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
 ├── web/layouts/shell.go    # the HTML shell around every page — unchanged
@@ -656,7 +656,7 @@ import (
 	&#34;strings&#34;
 	&#34;time&#34;
 
-	&#34;github.com/krewire/krewire/orm&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
 	_ &#34;modernc.org/sqlite&#34; // pure-Go SQLite driver, registers &#34;sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
@@ -763,9 +763,9 @@ import (
 	&#34;strings&#34;
 	&#34;time&#34;
 
-	&#34;github.com/krewire/krewire/orm&#34;
-	&#34;github.com/krewire/krewire/validation&#34;
-	&#34;github.com/krewire/krewire/web&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/core/validation&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 
 	&#34;todo-app/internal/models&#34;
 )
@@ -887,8 +887,8 @@ import (
 
 	&#34;github.com/krewire/ui/kiw&#34;
 	&#34;github.com/krewire/ui&#34;
-	&#34;github.com/krewire/krewire/web&#34;
-	&#34;github.com/krewire/krewire/web/ssg&#34;
+	&#34;pkg.krewire.com/go/web&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 )
 
 //go:embed *.kiw
@@ -945,7 +945,7 @@ package pages
 import (
 	&#34;net/http&#34;
 
-	&#34;github.com/krewire/krewire/web&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 )
 
 // Register wires all application pages into the web app. board computes the
@@ -1067,8 +1067,8 @@ import (
 	&#34;context&#34;
 	&#34;io/fs&#34;
 
-	rvapp &#34;github.com/krewire/krewire/app&#34;
-	rvweb &#34;github.com/krewire/krewire/web&#34;
+	rvapp &#34;pkg.krewire.com/go/app&#34;
+	rvweb &#34;pkg.krewire.com/go/web&#34;
 	&#34;todo-app/assets&#34;
 	&#34;todo-app/internal/config&#34;
 	&#34;todo-app/internal/db&#34;
@@ -1265,7 +1265,7 @@ file .krewire/build/bin/todo-app
 </code></pre>
 <pre><code class="language-text">.krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
 </code></pre>
-<p>Deploy by copying <strong>two files</strong> — the scaffolded <code>main.go</code> reads zero-configuration conventions from the working directory at start-up:</p>
+<p>Deploy by copying <strong>two files</strong> — the scaffolded <code>main.go</code> reads <code>krewire.yaml</code> from the working directory at start-up:</p>
 <pre><code class="language-bash">scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
 ssh user@server &#39;cd /opt/todo-app &amp;&amp; APP_ADDR=:8080 TODO_DB=/opt/todo-app/data.db ./todo-app&#39;
 </code></pre>

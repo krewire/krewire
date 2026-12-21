@@ -552,7 +552,7 @@
 <p>Anda akan membangun <strong>todo-app</strong>, sebuah pengelola tugas kecil: halaman yang menampilkan daftar tugas yang tersimpan di SQLite, form untuk menambah tugas dengan validasi di sisi server, tombol untuk menyelesaikan dan menghapus tugas, proteksi CSRF di setiap form, dan satu binary yang dapat Anda salin ke server.</p>
 <div class="overview-grid">
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Yang Anda perlukan:</b> Go 1.27.1+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan akses jaringan untuk <code>go get</code>.<br><b>Yang Anda pelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrasi, view <code>.kiw</code>, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Yang Anda perlukan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan akses jaringan untuk <code>go get</code>.<br><b>Yang Anda pelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrasi, view <code>.kiw</code>, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
   </div>
 <p></div></p>
 <p>Krewire menyediakan baterai fullstack lengkap: router HTTP, dependency injection, multi-driver database ORM, migrasi skema, validasi, middleware CSRF, dan tampilan komponen <code>.kiw</code>.</p>
@@ -656,7 +656,7 @@ import (
 	&#34;strings&#34;
 	&#34;time&#34;
 
-	&#34;github.com/krewire/krewire/orm&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
 	_ &#34;modernc.org/sqlite&#34; // pure-Go SQLite driver, registers &#34;sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
@@ -763,9 +763,9 @@ import (
 	&#34;strings&#34;
 	&#34;time&#34;
 
-	&#34;github.com/krewire/krewire/orm&#34;
-	&#34;github.com/krewire/krewire/validation&#34;
-	&#34;github.com/krewire/krewire/web&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/core/validation&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 
 	&#34;todo-app/internal/models&#34;
 )
@@ -887,8 +887,8 @@ import (
 
 	&#34;github.com/krewire/ui/kiw&#34;
 	&#34;github.com/krewire/ui&#34;
-	&#34;github.com/krewire/krewire/web&#34;
-	&#34;github.com/krewire/krewire/web/ssg&#34;
+	&#34;pkg.krewire.com/go/web&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 )
 
 //go:embed *.kiw
@@ -945,7 +945,7 @@ package pages
 import (
 	&#34;net/http&#34;
 
-	&#34;github.com/krewire/krewire/web&#34;
+	&#34;pkg.krewire.com/go/web&#34;
 )
 
 // Register wires all application pages into the web app. board computes the
@@ -1067,8 +1067,8 @@ import (
 	&#34;context&#34;
 	&#34;io/fs&#34;
 
-	rvapp &#34;github.com/krewire/krewire/app&#34;
-	rvweb &#34;github.com/krewire/krewire/web&#34;
+	rvapp &#34;pkg.krewire.com/go/app&#34;
+	rvweb &#34;pkg.krewire.com/go/web&#34;
 	&#34;todo-app/assets&#34;
 	&#34;todo-app/internal/config&#34;
 	&#34;todo-app/internal/db&#34;

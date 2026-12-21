@@ -18,7 +18,7 @@ Sebelum menginstal `krew`, pastikan lingkungan pengembangan Anda memenuhi persya
 | :--- | :--- | :--- |
 | **Sistem Operasi** | Linux (Ubuntu, Debian, Fedora, Arch, Alpine), macOS (12+), Windows (10/11) | Binary statis bawaan tersedia untuk semua platform. |
 | **Arsitektur** | `amd64` (x86_64), `arm64` (Apple Silicon, server ARM64) | Build statis multi-arsitektur terverifikasi tanpa dependensi C native (`CGO_ENABLED=0`). |
-| **Go Runtime** | **Go 1.27.1 atau lebih tinggi** | Diperlukan saat membangun dari source code atau menjalankan workload Go. |
+| **Go Runtime** | **Go 1.27.3 atau lebih tinggi** | Diperlukan saat membangun dari source code atau menjalankan workload Go. |
 | **Version Control** | `git` (2.30+) | Diperlukan untuk bootstrap template dan pengambilan modul. |
 
 Periksa versi Go Anda saat ini:

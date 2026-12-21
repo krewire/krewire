@@ -22,7 +22,7 @@ You will build **todo-app**, a small task manager: a page that lists tasks store
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.1+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm</code>, migrations, <code>.kiw</code> views, <code>validation</code>, <code>web.CSRF</code>, <code>krew build</code>.</p>
   </div>
 
 </div>
@@ -41,7 +41,7 @@ cd todo-app
 ```text
 INFO scaffolded Krewire project name=todo-app variant=app files=17
 created todo-app/go.mod
-created todo-app/zero-configuration conventions
+created todo-app/krewire.yaml
 created todo-app/main.go
 created todo-app/internal/app/app.go
 created todo-app/internal/config/config.go
@@ -60,7 +60,7 @@ The parts you will touch:
 
 ```text
 todo-app/
-├── main.go                 # loads zero-configuration conventions, builds the app, runs it — unchanged
+├── main.go                 # loads `krewire.yaml`, builds the app, runs it — unchanged
 ├── internal/app/app.go     # wiring: providers registered in the app container
 ├── internal/http/http.go   # a sample JSON API (/api/status) — unchanged
 ├── web/layouts/shell.go    # the HTML shell around every page — unchanged
@@ -166,7 +166,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/krewire/krewire/orm"
+	"pkg.krewire.com/go/data/orm"
 	_ "modernc.org/sqlite" // pure-Go SQLite driver, registers "sqlite"
 
 	"todo-app/migrations"
@@ -277,9 +277,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/krewire/krewire/orm"
-	"github.com/krewire/krewire/validation"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/data/orm"
+	"pkg.krewire.com/go/core/validation"
+	"pkg.krewire.com/go/web"
 
 	"todo-app/internal/models"
 )
@@ -410,8 +410,8 @@ import (
 
 	"github.com/krewire/ui/kiw"
 	"github.com/krewire/ui"
-	"github.com/krewire/krewire/web"
-	"github.com/krewire/krewire/web/ssg"
+	"pkg.krewire.com/go/web"
+	"pkg.krewire.com/go/web"
 )
 
 //go:embed *.kiw
@@ -472,7 +472,7 @@ package pages
 import (
 	"net/http"
 
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/web"
 )
 
 // Register wires all application pages into the web app. board computes the
@@ -604,8 +604,8 @@ import (
 	"context"
 	"io/fs"
 
-	rvapp "github.com/krewire/krewire/app"
-	rvweb "github.com/krewire/krewire/web"
+	rvapp "pkg.krewire.com/go/app"
+	rvweb "pkg.krewire.com/go/web"
 	"todo-app/assets"
 	"todo-app/internal/config"
 	"todo-app/internal/db"
@@ -832,7 +832,7 @@ file .krewire/build/bin/todo-app
 .krewire/build/bin/todo-app: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, ...
 ```
 
-Deploy by copying **two files** — the scaffolded `main.go` reads zero-configuration conventions from the working directory at start-up:
+Deploy by copying **two files** — the scaffolded `main.go` reads `krewire.yaml` from the working directory at start-up:
 
 ```bash
 scp .krewire/build/bin/todo-app user@server:/opt/todo-app/
