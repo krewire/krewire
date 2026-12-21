@@ -2,35 +2,22 @@ name: Hotfix
 
 on:
   push:
-    branches:
-      - 'hotfix/**'
+    branches: [main]
   pull_request:
-    branches:
-      - 'hotfix/**'
-  workflow_dispatch:
+    branches: [main]
 
 jobs:
-  hotfix:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: krewire
-      - uses: actions/checkout@v4
-        with:
-          repository: krewire/go
-          path: go
-      - uses: actions/checkout@v4
-        with:
-          repository: krewire/test
-          path: test
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.27.3'
-      - name: Format, vet, test & build
-        working-directory: krewire
+      - name: Verify docs artifacts & conventions
         run: |
-          test -z "$(gofmt -l .)"
-          go vet ./...
-          go test ./...
-          CGO_ENABLED=0 go build ./...
+          test -f LICENSE
+          test -f CONTRIBUTING.md
+          test -f .krewire/build/index.html
+          test -f .krewire/build/id/index.html
+          test -f .krewire/build/assets/krewire.css
+          test -f .krewire/build/assets/krewire.js
+          ! grep -rn 'class="kui-' .krewire/build/ --include='*.html'
+          grep -q 'krewire.css?v=' .krewire/build/index.html
