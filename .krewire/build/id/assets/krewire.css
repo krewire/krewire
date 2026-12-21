@@ -1201,7 +1201,7 @@ html[data-theme="dark"] .navbar,
 .text-primary { color: var(--primary); }
 .text-primary-content { color: var(--primary-content, #ffffff); }
 .text-right { text-align: right; }
-.text-secondary { color: var(--secondary); }
+.text-secondary { color: var(--accent); }
 .text-sm { font-size: 0.875rem; }
 .text-subtle { color: var(--fg-subtle, var(--fg-muted)); }
 .text-success { color: var(--success, #10b981); }
@@ -1299,7 +1299,7 @@ html[data-theme="dark"] .navbar,
 }
 .badge-secondary {
   background-color: var(--secondary-subtle);
-  color: var(--secondary);
+  color: var(--accent);
   border-color: rgba(13, 148, 136, 0.3);
 }
 .badge-accent {
@@ -1319,7 +1319,7 @@ html[data-theme="dark"] .navbar,
 .badge-cyan {
   background-color: rgba(13, 148, 136, 0.12);
   border-color: rgba(13, 148, 136, 0.3);
-  color: var(--secondary, #0d9488);
+  color: var(--accent, #15803D);
 }
 .badge-yellow {
   background-color: rgba(245, 158, 11, 0.12);
@@ -1912,7 +1912,7 @@ header.top-bar, .top-bar {
   box-shadow: none;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--secondary, #0d9488);
+  color: var(--accent, #15803D);
 }
 .metric-card {
   background: var(--surface, #ffffff);
@@ -2554,7 +2554,7 @@ h1 span.text-primary {
 }
 
 .preloader-status {
-  color: var(--secondary, #15803D);
+  color: var(--accent, #15803D);
 }
 
 .preloader-pct {
@@ -3206,7 +3206,7 @@ error-code {
 }
 .topbar .brand-icon {
   width: auto;
-  height: 1.5rem;
+  height: 1.125rem;
   border-radius: 0;
   background: transparent;
   color: var(--primary);
@@ -3468,7 +3468,7 @@ error-code {
 .crumbs a:hover { color: var(--primary); }
 .crumbs .current { color: var(--fg); font-weight: 700; }
 
-.chapter { font-size: 1rem; line-height: 1.72; color: var(--fg); max-width: 48rem; }
+.chapter { font-size: 1rem; line-height: 1.72; color: var(--fg); max-width: 100%; }
 .chapter h1 {
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.2vw, 2.55rem);
@@ -3814,9 +3814,13 @@ details.dropdown-container[open] .dropdown-chevron { transform: rotate(180deg); 
     padding: 2.25rem 1.5rem 4rem;
   }
   .docs-layout {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+    gap: 3rem;
+    padding: 2.25rem 1.5rem 4rem;
+  }
+  .docs-layout:has(> .right-rail) {
     grid-template-columns: 17.5rem minmax(0, 1fr) 15rem;
     gap: 2.5rem;
-    padding: 2.25rem 1.5rem 4rem;
   }
   .sidebar {
     align-self: start; position: sticky; top: 4.85rem;
