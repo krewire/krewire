@@ -16,7 +16,7 @@ import (
 	"github.com/krewire/krewire"
 	"github.com/krewire/krewire/infra"
 	"github.com/krewire/krewire/testkit"
-	krewtest "github.com/krewire/test"
+	krewtest "pkg.krewire.com/go/devtools/krewtest"
 	"pkg.krewire.com/go/core/errors"
 	tuicore "pkg.krewire.com/go/tui/core"
 	"pkg.krewire.com/go/ui/node"

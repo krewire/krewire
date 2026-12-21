@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/krewire/krewire"
-	krewtest "github.com/krewire/test"
+	krewtest "pkg.krewire.com/go/devtools/krewtest"
 )
 
 // Client wraps a booted Krewire Framework Application for testing with Krewire Test.

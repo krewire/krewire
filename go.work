@@ -12,6 +12,6 @@ use (
 	../go/tui
 	../go/ui
 	../go/web
-	../test
+	../go/devtools
 	./examples/todo-app
 )

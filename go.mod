@@ -3,7 +3,7 @@ module github.com/krewire/krewire
 go 1.27.3
 
 require (
-	github.com/krewire/test v0.1.0
+	pkg.krewire.com/go/devtools v0.1.0
 	pkg.krewire.com/go/core v0.1.0
 	pkg.krewire.com/go/data v0.1.0
 	pkg.krewire.com/go/messaging v0.1.0
@@ -15,7 +15,7 @@ require (
 )
 
 replace (
-	github.com/krewire/test => ../test
+	pkg.krewire.com/go/devtools => ../go/devtools
 	pkg.krewire.com/go/core => ../go/core
 	pkg.krewire.com/go/data => ../go/data
 	pkg.krewire.com/go/messaging => ../go/messaging
