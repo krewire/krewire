@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
           <span class="lg-pill lg-step">Pelajaran 11 dari 141</span>
-          <span class="lg-pill lg-time">~18 menit baca</span>
+          <span class="lg-pill lg-time">~17 menit baca</span>
           
           
         </div>
@@ -663,100 +663,28 @@ import &#34;embed&#34;
 //go:embed *.sql
 var Files embed.FS
 </code></pre>
-<h3 id="24-buka-database-dan-terapkan-migrasi">2.4 Buka database dan terapkan migrasi</h3>
-<p>Buat <code>internal/db/db.go</code>:</p>
-<pre><code class="language-go">// Package db opens the SQLite database and applies the embedded migrations.
-package db
+<h3 id="24-buka-database-dan-jalankan-migrasi">2.4 Buka database dan jalankan migrasi</h3>
+<p>Tidak perlu menulis runner migrasi <code>internal/db/db.go</code> secara manual — <code>pkg.krewire.com/go/app/data</code> membungkus koneksi dan migrasi tersemat dalam dua panggilan:</p>
+<pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
-	&#34;fmt&#34;
-	&#34;io/fs&#34;
-	&#34;sort&#34;
-	&#34;strings&#34;
-	&#34;time&#34;
 
-	&#34;pkg.krewire.com/go/data/orm&#34;
-	_ &#34;modernc.org/sqlite&#34; // pure-Go SQLite driver, registers &#34;sqlite&#34;
+	&#34;pkg.krewire.com/go/app/data&#34;
+	_ &#34;modernc.org/sqlite&#34; // driver SQLite pure-Go
 
 	&#34;todo-app/migrations&#34;
 )
 
-// Open opens (or creates) the SQLite file at path and migrates it.
-func Open(ctx context.Context, path string) (*orm.DB, error) {
-	db, err := orm.NewSQLite(orm.SQLiteConfig{
-		Path:       path,
-		DriverName: &#34;sqlite&#34;,
-		// One writer keeps SQLite simple and avoids &#34;database is locked&#34;.
-		MaxOpenConns: 1,
-	})
+func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
+	db, err := data.OpenDatabase(dsn) // mis. &#34;sqlite://./todo.db&#34; atau &#34;postgres://...&#34;
 	if err != nil {
 		return nil, err
 	}
-	if err := db.Ping(ctx); err != nil {
-		return nil, fmt.Errorf(&#34;db: ping: %w&#34;, err)
-	}
-	if err := migrate(ctx, db); err != nil {
+	if err := data.MigrateFS(ctx, db, migrations.Files); err != nil {
 		return nil, err
 	}
 	return db, nil
-}
-
-// migrate runs the &#34;-- +up&#34; section of every migration that is not yet
-// recorded in schema_migrations, in file-name (timestamp) order.
-func migrate(ctx context.Context, db *orm.DB) error {
-	if _, err := db.Exec(ctx, `CREATE TABLE IF NOT EXISTS schema_migrations (
-  version    TEXT PRIMARY KEY,
-  applied_at DATETIME NOT NULL
-)`); err != nil {
-		return fmt.Errorf(&#34;db: schema_migrations: %w&#34;, err)
-	}
-	names, err := fs.Glob(migrations.Files, &#34;*.sql&#34;)
-	if err != nil {
-		return err
-	}
-	sort.Strings(names)
-	for _, name := range names {
-		var n int
-		if err := db.QueryRow(ctx, `SELECT COUNT(*) FROM schema_migrations WHERE version = ?`, name).Scan(&amp;n); err != nil {
-			return err
-		}
-		if n &gt; 0 {
-			continue
-		}
-		src, err := migrations.Files.ReadFile(name)
-		if err != nil {
-			return err
-		}
-		// orm.Tx exposes only Commit/Rollback, so the migration transaction
-		// uses the underlying *sql.DB.
-		tx, err := db.SQLDB().BeginTx(ctx, nil)
-		if err != nil {
-			return err
-		}
-		if _, err := tx.ExecContext(ctx, upSection(string(src))); err != nil {
-			_ = tx.Rollback()
-			return fmt.Errorf(&#34;db: migrate %s: %w&#34;, name, err)
-		}
-		if _, err := tx.ExecContext(ctx, `INSERT INTO schema_migrations (version, applied_at) VALUES (?, ?)`, name, time.Now().UTC()); err != nil {
-			_ = tx.Rollback()
-			return err
-		}
-		if err := tx.Commit(); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
-// upSection returns the SQL between &#34;-- +up&#34; and &#34;-- +down&#34;.
-func upSection(src string) string {
-	_, after, found := strings.Cut(src, &#34;-- +up&#34;)
-	if !found {
-		return src
-	}
-	up, _, _ := strings.Cut(after, &#34;-- +down&#34;)
-	return up
 }
 </code></pre>
 <p><strong>Alur kerja migrasi mulai sekarang:</strong></p>
