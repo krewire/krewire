@@ -24,7 +24,7 @@ Diperiksa langsung dari file `LICENSE` di setiap repositori:
 | `krew` | MIT License | CLI developer tunggal (`krew`) |
 | `krewire` | MIT License | Situs dokumentasi (`docs.krewire.com`) |
 | `agent` | MIT License | Runtime dan perkakas agen AI |
-| `course` | MIT License (Kode Platform) | Portal belajar interaktif (`course.krewire.com`); modul pembelajaran berbayar diatur terpisah |
+| `course` | Proprietary License | Portal belajar privat (`course.krewire.com`) |
 | `krewire.com` | MIT License | Situs utama (`krewire.com`) |
 | `krewire.github.io` | MIT License | Portal komunitas open-source (`open.krewire.com`) |
 | `auth` | Proprietary License | Platform identitas & SSO (`auth.krewire.com`) |

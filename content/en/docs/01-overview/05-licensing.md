@@ -24,7 +24,7 @@ Checked directly from each repository's `LICENSE` file:
 | `krew` | MIT License | Unified developer CLI (`krew`) |
 | `krewire` | MIT License | Documentation site (`docs.krewire.com`) |
 | `agent` | MIT License | AI agent runtime and tooling |
-| `course` | MIT License (Platform Code) | Interactive learning portal (`course.krewire.com`); paid course modules governed by separate content terms |
+| `course` | Proprietary License | Private learning portal (`course.krewire.com`) |
 | `krewire.com` | MIT License | Main marketing website (`krewire.com`) |
 | `krewire.github.io` | MIT License | Open-source community portal (`open.krewire.com`) |
 | `auth` | Proprietary License | Identity & SSO platform (`auth.krewire.com`) |
