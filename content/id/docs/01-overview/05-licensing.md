@@ -17,19 +17,19 @@ Diperiksa langsung dari file `LICENSE` di setiap repositori:
 | Repositori | File `LICENSE` | Peran |
 | :--- | :--- | :--- |
 | `go` | MIT License (Open-Core Default) | 16 pustaka Go modular (`pkg.krewire.com/go/*`; override `LICENSE` per modul) |
-| `ts` | MIT License (Open-Core Default) | 9 paket TypeScript (`@krewire/*`; override `LICENSE` per modul) |
-| `rs` | MIT License (Open-Core Default) | Pustaka Rust (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `php` | MIT License (Open-Core Default) | Pustaka PHP (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `py` | MIT License (Open-Core Default) | Pustaka Python (`LICENSE` per modul menimpa untuk modul berbayar) |
+| `rs` | MIT License (Open-Core Default) | Pustaka Rust (`LICENSE` per modul menimpa untuk modul berbayar) |
+| `ts` | MIT License (Open-Core Default) | 9 paket TypeScript (`@krewire/*`; override `LICENSE` per modul) |
 | `krew` | MIT License | CLI developer tunggal (`krew`) |
 | `agent` | MIT License | Runtime dan perkakas agen AI |
+| `auth` | Proprietary License | Platform identitas & SSO (`auth.krewire.com`) |
+| `cloud` | Proprietary License | Control plane Cloud PaaS (`cloud.krewire.com`) |
+| `course` | Proprietary License | Portal belajar privat (`course.krewire.com`) |
+| `dash` | Proprietary License | Workspace & dashboard developer (`dash.krewire.com`) |
 | `krewire` | MIT License | Situs dokumentasi (`docs.krewire.com`) |
 | `krewire.com` | MIT License | Situs utama (`krewire.com`) |
 | `krewire.github.io` | MIT License | Portal komunitas open-source (`open.krewire.com`) |
-| `auth` | Proprietary License | Platform identitas & SSO (`auth.krewire.com`) |
-| `cloud` | Proprietary License | Control plane Cloud PaaS (`cloud.krewire.com`) |
-| `dash` | Proprietary License | Workspace & dashboard developer (`dash.krewire.com`) |
-| `course` | Proprietary License | Portal belajar privat (`course.krewire.com`) |
 
 ---
 
