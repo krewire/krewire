@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 7 of 141</span>
-          <span class="lg-pill lg-time">~3 min read</span>
+          <span class="lg-pill lg-time">~2 min read</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/6</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/4</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-language-documentation-standards" class="lg-section-link" data-section-id="1-language-documentation-standards">1. Language &amp; Documentation Standards</a></li><li><a href="#2-architectural-invariants" class="lg-section-link" data-section-id="2-architectural-invariants">2. Architectural Invariants</a></li><li><a href="#3-contribution-workflow" class="lg-section-link" data-section-id="3-contribution-workflow">3. Contribution Workflow</a></li><li><a href="#4-mandatory-quality-gates" class="lg-section-link" data-section-id="4-mandatory-quality-gates">4. Mandatory Quality Gates</a></li><li><a href="#5-community-channels" class="lg-section-link" data-section-id="5-community-channels">5. Community Channels</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
+            <li><a href="#1-language-documentation-rules" class="lg-section-link" data-section-id="1-language-documentation-rules">1. Language &amp; Documentation Rules</a></li><li><a href="#2-architectural-rules" class="lg-section-link" data-section-id="2-architectural-rules">2. Architectural Rules</a></li><li><a href="#3-workflow-quality-gates" class="lg-section-link" data-section-id="3-workflow-quality-gates">3. Workflow &amp; Quality Gates</a></li><li><a href="#4-channels" class="lg-section-link" data-section-id="4-channels">4. Channels</a></li>
           </ol>
         </div>
         
@@ -539,64 +539,40 @@
     </section>
     
     <article class="chapter"><h1 id="contributing">Contributing</h1>
-<p>Contributions to the <strong>Krewire Ecosystem</strong> (<code>https://github.com/krewire</code>) are governed by shared architectural invariants, trunk-based workflows, and mandatory quality gates across all repositories.</p>
+<p>Contributions to <strong>Krewire</strong> (<code>https://github.com/krewire</code>) follow clean module boundaries, Conventional Commits, and one shared set of Go quality gates.</p>
 <hr>
-<h2 id="1-language-documentation-standards">1. Language &amp; Documentation Standards</h2>
+<h2 id="1-language-documentation-rules">1. Language &amp; Documentation Rules</h2>
 <ul>
-<li><strong>Repository Artifacts in English:</strong> All code, comments, docstrings, commit messages, ADRs, test cases, and specifications must be written in <strong>English</strong>.</li>
-<li><strong>Bilingual Documentation Parity (<code>krewire.com</code>):</strong> Updates to the documentation portal in <code>krewire.com</code> must maintain 1:1 parity between English (<code>content/en/docs/</code>) and Indonesian (<code>content/id/docs/</code>), verified by <code>scripts/py/check-i18n-parity.py</code>.</li>
+<li><strong>Stored artifacts in English:</strong> Code, comments, commit messages, and specs are written in English.</li>
+<li><strong>Bilingual docs (<code>krewire/content/</code>):</strong> Keep English (<code>content/en/docs/</code>) and Indonesian (<code>content/id/docs/</code>) chapters aligned in structure and facts.</li>
+<li><strong>Docs live in <code>krewire</code>:</strong> <code>docs.krewire.com</code> is built from <code>krewire/content/</code> with <code>krew build --target book</code> into <code>.krewire/build/</code>.</li>
 </ul>
 <hr>
-<h2 id="2-architectural-invariants">2. Architectural Invariants</h2>
-<p>Every pull request must preserve the <strong>6-Layer Pyramid Architecture</strong>:</p>
+<h2 id="2-architectural-rules">2. Architectural Rules</h2>
 <ol>
-<li><strong>Pure Multi-Module Monorepo:</strong> Never add a <code>go.mod</code> at a repository root. Every module lives in <code>&lt;repo&gt;/&lt;module&gt;/go.mod</code> and is coordinated locally via <code>go.work</code>.</li>
-<li><strong>Third-Party Isolation (<code>hub/*</code>):</strong> Foundational <code>krewire/*</code> modules must remain 100% Go Standard Library. External database drivers (<code>modernc.org/sqlite</code>, <code>github.com/jackc/pgx/v5</code>, <code>github.com/go-sql-driver/mysql</code>, <code>redis</code>) and frontend compiler bridges (<code>svelte</code>, <code>tailwind</code>, <code>vue</code>) enter exclusively via <code>hub/*</code>.</li>
-<li><strong>Downward-Only Dependencies:</strong> Dependencies flow strictly downward (<code>Layer N → Layer &lt; N</code>). Lower layers must never import higher layers.</li>
-<li><strong>Tooling Isolation:</strong> Domain modules (<code>krewire/*</code>) must never import <code>krew</code> or <code>agent</code>.</li>
-<li><strong>Zero Lateral Peer Coupling:</strong> Sibling platforms (<code>cloud</code>, <code>auth</code>, <code>krew</code>, <code>dash</code>) never import each other directly; communication happens via API gateways, OIDC federation, or asynchronous events.</li>
-<li><strong>Pure-Go (<code>CGO_ENABLED=0</code>):</strong> All Go code must compile cleanly with <code>CGO_ENABLED=0</code>.</li>
+<li><strong>One manifest per module:</strong> Keep <code>&lt;lang&gt;/&lt;module&gt;/&lt;submodule&gt;/</code> clean with one <code>go.mod</code> or <code>package.json</code> per module. Multi-module repos use <code>go.work</code> and no root <code>go.mod</code>.</li>
+<li><strong>Downward-only dependencies:</strong> Libraries (<code>go/</code>, <code>ts/</code>) never import <code>krew/</code> or product apps (<code>auth/</code>, <code>cloud/</code>, <code>dash/</code>, <code>course/</code>, <code>krewire.com/</code>).</li>
+<li><strong>Zero lateral peer imports:</strong> Products communicate via API, OIDC, or events — never direct peer imports.</li>
+<li><strong>Polyglot ownership:</strong> Browser TypeScript/JS lives in <code>ts/ui/</code>; Go (<code>go/ui/</code>) handles <code>.kiw</code> parsing, SSR, CSS bundling, and asset embedding.</li>
+<li><strong>No hardcoding:</strong> Never hardcode secrets, URLs, ports, or duplicate inline <code>&lt;style&gt;</code> / <code>&lt;script&gt;</code> blocks.</li>
+<li><strong>Prefix-free CSS:</strong> Use prefix-free class names and canonical tokens from <code>go/ui/styles/src/tokens.css</code>.</li>
 </ol>
 <hr>
-<h2 id="3-contribution-workflow">3. Contribution Workflow</h2>
-<ol>
-<li><strong>Start from a GitHub Issue:</strong></li>
-</ol>
-<p>   Discover open tasks in the target repository and reference the issue number (<code>ref #&lt;IssueNumber&gt;</code>):</p>
-<pre><code class="language-bash">   gh issue list -R krewire/&lt;repo-name&gt; --state open
-</code></pre>
-<ol>
-<li><strong>Trunk-Based Branching:</strong></li>
-</ol>
-<p>   Branch from <code>main</code> using descriptive prefixes (<code>feat/&lt;name&gt;</code>, <code>fix/&lt;name&gt;</code>, <code>refactor/&lt;name&gt;</code>, <code>docs/&lt;name&gt;</code>), keeping commits focused ($\le 300$ lines of code per commit).
-3. <strong>Conventional Commits:</strong>
-   Use standard prefixes: <code>feat(&lt;scope&gt;): ...</code>, <code>fix(&lt;scope&gt;): ...</code>, <code>docs(&lt;scope&gt;): ...</code>, <code>refactor(&lt;scope&gt;): ...</code>, <code>test(&lt;scope&gt;): ...</code>, <code>chore(&lt;scope&gt;): ...</code>.
-4. <strong>Bottom-Up Cross-Repo Ordering:</strong>
-   When changes span multiple repositories, commit in dependency order:
-   <code>krewire</code> → <code>hub</code> → <code>ui</code> / <code>tui</code> → <code>auth</code> / <code>cloud</code> / <code>krew</code> → <code>dash</code> / <code>internal</code> / <code>krewire.com</code>.</p>
-<hr>
-<h2 id="4-mandatory-quality-gates">4. Mandatory Quality Gates</h2>
-<p>Before opening a pull request, every touched repository must pass all four Go quality gates:</p>
-<pre><code class="language-bash">gofmt -l .                     # Must return 0 lines
-go vet ./...                   # Must exit with code 0
-go test -v ./...               # All unit and layering tests must pass
-CGO_ENABLED=0 go build ./...   # Pure-Go compilation must succeed
-</code></pre>
-<p>When contributing documentation to <code>krewire.com</code>, also verify bilingual parity:</p>
-<pre><code class="language-bash">python3 scripts/py/check-i18n-parity.py
+<h2 id="3-workflow-quality-gates">3. Workflow &amp; Quality Gates</h2>
+<p>Use Conventional Commits (<code>&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;</code>) and verify every touched Go module before pushing:</p>
+<pre><code class="language-bash">gofmt -l .                     # Must output 0 lines
+go vet ./...                   # Must exit 0
+go test ./...                  # All tests must pass
+CGO_ENABLED=0 go build ./...   # Pure-Go build must succeed
 </code></pre>
 <hr>
-<h2 id="5-community-channels">5. Community Channels</h2>
+<h2 id="4-channels">4. Channels</h2>
 <ul>
-<li><strong>Source Repositories:</strong> <a href="https://github.com/krewire">github.com/krewire</a></li>
-<li><strong>Discussions &amp; Feedback:</strong> <a href="https://github.com/krewire/krewire.com/discussions">github.com/krewire/krewire.com/discussions</a></li>
+<li><strong>Repositories:</strong> <a href="https://github.com/krewire">github.com/krewire</a></li>
+<li><strong>Discussions:</strong> <a href="https://github.com/krewire/krewire.com/discussions">github.com/krewire/krewire.com/discussions</a></li>
 </ul>
 <hr>
-<h2 id="next-steps">Next Steps</h2>
-<ul>
-<li>Proceed to <a href="/overview/sponsorship"><strong>1.7 Sponsorship →</strong></a></li>
-<li>Or continue to <a href="/getting-started"><strong>2. Getting Started →</strong></a></li>
-</ul>
+<p>Next: <a href="/overview/sponsorship"><strong>1.7 Sponsorship →</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">

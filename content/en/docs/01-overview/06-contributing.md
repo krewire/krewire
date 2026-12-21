@@ -1,79 +1,52 @@
 ---
 title: "Contributing"
-description: "Contributor workflow, architectural invariants, quality gates, and bilingual documentation rules for the Krewire ecosystem."
-date: "2026-12-02"
+description: "Practical contributor workflow, module boundaries, commit conventions, and quality gates across Krewire repositories."
+date: "2026-12-22"
 ---
 
 # Contributing
 
-Contributions to the **Krewire Ecosystem** (`https://github.com/krewire`) are governed by shared architectural invariants, trunk-based workflows, and mandatory quality gates across all repositories.
+Contributions to **Krewire** (`https://github.com/krewire`) follow clean module boundaries, Conventional Commits, and one shared set of Go quality gates.
 
 ---
 
-## 1. Language & Documentation Standards
+## 1. Language & Documentation Rules
 
-- **Repository Artifacts in English:** All code, comments, docstrings, commit messages, ADRs, test cases, and specifications must be written in **English**.
-- **Bilingual Documentation Parity (`krewire.com`):** Updates to the documentation portal in `krewire.com` must maintain 1:1 parity between English (`content/en/docs/`) and Indonesian (`content/id/docs/`), verified by `scripts/py/check-i18n-parity.py`.
-
----
-
-## 2. Architectural Invariants
-
-Every pull request must preserve the **6-Layer Pyramid Architecture**:
-
-1. **Pure Multi-Module Monorepo:** Never add a `go.mod` at a repository root. Every module lives in `<repo>/<module>/go.mod` and is coordinated locally via `go.work`.
-2. **Third-Party Isolation (`hub/*`):** Foundational `krewire/*` modules must remain 100% Go Standard Library. External database drivers (`modernc.org/sqlite`, `github.com/jackc/pgx/v5`, `github.com/go-sql-driver/mysql`, `redis`) and frontend compiler bridges (`svelte`, `tailwind`, `vue`) enter exclusively via `hub/*`.
-3. **Downward-Only Dependencies:** Dependencies flow strictly downward (`Layer N → Layer < N`). Lower layers must never import higher layers.
-4. **Tooling Isolation:** Domain modules (`krewire/*`) must never import `krew` or `agent`.
-5. **Zero Lateral Peer Coupling:** Sibling platforms (`cloud`, `auth`, `krew`, `dash`) never import each other directly; communication happens via API gateways, OIDC federation, or asynchronous events.
-6. **Pure-Go (`CGO_ENABLED=0`):** All Go code must compile cleanly with `CGO_ENABLED=0`.
+- **Stored artifacts in English:** Code, comments, commit messages, and specs are written in English.
+- **Bilingual docs (`krewire/content/`):** Keep English (`content/en/docs/`) and Indonesian (`content/id/docs/`) chapters aligned in structure and facts.
+- **Docs live in `krewire`:** `docs.krewire.com` is built from `krewire/content/` with `krew build --target book` into `.krewire/build/`.
 
 ---
 
-## 3. Contribution Workflow
+## 2. Architectural Rules
 
-1. **Start from a GitHub Issue:**
-   Discover open tasks in the target repository and reference the issue number (`ref #<IssueNumber>`):
-   ```bash
-   gh issue list -R krewire/<repo-name> --state open
-   ```
-2. **Trunk-Based Branching:**
-   Branch from `main` using descriptive prefixes (`feat/<name>`, `fix/<name>`, `refactor/<name>`, `docs/<name>`), keeping commits focused ($\le 300$ lines of code per commit).
-3. **Conventional Commits:**
-   Use standard prefixes: `feat(<scope>): ...`, `fix(<scope>): ...`, `docs(<scope>): ...`, `refactor(<scope>): ...`, `test(<scope>): ...`, `chore(<scope>): ...`.
-4. **Bottom-Up Cross-Repo Ordering:**
-   When changes span multiple repositories, commit in dependency order:
-   `krewire` → `hub` → `ui` / `tui` → `auth` / `cloud` / `krew` → `dash` / `internal` / `krewire.com`.
+1. **One manifest per module:** Keep `<lang>/<module>/<submodule>/` clean with one `go.mod` or `package.json` per module. Multi-module repos use `go.work` and no root `go.mod`.
+2. **Downward-only dependencies:** Libraries (`go/`, `ts/`) never import `krew/` or product apps (`auth/`, `cloud/`, `dash/`, `course/`, `krewire.com/`).
+3. **Zero lateral peer imports:** Products communicate via API, OIDC, or events — never direct peer imports.
+4. **Polyglot ownership:** Browser TypeScript/JS lives in `ts/ui/`; Go (`go/ui/`) handles `.kiw` parsing, SSR, CSS bundling, and asset embedding.
+5. **No hardcoding:** Never hardcode secrets, URLs, ports, or duplicate inline `<style>` / `<script>` blocks.
+6. **Prefix-free CSS:** Use prefix-free class names and canonical tokens from `go/ui/styles/src/tokens.css`.
 
 ---
 
-## 4. Mandatory Quality Gates
+## 3. Workflow & Quality Gates
 
-Before opening a pull request, every touched repository must pass all four Go quality gates:
+Use Conventional Commits (`<type>(<scope>): <description>`) and verify every touched Go module before pushing:
 
 ```bash
-gofmt -l .                     # Must return 0 lines
-go vet ./...                   # Must exit with code 0
-go test -v ./...               # All unit and layering tests must pass
-CGO_ENABLED=0 go build ./...   # Pure-Go compilation must succeed
-```
-
-When contributing documentation to `krewire.com`, also verify bilingual parity:
-
-```bash
-python3 scripts/py/check-i18n-parity.py
+gofmt -l .                     # Must output 0 lines
+go vet ./...                   # Must exit 0
+go test ./...                  # All tests must pass
+CGO_ENABLED=0 go build ./...   # Pure-Go build must succeed
 ```
 
 ---
 
-## 5. Community Channels
+## 4. Channels
 
-- **Source Repositories:** [github.com/krewire](https://github.com/krewire)
-- **Discussions & Feedback:** [github.com/krewire/krewire.com/discussions](https://github.com/krewire/krewire.com/discussions)
+- **Repositories:** [github.com/krewire](https://github.com/krewire)
+- **Discussions:** [github.com/krewire/krewire.com/discussions](https://github.com/krewire/krewire.com/discussions)
 
 ---
 
-## Next Steps
-
-- Proceed to [**1.7 Sponsorship →**](/overview/sponsorship)
-- Or continue to [**2. Getting Started →**](/getting-started)
+Next: [**1.7 Sponsorship →**](/overview/sponsorship).

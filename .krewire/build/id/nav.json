@@ -31,7 +31,7 @@
         },
         {
           "label": "1.4",
-          "title": "Panduan Pembaruan (Upgrade Guide)",
+          "title": "Panduan Upgrade",
           "path": "/id/overview/upgrade-guide",
           "prev": "/id/overview/krewire-workloads",
           "next": "/id/overview/licensing"
@@ -45,7 +45,7 @@
         },
         {
           "label": "1.6",
-          "title": "Panduan Kontribusi",
+          "title": "Berkontribusi",
           "path": "/id/overview/contributing",
           "prev": "/id/overview/licensing",
           "next": "/id/overview/sponsorship"

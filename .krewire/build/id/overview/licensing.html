@@ -95,7 +95,7 @@
             
           
             
-            <a href="/id/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Pembaruan (Upgrade Guide)</span></a>
+            <a href="/id/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Upgrade</span></a>
             
           
             
@@ -103,7 +103,7 @@
             
           
             
-            <a href="/id/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Panduan Kontribusi</span></a>
+            <a href="/id/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Berkontribusi</span></a>
             
           
             
@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
           <span class="lg-pill lg-step">Pelajaran 6 dari 141</span>
-          <span class="lg-pill lg-time">~3 menit baca</span>
+          <span class="lg-pill lg-time">~2 menit baca</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Peta bagian pelajaran ini</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/4</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/2</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-inventaris-lisensi-repositori" class="lg-section-link" data-section-id="1-inventaris-lisensi-repositori">1. Inventaris Lisensi Repositori</a></li><li><a href="#2-klasifikasi-tier-open-core-model" class="lg-section-link" data-section-id="2-klasifikasi-tier-open-core-model">2. Klasifikasi Tier Open-Core (model)</a></li><li><a href="#3-aturan-desain-yang-melindungi-inti-gratis" class="lg-section-link" data-section-id="3-aturan-desain-yang-melindungi-inti-gratis">3. Aturan Desain yang Melindungi Inti Gratis</a></li><li><a href="#langkah-selanjutnya" class="lg-section-link" data-section-id="langkah-selanjutnya">Langkah Selanjutnya</a></li>
+            <li><a href="#1-lisensi-repositori-terverifikasi" class="lg-section-link" data-section-id="1-lisensi-repositori-terverifikasi">1. Lisensi Repositori Terverifikasi</a></li><li><a href="#2-aturan-pelindung-open-core" class="lg-section-link" data-section-id="2-aturan-pelindung-open-core">2. Aturan Pelindung Open Core</a></li>
           </ol>
         </div>
         
@@ -539,146 +539,80 @@
     </section>
     
     <article class="chapter"><h1 id="lisensi">Lisensi</h1>
-<p>Krewire disusun dengan batas <strong>open-core</strong>: pustaka fondasi, UI Library, TUI Library, Testing Library, runtime agen, serta portal publiknya dirilis di bawah <strong>MIT License</strong>, sementara layanan platform enterprise dan tier komersial masa depan diklasifikasikan secara terpisah.</p>
+<p>Krewire menggunakan batas <strong>open-core</strong>: pustaka fondasi, UI Library, TUI Library, Testing Library, CLI, runtime agen, platform kursus, dan portal publiknya berlisensi <strong>MIT</strong>, sedangkan platform komersial multi-tenant berlisensi <strong>proprietary</strong>.</p>
 <hr>
-<h2 id="1-inventaris-lisensi-repositori">1. Inventaris Lisensi Repositori</h2>
-<p>Berdasarkan berkas <code>LICENSE</code> yang terdapat pada masing-masing repositori:</p>
+<h2 id="1-lisensi-repositori-terverifikasi">1. Lisensi Repositori Terverifikasi</h2>
+<p>Diperiksa langsung dari file <code>LICENSE</code> di setiap repositori:</p>
 <table>
 <thead>
 <tr>
 <th align="left">Repositori</th>
-<th align="left">Lapisan</th>
-<th align="left">Berkas <code>LICENSE</code></th>
-<th align="left">Catatan</th>
+<th align="left">File <code>LICENSE</code></th>
+<th align="left">Peran</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>krewire</code></td>
-<td align="left">Layer 1–2</td>
+<td align="left"><code>go</code></td>
 <td align="left">MIT License</td>
-<td align="left">35 modul pustaka standar Go fondasional (<code>Copyright (c) 2026 Krewire Contributors</code>)</td>
+<td align="left">16 pustaka Go modular (<code>pkg.krewire.com/go/*</code>)</td>
 </tr>
 <tr>
-<td align="left"><code>hub</code></td>
-<td align="left">Layer 2</td>
+<td align="left"><code>ts</code></td>
 <td align="left">MIT License</td>
-<td align="left">9 modul port &amp; adapter (driver database &amp; bridge kompiler frontend)</td>
-</tr>
-<tr>
-<td align="left"><code>ui</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">11 modul UI (komponen <code>.kiw</code>, KrewireCSS, KrewireTS)</td>
-</tr>
-<tr>
-<td align="left"><code>tui</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">2 modul UI terminal (<code>core</code>, <code>term</code>)</td>
-</tr>
-<tr>
-<td align="left"><code>agent</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">Engine agen AI otonom dan runtime tata kelola SDLC</td>
+<td align="left">9 paket TypeScript (<code>@krewire/*</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krew</code></td>
-<td align="left">Layer 3</td>
 <td align="left">MIT License</td>
-<td align="left">Toolchain CLI terpadu (<code>cli</code>, <code>core</code>, <code>conformance</code>, <code>version</code>)</td>
+<td align="left">CLI developer tunggal (<code>krew</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>agent</code></td>
+<td align="left">MIT License</td>
+<td align="left">Runtime dan perkakas agen AI</td>
+</tr>
+<tr>
+<td align="left"><code>course</code></td>
+<td align="left">MIT License</td>
+<td align="left">Portal belajar interaktif (<code>course.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krewire.com</code></td>
-<td align="left">Layer 5</td>
 <td align="left">MIT License</td>
-<td align="left">Situs resmi, portal dokumentasi, dan server <code>mcp</code></td>
+<td align="left">Situs utama (<code>krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krewire.github.io</code></td>
-<td align="left">Layer 5</td>
 <td align="left">MIT License</td>
-<td align="left">Launchpad komunitas, pusat distribusi rilis, portal kontributor, dan pusat informasi sponsorship</td>
+<td align="left">Portal komunitas open-source (<code>open.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>auth</code></td>
-<td align="left">Layer 4</td>
 <td align="left">Proprietary License</td>
-<td align="left">Platform IAM enterprise privat (<code>Copyright (c) 2026 Krewire. All rights reserved.</code>)</td>
+<td align="left">Platform identitas &amp; SSO (<code>auth.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>cloud</code></td>
-<td align="left">Layer 4</td>
 <td align="left">Proprietary License</td>
-<td align="left">PaaS hybrid enterprise &amp; control plane multi-tenant privat</td>
+<td align="left">Control plane Cloud PaaS (<code>cloud.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>dash</code></td>
-<td align="left">Layer 5</td>
 <td align="left">Proprietary License</td>
-<td align="left">Workspace pengembangan virtual &amp; control plane privat</td>
-</tr>
-<tr>
-<td align="left"><code>internal</code></td>
-<td align="left">Layer 5</td>
-<td align="left">Proprietary License</td>
-<td align="left">Pusat pengetahuan rekayasa &amp; ADR privat</td>
+<td align="left">Workspace &amp; dashboard developer (<code>dash.krewire.com</code>)</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="2-klasifikasi-tier-open-core-model">2. Klasifikasi Tier Open-Core (<code>model</code>)</h2>
-<p>Paket <code>model</code> mendefinisikan empat tier berurutan — <code>free</code> → <code>pro</code> → <code>team</code> → <code>enterprise</code> — yang dapat diperiksa atau diverifikasi pada proyek mana pun menggunakan CLI <code>krew</code>:</p>
-<pre><code class="language-bash">krew tier
-krew tier --json
-krew tier --check free
-</code></pre>
-<table>
-<thead>
-<tr>
-<th align="left">Tier</th>
-<th align="left">Status Saat Ini</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong><code>free</code></strong></td>
-<td align="left">Aktif. Mencakup seluruh inti open-source publik (<code>model.TierFree</code>), berlisensi MIT.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>pro</code></strong></td>
-<td align="left">Baru didefinisikan sebagai klasifikasi saja. Belum ada paket, ketentuan lisensi komersial, maupun harga yang dipublikasikan.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>team</code></strong></td>
-<td align="left">Baru didefinisikan sebagai klasifikasi saja. Belum ada paket, ketentuan lisensi komersial, maupun harga yang dipublikasikan.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>enterprise</code></strong></td>
-<td align="left">Baru didefinisikan sebagai klasifikasi saja. Belum ada paket, ketentuan lisensi komersial, kontrak, maupun harga yang dipublikasikan.</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>[!NOTE]
-Harga, perjanjian lisensi komersial, dan SLA dukungan untuk tier <code>pro</code>, <code>team</code>, dan <code>enterprise</code> <strong>belum ditetapkan</strong>.</p>
-</blockquote>
-<hr>
-<h2 id="3-aturan-desain-yang-melindungi-inti-gratis">3. Aturan Desain yang Melindungi Inti Gratis</h2>
-<p>Krewire menegakkan tiga aturan arsitektural pada batas open-core:</p>
+<h2 id="2-aturan-pelindung-open-core">2. Aturan Pelindung Open Core</h2>
 <ol>
-<li><strong>Nol Runtime Lock-In:</strong> Proyek yang hanya mereferensikan paket <code>free</code> harus dapat di-build, di-deploy, dan dijalankan tanpa kunci lisensi, masa percobaan (trial), maupun panggilan ke server cloud eksternal.</li>
-<li><strong>Batas Pembungkus Aditif:</strong> Modul komersial di masa depan boleh membungkus, memperkuat, atau mengoptimalkan modul <code>free</code>, tetapi tidak boleh menjadi prasyarat bagi modul <code>free</code>.</li>
-<li><strong>Subset Hierarki Ketat:</strong> Setiap tier adalah superset ketat dari tier di bawahnya (<code>free</code> ⊂ <code>pro</code> ⊂ <code>team</code> ⊂ <code>enterprise</code>).</li>
+<li><strong>Tanpa lock-in runtime:</strong> Pustaka berlisensi MIT dibangun dan dijalankan tanpa license key, masa uji coba, atau <em>call-home</em>.</li>
+<li><strong>Batas komersial aditif:</strong> Platform proprietary (<code>auth</code>, <code>cloud</code>, <code>dash</code>) tidak pernah menjadi dependensi build bagi pustaka open-source.</li>
+<li><strong>Cek tier lewat <code>krew</code>:</strong> Periksa klasifikasi tier proyek Anda dengan <code>krew tier</code> (atau <code>krew tier --json</code>).</li>
 </ol>
-<p>Untuk detail lengkap, lihat <a href="/id/guides/open-core-and-licensing">Open Core &amp; Licensing</a>.</p>
 <hr>
-<h2 id="langkah-selanjutnya">Langkah Selanjutnya</h2>
-<ul>
-<li>Lanjutkan ke <a href="/id/overview/contributing"><strong>1.6 Panduan Kontribusi →</strong></a></li>
-<li>Atau telusuri <a href="/id/overview/sponsorship"><strong>1.7 Sponsorship →</strong></a></li>
-</ul>
+<p>Lanjutkan ke: <a href="/id/overview/contributing"><strong>1.6 Berkontribusi →</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">
@@ -690,8 +624,8 @@ Harga, perjanjian lisensi komersial, dan SLA dukungan untuk tier <code>pro</code
     </div>
     
     <nav class="pager">
-      <a class="prev" href="/id/overview/upgrade-guide">&larr; Panduan Pembaruan (Upgrade Guide)</a>
-      <a class="next" href="/id/overview/contributing">Panduan Kontribusi &rarr;</a>
+      <a class="prev" href="/id/overview/upgrade-guide">&larr; Panduan Upgrade</a>
+      <a class="next" href="/id/overview/contributing">Berkontribusi &rarr;</a>
     </nav>
   </main>
 </div>

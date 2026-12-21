@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 5 of 141</span>
-          <span class="lg-pill lg-time">~4 min read</span>
+          <span class="lg-pill lg-time">~2 min read</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/6</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/5</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-versioning-strategy-compatibility-promise" class="lg-section-link" data-section-id="1-versioning-strategy-compatibility-promise">1. Versioning Strategy &amp; Compatibility Promise</a></li><li><a href="#2-upgrading-the-krew-cli" class="lg-section-link" data-section-id="2-upgrading-the-krew-cli">2. Upgrading the krew CLI</a></li><li><a href="#3-upgrading-go-dependencies" class="lg-section-link" data-section-id="3-upgrading-go-dependencies">3. Upgrading Go Dependencies</a></li><li><a href="#4-migrating-to-zero-configuration-optional-zero-configuration-conventions" class="lg-section-link" data-section-id="4-migrating-to-zero-configuration-optional-zero-configuration-conventions">4. Migrating to Zero-Configuration (Optional zero-configuration conventions)</a></li><li><a href="#5-clean-section-index-routing" class="lg-section-link" data-section-id="5-clean-section-index-routing">5. Clean Section Index Routing</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
+            <li><a href="#1-upgrading-the-krew-cli" class="lg-section-link" data-section-id="1-upgrading-the-krew-cli">1. Upgrading the krew CLI</a></li><li><a href="#2-upgrading-go-modules" class="lg-section-link" data-section-id="2-upgrading-go-modules">2. Upgrading Go Modules</a></li><li><a href="#3-upgrading-typescript-packages" class="lg-section-link" data-section-id="3-upgrading-typescript-packages">3. Upgrading TypeScript Packages</a></li><li><a href="#4-clean-builds-automatic-cache-busting" class="lg-section-link" data-section-id="4-clean-builds-automatic-cache-busting">4. Clean Builds &amp; Automatic Cache Busting</a></li><li><a href="#5-clean-urls-behind-nginx" class="lg-section-link" data-section-id="5-clean-urls-behind-nginx">5. Clean URLs Behind Nginx</a></li>
           </ol>
         </div>
         
@@ -539,132 +539,52 @@
     </section>
     
     <article class="chapter"><h1 id="upgrade-guide">Upgrade Guide</h1>
-<p>This guide details the versioning policies, CLI and module upgrade procedures, and zero-configuration architecture across the Krewire ecosystem.</p>
+<p>How to keep <strong><code>krew</code></strong>, your <strong>Krewire Libraries</strong> (<code>pkg.krewire.com/go/*</code>), and your <strong><code>.krewire/build/</code></strong> output up to date.</p>
 <hr>
-<h2 id="1-versioning-strategy-compatibility-promise">1. Versioning Strategy &amp; Compatibility Promise</h2>
-<p>Krewire strictly adheres to <strong>Semantic Versioning (SemVer 2.0.0)</strong> across the ecosystem:</p>
-<p>$$\text{vMAJOR}.\text{MINOR}.\text{PATCH}$$</p>
-<ul>
-<li><strong><code>PATCH</code> releases (<code>v0.1.0</code> → <code>v0.1.1</code>):</strong> Bug fixes, performance optimizations, and documentation updates. Intended to be fully backward compatible with no breaking changes; this is a release policy, not yet enforced by an automated compatibility check.</li>
-<li><strong><code>MINOR</code> releases (<code>v0.1.0</code> → <code>v0.2.0</code>):</strong> New workload capabilities, additive packages, and new CLI flags:</li>
-</ul>
-<blockquote>
-<p><em>&quot;New capabilities are introduced as additive packages; breaking changes are not allowed in minor/patch releases.&quot;</em></p>
-</blockquote>
-<ul>
-<li><strong><code>MAJOR</code> releases (<code>v1.0.0</code>):</strong> Significant architectural evolutions. Any backward-incompatible changes are preceded by deprecation warnings and automated migration helpers.</li>
-</ul>
-<hr>
-<h2 id="2-upgrading-the-krew-cli">2. Upgrading the <code>krew</code> CLI</h2>
-<p>To upgrade your local installation of <code>krew</code> to the latest release:</p>
-<h3 id="option-a-self-update">Option A: Self-Update</h3>
-<p>If <code>krew</code> is already installed:</p>
-<pre><code class="language-bash">krew self-update
-</code></pre>
-<h3 id="option-b-shell-script-linux-macos">Option B: Shell Script (Linux &amp; macOS)</h3>
-<p>Re-run the automated installer:</p>
-<pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | sh
-</code></pre>
-<p>The script automatically detects your CPU architecture, downloads the latest binary, and installs it into <code>/usr/local/bin/krew</code> (or <code>~/.local/bin/krew</code>).</p>
-<h3 id="option-c-via-go-install">Option C: Via <code>go install</code></h3>
-<pre><code class="language-bash">go install github.com/krewire/krew/cli@latest
-</code></pre>
-<h3 id="verify-the-updated-version">Verify the Updated Version</h3>
-<pre><code class="language-bash">krew version
-</code></pre>
-<hr>
-<h2 id="3-upgrading-go-dependencies">3. Upgrading Go Dependencies</h2>
-<p>Krewire follows the <strong>Pure Multi-Module Monorepo</strong> rule: repositories do <strong>not</strong> have a root <code>go.mod</code>. Instead, each domain library (<code>web</code>, <code>orm</code>, <code>ui/components</code>, <code>hub/sqlite</code>, etc.) is its own independent Go module.</p>
-<p>Update only the specific modules your application imports:</p>
-<pre><code class="language-bash"># Example: update the Krewire modules your project uses
-go get -u github.com/krewire/krewire/web@latest github.com/krewire/krewire/orm@latest github.com/krewire/ui/components@latest
+<h2 id="1-upgrading-the-krew-cli">1. Upgrading the <code>krew</code> CLI</h2>
+<pre><code class="language-bash"># Self-update an existing installation
+krew self-update
 
-# Prune unused dependencies and sync go.sum
+# Or install directly via Go
+go install github.com/krewire/krew/cli@latest
+
+# Verify installed version
+krew version
+</code></pre>
+<hr>
+<h2 id="2-upgrading-go-modules">2. Upgrading Go Modules</h2>
+<p>Each library in <code>go/</code> is an independent Go module with its own <code>go.mod</code>. Update only the modules your application imports:</p>
+<pre><code class="language-bash">go get -u pkg.krewire.com/go/app@latest pkg.krewire.com/go/ui@latest pkg.krewire.com/go/data@latest
 go mod tidy
 </code></pre>
-<p>Run the verification suite to confirm compatibility:</p>
-<pre><code class="language-bash">krew verify
-# Or standard Go gates
-gofmt -l .
+<p>Verify with the standard Go quality gates:</p>
+<pre><code class="language-bash">gofmt -l .
 go vet ./...
-CGO_ENABLED=0 go test ./...
+go test ./...
+CGO_ENABLED=0 go build ./...
 </code></pre>
 <hr>
-<h2 id="4-migrating-to-zero-configuration-optional-zero-configuration-conventions">4. Migrating to Zero-Configuration (Optional zero-configuration conventions)</h2>
-<p>Krewire operates <strong>zero-configuration by default</strong>. A zero-configuration layout is <strong>no longer required</strong> for standard projects and may be safely deleted if you only used default values.</p>
-<h3 id="what-krew-infers-automatically">What <code>krew</code> Infers Automatically</h3>
-<p>When zero-configuration conventions is absent, <code>krew</code> infers your configuration directly from your repository layout:</p>
-<ul>
-<li><strong>Project Name &amp; Title:</strong> Inferred from your <code>go.mod</code> module basename or workspace directory name.</li>
-<li><strong>Output Directory &amp; Base URL:</strong> Defaults to <code>.krewire/build</code> and <code>/</code> (override anytime with <code>--output</code> or <code>--base</code>).</li>
-<li><strong>Workload Shape:</strong> Detected automatically from <code>pages/</code> (<code>site</code>), <code>content/</code> (<code>book</code>), or <code>go.mod</code> + Go entrypoints (<code>app</code>, <code>cli</code>, etc.).</li>
-<li><strong>Hybrid Site + Docs Mounting:</strong> If both <code>pages/</code> and <code>content/</code> exist, <code>krew</code> automatically mounts the documentation book at <code>/docs</code> with Table of Contents (<code>TOC</code>) enabled while <code>pages/index.kiw</code> owns <code>/</code>.</li>
-<li><strong>Multilingual i18n (<code>content/&lt;locale&gt;/docs</code>):</strong> Localized subdirectories under <code>content/</code> (such as <code>content/en/docs</code> and <code>content/id/docs</code>) are discovered automatically, preferring <code>en</code> as the default/fallback locale.</li>
-<li><strong>Scoped Styling Prefix:</strong> Defaults to <code>kui-</code> for KrewireCSS and KrewireTS.</li>
-</ul>
-<h3 id="when-to-keep-an-optional-zero-configuration-conventions">When to Keep an Optional zero-configuration conventions</h3>
-<p>You only need zero-configuration conventions when overriding defaults—for example, pinning a custom dev server port, defining <code>build.depends_on</code>, or declaring custom <code>gateway</code> routes:</p>
-<pre><code class="language-yaml"># Optional override file — omit entirely for zero-config defaults
-dev:
-  port: 3000
-
-build:
-  output: &#34;dist&#34;
+<h2 id="3-upgrading-typescript-packages">3. Upgrading TypeScript Packages</h2>
+<p>Update only the <code>@krewire/*</code> packages used by your frontend project (<code>ai</code>, <code>app</code>, <code>core</code>, <code>mcp</code>, <code>security</code>, <code>test</code>, <code>tui</code>, <code>ui</code>, <code>web</code>):</p>
+<pre><code class="language-bash">npm install @krewire/ui@latest
 </code></pre>
-<h3 id="separation-of-concerns-matrix">Separation of Concerns Matrix</h3>
-<table>
-<thead>
-<tr>
-<th align="left">Setting / Data</th>
-<th align="left">Target Location</th>
-<th align="left">Rationale</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong>Project Identity &amp; Kind</strong></td>
-<td align="left">Auto-inferred from <code>go.mod</code> / folder layout (optional override via directory conventions or CLI flags)</td>
-<td align="left">Zero boilerplate for standard repositories</td>
-</tr>
-<tr>
-<td align="left"><strong>Build Output &amp; Dev Port</strong></td>
-<td align="left">Defaults <code>.krewire/build</code> and <code>8080</code> (optional CLI flags or zero-configuration conventions)</td>
-<td align="left">Overrides stay isolated to devtool config</td>
-</tr>
-<tr>
-<td align="left"><strong>Page Title &amp; SEO</strong></td>
-<td align="left">YAML frontmatter in <code>.kiw</code> (<code>pages/*.kiw</code>) or Markdown</td>
-<td align="left">Content-specific metadata belongs with content</td>
-</tr>
-<tr>
-<td align="left"><strong>Navigation &amp; Footer</strong></td>
-<td align="left">Reusable <code>.kiw</code> layout shells (<code>layouts/*.kiw</code>, <code>components/*.kiw</code>)</td>
-<td align="left">Presentation structure belongs in UI components</td>
-</tr>
-<tr>
-<td align="left"><strong>Theme &amp; Color Palettes</strong></td>
-<td align="left">KrewireCSS tokens (<code>ui/styles</code>) or scoped CSS</td>
-<td align="left">Styling variables belong in stylesheets</td>
-</tr>
-<tr>
-<td align="left"><strong>Database &amp; API Keys</strong></td>
-<td align="left">Environment variables (<code>.env</code> / <code>${env:SECRET_NAME}</code>)</td>
-<td align="left">Sensitive credentials must never be committed</td>
-</tr>
-</tbody>
-</table>
 <hr>
-<h2 id="5-clean-section-index-routing">5. Clean Section Index Routing</h2>
-<p>Technical manuscript builds export both <code>&lt;section&gt;.html</code> and <code>&lt;section&gt;/index.html</code> (for example, <code>.krewire/build/docs/index.html</code> and <code>.krewire/build/docs.html</code>).</p>
-<p>If you host your static site behind Nginx or a Docker container, configure your <code>try_files</code> directive to enable clean URLs without trailing-slash redirects:</p>
+<h2 id="4-clean-builds-automatic-cache-busting">4. Clean Builds &amp; Automatic Cache Busting</h2>
+<p><code>krew build</code> writes output to <strong><code>.krewire/build/</code></strong> by default (override with <code>--output</code>).</p>
+<p>For both site and book builds (<code>krew build --target book</code>), <code>krew</code> automatically appends an <strong>8-character SHA-256 content hash</strong> to <code>assets/krewire.css</code> and <code>assets/krewire.js</code> links:</p>
+<pre><code class="language-html">&lt;link rel=&#34;stylesheet&#34; href=&#34;/assets/krewire.css?v=2d2176e8
+&lt;script src=&#34;/assets/krewire.js?v=1b74c487 defer&gt;&lt;/script&gt;
+</code></pre>
+<p>Whenever CSS or JS changes, rebuild with <code>krew build</code> and redeploy — browsers and CDNs fetch the new file immediately without manual version bumps.</p>
+<hr>
+<h2 id="5-clean-urls-behind-nginx">5. Clean URLs Behind Nginx</h2>
+<p>For static book/site exports, configure Nginx to resolve extensionless routes cleanly:</p>
 <pre><code class="language-nginx">location / {
     try_files $uri $uri.html $uri/index.html $uri/ /index.html =404;
 }
 </code></pre>
 <hr>
-<h2 id="next-steps">Next Steps</h2>
-<p>After understanding the upgrade and zero-configuration model, proceed to hands-on onboarding:</p>
-<p>Continue to <a href="/getting-started"><strong>2. Getting Started →</strong></a>.</p>
+<p>Next: <a href="/overview/licensing"><strong>1.5 Licensing →</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">

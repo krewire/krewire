@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 6 of 141</span>
-          <span class="lg-pill lg-time">~3 min read</span>
+          <span class="lg-pill lg-time">~2 min read</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/4</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/2</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-repository-license-inventory" class="lg-section-link" data-section-id="1-repository-license-inventory">1. Repository License Inventory</a></li><li><a href="#2-open-core-tier-classification-model" class="lg-section-link" data-section-id="2-open-core-tier-classification-model">2. Open-Core Tier Classification (model)</a></li><li><a href="#3-design-rules-protecting-the-free-core" class="lg-section-link" data-section-id="3-design-rules-protecting-the-free-core">3. Design Rules Protecting the Free Core</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
+            <li><a href="#1-verified-repository-licenses" class="lg-section-link" data-section-id="1-verified-repository-licenses">1. Verified Repository Licenses</a></li><li><a href="#2-rules-protecting-the-open-core" class="lg-section-link" data-section-id="2-rules-protecting-the-open-core">2. Rules Protecting the Open Core</a></li>
           </ol>
         </div>
         
@@ -539,146 +539,80 @@
     </section>
     
     <article class="chapter"><h1 id="licensing">Licensing</h1>
-<p>Krewire is structured around an <strong>open-core</strong> boundary: its foundational libraries, UI Library, TUI Library, Testing Library, agent runtime, and public portals are released under the <strong>MIT License</strong>, while enterprise platform services and future commercial tiers are classified separately.</p>
+<p>Krewire follows an <strong>open-core</strong> boundary: its foundational libraries, UI Library, TUI Library, Testing Library, CLI, agent runtime, course platform, and public portals are <strong>MIT-licensed</strong>, while multi-tenant commercial platforms are <strong>proprietary</strong>.</p>
 <hr>
-<h2 id="1-repository-license-inventory">1. Repository License Inventory</h2>
-<p>Based on the <code>LICENSE</code> files present in each repository:</p>
+<h2 id="1-verified-repository-licenses">1. Verified Repository Licenses</h2>
+<p>Checked directly from each repository's <code>LICENSE</code> file:</p>
 <table>
 <thead>
 <tr>
 <th align="left">Repository</th>
-<th align="left">Layer</th>
 <th align="left"><code>LICENSE</code> File</th>
-<th align="left">Notes</th>
+<th align="left">Role</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>krewire</code></td>
-<td align="left">Layer 1–2</td>
+<td align="left"><code>go</code></td>
 <td align="left">MIT License</td>
-<td align="left">35 foundational Go standard-library modules (<code>Copyright (c) 2026 Krewire Contributors</code>)</td>
+<td align="left">16 modular Go libraries (<code>pkg.krewire.com/go/*</code>)</td>
 </tr>
 <tr>
-<td align="left"><code>hub</code></td>
-<td align="left">Layer 2</td>
+<td align="left"><code>ts</code></td>
 <td align="left">MIT License</td>
-<td align="left">9 port &amp; adapter modules (database drivers &amp; frontend compiler bridges)</td>
-</tr>
-<tr>
-<td align="left"><code>ui</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">11 UI modules (<code>.kiw</code> components, KrewireCSS, KrewireTS)</td>
-</tr>
-<tr>
-<td align="left"><code>tui</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">2 terminal UI modules (<code>core</code>, <code>term</code>)</td>
-</tr>
-<tr>
-<td align="left"><code>agent</code></td>
-<td align="left">Layer 2</td>
-<td align="left">MIT License</td>
-<td align="left">Autonomous AI agent engine and SDLC governance runtime</td>
+<td align="left">9 TypeScript packages (<code>@krewire/*</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krew</code></td>
-<td align="left">Layer 3</td>
 <td align="left">MIT License</td>
-<td align="left">Unified CLI toolchain (<code>cli</code>, <code>core</code>, <code>conformance</code>, <code>version</code>)</td>
+<td align="left">Unified developer CLI (<code>krew</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>agent</code></td>
+<td align="left">MIT License</td>
+<td align="left">AI agent runtime and tooling</td>
+</tr>
+<tr>
+<td align="left"><code>course</code></td>
+<td align="left">MIT License</td>
+<td align="left">Interactive learning portal (<code>course.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krewire.com</code></td>
-<td align="left">Layer 5</td>
 <td align="left">MIT License</td>
-<td align="left">Official website, documentation portal, and <code>mcp</code> server</td>
+<td align="left">Main marketing website (<code>krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>krewire.github.io</code></td>
-<td align="left">Layer 5</td>
 <td align="left">MIT License</td>
-<td align="left">Community launchpad, release distribution hub, contributor portal, and sponsorship information hub</td>
+<td align="left">Open-source community portal (<code>open.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>auth</code></td>
-<td align="left">Layer 4</td>
 <td align="left">Proprietary License</td>
-<td align="left">Private enterprise IAM platform (<code>Copyright (c) 2026 Krewire. All rights reserved.</code>)</td>
+<td align="left">Identity &amp; SSO platform (<code>auth.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>cloud</code></td>
-<td align="left">Layer 4</td>
 <td align="left">Proprietary License</td>
-<td align="left">Private enterprise hybrid PaaS &amp; multi-tenant control plane</td>
+<td align="left">Cloud PaaS control plane (<code>cloud.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>dash</code></td>
-<td align="left">Layer 5</td>
 <td align="left">Proprietary License</td>
-<td align="left">Private enterprise virtual development workspace &amp; control plane</td>
-</tr>
-<tr>
-<td align="left"><code>internal</code></td>
-<td align="left">Layer 5</td>
-<td align="left">Proprietary License</td>
-<td align="left">Private engineering knowledge &amp; ADR hub</td>
+<td align="left">Developer workspace &amp; dashboard (<code>dash.krewire.com</code>)</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="2-open-core-tier-classification-model">2. Open-Core Tier Classification (<code>model</code>)</h2>
-<p>The <code>model</code> package defines four ordered tiers — <code>free</code> → <code>pro</code> → <code>team</code> → <code>enterprise</code> — which can be inspected or asserted for any project using the <code>krew</code> CLI:</p>
-<pre><code class="language-bash">krew tier
-krew tier --json
-krew tier --check free
-</code></pre>
-<table>
-<thead>
-<tr>
-<th align="left">Tier</th>
-<th align="left">Current Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td align="left"><strong><code>free</code></strong></td>
-<td align="left">Active. Covers the entire public open-source core (<code>model.TierFree</code>), MIT-licensed.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>pro</code></strong></td>
-<td align="left">Defined as a classification only. No packages, commercial license terms, or pricing are published.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>team</code></strong></td>
-<td align="left">Defined as a classification only. No packages, commercial license terms, or pricing are published.</td>
-</tr>
-<tr>
-<td align="left"><strong><code>enterprise</code></strong></td>
-<td align="left">Defined as a classification only. No packages, commercial license terms, contract terms, or pricing are published.</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>[!NOTE]
-Pricing, commercial license agreements, and support SLAs for <code>pro</code>, <code>team</code>, and <code>enterprise</code> are <strong>not yet defined</strong>.</p>
-</blockquote>
-<hr>
-<h2 id="3-design-rules-protecting-the-free-core">3. Design Rules Protecting the Free Core</h2>
-<p>Krewire enforces three architectural rules on its open-core boundary:</p>
+<h2 id="2-rules-protecting-the-open-core">2. Rules Protecting the Open Core</h2>
 <ol>
-<li><strong>Zero Runtime Lock-In:</strong> Any project referencing only <code>free</code> packages must build, deploy, and run with zero license keys, trial expirations, or cloud call-homes.</li>
-<li><strong>Additive Wrapper Boundaries:</strong> Any future commercial module may wrap, harden, or optimize a <code>free</code> module, but must never become a prerequisite for a <code>free</code> module.</li>
-<li><strong>Strict Hierarchy Subsets:</strong> Each tier is a strict superset of the tier below it (<code>free</code> ⊂ <code>pro</code> ⊂ <code>team</code> ⊂ <code>enterprise</code>).</li>
+<li><strong>Zero runtime lock-in:</strong> MIT-licensed libraries build and run without license keys, trials, or call-homes.</li>
+<li><strong>Additive commercial boundary:</strong> Proprietary platforms (<code>auth</code>, <code>cloud</code>, <code>dash</code>) never become a build dependency of open-source libraries.</li>
+<li><strong>Check tiers with <code>krew</code>:</strong> Inspect your project's open-core tier classification using <code>krew tier</code> (or <code>krew tier --json</code>).</li>
 </ol>
-<p>For full details, see <a href="/guides/open-core-and-licensing">Open Core &amp; Licensing</a>.</p>
 <hr>
-<h2 id="next-steps">Next Steps</h2>
-<ul>
-<li>Proceed to <a href="/overview/contributing"><strong>1.6 Contributing →</strong></a></li>
-<li>Or explore <a href="/overview/sponsorship"><strong>1.7 Sponsorship →</strong></a></li>
-</ul>
+<p>Next: <a href="/overview/contributing"><strong>1.6 Contributing →</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">
