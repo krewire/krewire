@@ -184,7 +184,7 @@ import (
 	"context"
 
 	"pkg.krewire.com/go/app/data"
-	_ "modernc.org/sqlite" // driver SQLite pure-Go
+	_ "modernc.org/sqlite"
 
 	"todo-app/migrations"
 )

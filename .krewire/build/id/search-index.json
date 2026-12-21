@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797884713,
+  "generated_at": 1797884758,
   "docs": [
     {
       "id": "/overview",
@@ -4001,7 +4001,6 @@
         "public",
         "pun",
         "punya",
-        "pure-go",
         "queries",
         "query",
         "query-nya",
