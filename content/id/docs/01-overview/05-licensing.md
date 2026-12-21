@@ -22,14 +22,14 @@ Diperiksa langsung dari file `LICENSE` di setiap repositori:
 | `php` | MIT License (Open-Core Default) | Pustaka PHP (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `py` | MIT License (Open-Core Default) | Pustaka Python (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `krew` | MIT License | CLI developer tunggal (`krew`) |
-| `krewire` | MIT License | Situs dokumentasi (`docs.krewire.com`) |
 | `agent` | MIT License | Runtime dan perkakas agen AI |
-| `course` | Proprietary License | Portal belajar privat (`course.krewire.com`) |
+| `krewire` | MIT License | Situs dokumentasi (`docs.krewire.com`) |
 | `krewire.com` | MIT License | Situs utama (`krewire.com`) |
 | `krewire.github.io` | MIT License | Portal komunitas open-source (`open.krewire.com`) |
 | `auth` | Proprietary License | Platform identitas & SSO (`auth.krewire.com`) |
 | `cloud` | Proprietary License | Control plane Cloud PaaS (`cloud.krewire.com`) |
 | `dash` | Proprietary License | Workspace & dashboard developer (`dash.krewire.com`) |
+| `course` | Proprietary License | Portal belajar privat (`course.krewire.com`) |
 
 ---
 

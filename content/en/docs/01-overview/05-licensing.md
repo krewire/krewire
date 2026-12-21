@@ -22,14 +22,14 @@ Checked directly from each repository's `LICENSE` file:
 | `php` | MIT License (Open-Core Default) | PHP libraries (per-module `LICENSE` overrides for paid modules) |
 | `py` | MIT License (Open-Core Default) | Python libraries (per-module `LICENSE` overrides for paid modules) |
 | `krew` | MIT License | Unified developer CLI (`krew`) |
-| `krewire` | MIT License | Documentation site (`docs.krewire.com`) |
 | `agent` | MIT License | AI agent runtime and tooling |
-| `course` | Proprietary License | Private learning portal (`course.krewire.com`) |
+| `krewire` | MIT License | Documentation site (`docs.krewire.com`) |
 | `krewire.com` | MIT License | Main marketing website (`krewire.com`) |
 | `krewire.github.io` | MIT License | Open-source community portal (`open.krewire.com`) |
 | `auth` | Proprietary License | Identity & SSO platform (`auth.krewire.com`) |
 | `cloud` | Proprietary License | Cloud PaaS control plane (`cloud.krewire.com`) |
 | `dash` | Proprietary License | Developer workspace & dashboard (`dash.krewire.com`) |
+| `course` | Proprietary License | Private learning portal (`course.krewire.com`) |
 
 ---
 
