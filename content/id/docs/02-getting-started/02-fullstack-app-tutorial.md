@@ -219,67 +219,32 @@ krew migrate redo                  # rollback migrasi terakhir lalu terapkan ula
 
 ---
 
-## Langkah 3: Tulis Query CRUD
+## Langkah 3: Tambah Query Domain di Repository
 
-Buat `internal/tasks/tasks.go` berisi store. Daftar impornya sudah mencakup apa yang ditambahkan Langkah 5 ke berkas yang sama, sehingga proyek dapat dikompilasi kembali di akhir Langkah 5:
+`Repository` sudah mewarisi `Create`, `FindByID`, `FindAll`, `FindWhere`, `FirstWhere`, `Count`, `Exists`, `Paginate`, `Update`, `Save`, `Delete`, dan `Transaction` dari `*repository.BaseRepository[Task]`.
+
+Tambahkan hanya method spesifik domain (`List` dan `Toggle`) di `app/modules/tasks/repository.go`:
 
 ```go
-// Package tasks holds the task store and the HTML form handlers.
-package tasks
-
-import (
-	"context"
-	"net/http"
-	"net/url"
-	"strconv"
-	"strings"
-	"time"
-
-	"pkg.krewire.com/go/data/orm"
-	"pkg.krewire.com/go/core/validation"
-	"pkg.krewire.com/go/web"
-
-	"todo-app/internal/models"
-)
-
-// Store wraps the database with the queries the app needs.
-type Store struct{ DB *orm.DB }
-
 // List returns open tasks first, newest first.
-func (s *Store) List(ctx context.Context) ([]models.Task, error) {
-	var out []models.Task
-	err := s.DB.Model(&models.Task{}).WithContext(ctx).
-		OrderBy("done", "ASC").OrderBy("id", "DESC").
-		FindAll(&out)
-	return out, err
-}
-
-// Create inserts a task and fills in its ID.
-func (s *Store) Create(ctx context.Context, t *models.Task) error {
-	_, err := s.DB.Model(t).WithContext(ctx).Insert(t)
-	return err
+func (r *Repository) List(ctx context.Context) ([]*Task, error) {
+	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
+		return q.OrderBy("done", "ASC").OrderBy("id", "DESC")
+	})
 }
 
 // Toggle flips the done flag of one task.
-func (s *Store) Toggle(ctx context.Context, id int64) error {
-	var t models.Task
-	if err := s.DB.Model(&t).WithContext(ctx).Find(&t, id); err != nil {
+func (r *Repository) Toggle(ctx context.Context, id int64) error {
+	t, err := r.FindByID(ctx, id)
+	if err != nil {
 		return err
 	}
 	t.Done = !t.Done
-	_, err := s.DB.Model(&t).WithContext(ctx).Update(&t)
-	return err
+	return r.Update(ctx, t)
 }
-
-// Delete removes one task.
-func (s *Store) Delete(ctx context.Context, id int64) error {
-	_, err := s.DB.Model(&models.Task{}).WithContext(ctx).Delete(&models.Task{}, id)
-	return err
-}
-
 ```
 
-API query-nya terbaca seperti SQL: `Model(&T{})` memilih tabel, `Where`, `OrderBy`, `Limit`, dan `Offset` mempersempitnya, lalu `FindAll`, `Find`, `Insert`, `Update`, `Delete`, atau `Count` menjalankannya. Nilai selalu dikirim sebagai parameter terikat (bound parameter), tidak pernah sebagai SQL yang digabungkan.
+Gunakan `r.Create(ctx, &task)` dan `r.Delete(ctx, id)` langsung dari `*repository.BaseRepository[Task]` tanpa menulis wrapper CRUD ulang. Nilai selalu dikirim sebagai parameter terikat (bound parameter).
 
 ---
 

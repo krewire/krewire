@@ -528,7 +528,7 @@
             <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/10</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#langkah-1-scaffold-aplikasi" class="lg-section-link" data-section-id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a></li><li><a href="#langkah-2-definisikan-model-data-dan-migrasi" class="lg-section-link" data-section-id="langkah-2-definisikan-model-data-dan-migrasi">Langkah 2: Definisikan Model Data dan Migrasi</a></li><li><a href="#langkah-3-tulis-query-crud" class="lg-section-link" data-section-id="langkah-3-tulis-query-crud">Langkah 3: Tulis Query CRUD</a></li><li><a href="#langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui" class="lg-section-link" data-section-id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam .kiw dengan Krewire UI</a></li><li><a href="#langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf" class="lg-section-link" data-section-id="langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf">Langkah 5: Tangani Form dengan Validasi dan Proteksi CSRF</a></li><li><a href="#langkah-6-jalankan-dan-uji" class="lg-section-link" data-section-id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a></li><li><a href="#langkah-7-build-satu-binary-dan-deploy" class="lg-section-link" data-section-id="langkah-7-build-satu-binary-dan-deploy">Langkah 7: Build Satu Binary dan Deploy</a></li><li><a href="#proyek-pendamping" class="lg-section-link" data-section-id="proyek-pendamping">Proyek Pendamping</a></li><li><a href="#rangkuman" class="lg-section-link" data-section-id="rangkuman">Rangkuman</a></li><li><a href="#langkah-selanjutnya" class="lg-section-link" data-section-id="langkah-selanjutnya">Langkah Selanjutnya</a></li>
+            <li><a href="#langkah-1-scaffold-aplikasi" class="lg-section-link" data-section-id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a></li><li><a href="#langkah-2-definisikan-model-data-dan-migrasi" class="lg-section-link" data-section-id="langkah-2-definisikan-model-data-dan-migrasi">Langkah 2: Definisikan Model Data dan Migrasi</a></li><li><a href="#langkah-3-tambah-query-domain-di-repository" class="lg-section-link" data-section-id="langkah-3-tambah-query-domain-di-repository">Langkah 3: Tambah Query Domain di Repository</a></li><li><a href="#langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui" class="lg-section-link" data-section-id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam .kiw dengan Krewire UI</a></li><li><a href="#langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf" class="lg-section-link" data-section-id="langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf">Langkah 5: Tangani Form dengan Validasi dan Proteksi CSRF</a></li><li><a href="#langkah-6-jalankan-dan-uji" class="lg-section-link" data-section-id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a></li><li><a href="#langkah-7-build-satu-binary-dan-deploy" class="lg-section-link" data-section-id="langkah-7-build-satu-binary-dan-deploy">Langkah 7: Build Satu Binary dan Deploy</a></li><li><a href="#proyek-pendamping" class="lg-section-link" data-section-id="proyek-pendamping">Proyek Pendamping</a></li><li><a href="#rangkuman" class="lg-section-link" data-section-id="rangkuman">Rangkuman</a></li><li><a href="#langkah-selanjutnya" class="lg-section-link" data-section-id="langkah-selanjutnya">Langkah Selanjutnya</a></li>
           </ol>
         </div>
         
@@ -698,63 +698,27 @@ krew migrate fresh                 # reset semua migrasi lalu jalankan dari awal
 krew migrate redo                  # rollback migrasi terakhir lalu terapkan ulang
 </code></pre>
 <hr>
-<h2 id="langkah-3-tulis-query-crud">Langkah 3: Tulis Query CRUD</h2>
-<p>Buat <code>internal/tasks/tasks.go</code> berisi store. Daftar impornya sudah mencakup apa yang ditambahkan Langkah 5 ke berkas yang sama, sehingga proyek dapat dikompilasi kembali di akhir Langkah 5:</p>
-<pre><code class="language-go">// Package tasks holds the task store and the HTML form handlers.
-package tasks
-
-import (
-	&#34;context&#34;
-	&#34;net/http&#34;
-	&#34;net/url&#34;
-	&#34;strconv&#34;
-	&#34;strings&#34;
-	&#34;time&#34;
-
-	&#34;pkg.krewire.com/go/data/orm&#34;
-	&#34;pkg.krewire.com/go/core/validation&#34;
-	&#34;pkg.krewire.com/go/web&#34;
-
-	&#34;todo-app/internal/models&#34;
-)
-
-// Store wraps the database with the queries the app needs.
-type Store struct{ DB *orm.DB }
-
-// List returns open tasks first, newest first.
-func (s *Store) List(ctx context.Context) ([]models.Task, error) {
-	var out []models.Task
-	err := s.DB.Model(&amp;models.Task{}).WithContext(ctx).
-		OrderBy(&#34;done&#34;, &#34;ASC&#34;).OrderBy(&#34;id&#34;, &#34;DESC&#34;).
-		FindAll(&amp;out)
-	return out, err
-}
-
-// Create inserts a task and fills in its ID.
-func (s *Store) Create(ctx context.Context, t *models.Task) error {
-	_, err := s.DB.Model(t).WithContext(ctx).Insert(t)
-	return err
+<h2 id="langkah-3-tambah-query-domain-di-repository">Langkah 3: Tambah Query Domain di Repository</h2>
+<p><code>Repository</code> sudah mewarisi <code>Create</code>, <code>FindByID</code>, <code>FindAll</code>, <code>FindWhere</code>, <code>FirstWhere</code>, <code>Count</code>, <code>Exists</code>, <code>Paginate</code>, <code>Update</code>, <code>Save</code>, <code>Delete</code>, dan <code>Transaction</code> dari <code>*repository.BaseRepository[Task]</code>.</p>
+<p>Tambahkan hanya method spesifik domain (<code>List</code> dan <code>Toggle</code>) di <code>app/modules/tasks/repository.go</code>:</p>
+<pre><code class="language-go">// List returns open tasks first, newest first.
+func (r *Repository) List(ctx context.Context) ([]*Task, error) {
+	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
+		return q.OrderBy(&#34;done&#34;, &#34;ASC&#34;).OrderBy(&#34;id&#34;, &#34;DESC&#34;)
+	})
 }
 
 // Toggle flips the done flag of one task.
-func (s *Store) Toggle(ctx context.Context, id int64) error {
-	var t models.Task
-	if err := s.DB.Model(&amp;t).WithContext(ctx).Find(&amp;t, id); err != nil {
+func (r *Repository) Toggle(ctx context.Context, id int64) error {
+	t, err := r.FindByID(ctx, id)
+	if err != nil {
 		return err
 	}
 	t.Done = !t.Done
-	_, err := s.DB.Model(&amp;t).WithContext(ctx).Update(&amp;t)
-	return err
+	return r.Update(ctx, t)
 }
-
-// Delete removes one task.
-func (s *Store) Delete(ctx context.Context, id int64) error {
-	_, err := s.DB.Model(&amp;models.Task{}).WithContext(ctx).Delete(&amp;models.Task{}, id)
-	return err
-}
-
 </code></pre>
-<p>API query-nya terbaca seperti SQL: <code>Model(&amp;T{})</code> memilih tabel, <code>Where</code>, <code>OrderBy</code>, <code>Limit</code>, dan <code>Offset</code> mempersempitnya, lalu <code>FindAll</code>, <code>Find</code>, <code>Insert</code>, <code>Update</code>, <code>Delete</code>, atau <code>Count</code> menjalankannya. Nilai selalu dikirim sebagai parameter terikat (bound parameter), tidak pernah sebagai SQL yang digabungkan.</p>
+<p>Gunakan <code>r.Create(ctx, &amp;task)</code> dan <code>r.Delete(ctx, id)</code> langsung dari <code>*repository.BaseRepository[Task]</code> tanpa menulis wrapper CRUD ulang. Nilai selalu dikirim sebagai parameter terikat (bound parameter).</p>
 <hr>
 <h2 id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam <code>.kiw</code> dengan Krewire UI</h2>
 <h3 id="41-view">4.1 View</h3>
