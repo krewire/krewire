@@ -279,7 +279,7 @@ import (
 	"strings"
 	"time"
 
-	"pkg.krewire.com/go/core/validation"
+	"pkg.krewire.com/go/security/validation"
 	"pkg.krewire.com/go/web/router"
 	web "pkg.krewire.com/go/web/server"
 )
