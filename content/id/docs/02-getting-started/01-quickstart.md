@@ -17,7 +17,7 @@ date: "2026-11-09"
 </ol>
 </nav>
 
-Dalam lima menit Anda akan menginstal CLI `krew`, membuat situs statis, mengubah halaman, menulis komponen pertama Anda, dan menghasilkan build produksi. Anda hanya memerlukan Go 1.27.3+ dan terminal — tanpa Node.js, tanpa npm, dan tanpa pengetahuan tentang internal Krewire.
+Dalam lima menit Anda akan menginstal CLI `krew`, membuat situs statis, mengubah halaman, menulis komponen pertama Anda, dan menghasilkan build produksi. Anda hanya memerlukan Go 1.27.3+ dan terminal.
 
 ---
 
@@ -41,7 +41,7 @@ Pastikan shell dapat menemukannya:
 krew version
 ```
 
-Baris pertama berbunyi `krew v`, diikuti versi ekosistem dan versi Go Anda. Jika perintah tidak ditemukan, lihat [Instalasi → Mengonfigurasi PATH Anda](/getting-started/installation).
+Output menampilkan versi `krew` dan versi Go Anda. Jika perintah tidak ditemukan, lihat [Instalasi → Mengonfigurasi PATH Anda](/id/getting-started/installation).
 
 ---
 
@@ -125,7 +125,7 @@ layout: Base
 Simpan. Terminal mencatat `site rebuilt successfully` dan peramban menampilkan judul yang baru.
 
 - Blok di antara baris `---` adalah **frontmatter**: `title` tersedia sebagai `{{.Title}}`, `layout: Base` memilih `layouts/Base.kiw`.
-- `<Badge … />` adalah komponen dari **Krewire UI** — 66 komponen bawaan tersedia di setiap situs tanpa perlu menginstal apa pun. Jelajahi semuanya di [katalog UI](/ui/components).
+- `<Badge … />` adalah komponen dari **Krewire UI** — 102 komponen bawaan tersedia di setiap situs tanpa perlu menginstal apa pun. Jelajahi semuanya di [katalog UI](/id/ui/components).
 - Blok `<style>` bersifat **scoped**: aturannya hanya berlaku untuk markup halaman ini.
 
 ---

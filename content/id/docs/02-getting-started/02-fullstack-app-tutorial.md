@@ -36,7 +36,7 @@ krew new todo-app --app
 cd todo-app
 ```
 
-Proyek menggunakan struktur *domain-first* di mana setiap fitur memiliki model, repository, dan controller sendiri:
+Berikut struktur akhir proyek yang akan Anda bangun pada langkah-langkah berikutnya:
 
 ```text
 todo-app/
@@ -82,7 +82,7 @@ Buat model, repository, dan migrasi SQL dalam satu perintah:
 krew make resource Task
 ```
 
-Perintah ini membuat `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, dan file migrasi bertimestamp di `migrations/`.
+Perintah ini membuat `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, dan file migrasi bertimestamp.
 
 Perbarui `app/modules/tasks/model.go`:
 
@@ -522,11 +522,14 @@ func TestTaskFlow(t *testing.T) {
 }
 ```
 
-Jalankan pengujian:
+Jalankan pengujian dan lihat coverage:
 
 ```bash
 krew test
+krew test coverage
 ```
+
+Untuk penulisan suite BDD (`Describe`, `It`) dan assertion fluent (`Expect`), impor `pkg.krewire.com/go/testing` (`package test`).
 
 ---
 

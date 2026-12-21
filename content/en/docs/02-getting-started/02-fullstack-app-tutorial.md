@@ -36,7 +36,7 @@ krew new todo-app --app
 cd todo-app
 ```
 
-The project uses a domain-first structure where each feature owns its model, repository, and controller:
+Here is the final structure you will build across the next steps:
 
 ```text
 todo-app/
@@ -82,7 +82,7 @@ Generate the model, repository, and SQL migration in one command:
 krew make resource Task
 ```
 
-This creates `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, and a timestamped migration in `migrations/`.
+This generates `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, and a timestamped migration.
 
 Update `app/modules/tasks/model.go`:
 
@@ -522,11 +522,14 @@ func TestTaskFlow(t *testing.T) {
 }
 ```
 
-Run the test suite:
+Run the test suite and inspect coverage:
 
 ```bash
 krew test
+krew test coverage
 ```
+
+For BDD suites (`Describe`, `It`) and fluent assertions (`Expect`), import `pkg.krewire.com/go/testing` (`package test`).
 
 ---
 

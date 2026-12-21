@@ -17,7 +17,7 @@ date: "2026-11-09"
 </ol>
 </nav>
 
-In five minutes you will install the `krew` CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.3+ and a terminal — no Node.js, no npm, and no knowledge of Krewire's internals.
+In five minutes you will install the `krew` CLI, create a static site, change a page, write your first component, and produce a production build. You only need Go 1.27.3+ and a terminal.
 
 ---
 
@@ -41,7 +41,7 @@ Check that the shell can find it:
 krew version
 ```
 
-The first line reads `krew v`, followed by the ecosystem version and your Go version. If the command is not found, see [Installation → Configuring your PATH](/getting-started/installation).
+The output displays the `krew` version and your Go toolchain version. If the command is not found, see [Installation → Configuring your PATH](/getting-started/installation).
 
 ---
 
@@ -125,7 +125,7 @@ layout: Base
 Save. The terminal logs `site rebuilt successfully` and the browser shows the new heading.
 
 - The block between `---` lines is **frontmatter**: `title` is available as `{{.Title}}`, `layout: Base` picks `layouts/Base.kiw`.
-- `<Badge … />` is a component from **Krewire UI** — the 66 built-in components are available in every site without installing anything. Browse them in the [UI catalog](/ui/components).
+- `<Badge … />` is a component from **Krewire UI** — 102 built-in components are available in every site without installing anything. Browse them in the [UI catalog](/ui/components).
 - The `<style>` block is **scoped**: its rules only apply to this page's markup.
 
 ---
