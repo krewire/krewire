@@ -372,8 +372,7 @@ Permintaan `GET /tasks/` akan menjalankan `Index` dan merender `views/tasks/inde
 Ganti `web/pages/pages.go`:
 
 ```go
-// Package pages defines the application's SSR page definitions
-// (FRK-STR-006): data + mounts registered at assembly time.
+// Package pages defines the application's SSR page definitions.
 package pages
 
 import (
