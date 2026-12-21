@@ -18,7 +18,11 @@ Checked directly from each repository's `LICENSE` file:
 | :--- | :--- | :--- |
 | `go` | MIT License | 16 modular Go libraries (`pkg.krewire.com/go/*`) |
 | `ts` | MIT License | 9 TypeScript packages (`@krewire/*`) |
+| `rs` | MIT License (Open-Core Default) | Rust libraries (per-module `LICENSE` overrides for paid modules) |
+| `php` | MIT License (Open-Core Default) | PHP libraries (per-module `LICENSE` overrides for paid modules) |
+| `py` | MIT License (Open-Core Default) | Python libraries (per-module `LICENSE` overrides for paid modules) |
 | `krew` | MIT License | Unified developer CLI (`krew`) |
+| `krewire` | MIT License | Documentation site (`docs.krewire.com`) |
 | `agent` | MIT License | AI agent runtime and tooling |
 | `course` | MIT License | Interactive learning portal (`course.krewire.com`) |
 | `krewire.com` | MIT License | Main marketing website (`krewire.com`) |
@@ -31,9 +35,10 @@ Checked directly from each repository's `LICENSE` file:
 
 ## 2. Rules Protecting the Open Core
 
-1. **Zero runtime lock-in:** MIT-licensed libraries build and run without license keys, trials, or call-homes.
-2. **Additive commercial boundary:** Proprietary platforms (`auth`, `cloud`, `dash`) never become a build dependency of open-source libraries.
-3. **Check tiers with `krew`:** Inspect your project's open-core tier classification using `krew tier` (or `krew tier --json`).
+1. **Per-module licensing overrides:** In open-core library repositories, a module-level `LICENSE` file supersedes the root MIT license — allowing commercial/paid modules (`pro`, `team`, `enterprise`) to coexist cleanly without relicensing the free core.
+2. **Zero runtime lock-in for free modules:** MIT-licensed libraries build and run without license keys, trials, or call-homes.
+3. **Additive commercial boundary:** Proprietary platforms (`auth`, `cloud`, `dash`) never become a build dependency of open-source libraries.
+4. **Check tiers with `krew`:** Inspect your project's open-core tier classification using `krew tier` (or `krew tier --json`).
 
 ---
 

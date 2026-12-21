@@ -563,9 +563,29 @@
 <td align="left">9 paket TypeScript (<code>@krewire/*</code>)</td>
 </tr>
 <tr>
+<td align="left"><code>rs</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">Pustaka Rust (<code>LICENSE</code> per modul menimpa untuk modul berbayar)</td>
+</tr>
+<tr>
+<td align="left"><code>php</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">Pustaka PHP (<code>LICENSE</code> per modul menimpa untuk modul berbayar)</td>
+</tr>
+<tr>
+<td align="left"><code>py</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">Pustaka Python (<code>LICENSE</code> per modul menimpa untuk modul berbayar)</td>
+</tr>
+<tr>
 <td align="left"><code>krew</code></td>
 <td align="left">MIT License</td>
 <td align="left">CLI developer tunggal (<code>krew</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>krewire</code></td>
+<td align="left">MIT License</td>
+<td align="left">Situs dokumentasi (<code>docs.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>agent</code></td>
@@ -607,7 +627,8 @@
 <hr>
 <h2 id="2-aturan-pelindung-open-core">2. Aturan Pelindung Open Core</h2>
 <ol>
-<li><strong>Tanpa lock-in runtime:</strong> Pustaka berlisensi MIT dibangun dan dijalankan tanpa license key, masa uji coba, atau <em>call-home</em>.</li>
+<li><strong>Lisensi per modul menimpa root:</strong> Pada repositori pustaka open-core, file <code>LICENSE</code> di dalam direktori modul menimpa lisensi MIT di root — sehingga modul komersial/berbayar (<code>pro</code>, <code>team</code>, <code>enterprise</code>) bisa hidup berdampingan tanpa mengubah lisensi core gratis.</li>
+<li><strong>Tanpa lock-in runtime untuk modul gratis:</strong> Pustaka berlisensi MIT dibangun dan dijalankan tanpa license key, masa uji coba, atau <em>call-home</em>.</li>
 <li><strong>Batas komersial aditif:</strong> Platform proprietary (<code>auth</code>, <code>cloud</code>, <code>dash</code>) tidak pernah menjadi dependensi build bagi pustaka open-source.</li>
 <li><strong>Cek tier lewat <code>krew</code>:</strong> Periksa klasifikasi tier proyek Anda dengan <code>krew tier</code> (atau <code>krew tier --json</code>).</li>
 </ol>

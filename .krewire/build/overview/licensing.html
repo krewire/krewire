@@ -563,9 +563,29 @@
 <td align="left">9 TypeScript packages (<code>@krewire/*</code>)</td>
 </tr>
 <tr>
+<td align="left"><code>rs</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">Rust libraries (per-module <code>LICENSE</code> overrides for paid modules)</td>
+</tr>
+<tr>
+<td align="left"><code>php</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">PHP libraries (per-module <code>LICENSE</code> overrides for paid modules)</td>
+</tr>
+<tr>
+<td align="left"><code>py</code></td>
+<td align="left">MIT License (Open-Core Default)</td>
+<td align="left">Python libraries (per-module <code>LICENSE</code> overrides for paid modules)</td>
+</tr>
+<tr>
 <td align="left"><code>krew</code></td>
 <td align="left">MIT License</td>
 <td align="left">Unified developer CLI (<code>krew</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>krewire</code></td>
+<td align="left">MIT License</td>
+<td align="left">Documentation site (<code>docs.krewire.com</code>)</td>
 </tr>
 <tr>
 <td align="left"><code>agent</code></td>
@@ -607,7 +627,8 @@
 <hr>
 <h2 id="2-rules-protecting-the-open-core">2. Rules Protecting the Open Core</h2>
 <ol>
-<li><strong>Zero runtime lock-in:</strong> MIT-licensed libraries build and run without license keys, trials, or call-homes.</li>
+<li><strong>Per-module licensing overrides:</strong> In open-core library repositories, a module-level <code>LICENSE</code> file supersedes the root MIT license — allowing commercial/paid modules (<code>pro</code>, <code>team</code>, <code>enterprise</code>) to coexist cleanly without relicensing the free core.</li>
+<li><strong>Zero runtime lock-in for free modules:</strong> MIT-licensed libraries build and run without license keys, trials, or call-homes.</li>
 <li><strong>Additive commercial boundary:</strong> Proprietary platforms (<code>auth</code>, <code>cloud</code>, <code>dash</code>) never become a build dependency of open-source libraries.</li>
 <li><strong>Check tiers with <code>krew</code>:</strong> Inspect your project's open-core tier classification using <code>krew tier</code> (or <code>krew tier --json</code>).</li>
 </ol>
