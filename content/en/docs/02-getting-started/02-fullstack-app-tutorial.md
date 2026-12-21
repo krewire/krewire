@@ -313,28 +313,20 @@ Create `web/views/TaskBoard.kiw`:
 
 > **Rule of thumb for dynamic data:** pass request data to components **as props** (`text={summary}`, `value={draft}`, `message={error}`). The content *between* a component's tags (its body, like the paragraph inside `<Card>`) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The [data-flow guide](/architecture/data-flow) explains the mechanics.
 
-### 4.2 Point the app to your views root
+### 4.2 Render a view
 
-You do not register individual pages or view files. Point the app to your views root directory once, and resolve any `.kiw` file by relative path (for example, `app.View("tasks/index", data)` reads `tasks/index.kiw`):
-
-```go
-// web/views/embed.go
-package views
-
-import "embed"
-
-//go:embed *.kiw
-var Files embed.FS
-```
+Drop any `.kiw` file in `views/` (or `web/views/`). Your app detects the folder automatically — no registration step and no `embed.go` required:
 
 ```go
-a := app.New(app.Config{Name: "todo-app"}).
-	WithMigrations(migrations.Files).
-	WithViews(views.Files). // or .WithViewsDir("web/views") when serving from disk
-	RegisterController("/tasks", &tasksController{})
+func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {
+	c.Render(w, "tasks/index", map[string]any{"Tasks": tasks})
+}
 ```
 
-When mounting a controller with `.RegisterController(prefix, ctrl)`, the app wires its routes and automatically attaches `app.View` to any controller implementing `SetViewRenderer`. If you also use service providers, implement `BootableProvider` (`Register` followed by `Boot`) so bindings are ready before startup logic runs.
+Pass `"tasks/index"` to render `views/tasks/index.kiw`. Mount the controller on the app with `.RegisterController("/tasks", &tasksController{})` and views work automatically.
+
+> [!TIP]
+> When shipping a single compiled binary, you can embed your views with `//go:embed *.kiw` and pass `.WithViews(views.Files)` on `app.New(...)`.
 
 ### 4.3 Mount the page
 

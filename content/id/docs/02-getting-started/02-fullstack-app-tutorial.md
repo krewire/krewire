@@ -313,28 +313,20 @@ Buat `web/views/TaskBoard.kiw`:
 
 > **Patokan untuk data dinamis:** kirimkan data request ke komponen **sebagai props** (`text={summary}`, `value={draft}`, `message={error}`). Konten *di antara* tag sebuah komponen (body-nya, seperti paragraf di dalam `<Card>`) dirender secara terpisah, tanpa akses ke data halaman — biarkan tetap statis. Itulah sebabnya form dan daftar tugas ditulis sebagai HTML biasa di sekitar komponen self-closing. [Panduan alur data](/architecture/data-flow) menjelaskan mekanismenya.
 
-### 4.2 Arahkan aplikasi ke folder akar view
+### 4.2 Render view
 
-Anda tidak perlu mendaftarkan halaman atau file view satu per satu. Arahkan aplikasi ke folder akar view cukup sekali, lalu panggil file `.kiw` mana pun berdasarkan path relatifnya (misalnya `app.View("tasks/index", data)` membaca `tasks/index.kiw`):
-
-```go
-// web/views/embed.go
-package views
-
-import "embed"
-
-//go:embed *.kiw
-var Files embed.FS
-```
+Taruh file `.kiw` mana pun di folder `views/` (atau `web/views/`). Aplikasi mendeteksi folder tersebut secara otomatis — tanpa registrasi dan tanpa `embed.go`:
 
 ```go
-a := app.New(app.Config{Name: "todo-app"}).
-	WithMigrations(migrations.Files).
-	WithViews(views.Files). // atau .WithViewsDir("web/views") saat membaca dari disk
-	RegisterController("/tasks", &tasksController{})
+func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {
+	c.Render(w, "tasks/index", map[string]any{"Tasks": tasks})
+}
 ```
 
-Saat mendaftarkan controller dengan `.RegisterController(prefix, ctrl)`, aplikasi memasang route-nya sekaligus menyambungkan `app.View` secara otomatis ke controller yang mendukung `SetViewRenderer`. Untuk service provider yang butuh dua fase inisialisasi, implementasikan `BootableProvider` (`Register` lalu `Boot`) agar semua binding siap sebelum logika startup dijalankan.
+Cukup tulis `"tasks/index"` untuk merender `views/tasks/index.kiw`. Daftarkan controller dengan `.RegisterController("/tasks", &tasksController{})` dan view langsung berjalan otomatis.
+
+> [!TIP]
+> Saat mendistribusikan aplikasi sebagai satu file binary, sematkan folder view dengan `//go:embed *.kiw` lalu oper `.WithViews(views.Files)` pada `app.New(...)`.
 
 ### 4.3 Pasang halaman
 
