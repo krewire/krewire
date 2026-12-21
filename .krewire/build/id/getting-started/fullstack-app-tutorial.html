@@ -664,7 +664,7 @@ import &#34;embed&#34;
 var Files embed.FS
 </code></pre>
 <h3 id="24-buka-database-dan-jalankan-migrasi">2.4 Buka database dan jalankan migrasi</h3>
-<p>Tidak perlu menulis runner migrasi <code>internal/db/db.go</code> secara manual — <code>pkg.krewire.com/go/app/data</code> membungkus koneksi dan migrasi tersemat dalam dua panggilan:</p>
+<p>Buka database dan jalankan migrasi tersemat menggunakan <code>pkg.krewire.com/go/app/data</code>:</p>
 <pre><code class="language-go">package main
 
 import (

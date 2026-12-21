@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797884562,
+  "generated_at": 1797884713,
   "docs": [
     {
       "id": "/overview",
@@ -3770,7 +3770,6 @@
         "kode",
         "kolom",
         "komponen",
-        "koneksi",
         "kontainer",
         "konten",
         "kontrol",
@@ -3825,7 +3824,6 @@
         "membandingkan",
         "membangun",
         "membuat",
-        "membungkus",
         "memeriksa",
         "memetakan",
         "memilih",
@@ -3855,7 +3853,6 @@
         "menjalankannya",
         "menjawab",
         "menjelaskan",
-        "menulis",
         "menyalin",
         "menyediakan",
         "menyelesaikan",
@@ -3949,7 +3946,6 @@
         "paginate",
         "pahami",
         "panduan",
-        "panggilan",
         "pangkas",
         "paragraf",
         "parameter",
@@ -4051,7 +4047,6 @@
         "row",
         "rows",
         "run",
-        "runner",
         "running",
         "runs",
         "runtime",

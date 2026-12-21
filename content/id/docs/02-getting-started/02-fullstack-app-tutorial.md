@@ -175,7 +175,7 @@ var Files embed.FS
 
 ### 2.4 Buka database dan jalankan migrasi
 
-Tidak perlu menulis runner migrasi `internal/db/db.go` secara manual — `pkg.krewire.com/go/app/data` membungkus koneksi dan migrasi tersemat dalam dua panggilan:
+Buka database dan jalankan migrasi tersemat menggunakan `pkg.krewire.com/go/app/data`:
 
 ```go
 package main

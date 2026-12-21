@@ -175,7 +175,7 @@ var Files embed.FS
 
 ### 2.4 Open the database and apply migrations
 
-No hand-rolled `internal/db/db.go` migration runner is needed — `pkg.krewire.com/go/app/data` wraps connection opening and embedded migrations in two calls:
+Open the database and apply embedded migrations with `pkg.krewire.com/go/app/data`:
 
 ```go
 package main

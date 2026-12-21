@@ -664,7 +664,7 @@ import &#34;embed&#34;
 var Files embed.FS
 </code></pre>
 <h3 id="24-open-the-database-and-apply-migrations">2.4 Open the database and apply migrations</h3>
-<p>No hand-rolled <code>internal/db/db.go</code> migration runner is needed — <code>pkg.krewire.com/go/app/data</code> wraps connection opening and embedded migrations in two calls:</p>
+<p>Open the database and apply embedded migrations with <code>pkg.krewire.com/go/app/data</code>:</p>
 <pre><code class="language-go">package main
 
 import (

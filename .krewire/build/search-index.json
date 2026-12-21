@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797884562,
+  "generated_at": 1797884713,
   "docs": [
     {
       "id": "/overview",
@@ -3509,7 +3509,6 @@
         "configprovider",
         "configures",
         "conn",
-        "connection",
         "const",
         "container",
         "contains",
@@ -3668,7 +3667,6 @@
         "h1",
         "hack",
         "hand",
-        "hand-rolled",
         "handle",
         "handler",
         "handlers",
@@ -3825,7 +3823,6 @@
         "open",
         "opendatabase",
         "opendb",
-        "opening",
         "opens",
         "operations",
         "opt",
@@ -3941,7 +3938,6 @@
         "rows",
         "rule",
         "run",
-        "runner",
         "running",
         "runs",
         "runtime",
