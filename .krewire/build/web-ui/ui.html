@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Web UI Components &amp; Design System — Krewire Documentation</title>
+<link rel="stylesheet" href="/assets/krewire.css">
+<style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
+<body>
+<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 1254 1254" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire Documentation</span>
+      
+    </a>
+    <div class="nav-links">
+      
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">EN</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+    <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all" style="flex-shrink:0;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+    </button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="141">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Learning Progress</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/141</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Overview</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Overview">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Why Krewire?</span></a>
+            
+          
+            
+            <a href="/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Philosophy</span></a>
+            
+          
+            
+            <a href="/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Krewire Workloads</span></a>
+            
+          
+            
+            <a href="/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Upgrade Guide</span></a>
+            
+          
+            
+            <a href="/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Licensing</span></a>
+            
+          
+            
+            <a href="/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Contributing</span></a>
+            
+          
+            
+            <a href="/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Getting Started</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Getting Started">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/getting-started/fullstack-app-tutorial" class="toc-sub"><span class="num">2.2</span> <span class="toc-text">Build a Fullstack App in 15 Minutes</span></a>
+            
+          
+            
+            <a href="/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Installation</span></a>
+            
+          
+            
+            <a href="/getting-started/configuration" class="toc-sub"><span class="num">2.4</span> <span class="toc-text">Configuration</span></a>
+            
+          
+            
+            <a href="/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Directory Structure</span></a>
+            
+          
+            
+            <a href="/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Agentic Development</span></a>
+            
+          
+            
+            <a href="/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Model Context Protocol (MCP) Server</span></a>
+            
+          
+            
+            <a href="/getting-started/krewire-framework" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Building Applications with Krewire Framework</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workloads</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workloads">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Fullstack Monolith (`app`)</span></a>
+            
+          
+            
+            <a href="/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Static Site Generator (`site`)</span></a>
+            
+          
+            
+            <a href="/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Documentation Book (`book`)</span></a>
+            
+          
+            
+            <a href="/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Background Worker (`worker`)</span></a>
+            
+          
+            
+            <a href="/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Cloud Infrastructure as Code (`infra`)</span></a>
+            
+          
+            
+            <a href="/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Core &amp; Foundation Libraries</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Core &amp; Foundation Libraries">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Workload Model &amp; Domain Primitives (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Lifecycle Supervision &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Declarative Configuration (`config`)</span></a>
+            
+          
+            
+            <a href="/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Declarative Struct Validation (`validation`)</span></a>
+            
+          
+            
+            <a href="/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Resilience Patterns &amp; Circuit Breakers (`resilience`)</span></a>
+            
+          
+            
+            <a href="/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Testing Utilities &amp; Assertions (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Web &amp; UI Framework</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Web &amp; UI Framework">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; HTTP Routing (`web`)</span></a>
+            
+          
+            
+            <a href="/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Application Container &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/web-ui/ui" class="toc-sub active"><span class="num">5.4</span> <span class="toc-text">Web UI Components &amp; Design System</span></a>
+            
+          
+            
+            <a href="/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Terminal UI Toolkit (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Krewire UI Components Catalog</span></a>
+                <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI Components Catalog">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/ui/components/ecosystem" class="toc-sub nested"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Storage &amp; Services</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Storage &amp; Services">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Multi-Driver Object Storage (`storage`)</span></a>
+            
+          
+            
+            <a href="/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Virtual Filesystem &amp; Atomic I/O (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Multi-Driver Cache (`cache`)</span></a>
+            
+          
+            
+            <a href="/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Transactional Mailer (`mail`)</span></a>
+            
+          
+            
+            <a href="/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Indonesian Payment Gateway (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Security &amp; Ecosystem Platforms</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Security &amp; Ecosystem Platforms">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Security Controls &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Authentication Primitives (`auth`)</span></a>
+            
+          
+            
+            <a href="/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Enterprise Identity &amp; Auth Platform (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Distributed Systems (`cloud`)</span></a>
+            
+          
+            
+            <a href="/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Hybrid PaaS Platform (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agents (`ai`)</span></a>
+            
+          
+            
+            <a href="/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Autonomous AI Agent Engine</span></a>
+            
+          
+            
+            <a href="/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">AI-Native Virtual Workspace (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">CLI Reference</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for CLI Reference">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Command Catalog</span></a>
+            
+          
+            
+            <a href="/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Configuration Schema (zero-configuration conventions)</span></a>
+            
+          
+            
+            <a href="/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Task Automation &amp; Scripting</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Guides &amp; Best Practices</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Guides &amp; Best Practices">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Licensing</span></a>
+            
+          
+            
+            <a href="/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operations</span></a>
+            
+          
+            
+            <a href="/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Autonomous Agentic Development</span></a>
+            
+          
+            
+            <a href="/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">Hybrid PaaS &amp; Managed Cloud (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            
+          
+            
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Architecture Deep-Dive (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Architecture Deep-Dive (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Layered Pyramid &amp; Invariants</span></a>
+            
+          
+            
+            <a href="/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">Ecosystem DAG</span></a>
+            
+          
+            
+            <a href="/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Scope Levels</span></a>
+            
+          
+            
+            <a href="/architecture/data-flow" class="toc-sub"><span class="num">11.4</span> <span class="toc-text">Data Flow: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span class="sep">/</span><a href="/web-ui">Web &amp; UI Framework</a><span class="sep">/</span><span class="current">Web UI Components &amp; Design System</span>
+    </nav>
+    
+    
+    <section class="learning-guide" aria-label="Learning Guide">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Learning Guide</span>
+          <span class="lg-pill lg-step">Lesson 39 of 141</span>
+          <span class="lg-pill lg-time">~12 min read</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/web-ui/ui" data-progress-toggle="/web-ui/ui" data-progress-title="Web UI Components &amp; Design System" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Mark as completed</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Lesson sections</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/8</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#1-modern-architecture-clean-modern-tailwind-css-integration" class="lg-section-link" data-section-id="1-modern-architecture-clean-modern-tailwind-css-integration">1. Modern Architecture: clean, modern &amp; Tailwind CSS Integration</a></li><li><a href="#2-design-philosophy" class="lg-section-link" data-section-id="2-design-philosophy">2. Design Philosophy</a></li><li><a href="#3-getting-started" class="lg-section-link" data-section-id="3-getting-started">3. Getting Started</a></li><li><a href="#4-design-tokens-system-krewire-uicss" class="lg-section-link" data-section-id="4-design-tokens-system-krewire-uicss">4. Design Tokens System (krewire-ui.css)</a></li><li><a href="#5-complete-66-component-catalog" class="lg-section-link" data-section-id="5-complete-66-component-catalog">5. Complete 66-Component Catalog</a></li><li><a href="#6-deep-dive-key-components-code-examples" class="lg-section-link" data-section-id="6-deep-dive-key-components-code-examples">6. Deep Dive: Key Components &amp; Code Examples</a></li><li><a href="#7-programmatic-go-api" class="lg-section-link" data-section-id="7-programmatic-go-api">7. Programmatic Go API</a></li><li><a href="#8-accessibility-engineering-best-practices" class="lg-section-link" data-section-id="8-accessibility-engineering-best-practices">8. Accessibility &amp; Engineering Best Practices</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="chapter"><h1 id="web-ui-components-design-system">Web UI Components &amp; Design System</h1>
+<p><strong>Krewire UI (<code>kui</code>)</strong> is a zero-dependency, Code Garden / Modern design system and Single-File Component library built natively for the Krewire Go ecosystem.</p>
+<p>It combines clean, modern visual styling (subtle 1px borders, layered multi-stop ambient elevation shadows, modern glassmorphic card surfaces, and botanical emerald and cyan accents) with standard semantic HTML primitives and pure Go compilation.</p>
+<blockquote>
+<p><strong>Component-by-Component Documentation</strong>: For dedicated pages, prop specifications, and live <code>.kiw</code> code examples for each of the 66 components, explore the <a href="/docs/ui/components/"><strong>Krewire UI Components Catalog</strong></a>.</p>
+</blockquote>
+<hr>
+<h2 id="1-modern-architecture-clean-modern-tailwind-css-integration">1. Modern Architecture: clean, modern &amp; Tailwind CSS Integration</h2>
+<p>Krewire UI is engineered for clarity, speed, and long-term sustainability:</p>
+<ol>
+<li><strong>Native Tailwind CSS by Default</strong>:</li>
+</ol>
+<ul>
+<li>Utility styling is powered by Tailwind CSS out-of-the-box (<code>krew add twcss</code> or native <code>tailwind.config.js</code>).</li>
+<li>Custom CSS classes that duplicate Tailwind CSS utilities are eliminated. All standard utility classes (<code>p-4</code>, <code>flex</code>, <code>items-center</code>, <code>rounded-xl</code>, <code>grid</code>, <code>gap-4</code>) work seamlessly across all components.</li>
+<li>clean, modern design tokens (crisp <code>2px</code> borders, hard offset drop shadows <code>shadow-pop</code>, vibrant color accents) layer cleanly on top of Tailwind's palette.</li>
+</ul>
+<ol>
+<li><strong>Dual Authoring Surfaces (Go &amp; .kiw)</strong>:</li>
+</ol>
+<ul>
+<li>Declarative Single-File Components (<code>.kiw</code>) compile directly into standard Go <code>html/template</code> renderers with sub-millisecond build speeds.</li>
+<li>Programmatic, type-safe Go widgets (<code>ui</code>) allow backend services and microservices to compose layouts in pure Go.</li>
+</ul>
+<ol>
+<li><strong>Model C Package-Based Distribution</strong>:</li>
+</ol>
+<ul>
+<li>Distributed as standard Go modules (<code>github.com/krewire/ui/components</code>, <code>styles</code>) embedded via Go <code>embed.FS</code>.</li>
+<li>Projects import components directly without cluttering local project trees.</li>
+<li>Optional <code>krew ui vendor &lt;Component&gt;</code> provides an explicit escape hatch for local source ownership when deep customization is required.</li>
+</ul>
+<ol>
+<li><strong>Strict Architectural Layering</strong>:</li>
+</ol>
+<ul>
+<li><strong>Layer 2 (<code>ui</code>)</strong>: Domain library providing Go interfaces, typed renderers, theme tokens, and programmatic app layout builders.</li>
+<li><strong>Layer 5 (<code>ui</code>)</strong>: Presentation catalog providing reusable <code>.kiw</code> markup templates and clean, modern styling.</li>
+<li>Core backend packages never transitively pull in unused UI assets.</li>
+</ul>
+<hr>
+<h2 id="2-design-philosophy">2. Design Philosophy</h2>
+<ol>
+<li><strong>Dual Authoring (Go + .kiw)</strong>: Components can be authored and used interchangeably as programmatic Go widgets or declarative <code>.kiw</code> templates.</li>
+<li><strong>Zero Runtime JavaScript Bloat</strong>: Interactive components prioritize native browser primitives (<code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;form&gt;</code>). Framework-free vanilla JavaScript is used only where native browser events require it (such as closing menus on outside clicks).</li>
+<li><strong>Clean Code Garden &amp; Modern Visuals</strong>:</li>
+</ol>
+<ul>
+<li><strong>Subtle Modern Borders</strong>: <code>1px solid var(--border)</code> (<code>#e2ded4</code> light / <code>#1c3a63</code> dark) for crisp boundary definition.</li>
+<li><strong>Layered Multi-Stop Elevation Shadows</strong>: <code>0 1px 2px</code>, <code>0 4px 6px</code>, <code>0 10px 15px</code> ambient shadows without harsh solid black offset blocks.</li>
+<li><strong>Glassmorphic Card Surfaces</strong>: Translucent surface backgrounds (<code>rgba(255, 255, 255, 0.78)</code> light / <code>rgba(17, 38, 70, 0.75)</code> dark) with <code>backdrop-filter: blur(12px)</code>.</li>
+<li><strong>Vibrant Accent Palette</strong>: Emerald green (<code>#39D353</code>), high-contrast cyan (<code>#00D1C1</code>), and warning crimson (<code>#FF3B2E</code>).</li>
+<li><strong>Full WCAG AA/AAA Compliance</strong>: Colors and text contrast ratios pass strict accessibility audits.</li>
+</ul>
+<ol>
+<li><strong>Deterministic Token Cascading</strong>:</li>
+</ol>
+<p>   Styles inherit from single-sourced CSS custom properties. Overriding a token at <code>:root</code> or on a container element instantly cascades down the DOM hierarchy.</p>
+<hr>
+<h2 id="3-getting-started">3. Getting Started</h2>
+<h3 id="method-a-adding-the-component-package-recommended">Method A: Adding the Component Package (Recommended)</h3>
+<p>Add Krewire UI to your project using <code>krew add</code>:</p>
+<pre><code class="language-bash">krew add github.com/krewire/ui
+</code></pre>
+<h3 id="method-b-using-components-in-kiw-templates">Method B: Using Components in <code>.kiw</code> Templates</h3>
+<p>Import components directly in your <code>.kiw</code> files:</p>
+<pre><code class="language-html">&lt;script&gt;
+  import { Button, Card, Navbar } from &#39;@krewire/ui&#39;;
+&lt;/script&gt;
+
+&lt;Card title=&#34;Hello World&#34;&gt;
+  &lt;Button variant=&#34;primary&#34;&gt;Click Me&lt;/Button&gt;
+&lt;/Card&gt;
+</code></pre>
+<h3 id="method-c-local-source-customization-opt-in">Method C: Local Source Customization (Opt-in)</h3>
+<p>To fork and edit individual components locally:</p>
+<pre><code class="language-bash">krew ui vendor Button
+krew ui vendor Card
+</code></pre>
+<h3 id="method-d-using-go-embedfs-in-backend-applications">Method D: Using Go <code>embed.FS</code> in Backend Applications</h3>
+<p>For Go backend services that serve components or styles dynamically:</p>
+<pre><code class="language-go">package main
+
+import (
+	&#34;fmt&#34;
+
+	&#34;github.com/krewire/ui/components&#34;
+	&#34;github.com/krewire/ui/styles&#34;
+)
+
+func main() {
+	// Access embedded filesystem containing all 66 .kiw components
+	fs := components.FS
+
+	// Load a specific component template
+	buttonTemplate, err := components.Get(&#34;Button&#34;)
+	if err != nil {
+		panic(err)
+	}
+
+	// Access canonical CSS stylesheet
+	css := styles.CSS
+	fmt.Printf(&#34;Loaded Button template (%d bytes) and CSS (%d bytes)\n&#34;, len(buttonTemplate), len(css))
+}
+</code></pre>
+<h3 id="linking-the-design-system-stylesheet">Linking the Design System Stylesheet</h3>
+<p>Include the canonical stylesheet containing design tokens, base resets, and layout primitives in your HTML <code>&lt;head&gt;</code>:</p>
+<pre><code class="language-html">&lt;link rel=&#34;stylesheet&#34; href=&#34;/styles/krewire-ui.css&#34;&gt;
+</code></pre>
+<hr>
+<h2 id="4-design-tokens-system-krewire-uicss">4. Design Tokens System (<code>krewire-ui.css</code>)</h2>
+<p>Krewire UI defines standardized semantic design tokens using CSS custom properties:</p>
+<h3 id="semantic-colors">Semantic Colors</h3>
+<pre><code class="language-css">:root {
+  --primary: #39D353;           /* Vivid emerald green */
+  --primary-content: #0B1F3B;   /* High-contrast midnight navy text */
+  --primary-hover: #2ecc50;
+  --secondary: #00D1C1;         /* Bright cyan */
+  --secondary-content: #0B1F3B;
+  --accent: #FF3B2E;            /* Alert crimson */
+  --accent-content: #ffffff;
+  --success: #39D353;
+  --warning: #ffb703;           /* Amber gold */
+  --error: #FF3B2E;             /* Alert red */
+  --info: #00D1C1;              /* Informational cyan */
+}
+</code></pre>
+<h3 id="surfaces-dark-mode-inversion">Surfaces &amp; Dark Mode Inversion</h3>
+<pre><code class="language-css">:root {
+  --bg: #FAF8F4;                /* Base alabaster cream */
+  --bg-2: #f2ede4;              /* Subtle elevated surface */
+  --bg-3: #e8e2d5;              /* Bordered card container */
+  --fg: #0B1F3B;                /* Primary midnight navy text */
+  --muted: #57677d;             /* Secondary descriptive text */
+  --border: #e2ded4;            /* Modern subtle border */
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border-glass: rgba(226, 222, 212, 0.75);
+}
+
+:root[data-theme=&#34;dark&#34;], html[data-theme=&#34;dark&#34;], .dark {
+  --bg: #0B1F3B;                /* Midnight navy background */
+  --bg-2: #112646;              /* Elevated dark surface */
+  --bg-3: #1a3865;              /* Dark card background */
+  --fg: #FAF8F4;                /* High-contrast cream text */
+  --muted: #9ab0ce;             /* Muted light text */
+  --border: #1c3a63;            /* Modern dark border */
+  --surface-glass: rgba(17, 38, 70, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.08);
+}
+</code></pre>
+<h3 id="modern-elevation-glassmorphism">Modern Elevation &amp; Glassmorphism</h3>
+<pre><code class="language-css">:root {
+  --shadow-sm: 0 1px 2px 0 rgba(11, 31, 59, 0.05);
+  --shadow: 0 1px 3px 0 rgba(11, 31, 59, 0.08), 0 1px 2px -1px rgba(11, 31, 59, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(11, 31, 59, 0.08), 0 2px 4px -2px rgba(11, 31, 59, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(11, 31, 59, 0.08), 0 4px 6px -4px rgba(11, 31, 59, 0.03);
+  --radius: 14px;
+}
+
+:root[data-theme=&#34;dark&#34;], html[data-theme=&#34;dark&#34;], .dark {
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 10px -2px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+  --pop-shadow: 4px 4px 0px var(--primary);
+  --pop-shadow-lg: 6px 6px 0px var(--primary);
+}
+</code></pre>
+<h3 id="spacing-typography-scale">Spacing &amp; Typography Scale</h3>
+<ul>
+<li><strong>Grid Spacing</strong>: Built on a 4px/8px incremental scale (<code>--ui-space-1: 4px</code>, <code>--ui-space-2: 8px</code>, <code>--ui-space-4: 16px</code>, <code>--ui-space-6: 24px</code>, <code>--ui-space-8: 32px</code>).</li>
+<li><strong>Typography Scale</strong>:</li>
+<li>Micro / Labels: <code>--ui-text-xs</code> (<code>11px</code>), <code>--ui-text-sm</code> (<code>13px</code>).</li>
+<li>Body: <code>--ui-text-base</code> (<code>14.5px</code> / <code>0.9rem</code>).</li>
+<li>Headings: <code>--ui-text-lg</code> (<code>17px</code>), <code>--ui-text-xl</code> (<code>20px</code>), <code>--ui-text-2xl</code> (<code>24px</code>), <code>--ui-text-3xl</code> (<code>30px</code>), <code>--ui-text-4xl</code> (<code>36px</code>).</li>
+</ul>
+<hr>
+<h2 id="5-complete-66-component-catalog">5. Complete 66-Component Catalog</h2>
+<p>Krewire UI includes 66 Single-File Components divided into 7 functional categories:</p>
+<h3 id="51-navigation-structure">5.1 Navigation &amp; Structure</h3>
+<ul>
+<li><code>&lt;Navbar /&gt;</code>: Main responsive header with brand logo, nav links, and mobile drawer trigger.</li>
+<li><code>&lt;NavMenu /&gt;</code>: Accessible navigation bar with interactive dropdown support.</li>
+<li><code>&lt;Sidebar /&gt;</code>: Collapsible sidebar navigation for documentation and dashboard portals.</li>
+<li><code>&lt;Breadcrumb /&gt;</code>: Hierarchical page breadcrumb navigation.</li>
+<li><code>&lt;BreadcrumbItem /&gt;</code>: Individual item within a breadcrumb trail.</li>
+<li><code>&lt;Tabs /&gt;</code>: Accessible content switcher supporting persistent active states.</li>
+<li><code>&lt;Pagination /&gt;</code>: Numbered pagination bar with next/prev buttons.</li>
+<li><code>&lt;Drawer /&gt;</code>: Smooth sliding overlay panel for mobile navigation.</li>
+<li><code>&lt;Hamburger /&gt;</code>: Animated 3-line hamburger menu toggle button.</li>
+<li><code>&lt;Brand /&gt;</code>: Scalable ecosystem logo and version badge.</li>
+<li><code>&lt;Head /&gt;</code>: Canonical <code>&lt;head&gt;</code> metadata and stylesheet injector.</li>
+<li><code>&lt;Header /&gt;</code>: Sectional page banner header.</li>
+<li><code>&lt;Footer /&gt;</code>: Comprehensive multi-column site footer with copyright and links.</li>
+</ul>
+<h3 id="52-actions-buttons">5.2 Actions &amp; Buttons</h3>
+<ul>
+<li><code>&lt;Button /&gt;</code>: Core interactive button supporting <code>primary</code>, <code>secondary</code>, <code>accent</code>, <code>outline</code>, and <code>ghost</code> variants.</li>
+<li><code>&lt;ButtonGroup /&gt;</code>: Grouped button set with connected borders and segment controls.</li>
+<li><code>&lt;Dropdown /&gt;</code>: Accessible dropdown built on native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements.</li>
+<li><code>&lt;ActionMenu /&gt;</code>: Compact contextual action menu for table rows and card headers.</li>
+<li><code>&lt;Link /&gt;</code>: Styled hyperlink with underline transitions and target safety.</li>
+<li><code>&lt;Toggle /&gt;</code>: Interactive toggle button for switching binary states.</li>
+<li><code>&lt;ThemeSwitch /&gt;</code>: Light/dark mode toggle button with localStorage persistence.</li>
+<li><code>&lt;LangSwitch /&gt;</code>: Language picker toggle for i18n applications.</li>
+</ul>
+<h3 id="53-feedback-status">5.3 Feedback &amp; Status</h3>
+<ul>
+<li><code>&lt;Alert /&gt;</code>: Contextual notification banner supporting <code>info</code>, <code>success</code>, <code>warning</code>, and <code>error</code> states.</li>
+<li><code>&lt;Banner /&gt;</code>: Full-width announcement bar with dismiss trigger.</li>
+<li><code>&lt;Toast /&gt;</code>: Lightweight transient notification toast with auto-hide support.</li>
+<li><code>&lt;Badge /&gt;</code>: Compact micro-indicator badge with color variants.</li>
+<li><code>&lt;Tag /&gt;</code>: Removable or selectable keyword tag.</li>
+<li><code>&lt;Progress /&gt;</code>: Determinate and indeterminate loading bar.</li>
+<li><code>&lt;Spinner /&gt;</code>: Accessible animated SVG loader spinner.</li>
+<li><code>&lt;Skeleton /&gt;</code>: Shimmer placeholder for content loading states.</li>
+<li><code>&lt;Empty /&gt;</code>: Empty-state placeholder with icon, message, and call-to-action button.</li>
+<li><code>&lt;Callout /&gt;</code>: Bordered informative callout for technical documentation.</li>
+</ul>
+<h3 id="54-data-display-content">5.4 Data Display &amp; Content</h3>
+<ul>
+<li><code>&lt;Card /&gt;</code>: Elevated container with header, media, body, and footer slots.</li>
+<li><code>&lt;Stat /&gt;</code>: Metric KPI display with trend direction indicators (<code>up</code>, <code>down</code>, <code>neutral</code>).</li>
+<li><code>&lt;Table /&gt;</code>: Responsive data table with striped, bordered, and hover states.</li>
+<li><code>&lt;Accordion /&gt;</code>: Expandable/collapsible content accordion with keyboard navigation.</li>
+<li><code>&lt;Collapse /&gt;</code>: Single collapsible content container.</li>
+<li><code>&lt;Timeline /&gt;</code>: Sequential vertical activity event stream.</li>
+<li><code>&lt;CodeWindow /&gt;</code>: macOS-style window with traffic lights and copy-to-clipboard button.</li>
+<li><code>&lt;Terminal /&gt;</code>: Compact single-line command preview terminal.</li>
+<li><code>&lt;Code /&gt;</code>: Inline styled monospace code token.</li>
+<li><code>&lt;Avatar /&gt;</code>: User profile picture with fallback initials.</li>
+<li><code>&lt;Kbd /&gt;</code>: Keyboard shortcut visual indicator.</li>
+<li><code>&lt;Divider /&gt;</code>: Visual horizontal or vertical separator with optional label.</li>
+<li><code>&lt;Heading /&gt;</code>: Semantic heading wrapper (<code>h1</code> through <code>h6</code>) with consistent typography.</li>
+<li><code>&lt;Text /&gt;</code>: Typography wrapper for body text, leads, and muted descriptions.</li>
+<li><code>&lt;List /&gt;</code>: Semantic styled unordered and ordered list.</li>
+<li><code>&lt;Ecosystem /&gt;</code>: Interactive grid visualizing the Krewire 10-repository architecture.</li>
+</ul>
+<h3 id="55-forms-inputs">5.5 Forms &amp; Inputs</h3>
+<ul>
+<li><code>&lt;Form /&gt;</code>: Accessible form wrapper with submit handling and method spoofing.</li>
+<li><code>&lt;Input /&gt;</code>: Standard text input with floating label or inline label.</li>
+<li><code>&lt;SearchInput /&gt;</code>: Dedicated search box with search icon and clear button.</li>
+<li><code>&lt;Select /&gt;</code>: Native styled dropdown select.</li>
+<li><code>&lt;Textarea /&gt;</code>: Multi-line text field with auto-resize support.</li>
+<li><code>&lt;Checkbox /&gt;</code>: High-contrast accessible checkbox.</li>
+<li><code>&lt;Radio /&gt;</code>: Single-selection radio button.</li>
+<li><code>&lt;Slider /&gt;</code>: Range slider with numeric value bubble.</li>
+</ul>
+<h3 id="56-overlays-dialogs">5.6 Overlays &amp; Dialogs</h3>
+<ul>
+<li><code>&lt;Modal /&gt;</code>: Accessible modal dialog utilizing native <code>&lt;dialog&gt;</code> element.</li>
+<li><code>&lt;Popover /&gt;</code>: Floating contextual popover container.</li>
+<li><code>&lt;Tooltip /&gt;</code>: Hover and focus informative tooltip.</li>
+</ul>
+<h3 id="57-layout-primitives">5.7 Layout Primitives</h3>
+<ul>
+<li><code>&lt;Container /&gt;</code>: Fixed-width or responsive centered page container.</li>
+<li><code>&lt;Box /&gt;</code>: Generic layout box with padding and border tokens.</li>
+<li><code>&lt;Flex /&gt;</code>: Flexible flexbox layout wrapper.</li>
+<li><code>&lt;Grid /&gt;</code>: CSS Grid container with configurable columns and gap tokens.</li>
+<li><code>&lt;HStack /&gt;</code>: Horizontal flex layout with uniform spacing.</li>
+<li><code>&lt;VStack /&gt;</code>: Vertical flex layout with uniform spacing.</li>
+<li><code>&lt;Stack /&gt;</code>: Directional stack with configurable gap.</li>
+<li><code>&lt;Section /&gt;</code>: Full-width semantic page section.</li>
+<li><code>&lt;SideMenu /&gt;</code>: Navigational drawer menu for administrative sidebars.</li>
+</ul>
+<hr>
+<h2 id="6-deep-dive-key-components-code-examples">6. Deep Dive: Key Components &amp; Code Examples</h2>
+<h3 id="61-button-buttonkiw">6.1 Button (<code>Button.kiw</code>)</h3>
+<p>The <code>&lt;Button /&gt;</code> component handles both standard buttons and link buttons:</p>
+<pre><code class="language-html">&lt;!-- Primary action button --&gt;
+&lt;Button variant=&#34;primary&#34; size=&#34;md&#34;&gt;
+  Deploy Workload
+&lt;/Button&gt;
+
+&lt;!-- Link styled as button with icon --&gt;
+&lt;Button href=&#34;/docs&#34; variant=&#34;outline&#34; size=&#34;sm&#34; icon=&#34;📖&#34;&gt;
+  Read Documentation
+&lt;/Button&gt;
+
+&lt;!-- Destructive action with custom onClick --&gt;
+&lt;Button variant=&#34;accent&#34; size=&#34;sm&#34; onClick=&#34;confirmDelete()&#34;&gt;
+  Delete Environment
+&lt;/Button&gt;
+</code></pre>
+<p>Supported props:</p>
+<ul>
+<li><code>variant</code>: <code>primary</code>, <code>secondary</code>, <code>accent</code>, <code>outline</code>, <code>ghost</code> (default: <code>primary</code>).</li>
+<li><code>size</code>: <code>sm</code>, <code>md</code>, <code>lg</code> (default: <code>md</code>).</li>
+<li><code>href</code>: When provided, renders an accessible <code>&lt;a&gt;</code> tag styled as a button.</li>
+<li><code>icon</code>: Prepend icon or emoji string.</li>
+<li><code>iconRight</code>: Append icon or emoji string.</li>
+<li><code>disabled</code>: Disables user interaction.</li>
+</ul>
+<h3 id="62-card-cardkiw">6.2 Card (<code>Card.kiw</code>)</h3>
+<p>The <code>&lt;Card /&gt;</code> component provides a structured, elevated surface:</p>
+<pre><code class="language-html">&lt;Card title=&#34;Database Cluster&#34; subtitle=&#34;PostgreSQL 17.2 · Production&#34; badge=&#34;Healthy&#34;&gt;
+  &lt;div class=&#34;space-y-3&#34;&gt;
+    &lt;p&gt;Storage utilization: &lt;strong&gt;42% (84 GB / 200 GB)&lt;/strong&gt;&lt;/p&gt;
+    &lt;Progress value=&#34;42&#34; max=&#34;100&#34; /&gt;
+  &lt;/div&gt;
+  &lt;div slot=&#34;footer&#34; class=&#34;flex justify-end gap-2&#34;&gt;
+    &lt;Button variant=&#34;ghost&#34; size=&#34;sm&#34;&gt;Logs&lt;/Button&gt;
+    &lt;Button variant=&#34;outline&#34; size=&#34;sm&#34;&gt;Backup Now&lt;/Button&gt;
+  &lt;/div&gt;
+&lt;/Card&gt;
+</code></pre>
+<h3 id="63-modal-dialog-modalkiw">6.3 Modal Dialog (<code>Modal.kiw</code>)</h3>
+<p>Built on the native HTML <code>&lt;dialog&gt;</code> element for robust accessibility:</p>
+<pre><code class="language-html">&lt;!-- Trigger Button --&gt;
+&lt;Button variant=&#34;primary&#34; onClick=&#34;document.getElementById(&#39;deploy-modal&#39;).showModal()&#34;&gt;
+  Launch Modal
+&lt;/Button&gt;
+
+&lt;!-- Native Dialog Component --&gt;
+&lt;Modal id=&#34;deploy-modal&#34; title=&#34;Confirm Deployment&#34;&gt;
+  &lt;div slot=&#34;body&#34;&gt;
+    &lt;p&gt;Are you sure you want to deploy version &lt;strong&gt;v1.4.0&lt;/strong&gt; to production?&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div slot=&#34;actions&#34;&gt;
+    &lt;Button variant=&#34;ghost&#34; onClick=&#34;document.getElementById(&#39;deploy-modal&#39;).close()&#34;&gt;
+      Cancel
+    &lt;/Button&gt;
+    &lt;Button variant=&#34;primary&#34; onClick=&#34;executeDeploy()&#34;&gt;
+      Confirm &amp; Deploy
+    &lt;/Button&gt;
+  &lt;/div&gt;
+&lt;/Modal&gt;
+</code></pre>
+<p>Key accessibility features:</p>
+<ul>
+<li>Pressing <code>Escape</code> automatically closes the dialog.</li>
+<li>Background backdrop click dismisses the dialog.</li>
+<li>Focus is trapped within the active dialog until closed.</li>
+</ul>
+<h3 id="64-metrics-kpi-stat-statkiw">6.4 Metrics &amp; KPI Stat (<code>Stat.kiw</code>)</h3>
+<p>Displays key numeric statistics with trend arrows:</p>
+<pre><code class="language-html">&lt;div class=&#34;grid grid-cols-1 md:grid-cols-3 gap-6&#34;&gt;
+  &lt;Stat label=&#34;Total Requests&#34; value=&#34;4.8M&#34; change=&#34;+12.4%&#34; trend=&#34;up&#34; subtitle=&#34;vs last week&#34; /&gt;
+  &lt;Stat label=&#34;Avg Latency&#34; value=&#34;1.2ms&#34; change=&#34;-0.4ms&#34; trend=&#34;up&#34; subtitle=&#34;p99 response&#34; /&gt;
+  &lt;Stat label=&#34;Error Rate&#34; value=&#34;0.001%&#34; change=&#34;0.0%&#34; trend=&#34;neutral&#34; subtitle=&#34;Zero downtime&#34; /&gt;
+&lt;/div&gt;
+</code></pre>
+<h3 id="65-code-window-terminal-codewindowkiw-terminalkiw">6.5 Code Window &amp; Terminal (<code>CodeWindow.kiw</code> &amp; <code>Terminal.kiw</code>)</h3>
+<p>Renders macOS-style code blocks with copy buttons:</p>
+<pre><code class="language-html">&lt;Terminal command=&#34;krew init --site my-portal&#34; /&gt;
+
+&lt;CodeWindow title=&#34;main.go&#34; language=&#34;go&#34;&gt;
+package main
+
+import &#34;github.com/krewire/krewire/web&#34;
+
+func main() {
+    app := web.New()
+    app.Get(&#34;/&#34;, func(c *web.Context) error {
+        return c.String(&#34;Hello from Krewire!&#34;)
+    })
+    app.Run(&#34;:8080&#34;)
+}
+&lt;/CodeWindow&gt;
+</code></pre>
+<hr>
+<h2 id="7-programmatic-go-api">7. Programmatic Go API</h2>
+<p>For backend services that generate UI dynamically or build server-rendered dashboards in pure Go code, use the Layer 2 <code>ui</code> library:</p>
+<pre><code class="language-go">package main
+
+import (
+	&#34;fmt&#34;
+
+	&#34;github.com/krewire/ui&#34;
+)
+
+func main() {
+	// Initialize default registry with standard Go components
+	reg := ui.Default()
+
+	// Render a Badge component programmatically
+	html, err := reg.Render(&#34;Badge&#34;, ui.Badge{
+		Text:    &#34;v0.2.3&#34;,
+		Variant: &#34;primary&#34;,
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(string(html))
+}
+</code></pre>
+<h3 id="composing-layouts-with-appbuilder">Composing Layouts with <code>AppBuilder</code></h3>
+<pre><code class="language-go">builder := ui.NewAppBuilder()
+builder.SetTitle(&#34;Dashboard · Krewire&#34;)
+builder.SetTheme(ui.DarkTheme())
+
+builder.AddHeader(ui.Header{
+    Brand: &#34;Krewire Cloud&#34;,
+})
+
+builder.AddCard(ui.Card{
+    Title: &#34;Cluster Status&#34;,
+    Body:  &#34;All 6 worker nodes operational.&#34;,
+})
+
+pageHTML := builder.Build()
+</code></pre>
+<hr>
+<h2 id="8-accessibility-engineering-best-practices">8. Accessibility &amp; Engineering Best Practices</h2>
+<ul>
+<li><strong>Semantic Landmark Roles</strong>: All structural components (<code>&lt;Navbar&gt;</code>, <code>&lt;Sidebar&gt;</code>, <code>&lt;Footer&gt;</code>, <code>&lt;Section&gt;</code>) emit standard HTML5 landmarks (<code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;section&gt;</code>).</li>
+<li><strong>Accessible Dropdowns</strong>: Dropdown menus use native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements, remaining functional even when JavaScript is disabled.</li>
+<li><strong>Focus Rings</strong>: All interactive elements feature a high-contrast focus outline (<code>outline: 3px solid var(--primary); outline-offset: 2px</code>).</li>
+<li><strong>Reduced Motion</strong>: All pop animations honor <code>prefers-reduced-motion: reduce</code>, ensuring smooth experiences for sensitive users.</li>
+<li><strong>Pure-Go Compilation</strong>: Applications embedding Krewire UI compile with <code>CGO_ENABLED=0</code> to standalone static binaries.</li>
+</ul>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Finished this lesson?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/web-ui/ui" data-progress-toggle="/web-ui/ui" data-progress-title="Web UI Components &amp; Design System" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Mark as completed</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/web-ui/web-runtime">&larr; Web Runtime &amp; WASM (`runtime`)</a>
+      <a class="next" href="/web-ui/tui">Terminal UI Toolkit (`tui`) &rarr;</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/assets/krewire.js" defer></script>
+</body>
+</html>

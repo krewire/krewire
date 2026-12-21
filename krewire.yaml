@@ -1,0 +1,14 @@
+title: Krewire Documentation
+description: Official bilingual documentation for the Krewire ecosystem.
+base: /
+input: content/en/docs
+output: .krewire/build
+i18n:
+  default_locale: en
+  locales:
+    - code: en
+      input: content/en/docs
+      base: /
+    - code: id
+      input: content/id/docs
+      base: /id/

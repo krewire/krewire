@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Konfigurasi — Dokumentasi Krewire</title>
+<link rel="stylesheet" href="/id/assets/krewire.css">
+<style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
+<body>
+<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/id/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 1254 1254" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Dokumentasi Krewire</span>
+      
+    </a>
+    <div class="nav-links">
+      
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">ID</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+    <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all" style="flex-shrink:0;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+    </button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="141">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Progres Belajar</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/141</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Ringkasan Ekosistem (Overview)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Ringkasan Ekosistem (Overview)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Mengapa Krewire?</span></a>
+            
+          
+            
+            <a href="/id/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Filosofi Inti</span></a>
+            
+          
+            
+            <a href="/id/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Workload Krewire</span></a>
+            
+          
+            
+            <a href="/id/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Pembaruan (Upgrade Guide)</span></a>
+            
+          
+            
+            <a href="/id/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Lisensi</span></a>
+            
+          
+            
+            <a href="/id/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Panduan Kontribusi</span></a>
+            
+          
+            
+            <a href="/id/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Memulai (Getting Started)</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Memulai (Getting Started)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/id/getting-started/fullstack-app-tutorial" class="toc-sub"><span class="num">2.2</span> <span class="toc-text">Membangun Aplikasi Fullstack dalam 15 Menit</span></a>
+            
+          
+            
+            <a href="/id/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Instalasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/configuration" class="toc-sub active"><span class="num">2.4</span> <span class="toc-text">Konfigurasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Struktur Direktori</span></a>
+            
+          
+            
+            <a href="/id/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Pengembangan Agentik</span></a>
+            
+          
+            
+            <a href="/id/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Server Model Context Protocol (MCP)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/krewire-framework" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Membangun Aplikasi dengan Krewire Framework</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workload Mendalam</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workload Mendalam">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Monolit Fullstack (`app`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Generator Situs Statis (`site`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Buku Dokumentasi (`book`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Worker Latar Belakang (`worker`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Infrastruktur Cloud sebagai Kode (`infra`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Pustaka Inti &amp; Fondasi</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Inti &amp; Fondasi">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Model Workload &amp; Primitif Domain (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Supervisi Siklus Hidup &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Konfigurasi Deklaratif (`config`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Validasi Struct Deklaratif (`validation`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Pola Resiliensi &amp; Circuit Breaker (`resilience`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Utilitas Pengujian &amp; Asersi (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Framework Web &amp; UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Framework Web &amp; UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; Perutean HTTP (`web`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Wadah Aplikasi &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/ui" class="toc-sub"><span class="num">5.4</span> <span class="toc-text">Komponen Web UI &amp; Design System</span></a>
+            
+          
+            
+            <a href="/id/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Toolkit Terminal UI (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/id/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Katalog Komponen Krewire UI</span></a>
+                <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Katalog Komponen Krewire UI">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/id/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/id/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/id/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/id/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/id/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/id/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/id/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/id/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/id/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/id/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/id/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/id/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/id/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/id/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/id/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/id/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/id/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/id/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/id/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/id/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/id/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/id/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/id/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/id/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/id/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/id/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/id/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/id/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/id/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/id/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/id/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/id/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/id/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/id/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/id/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/id/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/id/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/id/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/id/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/id/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/id/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/id/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/id/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/id/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/id/ui/components/ecosystem" class="toc-sub nested"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/id/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/id/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/id/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/id/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/id/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/id/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/id/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/id/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/id/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/id/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/id/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/id/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/id/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/id/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/id/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/id/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/id/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/id/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/id/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/id/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/id/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Penyimpanan &amp; Layanan</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Penyimpanan &amp; Layanan">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Penyimpanan Objek Multi-Driver (`storage`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Sistem Berkas Virtual &amp; I/O Atomik (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Cache Multi-Driver (`cache`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Mailer Transaksional (`mail`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Gateway Pembayaran Indonesia (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Keamanan &amp; Platform Ekosistem</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Keamanan &amp; Platform Ekosistem">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Kontrol Keamanan &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Primitif Autentikasi (`auth`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Platform Identitas &amp; Autentikasi Enterprise (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Sistem Terdistribusi (`cloud`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Platform Hybrid PaaS (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agen Otonom (`ai`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Mesin Agen AI Otonom</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">Workspace Virtual Native AI (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">Referensi CLI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Referensi CLI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Katalog Perintah</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Skema Konfigurasi (konvensi *zero-configuration*)</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Otomasi Tugas &amp; Skrip</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Panduan &amp; Praktik Terbaik</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Panduan &amp; Praktik Terbaik">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Lisensi</span></a>
+            
+          
+            
+            <a href="/id/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operasional</span></a>
+            
+          
+            
+            <a href="/id/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Pengembangan Berbasis Agen Otonom</span></a>
+            
+          
+            
+            <a href="/id/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">PaaS Hibrida &amp; Cloud Terkelola (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            
+          
+            
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Membangun Toko Online</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Pendalaman Arsitektur (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pendalaman Arsitektur (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Piramida Berlapis &amp; Invarian</span></a>
+            
+          
+            
+            <a href="/id/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">DAG Ekosistem</span></a>
+            
+          
+            
+            <a href="/id/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Level Cakupan</span></a>
+            
+          
+            
+            <a href="/id/architecture/data-flow" class="toc-sub"><span class="num">11.4</span> <span class="toc-text">Alur Data: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/id/">Home</a><span class="sep">/</span><a href="/id/getting-started">Memulai (Getting Started)</a><span class="sep">/</span><span class="current">Konfigurasi</span>
+    </nav>
+    
+    
+    <section class="learning-guide" aria-label="Panduan Belajar">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
+          <span class="lg-pill lg-step">Pelajaran 13 dari 141</span>
+          <span class="lg-pill lg-time">~7 menit baca</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/getting-started/configuration" data-progress-toggle="/id/getting-started/configuration" data-progress-title="Konfigurasi" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Tandai selesai</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Peta bagian pelajaran ini</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/5</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#1-default-zero-configuration" class="lg-section-link" data-section-id="1-default-zero-configuration">1. Default Zero-Configuration</a></li><li><a href="#2-referensi-skema-lengkap" class="lg-section-link" data-section-id="2-referensi-skema-lengkap">2. Referensi Skema Lengkap</a></li><li><a href="#3-rincian-konfigurasi" class="lg-section-link" data-section-id="3-rincian-konfigurasi">3. Rincian Konfigurasi</a></li><li><a href="#4-variabel-lingkungan-environment-variables" class="lg-section-link" data-section-id="4-variabel-lingkungan-environment-variables">4. Variabel Lingkungan (Environment Variables)</a></li><li><a href="#langkah-berikutnya" class="lg-section-link" data-section-id="langkah-berikutnya">Langkah Berikutnya</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="chapter"><h1 id="konfigurasi">Konfigurasi</h1>
+<p>Krewire beroperasi secara <strong>zero-configuration secara default</strong>. Proyek standar (<code>site</code>, <code>book</code>, hybrid <code>site</code> + <code>/docs</code>, <code>app</code>, <code>cli</code>) dapat di-build, dijalankan, dan di-deploy tanpa konvensi proyek <code>krew</code>.</p>
+<p>Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute <code>gateway</code>), Anda dapat menambahkan berkas opsional <strong>konvensi *zero-configuration</strong>*.</p>
+<hr>
+<h2 id="1-default-zero-configuration">1. Default Zero-Configuration</h2>
+<p>Ketika konvensi <em>zero-configuration</em> tidak ada, <code>krew</code> menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:</p>
+<ol>
+<li><strong>Nama &amp; Judul Proyek:</strong> Disimpulkan dari nama dasar modul <code>go.mod</code> atau nama direktori workspace.</li>
+<li><strong>Output Build &amp; Base URL:</strong> Default ke <code>.krewire/build</code> dan <code>/</code> (dapat di-override kapan saja lewat <code>--output</code> atau <code>--base</code>).</li>
+<li><strong>Mounting Hybrid Site + Docs:</strong> Jika <code>pages/</code> dan <code>content/</code> sama-sama ada, <code>krew</code> otomatis memasang buku dokumentasi di <code>/docs</code> dengan <code>book.toc: true</code>, sementara <code>pages/</code> memegang <code>/</code>.</li>
+<li><strong>Penemuan i18n Multibahasa:</strong> Direktori terlokalisasi di bawah <code>content/&lt;locale&gt;/docs</code> (mis. <code>content/en/docs</code>, <code>content/id/docs</code>) ditemukan otomatis, dengan <code>en</code> sebagai lokal default/fallback.</li>
+<li><strong>Prefiks Aset Ter-scope:</strong> KrewireCSS dan KrewireTS menggunakan prefiks default <code>kui-</code>.</li>
+<li><strong>Toolchain Terpisah (Decoupled):</strong> Workload Go terkompilasi bersih dengan <code>go build</code> standar tanpa memerlukan konvensi <em>zero-configuration</em>.</li>
+</ol>
+<hr>
+<h2 id="2-referensi-skema-lengkap">2. Referensi Skema Lengkap</h2>
+<p>Berikut adalah skema kanonikal lengkap dari konvensi proyek beserta nilai default produksinya:</p>
+<pre><code class="language-yaml"># =============================================================================
+# Konfigurasi Devtool Krewire (konvensi zero-configuration)
+# =============================================================================
+
+# Identitas Proyek
+project:
+  name: &#34;my-service&#34;            # Pengidentifikasi proyek (dibaca oleh site loader)
+  version: &#34;v0.2.0&#34;             # Versi semantik yang diinjeksikan sebagai `.Version` ke dalam halaman
+  dirs:                         # Opsional: Menimpa lokasi direktori kanonikal
+    web: &#34;web&#34;                  # Handler dan template web
+    public: &#34;public&#34;            # Aset statis mentah
+    internal: &#34;internal&#34;        # Paket domain privat
+    cmd: &#34;cmd&#34;                  # Titik masuk executable
+
+# Input Konten (level teratas)
+input: &#34;content&#34;                # Direktori konten yang digunakan oleh pipeline book
+
+# Pipeline Build Devtool
+build:
+  output: &#34;.krewire/build&#34;      # Direktori target output kompilasi
+  base: &#34;/&#34;                     # URL dasar tempat situs disajikan
+  include:                      # Pola glob untuk penyertaan konten
+    - &#34;**/*.md&#34;
+  exclude:                      # Pola glob untuk pengecualian
+    - &#34;**/README.md&#34;
+    - &#34;**/readme.md&#34;
+  depends_on:                   # Perintah shell yang dijalankan sebelum build
+    - &#34;go generate ./...&#34;
+
+# Injeksi CSS/JS Otomatis (jenis site; aktif secara default)
+auto_assets:
+  enabled: true                 # Setel false untuk menautkan setiap aset secara manual di layouts/
+  js_placement: &#34;head&#34;          # head (default, skrip first-paint) | body
+  exclude:                      # Jangan pernah menginjeksi aset-aset ini secara otomatis
+    - &#34;*.min.css&#34;
+  order:                        # Menentukan urutan pemuatan aset tertentu
+    &#34;assets/theme.css&#34;:
+      layer: &#34;page&#34;             # scoped | vendor | component | theme | book | page
+  bundle: false                 # true menggabungkan CSS/JS ke dalam assets/krewire.{css,js}
+
+# Pipeline Dokumentasi Book (book)
+book:
+  mount: &#34;/docs/&#34;               # Path mount dalam ruang URL output (mode hybrid)
+  toc: true                     # Menghasilkan halaman daftar isi (table of contents) utama
+
+# Runtime Klien WebAssembly
+wasm:
+  entry: &#34;./wasm&#34;               # Titik masuk paket utama untuk GOOS=js
+  name: &#34;runtime&#34;               # Nama berkas modul wasm yang dihasilkan
+
+# Skrip Task Runner Kustom
+scripts:
+  lint: &#34;golangci-lint run ./...&#34;
+  fmt: &#34;gofmt -s -w .&#34;
+  test: &#34;go test -race -v ./...&#34;
+  seed: &#34;go run cmd/seed/main.go&#34;
+</code></pre>
+<hr>
+<h2 id="3-rincian-konfigurasi">3. Rincian Konfigurasi</h2>
+<h3 id="31-blok-proyek-project">3.1 Blok Proyek (<code>project:</code>)</h3>
+<p>Bagian <code>project:</code> mendefinisikan identitas dan perilaku workload:</p>
+<ul>
+<li><strong><code>kind</code> (Opsional):</strong> Menetapkan jenis arsitektur workload secara eksplisit. Jika dikosongkan/dihapus, <code>krew</code> otomatis mendeteksi tipe proyek dari struktur direktori melalui <code>shape.Detect</code>:</li>
+<li><code>site</code>: Terdeteksi dari adanya direktori <code>pages/</code> atau blok <code>ssg:</code> melalui konvensi direktori atau flag CLI.</li>
+<li><code>app</code>: Terdeteksi dari adanya berkas <code>main.go</code> atau folder <code>cmd/</code> dengan <code>func main()</code>.</li>
+<li><code>book</code>: Terdeteksi dari adanya direktori <code>content/</code>.</li>
+<li><code>worker</code>: Terdeteksi dari adanya blok konfigurasi <code>worker:</code>.</li>
+<li><code>service</code>: Terdeteksi dari adanya blok konfigurasi <code>service:</code>.</li>
+<li><code>gateway</code>: Terdeteksi dari adanya blok konfigurasi <code>gateway:</code>.</li>
+<li><code>infra</code>: Terdeteksi dari adanya blok konfigurasi <code>infra:</code>.</li>
+<li><code>cli</code>: Terdeteksi atau dideklarasikan untuk perkakas terminal / TUI.</li>
+</ul>
+<p>  Proyek bootstrap sebelum perancangan kerangka (pre-scaffold) berada dalam status <code>pre-init</code>: <code>krew info</code> melaporkan penanda <code>pre-init</code> hingga <code>krew init</code> melengkapi varian perancah.</p>
+<p>  <strong>Progressive Pipeline:</strong> Workload di Krewire bersifat aditif dan tidak membatasi evolusi proyek. Situs statis (<code>site</code>) dapat berkembang menjadi backend SSR (<code>app</code>) hanya dengan menambahkan berkas <code>main.go</code>—tanpa perlu menulis ulang komponen atau layout <code>.kiw</code> yang telah dibuat.</p>
+<ul>
+<li><strong><code>dirs</code> (Opsional):</strong> Memungkinkan penyesuaian tata letak direktori default jika mengintegrasikan Krewire ke dalam struktur repositori yang sudah ada.</li>
+</ul>
+<hr>
+<h3 id="32-input-konten-input">3.2 Input Konten (<code>input:</code>)</h3>
+<ul>
+<li><strong><code>input</code>:</strong> Direktori konten yang digunakan oleh pipeline buku dokumentasi (<code>book</code>). Nilai defaultnya adalah <code>content</code>. Dengan mengaktifkan <code>i18n:</code>, <code>krew build</code> me-resolve <code>content/&lt;locale&gt;/docs/</code> per lokal dan hanya beralih ke nilai ini jika lokal tidak ditemukan.</li>
+</ul>
+<hr>
+<h3 id="33-blok-build-build">3.3 Blok Build (<code>build:</code>)</h3>
+<p>Mengatur lokasi penempatan artefak dan berkas konten mana yang diproses oleh pipeline:</p>
+<ul>
+<li><strong><code>output</code>:</strong> Direktori tempat penampungan berkas statis atau aset hasil kompilasi. Nilai defaultnya adalah <code>.krewire/build</code>. Binary <code>app</code>/<code>cli</code> yang dikompilasi ditempatkan di <code>&lt;output&gt;/bin/&lt;nama proyek&gt;</code>.</li>
+<li><strong><code>base</code>:</strong> Awalan URL dasar tempat aset dan halaman disajikan. Nilai defaultnya adalah <code>/</code>. Untuk situs yang di-hosting di bawah sub-path (misalnya <code>https://example.com/blog/</code>), atur <code>base: &#34;/blog/&#34;</code>.</li>
+<li><strong><code>include</code> &amp; <code>exclude</code>:</strong> Pola glob yang mengatur manuskrip Markdown atau berkas konten mana yang diproses. Jika <code>include</code> tidak diatur, nilainya default ke <code>**/*.md</code>; jika <code>exclude</code> tidak diatur, defaultnya adalah mengabaikan <code>README.md</code>/<code>readme.md</code>. Daftar kosong akan menonaktifkan filter tersebut.</li>
+<li><strong><code>depends_on</code>:</strong> Perintah shell yang dijalankan secara berurutan sebelum proses build dimulai.</li>
+<li><strong><code>outputs</code>:</strong> Nama runtime ke direktori output, untuk proyek polyglot.</li>
+</ul>
+<p>Kunci level teratas <code>output:</code> dan <code>base:</code> adalah alias warisan (legacy). Nilai <code>build.*</code> bertingkat akan diprioritaskan jika keduanya disetel, dan flag <code>--output</code> / <code>--base</code> mengesampingkan keduanya. Deklarasikan setiap nilai sekali saja — jangan mengulanginya di kedua tingkatan.</p>
+<hr>
+<h3 id="34-port-dev-server-dev">3.4 Port Dev Server (<code>dev:</code>)</h3>
+<p>Blok <code>dev:</code> mendeklarasikan port server pengembangan lokal:</p>
+<pre><code class="language-yaml">dev:
+  port: 8080
+</code></pre>
+<p>Alamat listen diselesaikan dengan urutan prioritas berikut: flag <code>--addr</code>, lalu <code>runtime.port</code>, <code>dev.port</code>, <code>server.port</code>, kemudian <code>services[].port</code> pertama, dan terakhir <code>:8080</code>:</p>
+<pre><code class="language-bash">krew dev --addr :3000
+krew serve --addr :3000
+</code></pre>
+<hr>
+<h3 id="35-blok-auto-assets-autoassets">3.5 Blok Auto Assets (<code>auto_assets:</code>)</h3>
+<p>Berlaku untuk jenis workload <code>site</code>. Secara default, proses build menginjeksikan <code>&lt;link rel=&#34;stylesheet&#34;&gt;</code> ke dalam <code>&lt;head&gt;</code> dan <code>&lt;script src&gt;</code> ke dalam <code>&lt;head&gt;</code> untuk setiap berkas <code>.css</code>/<code>.js</code> di bawah <code>public/assets/</code>, ditambah stylesheet scoped yang dihasilkan <code>assets/style.css</code>. Layout tidak perlu mencantumkannya secara manual, dan tag yang Anda tulis sendiri tidak akan diduplikasi. Mekanisme cache busting menggunakan <code>?v=&lt;versi proyek&gt;</code>.</p>
+<ul>
+<li><strong><code>enabled</code>:</strong> <code>false</code> mengembalikan ke tag aset yang sepenuhnya manual.</li>
+<li><strong><code>js_placement</code>:</strong> <code>head</code> (default) menjaga agar skrip tema berjalan sebelum first paint; <code>body</code> menempatkannya di akhir elemen <code>&lt;body&gt;</code>.</li>
+<li><strong><code>exclude</code>:</strong> Nama aset, nama dasar (base name), atau glob yang tidak boleh diinjeksikan.</li>
+<li><strong><code>order</code>:</strong> Mengunci suatu aset ke layer cascade tertentu ketika posisi default tidak sesuai dengan proyek Anda. Nama layer yang tidak dikenali akan dilaporkan sebagai peringatan build (warning) dan urutan default tetap dipertahankan, sehingga kesalahan ketik dapat terlihat tanpa menggagalkan proses build.</li>
+<li><strong><code>bundle</code>:</strong> <code>true</code> menggabungkan CSS dan JS yang memenuhi syarat ke dalam <code>assets/krewire.css</code> dan <code>assets/krewire.js</code>, mengubah permintaan per-aset menjadi satu berkas untuk masing-masing tipe.</li>
+</ul>
+<p>Aset <strong>tidak</strong> diinjeksikan secara alfabetis — urutan alfabetis dapat memuat konten buku sebelum utilitas yang seharusnya menimpanya. Aset dimuat berdasarkan urutan cascade, sehingga setiap layer dapat menimpa layer sebelumnya:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Layer</th>
+<th align="left">Memuat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>scoped</code></td>
+<td align="left">style yang dihasilkan dari <code>&lt;style&gt;</code> dalam komponen/layout</td>
+</tr>
+<tr>
+<td align="left"><code>vendor</code></td>
+<td align="left">output pihak ketiga seperti CSS plugin (Tailwind)</td>
+</tr>
+<tr>
+<td align="left"><code>component</code></td>
+<td align="left">styling pustaka komponen (Krewire UI)</td>
+</tr>
+<tr>
+<td align="left"><code>theme</code></td>
+<td align="left">variabel tema dan penimpaan desain last-mile</td>
+</tr>
+<tr>
+<td align="left"><code>book</code></td>
+<td align="left">styling pipeline konten (book)</td>
+</tr>
+<tr>
+<td align="left"><code>page</code></td>
+<td align="left">penimpaan spesifik per-halaman — selalu terakhir</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-yaml">auto_assets:
+  enabled: true
+  js_placement: &#34;body&#34;
+  exclude:
+    - &#34;vendor.js&#34;
+  order:
+    &#34;assets/theme.css&#34;:
+      layer: &#34;page&#34;   # memindahkan tema ke posisi last-mile
+</code></pre>
+<hr>
+<h3 id="36-task-runner-scripts-scripts">3.6 Task Runner Scripts (<code>scripts:</code>)</h3>
+<p>Krewire menyertakan task runner terintegrasi, menghilangkan kebutuhan akan <code>Makefile</code> atau alat eksternal tambahan. Setiap tugas yang dideklarasikan dalam <code>scripts:</code> dapat dieksekusi langsung melalui <code>krew run &lt;task&gt;</code>:</p>
+<pre><code class="language-yaml">scripts:
+  lint: &#34;golangci-lint run ./...&#34;
+  audit: &#34;go run cmd/security-audit/main.go&#34;
+  generate: &#34;go generate ./...&#34;
+</code></pre>
+<p>Menjalankan tugas tertentu:</p>
+<pre><code class="language-bash">krew run lint
+krew run audit
+</code></pre>
+<p>Tugas dieksekusi menggunakan shell sistem operasi native (<code>sh -c</code> di Unix/macOS, <code>cmd /C</code> di Windows).</p>
+<hr>
+<h2 id="4-variabel-lingkungan-environment-variables">4. Variabel Lingkungan (Environment Variables)</h2>
+<p>Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu mengubah konvensi <em>zero-configuration</em>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Variabel</th>
+<th align="left">Nilai</th>
+<th align="left">Deskripsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>KIW_ENV</code></td>
+<td align="left"><code>local</code>, <code>production</code>, <code>testing</code></td>
+<td align="left">Menetapkan profil lingkungan aktif.</td>
+</tr>
+<tr>
+<td align="left"><code>KIW_DEBUG</code></td>
+<td align="left"><code>true</code>, <code>false</code>, <code>1</code>, <code>0</code></td>
+<td align="left">Mengaktifkan logging debug dan diagnostik terperinci.</td>
+</tr>
+</tbody>
+</table>
+<p>Contoh:</p>
+<pre><code class="language-bash">KIW_ENV=production KIW_DEBUG=false krew run
+</code></pre>
+<hr>
+<h2 id="langkah-berikutnya">Langkah Berikutnya</h2>
+<p>Setelah konfigurasi Anda siap, lanjutkan ke <a href="/id/getting-started/directory-structure"><strong>2.5 Struktur Direktori →</strong></a> untuk mempelajari tata letak direktori standar bagi setiap jenis workload.</p>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Selesai membaca bab ini?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/getting-started/configuration" data-progress-toggle="/id/getting-started/configuration" data-progress-title="Konfigurasi" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Tandai selesai</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/id/getting-started/installation">&larr; Instalasi</a>
+      <a class="next" href="/id/getting-started/directory-structure">Struktur Direktori &rarr;</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/id/assets/krewire.js" defer></script>
+</body>
+</html>

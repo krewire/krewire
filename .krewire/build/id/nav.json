@@ -1,0 +1,1015 @@
+{
+  "title": "Dokumentasi Krewire",
+  "base_path": "/id/",
+  "items": [
+    {
+      "label": "1",
+      "title": "Ringkasan Ekosistem (Overview)",
+      "path": "/id/overview",
+      "next": "/id/overview/why-krewire",
+      "subs": [
+        {
+          "label": "1.1",
+          "title": "Mengapa Krewire?",
+          "path": "/id/overview/why-krewire",
+          "prev": "/id/overview",
+          "next": "/id/overview/philosophy"
+        },
+        {
+          "label": "1.2",
+          "title": "Filosofi Inti",
+          "path": "/id/overview/philosophy",
+          "prev": "/id/overview/why-krewire",
+          "next": "/id/overview/krewire-workloads"
+        },
+        {
+          "label": "1.3",
+          "title": "Workload Krewire",
+          "path": "/id/overview/krewire-workloads",
+          "prev": "/id/overview/philosophy",
+          "next": "/id/overview/upgrade-guide"
+        },
+        {
+          "label": "1.4",
+          "title": "Panduan Pembaruan (Upgrade Guide)",
+          "path": "/id/overview/upgrade-guide",
+          "prev": "/id/overview/krewire-workloads",
+          "next": "/id/overview/licensing"
+        },
+        {
+          "label": "1.5",
+          "title": "Lisensi",
+          "path": "/id/overview/licensing",
+          "prev": "/id/overview/upgrade-guide",
+          "next": "/id/overview/contributing"
+        },
+        {
+          "label": "1.6",
+          "title": "Panduan Kontribusi",
+          "path": "/id/overview/contributing",
+          "prev": "/id/overview/licensing",
+          "next": "/id/overview/sponsorship"
+        },
+        {
+          "label": "1.7",
+          "title": "Sponsorship",
+          "path": "/id/overview/sponsorship",
+          "prev": "/id/overview/contributing",
+          "next": "/id/getting-started"
+        }
+      ]
+    },
+    {
+      "label": "2",
+      "title": "Memulai (Getting Started)",
+      "path": "/id/getting-started",
+      "prev": "/id/overview/sponsorship",
+      "next": "/id/getting-started/quickstart",
+      "subs": [
+        {
+          "label": "2.1",
+          "title": "Quickstart",
+          "path": "/id/getting-started/quickstart",
+          "prev": "/id/getting-started",
+          "next": "/id/getting-started/fullstack-app-tutorial"
+        },
+        {
+          "label": "2.2",
+          "title": "Membangun Aplikasi Fullstack dalam 15 Menit",
+          "path": "/id/getting-started/fullstack-app-tutorial",
+          "prev": "/id/getting-started/quickstart",
+          "next": "/id/getting-started/installation"
+        },
+        {
+          "label": "2.3",
+          "title": "Instalasi",
+          "path": "/id/getting-started/installation",
+          "prev": "/id/getting-started/fullstack-app-tutorial",
+          "next": "/id/getting-started/configuration"
+        },
+        {
+          "label": "2.4",
+          "title": "Konfigurasi",
+          "path": "/id/getting-started/configuration",
+          "prev": "/id/getting-started/installation",
+          "next": "/id/getting-started/directory-structure"
+        },
+        {
+          "label": "2.5",
+          "title": "Struktur Direktori",
+          "path": "/id/getting-started/directory-structure",
+          "prev": "/id/getting-started/configuration",
+          "next": "/id/getting-started/agentic-development"
+        },
+        {
+          "label": "2.6",
+          "title": "Pengembangan Agentik",
+          "path": "/id/getting-started/agentic-development",
+          "prev": "/id/getting-started/directory-structure",
+          "next": "/id/getting-started/dsl"
+        },
+        {
+          "label": "2.7",
+          "title": "DSL (.kiw)",
+          "path": "/id/getting-started/dsl",
+          "prev": "/id/getting-started/agentic-development",
+          "next": "/id/getting-started/mcp-server"
+        },
+        {
+          "label": "2.8",
+          "title": "Server Model Context Protocol (MCP)",
+          "path": "/id/getting-started/mcp-server",
+          "prev": "/id/getting-started/dsl",
+          "next": "/id/getting-started/krewire-framework"
+        },
+        {
+          "label": "2.9",
+          "title": "Membangun Aplikasi dengan Krewire Framework",
+          "path": "/id/getting-started/krewire-framework",
+          "prev": "/id/getting-started/mcp-server",
+          "next": "/id/workloads"
+        }
+      ]
+    },
+    {
+      "label": "3",
+      "title": "Workload Mendalam",
+      "path": "/id/workloads",
+      "prev": "/id/getting-started/krewire-framework",
+      "next": "/id/workloads/app",
+      "subs": [
+        {
+          "label": "3.1",
+          "title": "Monolit Fullstack (`app`)",
+          "path": "/id/workloads/app",
+          "prev": "/id/workloads",
+          "next": "/id/workloads/cli"
+        },
+        {
+          "label": "3.2",
+          "title": "Terminal CLI \u0026 TUI (`cli`)",
+          "path": "/id/workloads/cli",
+          "prev": "/id/workloads/app",
+          "next": "/id/workloads/site"
+        },
+        {
+          "label": "3.3",
+          "title": "Generator Situs Statis (`site`)",
+          "path": "/id/workloads/site",
+          "prev": "/id/workloads/cli",
+          "next": "/id/workloads/book"
+        },
+        {
+          "label": "3.4",
+          "title": "Buku Dokumentasi (`book`)",
+          "path": "/id/workloads/book",
+          "prev": "/id/workloads/site",
+          "next": "/id/workloads/worker"
+        },
+        {
+          "label": "3.5",
+          "title": "Worker Latar Belakang (`worker`)",
+          "path": "/id/workloads/worker",
+          "prev": "/id/workloads/book",
+          "next": "/id/workloads/service"
+        },
+        {
+          "label": "3.6",
+          "title": "Microservice (`service`)",
+          "path": "/id/workloads/service",
+          "prev": "/id/workloads/worker",
+          "next": "/id/workloads/infra"
+        },
+        {
+          "label": "3.7",
+          "title": "Infrastruktur Cloud sebagai Kode (`infra`)",
+          "path": "/id/workloads/infra",
+          "prev": "/id/workloads/service",
+          "next": "/id/workloads/gateway"
+        },
+        {
+          "label": "3.8",
+          "title": "API Gateway (`gateway`)",
+          "path": "/id/workloads/gateway",
+          "prev": "/id/workloads/infra",
+          "next": "/id/core-libraries"
+        }
+      ]
+    },
+    {
+      "label": "4",
+      "title": "Pustaka Inti \u0026 Fondasi",
+      "path": "/id/core-libraries",
+      "prev": "/id/workloads/gateway",
+      "next": "/id/core-libraries/model",
+      "subs": [
+        {
+          "label": "4.1",
+          "title": "Model Workload \u0026 Primitif Domain (`model`, `errs`)",
+          "path": "/id/core-libraries/model",
+          "prev": "/id/core-libraries",
+          "next": "/id/core-libraries/lifecycle"
+        },
+        {
+          "label": "4.2",
+          "title": "Supervisi Siklus Hidup \u0026 Kernel (`lifecycle`)",
+          "path": "/id/core-libraries/lifecycle",
+          "prev": "/id/core-libraries/model",
+          "next": "/id/core-libraries/config"
+        },
+        {
+          "label": "4.3",
+          "title": "Konfigurasi Deklaratif (`config`)",
+          "path": "/id/core-libraries/config",
+          "prev": "/id/core-libraries/lifecycle",
+          "next": "/id/core-libraries/validation"
+        },
+        {
+          "label": "4.4",
+          "title": "Validasi Struct Deklaratif (`validation`)",
+          "path": "/id/core-libraries/validation",
+          "prev": "/id/core-libraries/config",
+          "next": "/id/core-libraries/resilience"
+        },
+        {
+          "label": "4.5",
+          "title": "Pola Resiliensi \u0026 Circuit Breaker (`resilience`)",
+          "path": "/id/core-libraries/resilience",
+          "prev": "/id/core-libraries/validation",
+          "next": "/id/core-libraries/testing"
+        },
+        {
+          "label": "4.6",
+          "title": "Utilitas Pengujian \u0026 Asersi (`testing`)",
+          "path": "/id/core-libraries/testing",
+          "prev": "/id/core-libraries/resilience",
+          "next": "/id/web-ui"
+        }
+      ]
+    },
+    {
+      "label": "5",
+      "title": "Framework Web \u0026 UI",
+      "path": "/id/web-ui",
+      "prev": "/id/core-libraries/testing",
+      "next": "/id/web-ui/web",
+      "subs": [
+        {
+          "label": "5.1",
+          "title": "Web Engine \u0026 Perutean HTTP (`web`)",
+          "path": "/id/web-ui/web",
+          "prev": "/id/web-ui",
+          "next": "/id/web-ui/app"
+        },
+        {
+          "label": "5.2",
+          "title": "Wadah Aplikasi \u0026 Assembly (`app`)",
+          "path": "/id/web-ui/app",
+          "prev": "/id/web-ui/web",
+          "next": "/id/web-ui/web-runtime"
+        },
+        {
+          "label": "5.3",
+          "title": "Web Runtime \u0026 WASM (`runtime`)",
+          "path": "/id/web-ui/web-runtime",
+          "prev": "/id/web-ui/app",
+          "next": "/id/web-ui/ui"
+        },
+        {
+          "label": "5.4",
+          "title": "Komponen Web UI \u0026 Design System",
+          "path": "/id/web-ui/ui",
+          "prev": "/id/web-ui/web-runtime",
+          "next": "/id/web-ui/tui"
+        },
+        {
+          "label": "5.5",
+          "title": "Toolkit Terminal UI (`tui`)",
+          "path": "/id/web-ui/tui",
+          "prev": "/id/web-ui/ui",
+          "next": "/id/ui"
+        }
+      ]
+    },
+    {
+      "label": "6",
+      "title": "Krewire UI",
+      "path": "/id/ui",
+      "prev": "/id/web-ui/tui",
+      "next": "/id/ui/components",
+      "subs": [
+        {
+          "label": "6.1",
+          "title": "Katalog Komponen Krewire UI",
+          "path": "/id/ui/components",
+          "prev": "/id/ui",
+          "next": "/id/ui/components/button",
+          "subs": [
+            {
+              "label": "6.1.1",
+              "title": "Button",
+              "path": "/id/ui/components/button",
+              "prev": "/id/ui/components",
+              "next": "/id/ui/components/button-group"
+            },
+            {
+              "label": "6.1.2",
+              "title": "ButtonGroup",
+              "path": "/id/ui/components/button-group",
+              "prev": "/id/ui/components/button",
+              "next": "/id/ui/components/dropdown"
+            },
+            {
+              "label": "6.1.3",
+              "title": "Dropdown",
+              "path": "/id/ui/components/dropdown",
+              "prev": "/id/ui/components/button-group",
+              "next": "/id/ui/components/action-menu"
+            },
+            {
+              "label": "6.1.4",
+              "title": "ActionMenu",
+              "path": "/id/ui/components/action-menu",
+              "prev": "/id/ui/components/dropdown",
+              "next": "/id/ui/components/link"
+            },
+            {
+              "label": "6.1.5",
+              "title": "Link",
+              "path": "/id/ui/components/link",
+              "prev": "/id/ui/components/action-menu",
+              "next": "/id/ui/components/toggle"
+            },
+            {
+              "label": "6.1.6",
+              "title": "Toggle",
+              "path": "/id/ui/components/toggle",
+              "prev": "/id/ui/components/link",
+              "next": "/id/ui/components/theme-switch"
+            },
+            {
+              "label": "6.1.7",
+              "title": "ThemeSwitch",
+              "path": "/id/ui/components/theme-switch",
+              "prev": "/id/ui/components/toggle",
+              "next": "/id/ui/components/lang-switch"
+            },
+            {
+              "label": "6.1.8",
+              "title": "LangSwitch",
+              "path": "/id/ui/components/lang-switch",
+              "prev": "/id/ui/components/theme-switch",
+              "next": "/id/ui/components/card"
+            },
+            {
+              "label": "6.1.9",
+              "title": "Card",
+              "path": "/id/ui/components/card",
+              "prev": "/id/ui/components/lang-switch",
+              "next": "/id/ui/components/stat"
+            },
+            {
+              "label": "6.1.10",
+              "title": "Stat",
+              "path": "/id/ui/components/stat",
+              "prev": "/id/ui/components/card",
+              "next": "/id/ui/components/modal"
+            },
+            {
+              "label": "6.1.11",
+              "title": "Modal",
+              "path": "/id/ui/components/modal",
+              "prev": "/id/ui/components/stat",
+              "next": "/id/ui/components/navbar"
+            },
+            {
+              "label": "6.1.12",
+              "title": "Navbar",
+              "path": "/id/ui/components/navbar",
+              "prev": "/id/ui/components/modal",
+              "next": "/id/ui/components/nav-menu"
+            },
+            {
+              "label": "6.1.13",
+              "title": "NavMenu",
+              "path": "/id/ui/components/nav-menu",
+              "prev": "/id/ui/components/navbar",
+              "next": "/id/ui/components/sidebar"
+            },
+            {
+              "label": "6.1.14",
+              "title": "Sidebar",
+              "path": "/id/ui/components/sidebar",
+              "prev": "/id/ui/components/nav-menu",
+              "next": "/id/ui/components/side-menu"
+            },
+            {
+              "label": "6.1.15",
+              "title": "SideMenu",
+              "path": "/id/ui/components/side-menu",
+              "prev": "/id/ui/components/sidebar",
+              "next": "/id/ui/components/breadcrumb"
+            },
+            {
+              "label": "6.1.16",
+              "title": "Breadcrumb",
+              "path": "/id/ui/components/breadcrumb",
+              "prev": "/id/ui/components/side-menu",
+              "next": "/id/ui/components/breadcrumb-item"
+            },
+            {
+              "label": "6.1.17",
+              "title": "BreadcrumbItem",
+              "path": "/id/ui/components/breadcrumb-item",
+              "prev": "/id/ui/components/breadcrumb",
+              "next": "/id/ui/components/tabs"
+            },
+            {
+              "label": "6.1.18",
+              "title": "Tabs",
+              "path": "/id/ui/components/tabs",
+              "prev": "/id/ui/components/breadcrumb-item",
+              "next": "/id/ui/components/pagination"
+            },
+            {
+              "label": "6.1.19",
+              "title": "Pagination",
+              "path": "/id/ui/components/pagination",
+              "prev": "/id/ui/components/tabs",
+              "next": "/id/ui/components/drawer"
+            },
+            {
+              "label": "6.1.20",
+              "title": "Drawer",
+              "path": "/id/ui/components/drawer",
+              "prev": "/id/ui/components/pagination",
+              "next": "/id/ui/components/hamburger"
+            },
+            {
+              "label": "6.1.21",
+              "title": "Hamburger",
+              "path": "/id/ui/components/hamburger",
+              "prev": "/id/ui/components/drawer",
+              "next": "/id/ui/components/alert"
+            },
+            {
+              "label": "6.1.22",
+              "title": "Alert",
+              "path": "/id/ui/components/alert",
+              "prev": "/id/ui/components/hamburger",
+              "next": "/id/ui/components/banner"
+            },
+            {
+              "label": "6.1.23",
+              "title": "Banner",
+              "path": "/id/ui/components/banner",
+              "prev": "/id/ui/components/alert",
+              "next": "/id/ui/components/toast"
+            },
+            {
+              "label": "6.1.24",
+              "title": "Toast",
+              "path": "/id/ui/components/toast",
+              "prev": "/id/ui/components/banner",
+              "next": "/id/ui/components/badge"
+            },
+            {
+              "label": "6.1.25",
+              "title": "Badge",
+              "path": "/id/ui/components/badge",
+              "prev": "/id/ui/components/toast",
+              "next": "/id/ui/components/tag"
+            },
+            {
+              "label": "6.1.26",
+              "title": "Tag",
+              "path": "/id/ui/components/tag",
+              "prev": "/id/ui/components/badge",
+              "next": "/id/ui/components/progress"
+            },
+            {
+              "label": "6.1.27",
+              "title": "Progress",
+              "path": "/id/ui/components/progress",
+              "prev": "/id/ui/components/tag",
+              "next": "/id/ui/components/spinner"
+            },
+            {
+              "label": "6.1.28",
+              "title": "Spinner",
+              "path": "/id/ui/components/spinner",
+              "prev": "/id/ui/components/progress",
+              "next": "/id/ui/components/skeleton"
+            },
+            {
+              "label": "6.1.29",
+              "title": "Skeleton",
+              "path": "/id/ui/components/skeleton",
+              "prev": "/id/ui/components/spinner",
+              "next": "/id/ui/components/empty"
+            },
+            {
+              "label": "6.1.30",
+              "title": "Empty",
+              "path": "/id/ui/components/empty",
+              "prev": "/id/ui/components/skeleton",
+              "next": "/id/ui/components/callout"
+            },
+            {
+              "label": "6.1.31",
+              "title": "Callout",
+              "path": "/id/ui/components/callout",
+              "prev": "/id/ui/components/empty",
+              "next": "/id/ui/components/table"
+            },
+            {
+              "label": "6.1.32",
+              "title": "Table",
+              "path": "/id/ui/components/table",
+              "prev": "/id/ui/components/callout",
+              "next": "/id/ui/components/accordion"
+            },
+            {
+              "label": "6.1.33",
+              "title": "Accordion",
+              "path": "/id/ui/components/accordion",
+              "prev": "/id/ui/components/table",
+              "next": "/id/ui/components/collapse"
+            },
+            {
+              "label": "6.1.34",
+              "title": "Collapse",
+              "path": "/id/ui/components/collapse",
+              "prev": "/id/ui/components/accordion",
+              "next": "/id/ui/components/timeline"
+            },
+            {
+              "label": "6.1.35",
+              "title": "Timeline",
+              "path": "/id/ui/components/timeline",
+              "prev": "/id/ui/components/collapse",
+              "next": "/id/ui/components/code-window"
+            },
+            {
+              "label": "6.1.36",
+              "title": "CodeWindow",
+              "path": "/id/ui/components/code-window",
+              "prev": "/id/ui/components/timeline",
+              "next": "/id/ui/components/terminal"
+            },
+            {
+              "label": "6.1.37",
+              "title": "Terminal",
+              "path": "/id/ui/components/terminal",
+              "prev": "/id/ui/components/code-window",
+              "next": "/id/ui/components/code"
+            },
+            {
+              "label": "6.1.38",
+              "title": "Code",
+              "path": "/id/ui/components/code",
+              "prev": "/id/ui/components/terminal",
+              "next": "/id/ui/components/avatar"
+            },
+            {
+              "label": "6.1.39",
+              "title": "Avatar",
+              "path": "/id/ui/components/avatar",
+              "prev": "/id/ui/components/code",
+              "next": "/id/ui/components/kbd"
+            },
+            {
+              "label": "6.1.40",
+              "title": "Kbd",
+              "path": "/id/ui/components/kbd",
+              "prev": "/id/ui/components/avatar",
+              "next": "/id/ui/components/divider"
+            },
+            {
+              "label": "6.1.41",
+              "title": "Divider",
+              "path": "/id/ui/components/divider",
+              "prev": "/id/ui/components/kbd",
+              "next": "/id/ui/components/heading"
+            },
+            {
+              "label": "6.1.42",
+              "title": "Heading",
+              "path": "/id/ui/components/heading",
+              "prev": "/id/ui/components/divider",
+              "next": "/id/ui/components/text"
+            },
+            {
+              "label": "6.1.43",
+              "title": "Text",
+              "path": "/id/ui/components/text",
+              "prev": "/id/ui/components/heading",
+              "next": "/id/ui/components/list"
+            },
+            {
+              "label": "6.1.44",
+              "title": "List",
+              "path": "/id/ui/components/list",
+              "prev": "/id/ui/components/text",
+              "next": "/id/ui/components/ecosystem"
+            },
+            {
+              "label": "6.1.45",
+              "title": "Ecosystem",
+              "path": "/id/ui/components/ecosystem",
+              "prev": "/id/ui/components/list",
+              "next": "/id/ui/components/form"
+            },
+            {
+              "label": "6.1.46",
+              "title": "Form",
+              "path": "/id/ui/components/form",
+              "prev": "/id/ui/components/ecosystem",
+              "next": "/id/ui/components/input"
+            },
+            {
+              "label": "6.1.47",
+              "title": "Input",
+              "path": "/id/ui/components/input",
+              "prev": "/id/ui/components/form",
+              "next": "/id/ui/components/search-input"
+            },
+            {
+              "label": "6.1.48",
+              "title": "SearchInput",
+              "path": "/id/ui/components/search-input",
+              "prev": "/id/ui/components/input",
+              "next": "/id/ui/components/select"
+            },
+            {
+              "label": "6.1.49",
+              "title": "Select",
+              "path": "/id/ui/components/select",
+              "prev": "/id/ui/components/search-input",
+              "next": "/id/ui/components/textarea"
+            },
+            {
+              "label": "6.1.50",
+              "title": "Textarea",
+              "path": "/id/ui/components/textarea",
+              "prev": "/id/ui/components/select",
+              "next": "/id/ui/components/checkbox"
+            },
+            {
+              "label": "6.1.51",
+              "title": "Checkbox",
+              "path": "/id/ui/components/checkbox",
+              "prev": "/id/ui/components/textarea",
+              "next": "/id/ui/components/radio"
+            },
+            {
+              "label": "6.1.52",
+              "title": "Radio",
+              "path": "/id/ui/components/radio",
+              "prev": "/id/ui/components/checkbox",
+              "next": "/id/ui/components/slider"
+            },
+            {
+              "label": "6.1.53",
+              "title": "Slider",
+              "path": "/id/ui/components/slider",
+              "prev": "/id/ui/components/radio",
+              "next": "/id/ui/components/popover"
+            },
+            {
+              "label": "6.1.54",
+              "title": "Popover",
+              "path": "/id/ui/components/popover",
+              "prev": "/id/ui/components/slider",
+              "next": "/id/ui/components/tooltip"
+            },
+            {
+              "label": "6.1.55",
+              "title": "Tooltip",
+              "path": "/id/ui/components/tooltip",
+              "prev": "/id/ui/components/popover",
+              "next": "/id/ui/components/container"
+            },
+            {
+              "label": "6.1.56",
+              "title": "Container",
+              "path": "/id/ui/components/container",
+              "prev": "/id/ui/components/tooltip",
+              "next": "/id/ui/components/box"
+            },
+            {
+              "label": "6.1.57",
+              "title": "Box",
+              "path": "/id/ui/components/box",
+              "prev": "/id/ui/components/container",
+              "next": "/id/ui/components/flex"
+            },
+            {
+              "label": "6.1.58",
+              "title": "Flex",
+              "path": "/id/ui/components/flex",
+              "prev": "/id/ui/components/box",
+              "next": "/id/ui/components/grid"
+            },
+            {
+              "label": "6.1.59",
+              "title": "Grid",
+              "path": "/id/ui/components/grid",
+              "prev": "/id/ui/components/flex",
+              "next": "/id/ui/components/h-stack"
+            },
+            {
+              "label": "6.1.60",
+              "title": "HStack",
+              "path": "/id/ui/components/h-stack",
+              "prev": "/id/ui/components/grid",
+              "next": "/id/ui/components/v-stack"
+            },
+            {
+              "label": "6.1.61",
+              "title": "VStack",
+              "path": "/id/ui/components/v-stack",
+              "prev": "/id/ui/components/h-stack",
+              "next": "/id/ui/components/stack"
+            },
+            {
+              "label": "6.1.62",
+              "title": "Stack",
+              "path": "/id/ui/components/stack",
+              "prev": "/id/ui/components/v-stack",
+              "next": "/id/ui/components/section"
+            },
+            {
+              "label": "6.1.63",
+              "title": "Section",
+              "path": "/id/ui/components/section",
+              "prev": "/id/ui/components/stack",
+              "next": "/id/ui/components/brand"
+            },
+            {
+              "label": "6.1.64",
+              "title": "Brand",
+              "path": "/id/ui/components/brand",
+              "prev": "/id/ui/components/section",
+              "next": "/id/ui/components/head"
+            },
+            {
+              "label": "6.1.65",
+              "title": "Head",
+              "path": "/id/ui/components/head",
+              "prev": "/id/ui/components/brand",
+              "next": "/id/ui/components/footer"
+            },
+            {
+              "label": "6.1.66",
+              "title": "Footer",
+              "path": "/id/ui/components/footer",
+              "prev": "/id/ui/components/head",
+              "next": "/id/data-services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "7",
+      "title": "Data, Penyimpanan \u0026 Layanan",
+      "path": "/id/data-services",
+      "prev": "/id/ui/components/footer",
+      "next": "/id/data-services/database-and-orm",
+      "subs": [
+        {
+          "label": "7.1",
+          "title": "Database \u0026 Multi-Driver ORM (`orm`)",
+          "path": "/id/data-services/database-and-orm",
+          "prev": "/id/data-services",
+          "next": "/id/data-services/storage"
+        },
+        {
+          "label": "7.2",
+          "title": "Penyimpanan Objek Multi-Driver (`storage`)",
+          "path": "/id/data-services/storage",
+          "prev": "/id/data-services/database-and-orm",
+          "next": "/id/data-services/filesystem"
+        },
+        {
+          "label": "7.3",
+          "title": "Sistem Berkas Virtual \u0026 I/O Atomik (`fs`, `file`)",
+          "path": "/id/data-services/filesystem",
+          "prev": "/id/data-services/storage",
+          "next": "/id/data-services/caching"
+        },
+        {
+          "label": "7.4",
+          "title": "Cache Multi-Driver (`cache`)",
+          "path": "/id/data-services/caching",
+          "prev": "/id/data-services/filesystem",
+          "next": "/id/data-services/mail"
+        },
+        {
+          "label": "7.5",
+          "title": "Mailer Transaksional (`mail`)",
+          "path": "/id/data-services/mail",
+          "prev": "/id/data-services/caching",
+          "next": "/id/data-services/commerce-and-payments"
+        },
+        {
+          "label": "7.6",
+          "title": "Commerce \u0026 Gateway Pembayaran Indonesia (`commerce`)",
+          "path": "/id/data-services/commerce-and-payments",
+          "prev": "/id/data-services/mail",
+          "next": "/id/security-platforms"
+        }
+      ]
+    },
+    {
+      "label": "8",
+      "title": "Keamanan \u0026 Platform Ekosistem",
+      "path": "/id/security-platforms",
+      "prev": "/id/data-services/commerce-and-payments",
+      "next": "/id/security-platforms/security",
+      "subs": [
+        {
+          "label": "8.1",
+          "title": "Kontrol Keamanan \u0026 Hardening (`sec`)",
+          "path": "/id/security-platforms/security",
+          "prev": "/id/security-platforms",
+          "next": "/id/security-platforms/auth"
+        },
+        {
+          "label": "8.2",
+          "title": "Primitif Autentikasi (`auth`)",
+          "path": "/id/security-platforms/auth",
+          "prev": "/id/security-platforms/security",
+          "next": "/id/security-platforms/identity-and-auth"
+        },
+        {
+          "label": "8.3",
+          "title": "Platform Identitas \u0026 Autentikasi Enterprise (Krewire Auth)",
+          "path": "/id/security-platforms/identity-and-auth",
+          "prev": "/id/security-platforms/auth",
+          "next": "/id/security-platforms/cloud-distributed"
+        },
+        {
+          "label": "8.4",
+          "title": "Cloud \u0026 Sistem Terdistribusi (`cloud`)",
+          "path": "/id/security-platforms/cloud-distributed",
+          "prev": "/id/security-platforms/identity-and-auth",
+          "next": "/id/security-platforms/cloud-paas"
+        },
+        {
+          "label": "8.5",
+          "title": "Platform Hybrid PaaS (Krewire Cloud)",
+          "path": "/id/security-platforms/cloud-paas",
+          "prev": "/id/security-platforms/cloud-distributed",
+          "next": "/id/security-platforms/ai-and-agents"
+        },
+        {
+          "label": "8.6",
+          "title": "AI \u0026 Agen Otonom (`ai`)",
+          "path": "/id/security-platforms/ai-and-agents",
+          "prev": "/id/security-platforms/cloud-paas",
+          "next": "/id/security-platforms/autonomous-agent"
+        },
+        {
+          "label": "8.7",
+          "title": "Mesin Agen AI Otonom",
+          "path": "/id/security-platforms/autonomous-agent",
+          "prev": "/id/security-platforms/ai-and-agents",
+          "next": "/id/security-platforms/virtual-workspace"
+        },
+        {
+          "label": "8.8",
+          "title": "Workspace Virtual Native AI (Krewire Dash)",
+          "path": "/id/security-platforms/virtual-workspace",
+          "prev": "/id/security-platforms/autonomous-agent",
+          "next": "/id/cli-reference"
+        }
+      ]
+    },
+    {
+      "label": "9",
+      "title": "Referensi CLI",
+      "path": "/id/cli-reference",
+      "prev": "/id/security-platforms/virtual-workspace",
+      "next": "/id/cli-reference/commands",
+      "subs": [
+        {
+          "label": "9.1",
+          "title": "Katalog Perintah",
+          "path": "/id/cli-reference/commands",
+          "prev": "/id/cli-reference",
+          "next": "/id/cli-reference/configuration"
+        },
+        {
+          "label": "9.2",
+          "title": "Skema Konfigurasi (konvensi *zero-configuration*)",
+          "path": "/id/cli-reference/configuration",
+          "prev": "/id/cli-reference/commands",
+          "next": "/id/cli-reference/scripting"
+        },
+        {
+          "label": "9.3",
+          "title": "Otomasi Tugas \u0026 Skrip",
+          "path": "/id/cli-reference/scripting",
+          "prev": "/id/cli-reference/configuration",
+          "next": "/id/guides"
+        }
+      ]
+    },
+    {
+      "label": "10",
+      "title": "Panduan \u0026 Praktik Terbaik",
+      "path": "/id/guides",
+      "prev": "/id/cli-reference/scripting",
+      "next": "/id/guides/open-core-and-licensing",
+      "subs": [
+        {
+          "label": "10.1",
+          "title": "Open Core \u0026 Lisensi",
+          "path": "/id/guides/open-core-and-licensing",
+          "prev": "/id/guides",
+          "next": "/id/guides/deployment-and-operations"
+        },
+        {
+          "label": "10.2",
+          "title": "Deployment \u0026 Operasional",
+          "path": "/id/guides/deployment-and-operations",
+          "prev": "/id/guides/open-core-and-licensing",
+          "next": "/id/guides/agentic-development"
+        },
+        {
+          "label": "10.3",
+          "title": "Pengembangan Berbasis Agen Otonom",
+          "path": "/id/guides/agentic-development",
+          "prev": "/id/guides/deployment-and-operations",
+          "next": "/id/guides/hybrid-paas-and-cloud"
+        },
+        {
+          "label": "10.4",
+          "title": "PaaS Hibrida \u0026 Cloud Terkelola (Krewire Cloud)",
+          "path": "/id/guides/hybrid-paas-and-cloud",
+          "prev": "/id/guides/agentic-development",
+          "next": "/id/guides/ai-native-engineering"
+        },
+        {
+          "label": "10.5",
+          "title": "Buku Panduan AI-Native Engineering",
+          "path": "/id/guides/ai-native-engineering",
+          "prev": "/id/guides/hybrid-paas-and-cloud",
+          "next": "/id/guides/community-ecosystem"
+        },
+        {
+          "label": "10.6",
+          "title": "Ekosistem Komunitas \u0026 Pembuatan Plugin",
+          "path": "/id/guides/community-ecosystem",
+          "prev": "/id/guides/ai-native-engineering",
+          "next": "/id/guides/build-an-online-store"
+        },
+        {
+          "label": "10.7",
+          "title": "Membangun Toko Online",
+          "path": "/id/guides/build-an-online-store",
+          "prev": "/id/guides/community-ecosystem",
+          "next": "/id/architecture"
+        }
+      ]
+    },
+    {
+      "label": "11",
+      "title": "Pendalaman Arsitektur (Platform Engineering)",
+      "path": "/id/architecture",
+      "prev": "/id/guides/build-an-online-store",
+      "next": "/id/architecture/layered-pyramid",
+      "subs": [
+        {
+          "label": "11.1",
+          "title": "Piramida Berlapis \u0026 Invarian",
+          "path": "/id/architecture/layered-pyramid",
+          "prev": "/id/architecture",
+          "next": "/id/architecture/ecosystem-dag"
+        },
+        {
+          "label": "11.2",
+          "title": "DAG Ekosistem",
+          "path": "/id/architecture/ecosystem-dag",
+          "prev": "/id/architecture/layered-pyramid",
+          "next": "/id/architecture/scope-levels"
+        },
+        {
+          "label": "11.3",
+          "title": "Level Cakupan",
+          "path": "/id/architecture/scope-levels",
+          "prev": "/id/architecture/ecosystem-dag",
+          "next": "/id/architecture/data-flow"
+        },
+        {
+          "label": "11.4",
+          "title": "Alur Data: SSG vs Runtime",
+          "path": "/id/architecture/data-flow",
+          "prev": "/id/architecture/scope-levels"
+        }
+      ]
+    }
+  ]
+}
