@@ -785,22 +785,18 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 <p><strong>Rule of thumb for dynamic data:</strong> pass request data to components <strong>as props</strong> (<code>text={summary}</code>, <code>value={draft}</code>, <code>message={error}</code>). The content <em>between</em> a component's tags (its body, like the paragraph inside <code>&lt;Card&gt;</code>) is rendered on its own, without access to the page data — keep it static. That is why the form and the list are plain HTML around self-closing components. The <a href="/architecture/data-flow">data-flow guide</a> explains the mechanics.</p>
 </blockquote>
 <h3 id="42-load-kiw-views-into-the-app">4.2 Load <code>.kiw</code> views into the app</h3>
-<p>Embed your <code>.kiw</code> views and pass them to <code>ui.RegisterViews</code>:</p>
-<pre><code class="language-go">package views
+<p>Expose the embedded <code>.kiw</code> folder and pass it to <code>.WithViews(...)</code> on your app:</p>
+<pre><code class="language-go">// web/views/embed.go
+package views
 
-import (
-	&#34;embed&#34;
-
-	&#34;pkg.krewire.com/go/app/ui&#34;
-	web &#34;pkg.krewire.com/go/web/server&#34;
-)
+import &#34;embed&#34;
 
 //go:embed *.kiw
-var files embed.FS
-
-func Register(a *web.App) error {
-	return ui.RegisterViews(a, files)
-}
+var Files embed.FS
+</code></pre>
+<pre><code class="language-go">a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+	WithMigrations(migrations.Files).
+	WithViews(views.Files)
 </code></pre>
 <h3 id="43-mount-the-page">4.3 Mount the page</h3>
 <p>Replace <code>web/pages/pages.go</code>:</p>

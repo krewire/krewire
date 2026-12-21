@@ -315,24 +315,22 @@ Create `web/views/TaskBoard.kiw`:
 
 ### 4.2 Load `.kiw` views into the app
 
-Embed your `.kiw` views and pass them to `ui.RegisterViews`:
+Expose the embedded `.kiw` folder and pass it to `.WithViews(...)` on your app:
 
 ```go
+// web/views/embed.go
 package views
 
-import (
-	"embed"
-
-	"pkg.krewire.com/go/app/ui"
-	web "pkg.krewire.com/go/web/server"
-)
+import "embed"
 
 //go:embed *.kiw
-var files embed.FS
+var Files embed.FS
+```
 
-func Register(a *web.App) error {
-	return ui.RegisterViews(a, files)
-}
+```go
+a := app.New(app.Config{Name: "todo-app"}).
+	WithMigrations(migrations.Files).
+	WithViews(views.Files)
 ```
 
 ### 4.3 Mount the page

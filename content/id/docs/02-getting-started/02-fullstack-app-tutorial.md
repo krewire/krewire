@@ -315,24 +315,22 @@ Buat `web/views/TaskBoard.kiw`:
 
 ### 4.2 Muat view `.kiw` ke dalam aplikasi
 
-Embed view `.kiw` Anda lalu daftarkan lewat `ui.RegisterViews`:
+Expose folder `.kiw` tersemat lalu oper ke `.WithViews(...)` pada aplikasi Anda:
 
 ```go
+// web/views/embed.go
 package views
 
-import (
-	"embed"
-
-	"pkg.krewire.com/go/app/ui"
-	web "pkg.krewire.com/go/web/server"
-)
+import "embed"
 
 //go:embed *.kiw
-var files embed.FS
+var Files embed.FS
+```
 
-func Register(a *web.App) error {
-	return ui.RegisterViews(a, files)
-}
+```go
+a := app.New(app.Config{Name: "todo-app"}).
+	WithMigrations(migrations.Files).
+	WithViews(views.Files)
 ```
 
 ### 4.3 Pasang halaman

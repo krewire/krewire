@@ -785,22 +785,18 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 <p><strong>Patokan untuk data dinamis:</strong> kirimkan data request ke komponen <strong>sebagai props</strong> (<code>text={summary}</code>, <code>value={draft}</code>, <code>message={error}</code>). Konten <em>di antara</em> tag sebuah komponen (body-nya, seperti paragraf di dalam <code>&lt;Card&gt;</code>) dirender secara terpisah, tanpa akses ke data halaman — biarkan tetap statis. Itulah sebabnya form dan daftar tugas ditulis sebagai HTML biasa di sekitar komponen self-closing. <a href="/id/architecture/data-flow">Panduan alur data</a> menjelaskan mekanismenya.</p>
 </blockquote>
 <h3 id="42-muat-view-kiw-ke-dalam-aplikasi">4.2 Muat view <code>.kiw</code> ke dalam aplikasi</h3>
-<p>Embed view <code>.kiw</code> Anda lalu daftarkan lewat <code>ui.RegisterViews</code>:</p>
-<pre><code class="language-go">package views
+<p>Expose folder <code>.kiw</code> tersemat lalu oper ke <code>.WithViews(...)</code> pada aplikasi Anda:</p>
+<pre><code class="language-go">// web/views/embed.go
+package views
 
-import (
-	&#34;embed&#34;
-
-	&#34;pkg.krewire.com/go/app/ui&#34;
-	web &#34;pkg.krewire.com/go/web/server&#34;
-)
+import &#34;embed&#34;
 
 //go:embed *.kiw
-var files embed.FS
-
-func Register(a *web.App) error {
-	return ui.RegisterViews(a, files)
-}
+var Files embed.FS
+</code></pre>
+<pre><code class="language-go">a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+	WithMigrations(migrations.Files).
+	WithViews(views.Files)
 </code></pre>
 <h3 id="43-pasang-halaman">4.3 Pasang halaman</h3>
 <p>Ganti <code>web/pages/pages.go</code>:</p>

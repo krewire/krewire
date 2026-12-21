@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797887006,
+  "generated_at": 1797887250,
   "docs": [
     {
       "id": "/overview",
@@ -3591,6 +3591,7 @@
         "exists",
         "explains",
         "exported",
+        "expose",
         "exposes",
         "fatal",
         "fatalf",
@@ -3871,7 +3872,6 @@
         "register",
         "registered",
         "registers",
-        "registerviews",
         "rejected",
         "release",
         "remaining",
@@ -4084,6 +4084,7 @@
         "with",
         "withmigrations",
         "without",
+        "withviews",
         "working",
         "workload",
         "works",
