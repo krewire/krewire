@@ -315,7 +315,7 @@ Create `web/views/TaskBoard.kiw`:
 
 ### 4.2 Render a view
 
-Drop any `.kiw` file in `views/` (or `web/views/`). Your app detects the folder automatically — no registration step and no `embed.go` required:
+Drop any `.kiw` file in `views/` (or `web/views/`), then render it by name from your controller:
 
 ```go
 func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {

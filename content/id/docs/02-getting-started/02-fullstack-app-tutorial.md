@@ -315,7 +315,7 @@ Buat `web/views/TaskBoard.kiw`:
 
 ### 4.2 Render view
 
-Taruh file `.kiw` mana pun di folder `views/` (atau `web/views/`). Aplikasi mendeteksi folder tersebut secara otomatis — tanpa registrasi dan tanpa `embed.go`:
+Taruh file `.kiw` di folder `views/` (atau `web/views/`), lalu render berdasarkan namanya dari controller:
 
 ```go
 func (c *tasksController) Index(w http.ResponseWriter, r *http.Request) {
