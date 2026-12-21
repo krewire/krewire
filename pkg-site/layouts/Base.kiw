@@ -15,7 +15,7 @@
     <a href="/v1/index.json" class="text-sm font-bold px-3 py-1.5 rounded-md">JSON Index</a>
   </Navbar>
 
-  <main class="flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <main class="flex-1 container py-10">
     {content}
   </main>
 
