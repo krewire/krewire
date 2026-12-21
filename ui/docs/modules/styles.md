@@ -2,7 +2,7 @@
 
 ## Purpose & Design Role
 
-`styles` is the canonical CSS design-system distribution module for Krewire UI. It embeds the unified `krewire.css` + `reader.css` system — containing futuristic HUD design tokens, CSS custom properties (`--ui-*`, `--kui-*`), typography and spacing scales, glassmorphic elevation and rim glow, dark-mode variables, base resets, atomic controls, reader/docs layouts, and responsive primitives — into `styles.CSS` and the on-demand JIT compiler.
+`styles` is the canonical CSS design-system distribution module for Krewire UI. It embeds the single unified `krewire.css` stylesheet — containing futuristic HUD design tokens, CSS custom properties (`--ui-*`, `--kui-*`), typography and spacing scales, glassmorphic elevation and rim glow, dark-mode variables, base resets, atomic controls, reader/docs layouts, and responsive primitives — into `styles.CSS` and the on-demand JIT compiler.
 
 Shipping the stylesheet as an embedded Go package means applications and static-site generators can serve or inline the exact canonical CSS at runtime with zero external asset pipelines or Node.js build steps.
 

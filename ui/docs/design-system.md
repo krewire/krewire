@@ -85,7 +85,7 @@ All variants preserve Krewire's canonical 5-color identity across both Dark HUD 
 - **Modular SRP Architecture (`go/ui/ts/`)**: Pure-Go TypeScript transpiler split into `transpile_lex.go` (lexer & template literal scanning), `transpile.go` (parser & type stripping), and `transpile_emit.go` (import, enum, var-list, and parameter emission), alongside `behaviors.go` (runtime behaviors).
 - **Extended & Arbitrary Utilities**: Supports arbitrary bracket values (`text-[11px]`, `min-h-[44px]`, `bg-[#0B1F3B]`, `grid-cols-[240px_1fr]`), gradients, `line-clamp-*`, `sr-only`, `tabular-nums`, `group-hover:*`, and `dark:*-dark` tokens.
 - **Unified Asset Bundle**:
-  - `assets/krewire.css` (generated from `go/ui/styles`, unifying base tokens, HUD resets, semantic components, JIT utilities, `reader.css`, and `framework.css`).
+  - `assets/krewire.css` (generated from `go/ui/styles`, the single unified stylesheet containing base tokens, HUD resets, semantic components, JIT utilities, reader/docs layouts, and framework shell styles).
   - `assets/krewire.js` (generated from `go/ui/ts` + `@krewire/ui-runtime` FX/reader/`toast`/`command-palette`/`password-toggle` behaviors + compiled project `.ts` scripts).
 - Both standalone SSG sites, Go web apps, and `book`/`docs` sites consume the exact same `krewire.css` + `krewire.js` assets.
 
