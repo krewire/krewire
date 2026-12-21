@@ -28,5 +28,5 @@ require (
 )
 
 replace pkg.krewire.com/go/web/router => ../../../go/web/router
-replace pkg.krewire.com/go/ui/styles => ../../../ui/styles
-replace pkg.krewire.com/go/ui/widget => ../../../ui/widget
+replace pkg.krewire.com/go/ui/styles => ../../../go/ui/styles
+replace pkg.krewire.com/go/ui/widget => ../../../go/ui/widget
