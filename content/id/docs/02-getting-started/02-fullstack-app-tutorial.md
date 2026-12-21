@@ -115,25 +115,27 @@ Jaga agar domain model bebas dari nama tabel maupun tag `db:`. Pada struktur **d
 // app/modules/tasks/repository.go
 package tasks
 
-import "time"
+import (
+	"pkg.krewire.com/go/data/orm"
+	"pkg.krewire.com/go/data/orm/repository"
+)
 
 const tasksTable = "tasks"
 
-type taskRecord struct {
-	ID        int64     `db:"id"`
-	Title     string    `db:"title"`
-	Done      bool      `db:"done"`
-	CreatedAt time.Time `db:"created_at"`
+// Repository menyediakan persistensi type-safe untuk Task menggunakan Krewire ORM.
+type Repository struct {
+	*repository.BaseRepository[Task]
 }
 
-func (taskRecord) TableName() string { return tasksTable }
-
-func (r taskRecord) toDomain() Task {
-	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+// NewRepository mengikat Task ke tabel database "tasks".
+func NewRepository(db *orm.DB) *Repository {
+	return &Repository{
+		BaseRepository: repository.New[Task](db, tasksTable),
+	}
 }
 ```
 
-`orm` memetakan field yang diekspor ke kolom snake_case (`CreatedAt` → `created_at`), memperlakukan `ID` bertipe integer sebagai primary key auto-increment, dan membaca `TableName()` dari record repository, bukan dari domain model.
+Anda bisa men-scaffold model, repository, dan migration sekaligus dengan **`krew make model -m Task`** atau **`krew make resource Task`** — tanpa struct record duplikat maupun `toDomain()` manual. `repository.New[Task](db, tasksTable)` memetakan field yang diekspor ke kolom snake_case (`CreatedAt` → `created_at`), menyediakan `FindByID`, `FindAll`, `FindWhere`, `Paginate`, `Create`, `Update`, `Save`, `Delete`, dan `Transaction`, serta menjaga `model.go` tetap bebas dari tag database maupun `TableName()`.
 
 ### 2.3 Tulis migrasi
 

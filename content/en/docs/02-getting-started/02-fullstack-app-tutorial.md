@@ -115,25 +115,27 @@ Keep the domain model free of database table names or `db:` tags. In a **domain-
 // app/modules/tasks/repository.go
 package tasks
 
-import "time"
+import (
+	"pkg.krewire.com/go/data/orm"
+	"pkg.krewire.com/go/data/orm/repository"
+)
 
 const tasksTable = "tasks"
 
-type taskRecord struct {
-	ID        int64     `db:"id"`
-	Title     string    `db:"title"`
-	Done      bool      `db:"done"`
-	CreatedAt time.Time `db:"created_at"`
+// Repository provides type-safe persistence for Task using Krewire ORM.
+type Repository struct {
+	*repository.BaseRepository[Task]
 }
 
-func (taskRecord) TableName() string { return tasksTable }
-
-func (r taskRecord) toDomain() Task {
-	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+// NewRepository binds Task to the "tasks" database table.
+func NewRepository(db *orm.DB) *Repository {
+	return &Repository{
+		BaseRepository: repository.New[Task](db, tasksTable),
+	}
 }
 ```
 
-`orm` maps exported fields to snake_case columns (`CreatedAt` → `created_at`), treats an integer `ID` as an auto-increment primary key, and uses `TableName()` on the repository record rather than the domain model.
+You can scaffold the model, repository, and migration in one command using either **`krew make model -m Task`** or **`krew make resource Task`** — no duplicate record struct or manual `toDomain()` needed. `repository.New[Task](db, tasksTable)` maps exported fields to snake_case columns (`CreatedAt` → `created_at`), gives you `FindByID`, `FindAll`, `FindWhere`, `Paginate`, `Create`, `Update`, `Save`, `Delete`, and `Transaction`, and keeps `model.go` completely free of database tags or `TableName()`.
 
 ### 2.3 Write the migration
 

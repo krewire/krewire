@@ -616,24 +616,26 @@ type Task struct {
 <pre><code class="language-go">// app/modules/tasks/repository.go
 package tasks
 
-import &#34;time&#34;
+import (
+	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/data/orm/repository&#34;
+)
 
 const tasksTable = &#34;tasks&#34;
 
-type taskRecord struct {
-	ID        int64     `db:&#34;id&#34;`
-	Title     string    `db:&#34;title&#34;`
-	Done      bool      `db:&#34;done&#34;`
-	CreatedAt time.Time `db:&#34;created_at&#34;`
+// Repository menyediakan persistensi type-safe untuk Task menggunakan Krewire ORM.
+type Repository struct {
+	*repository.BaseRepository[Task]
 }
 
-func (taskRecord) TableName() string { return tasksTable }
-
-func (r taskRecord) toDomain() Task {
-	return Task{ID: r.ID, Title: r.Title, Done: r.Done, CreatedAt: r.CreatedAt}
+// NewRepository mengikat Task ke tabel database &#34;tasks&#34;.
+func NewRepository(db *orm.DB) *Repository {
+	return &amp;Repository{
+		BaseRepository: repository.New[Task](db, tasksTable),
+	}
 }
 </code></pre>
-<p><code>orm</code> memetakan field yang diekspor ke kolom snake<em>case (<code>CreatedAt</code> → `created</em>at<code>), memperlakukan </code>ID<code>bertipe integer sebagai primary key auto-increment, dan membaca</code>TableName()` dari record repository, bukan dari domain model.</p>
+<p>Anda bisa men-scaffold model, repository, dan migration sekaligus dengan <strong><code>krew make model -m Task</code></strong> atau <strong><code>krew make resource Task</code></strong> — tanpa struct record duplikat maupun <code>toDomain()</code> manual. <code>repository.New[Task](db, tasksTable)</code> memetakan field yang diekspor ke kolom snake<em>case (<code>CreatedAt</code> → `created</em>at<code>), menyediakan </code>FindByID<code>, </code>FindAll<code>, </code>FindWhere<code>, </code>Paginate<code>, </code>Create<code>, </code>Update<code>, </code>Save<code>, </code>Delete<code>, dan </code>Transaction<code>, serta menjaga </code>model.go<code>tetap bebas dari tag database maupun</code>TableName()`.</p>
 <h3 id="23-tulis-migrasi">2.3 Tulis migrasi</h3>
 <pre><code class="language-bash">krew make migration create_tasks
 </code></pre>
