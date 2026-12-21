@@ -1,29 +1,25 @@
 ---
 title: "Overview"
-description: "Welcome to Krewire — Modular Go Libraries for Every Workload. Learn the 12-repo ecosystem, 6-layer architecture, zero-configuration workflow, philosophy, and 8 workloads."
-date: "2026-12-02"
+description: "What Krewire is, what ships today across 16 Go modules and 9 TypeScript packages, and how to navigate the documentation."
+date: "2026-12-22"
 ---
 
 # Overview
 
 Welcome to the **Krewire Documentation**.
 
-**Krewire** is an open-source, end-to-end **digital SDLC ecosystem** delivered as **Modular Go Libraries**: independent, single-purpose, pure-Go (`CGO_ENABLED=0`) packages you compose behind one CLI (**`krew`**) with **zero-configuration defaults** (and `krew` CLI flags) to build, test, and deploy **eight distinct workloads**:
+**Krewire** is a modular **Go-first digital SDLC ecosystem** built around independent libraries (`pkg.krewire.com/go/*`), a thin browser TypeScript layer (`@krewire/*`), and a single developer CLI (**`krew`**).
 
-1. **Fullstack Web Monoliths (`app`)**
-2. **Terminal Interfaces & TUIs (`cli`)**
-3. **High-Speed Static Sites (`site`)**
-4. **Structured Documentation Books (`book`)**
-5. **Background Workers & Job Queues (`worker`)**
-6. **Distributed Microservices (`service`)**
-7. **Cloud Infrastructure as Code (`infra`)**
-8. **API Gateways (`gateway`)**
+Instead of bundling everything into one monolithic package, Krewire gives you **composable, single-purpose libraries** that build cleanly with `CGO_ENABLED=0`:
+
+- **Web & Docs:** `.kiw` templates, SSR, radix routing, Markdown documentation (`krew build --target book`).
+- **UI Library:** 102 `.kiw` components, modular prefix-free CSS with glassmorphism, and pure TypeScript browser modules.
+- **App & Data:** Dependency container, typed config, ORM & migrations (`sqlite`, `postgres`, `mysql`), cache (`redis`), search, and storage.
+- **TUI, Testing & AI:** Reactive terminal UI (`go/tui`), test harnesses (`go/app/testkit`, `@krewire/test`), and MCP/AI tooling (`krew mcp`).
 
 ---
 
 ## What is in this Chapter?
-
-This **Overview** chapter introduces you to the ecosystem map, core philosophy, technical architecture, and developer workflow of Krewire:
 
 <div class="overview-grid">
 
@@ -35,7 +31,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Understand how Krewire solves modern toolchain fragmentation, replaces multi-language stacks, and enables progressive system growth without rewrites.
+      What toolchain problems Krewire solves, the exact libraries and commands implemented today, and why Go is the foundation.
     </p>
   </div>
 
@@ -47,7 +43,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Explore the core philosophy, the Three Pillars (Secure, Sustainable, Scalable), and the seven engineering tenets driving Krewire.
+      The Three Pillars (Secure, Sustainable, Scalable) and the engineering principles behind modular Go libraries.
     </p>
   </div>
 
@@ -59,7 +55,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Deep dive into the 8 official workload kinds (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>) and zero-config shape detection.
+      Overview of the workload kinds (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>).
     </p>
   </div>
 
@@ -71,7 +67,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Learn the SemVer zero-breakage promise, zero-configuration migration (optional <code>zero-configuration conventions</code>), and how to update <code>krew</code> and Go modules.
+      How to keep <code>krew</code> and independent Go modules up to date cleanly with predictable SemVer upgrades.
     </p>
   </div>
 
@@ -83,7 +79,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Inspect verified repository licenses, open-core tier classifications in <code>model</code>, and the rules protecting the free core.
+      Open-core boundaries separating MIT-licensed libraries and tooling from commercial platform services.
     </p>
   </div>
 
@@ -95,7 +91,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Follow the contributor workflow, 6-layer architectural invariants, conventional commits, and mandatory quality gates.
+      Contributor workflow, downward-only module boundaries, conventional commits, and mandatory Go quality gates.
     </p>
   </div>
 
@@ -107,7 +103,7 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Support sustainable open-source maintenance via GitHub Sponsors, code and documentation contributions, or production adoption.
+      Support ongoing maintenance through GitHub Sponsors, code and docs contributions, or production adoption.
     </p>
   </div>
 
@@ -115,83 +111,50 @@ This **Overview** chapter introduces you to the ecosystem map, core philosophy, 
 
 ---
 
-## Ecosystem Map & 6-Layer Architecture
+## What Ships in the Ecosystem
 
-Krewire is organized across **12 repositories** structured into a strict **6-Layer Pyramid** with downward-only dependencies (`Layer N → Layer < N`) and zero lateral peer coupling:
+Everything below is implemented and actively used to run Krewire's own portals (`krewire.com`, `docs.krewire.com`, `auth.krewire.com`, `dash.krewire.com`, `cloud.krewire.com`, `pkg.krewire.com`, `course.krewire.com`, `open.krewire.com`):
 
-```text
-Layer 5: Apex Portals & Workspaces
-         dash (13 modules), krewire.com (site + docs + mcp), krewire.github.io, internal
-   ↓
-Layer 4: Enterprise Engines & PaaS
-         cloud (13 modules: runner, supervisor, gateway, controlplane, mtls, secrets)
-         auth  (12 modules: identity, rbac, sso, webauth, delegation, audit)
-   ↓
-Layer 3: Universal Developer Driver & CLI
-         krew  (4 modules: cli, core, conformance, version)
-   ↓
-Layer 2: Domain Libraries, UI, TUI, Agent & Adapters
-         krewire (35 stdlib modules: web, orm, book, router, runtime, cache, sec, ...)
-         hub     (9 port/adapters: sqlite, postgres, mysql, redis, svelte, tailwind, vue, plugin, resolver)
-         ui      (11 modules: 66 .kiw components, KrewireCSS styles, KrewireTS runtime, dsl, kiw, form)
-         tui     (2 modules: core, term)
-         agent   (3 modules: core, conformance, version)
-   ↓
-Layer 1: Core Foundation & Kernel
-         model, lifecycle, errs, version
-   ↓
-Layer 0: Go Standard Library & OS Primitives (net/http, html/template, embed, crypto, slog)
-```
-
-Every Go repository follows the **Pure Multi-Module Monorepo** invariant: there is **no root `go.mod`**. Each package lives in `<repo>/<module>/go.mod` and is coordinated locally through `go.work`, so projects import and compile only the modules they actually use.
+| Area | Modules / Tooling | Key Capabilities |
+| :--- | :--- | :--- |
+| **Go Libraries (16 modules)** | `pkg.krewire.com/go/*` (`ai`, `api`, `app`, `async`, `cloud`, `core`, `data`, `devtools`, `mcp`, `messaging`, `observability`, `runtime`, `security`, `tui`, `ui`, `web`) | Independent `go.mod` per module; import only what you use. |
+| **TypeScript Packages (9)** | `@krewire/*` (`ai`, `app`, `core`, `mcp`, `security`, `test`, `tui`, `ui`, `web`) | Browser reactivity, DOM behaviors, and JS/TS integration. |
+| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | 102 `.kiw` components, prefix-free CSS (`go/ui/styles/src/`), glassmorphism tokens, pure `.ts` browser modules (`go/ui/ts/embedded/`). |
+| **Docs & Static Sites** | `pkg.krewire.com/go/web/docs` + `krew build --target book` | Bilingual Markdown chapters (142 EN + 142 ID), search index, nav manifest, reading progress, and automatic SHA-256 asset hashing (`?v=<hash>`). |
+| **Data & Storage** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`, `file`) | Swappable drivers behind a shared query and migration workflow (`krew migrate`, `krew seed`). |
+| **Single CLI** | `krew` | `new`, `init`, `dev`, `build`, `bundle`, `serve`, `run`, `test`, `verify`, `vet`, `fmt`, `migrate`, `seed`, `deploy`, `worker`, `gateway`, `mcp`, `compact`, `doctor`, `release`, `auth`. |
 
 ---
 
-## Three Pillars
+## Core Engineering Principles
 
-Everything Krewire ships is held to three pillars — **secure**, **sustainable**, and **scalable** — the filter a capability must pass before it lands:
-
-| Pillar | In one line |
-| :--- | :--- |
-| **Secure** | Security is the default: a stdlib-first dependency graph, `SafePath` traversal guards, OWASP/CWE-aligned controls, and secrets referenced via `${env:NAME}` — never stored. |
-| **Sustainable** | Near-zero cost, engineered: single `CGO_ENABLED=0` static binaries (10–30 MB RAM design target, not yet benchmarked), opt-in batteries, and a permanent MIT open-core foundation. |
-| **Scalable** | Growth without rewrite: the progressive pipeline from static site to services and infra, from a $5 VPS to hyperscale. |
-
-## Core Tenets
-
-Krewire is engineered around four guiding tenets:
-
-1. **Go as the Architectural Foundation:** Standard Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) powers every layer. Third-party drivers (`sqlite`, `postgres`, `mysql`, `redis`) and frontend bridges (`svelte`, `tailwind`, `vue`) are strictly isolated in `hub/*`, keeping `krewire/*` on the Go standard library (exception: `krewire/web` image and minification dependencies).
-2. **Modular at Every Scope (SRP & SoC):** Engineered using strict Single Responsibility and High Cohesion principles across five scopes (`Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit`). Start with a simple modular monolith and extract services or workers as traffic scales — without rewriting business logic.
-3. **Zero JavaScript Toolchain Fatigue:** Build static sites, documentation portals, and fullstack apps with `.kiw` components, **KrewireCSS** (`kui-*` scoped styles and tokens), and **KrewireTS** (`data-kui-*` zero-dependency reactivity, enter/leave transitions, and scroll-reveal), or compile Go to WebAssembly (`runtime`) — all without Node.js, `npm`, or `node_modules`.
-4. **Zero-Configuration Developer Experience:** Manage your entire software lifecycle through **one CLI binary (`krew`)**. `krew` auto-detects your project shape (`pages/`, `content/`, `go.mod`, i18n locales) and infers sensible defaults automatically; zero-configuration conventions is completely optional and only needed for custom overrides.
+1. **Downward-only modular dependencies:** Each library has its own `go.mod` or `package.json`. Libraries never import `krew` or product applications.
+2. **Polyglot ownership without duplication:** Go handles SSR, `.kiw` parsing, CSS bundling, and backend services; browser interactivity lives strictly in TypeScript under `ts/ui/` and compiles into `assets/krewire.js`.
+3. **No hardcoded secrets or stale caches:** Configuration and secrets come from typed config and environment variables. `krew build` emits assets into `.krewire/build/` and automatically appends 8-character SHA-256 `?v=<hash>` query strings.
+4. **One quality gate:** Every Go change is expected to pass `gofmt -l .`, `go vet ./...`, `go test ./...`, and `CGO_ENABLED=0 go build ./...`.
 
 ---
 
 ## Documentation Roadmap
 
-Explore the comprehensive manual for the Krewire ecosystem:
-
 | Chapter | Title | Focus |
 | :--- | :--- | :--- |
-| **1.** | [**Overview**](/) | Ecosystem map, 6-layer architecture, core tenets, three pillars, and workloads overview. |
-| **2.** | [**Getting Started**](/getting-started) | The beginner track: quickstart, fullstack app tutorial, installation, zero-config defaults, and `.kiw` DSL. |
-| **3.** | [**Workloads in Depth**](/workloads) | Detailed architecture and guides for all 8 workloads (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`). |
-| **4.** | [**Core & Foundation Libraries**](/core-libraries) | Fundamental domain model, kernel lifecycle supervisor, config, validation, resilience, and testing. |
-| **5.** | [**Web & UI Libraries**](/web-ui) | Radix HTTP router, application container, WebAssembly runtime, and TUI Library. |
-| **6.** | [**Krewire UI & Design System**](/ui) | KrewireCSS, KrewireTS, design tokens, and all 66 `.kiw` components with live previews. |
-| **7.** | [**Data, Storage & Services**](/data-services) | Multi-driver ORM (`hub/*` adapters), object storage, virtual filesystem, caching, transactional mail, and payments. |
-| **8.** | [**Security & Ecosystem Platforms**](/security-platforms) | Security controls, `auth` IAM platform, `cloud` hybrid PaaS, `agent` AI engine, and `dash` virtual workspace. |
-| **9.** | [**CLI Reference**](/cli-reference) | Complete `krew` command catalog, `krew` CLI flag schema, and task automation. |
-| **10.** | [**Guides & Best Practices**](/guides) | Architectural design invariants, open-core licensing rules, and production deployment playbooks. |
-| **11.** | [**Architecture Deep-Dive**](/architecture) | Platform engineering: layered pyramid, ecosystem DAG, scope levels, and data flow. |
+| **1.** | [**Overview**](/overview) | Ecosystem inventory, core principles, three pillars, and chapter guide. |
+| **2.** | [**Getting Started**](/getting-started) | Quickstart, fullstack tutorial, installation, `.kiw` DSL, and Krewire Libraries guide. |
+| **3.** | [**Workloads in Depth**](/workloads) | Guides for `app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, and `infra`. |
+| **4.** | [**Core & Foundation Libraries**](/core-libraries) | Core model, config, lifecycle, validation, resilience, and Testing Library. |
+| **5.** | [**Web & UI Libraries**](/web-ui) | HTTP router, `go/app` container, WASM runtime, UI Library, and TUI Library. |
+| **6.** | [**Krewire UI & Design System**](/ui) | Modular CSS tokens, glassmorphism, TypeScript behaviors, and `.kiw` components. |
+| **7.** | [**Data, Storage & Services**](/data-services) | ORM (`go/data/*`), caching, search, filesystem, object storage, mail, and payments. |
+| **8.** | [**Security & Ecosystem Platforms**](/security-platforms) | Security controls, `auth`, `cloud`, `agent`, and `dash`. |
+| **9.** | [**CLI Reference**](/cli-reference) | `krew` commands, configuration, and scripting. |
+| **10.** | [**Guides & Best Practices**](/guides) | Deployment, operations, agentic development, and open-core licensing. |
+| **11.** | [**Architecture Deep-Dive**](/architecture) | Dependency boundaries, repo DAG, scope levels, and data flow. |
 
 ---
 
 ## Next Steps
 
-To begin building with Krewire, explore the subchapters in order:
-
-- Proceed to [**1.1 Why Krewire? →**](/overview/why-krewire)
-- Jump to [**2. Getting Started →**](/getting-started)
-- Or dive into [**3. Workloads in Depth →**](/workloads)
+- Read [**1.1 Why Krewire? →**](/overview/why-krewire)
+- Start building with [**2. Getting Started →**](/getting-started)
+- Browse [**6. Krewire UI →**](/ui)

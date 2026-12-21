@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 1 of 141</span>
-          <span class="lg-pill lg-time">~6 min read</span>
+          <span class="lg-pill lg-time">~5 min read</span>
           
           
         </div>
@@ -524,20 +524,16 @@
     
     <article class="chapter"><h1 id="overview">Overview</h1>
 <p>Welcome to the <strong>Krewire Documentation</strong>.</p>
-<p><strong>Krewire</strong> is an open-source, end-to-end <strong>digital SDLC ecosystem</strong> delivered as <strong>Modular Go Libraries</strong>: independent, single-purpose, pure-Go (<code>CGO_ENABLED=0</code>) packages you compose behind one CLI (<strong><code>krew</code></strong>) with <strong>zero-configuration defaults</strong> (and <code>krew</code> CLI flags) to build, test, and deploy <strong>eight distinct workloads</strong>:</p>
-<ol>
-<li><strong>Fullstack Web Monoliths (<code>app</code>)</strong></li>
-<li><strong>Terminal Interfaces &amp; TUIs (<code>cli</code>)</strong></li>
-<li><strong>High-Speed Static Sites (<code>site</code>)</strong></li>
-<li><strong>Structured Documentation Books (<code>book</code>)</strong></li>
-<li><strong>Background Workers &amp; Job Queues (<code>worker</code>)</strong></li>
-<li><strong>Distributed Microservices (<code>service</code>)</strong></li>
-<li><strong>Cloud Infrastructure as Code (<code>infra</code>)</strong></li>
-<li><strong>API Gateways (<code>gateway</code>)</strong></li>
-</ol>
+<p><strong>Krewire</strong> is a modular <strong>Go-first digital SDLC ecosystem</strong> built around independent libraries (<code>pkg.krewire.com/go/*</code>), a thin browser TypeScript layer (<code>@krewire/*</code>), and a single developer CLI (<strong><code>krew</code></strong>).</p>
+<p>Instead of bundling everything into one monolithic package, Krewire gives you <strong>composable, single-purpose libraries</strong> that build cleanly with <code>CGO_ENABLED=0</code>:</p>
+<ul>
+<li><strong>Web &amp; Docs:</strong> <code>.kiw</code> templates, SSR, radix routing, Markdown documentation (<code>krew build --target book</code>).</li>
+<li><strong>UI Library:</strong> 102 <code>.kiw</code> components, modular prefix-free CSS with glassmorphism, and pure TypeScript browser modules.</li>
+<li><strong>App &amp; Data:</strong> Dependency container, typed config, ORM &amp; migrations (<code>sqlite</code>, <code>postgres</code>, <code>mysql</code>), cache (<code>redis</code>), search, and storage.</li>
+<li><strong>TUI, Testing &amp; AI:</strong> Reactive terminal UI (<code>go/tui</code>), test harnesses (<code>go/app/testkit</code>, <code>@krewire/test</code>), and MCP/AI tooling (<code>krew mcp</code>).</li>
+</ul>
 <hr>
 <h2 id="what-is-in-this-chapter">What is in this Chapter?</h2>
-<p>This <strong>Overview</strong> chapter introduces you to the ecosystem map, core philosophy, technical architecture, and developer workflow of Krewire:</p>
 <div class="overview-grid">
   <div class="chapter-card">
     <div class="chapter-card-head">
@@ -547,7 +543,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Understand how Krewire solves modern toolchain fragmentation, replaces multi-language stacks, and enables progressive system growth without rewrites.
+      What toolchain problems Krewire solves, the exact libraries and commands implemented today, and why Go is the foundation.
     </p>
   </div>
   <div class="chapter-card">
@@ -558,7 +554,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Explore the core philosophy, the Three Pillars (Secure, Sustainable, Scalable), and the seven engineering tenets driving Krewire.
+      The Three Pillars (Secure, Sustainable, Scalable) and the engineering principles behind modular Go libraries.
     </p>
   </div>
   <div class="chapter-card">
@@ -569,7 +565,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Deep dive into the 8 official workload kinds (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>) and zero-config shape detection.
+      Overview of the workload kinds (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>).
     </p>
   </div>
   <div class="chapter-card">
@@ -580,7 +576,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Learn the SemVer zero-breakage promise, zero-configuration migration (optional <code>zero-configuration conventions</code>), and how to update <code>krew</code> and Go modules.
+      How to keep <code>krew</code> and independent Go modules up to date cleanly with predictable SemVer upgrades.
     </p>
   </div>
   <div class="chapter-card">
@@ -591,7 +587,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Inspect verified repository licenses, open-core tier classifications in <code>model</code>, and the rules protecting the free core.
+      Open-core boundaries separating MIT-licensed libraries and tooling from commercial platform services.
     </p>
   </div>
   <div class="chapter-card">
@@ -602,7 +598,7 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Follow the contributor workflow, 6-layer architectural invariants, conventional commits, and mandatory quality gates.
+      Contributor workflow, downward-only module boundaries, conventional commits, and mandatory Go quality gates.
     </p>
   </div>
   <div class="chapter-card">
@@ -613,72 +609,64 @@
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Support sustainable open-source maintenance via GitHub Sponsors, code and documentation contributions, or production adoption.
+      Support ongoing maintenance through GitHub Sponsors, code and docs contributions, or production adoption.
     </p>
   </div>
 <p></div></p>
 <hr>
-<h2 id="ecosystem-map-6-layer-architecture">Ecosystem Map &amp; 6-Layer Architecture</h2>
-<p>Krewire is organized across <strong>12 repositories</strong> structured into a strict <strong>6-Layer Pyramid</strong> with downward-only dependencies (<code>Layer N → Layer &lt; N</code>) and zero lateral peer coupling:</p>
-<pre><code class="language-text">Layer 5: Apex Portals &amp; Workspaces
-         dash (13 modules), krewire.com (site + docs + mcp), krewire.github.io, internal
-   ↓
-Layer 4: Enterprise Engines &amp; PaaS
-         cloud (13 modules: runner, supervisor, gateway, controlplane, mtls, secrets)
-         auth  (12 modules: identity, rbac, sso, webauth, delegation, audit)
-   ↓
-Layer 3: Universal Developer Driver &amp; CLI
-         krew  (4 modules: cli, core, conformance, version)
-   ↓
-Layer 2: Domain Libraries, UI, TUI, Agent &amp; Adapters
-         krewire (35 stdlib modules: web, orm, book, router, runtime, cache, sec, ...)
-         hub     (9 port/adapters: sqlite, postgres, mysql, redis, svelte, tailwind, vue, plugin, resolver)
-         ui      (11 modules: 66 .kiw components, KrewireCSS styles, KrewireTS runtime, dsl, kiw, form)
-         tui     (2 modules: core, term)
-         agent   (3 modules: core, conformance, version)
-   ↓
-Layer 1: Core Foundation &amp; Kernel
-         model, lifecycle, errs, version
-   ↓
-Layer 0: Go Standard Library &amp; OS Primitives (net/http, html/template, embed, crypto, slog)
-</code></pre>
-<p>Every Go repository follows the <strong>Pure Multi-Module Monorepo</strong> invariant: there is <strong>no root <code>go.mod</code></strong>. Each package lives in <code>&lt;repo&gt;/&lt;module&gt;/go.mod</code> and is coordinated locally through <code>go.work</code>, so projects import and compile only the modules they actually use.</p>
-<hr>
-<h2 id="three-pillars">Three Pillars</h2>
-<p>Everything Krewire ships is held to three pillars — <strong>secure</strong>, <strong>sustainable</strong>, and <strong>scalable</strong> — the filter a capability must pass before it lands:</p>
+<h2 id="what-ships-in-the-ecosystem">What Ships in the Ecosystem</h2>
+<p>Everything below is implemented and actively used to run Krewire's own portals (<code>krewire.com</code>, <code>docs.krewire.com</code>, <code>auth.krewire.com</code>, <code>dash.krewire.com</code>, <code>cloud.krewire.com</code>, <code>pkg.krewire.com</code>, <code>course.krewire.com</code>, <code>open.krewire.com</code>):</p>
 <table>
 <thead>
 <tr>
-<th align="left">Pillar</th>
-<th align="left">In one line</th>
+<th align="left">Area</th>
+<th align="left">Modules / Tooling</th>
+<th align="left">Key Capabilities</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Secure</strong></td>
-<td align="left">Security is the default: a stdlib-first dependency graph, <code>SafePath</code> traversal guards, OWASP/CWE-aligned controls, and secrets referenced via <code>${env:NAME}</code> — never stored.</td>
+<td align="left"><strong>Go Libraries (16 modules)</strong></td>
+<td align="left"><code>pkg.krewire.com/go/*</code> (<code>ai</code>, <code>api</code>, <code>app</code>, <code>async</code>, <code>cloud</code>, <code>core</code>, <code>data</code>, <code>devtools</code>, <code>mcp</code>, <code>messaging</code>, <code>observability</code>, <code>runtime</code>, <code>security</code>, <code>tui</code>, <code>ui</code>, <code>web</code>)</td>
+<td align="left">Independent <code>go.mod</code> per module; import only what you use.</td>
 </tr>
 <tr>
-<td align="left"><strong>Sustainable</strong></td>
-<td align="left">Near-zero cost, engineered: single <code>CGO_ENABLED=0</code> static binaries (10–30 MB RAM design target, not yet benchmarked), opt-in batteries, and a permanent MIT open-core foundation.</td>
+<td align="left"><strong>TypeScript Packages (9)</strong></td>
+<td align="left"><code>@krewire/*</code> (<code>ai</code>, <code>app</code>, <code>core</code>, <code>mcp</code>, <code>security</code>, <code>test</code>, <code>tui</code>, <code>ui</code>, <code>web</code>)</td>
+<td align="left">Browser reactivity, DOM behaviors, and JS/TS integration.</td>
 </tr>
 <tr>
-<td align="left"><strong>Scalable</strong></td>
-<td align="left">Growth without rewrite: the progressive pipeline from static site to services and infra, from a $5 VPS to hyperscale.</td>
+<td align="left"><strong>UI Library</strong></td>
+<td align="left"><code>pkg.krewire.com/go/ui</code> + <code>@krewire/ui</code></td>
+<td align="left">102 <code>.kiw</code> components, prefix-free CSS (<code>go/ui/styles/src/</code>), glassmorphism tokens, pure <code>.ts</code> browser modules (<code>go/ui/ts/embedded/</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Docs &amp; Static Sites</strong></td>
+<td align="left"><code>pkg.krewire.com/go/web/docs</code> + <code>krew build --target book</code></td>
+<td align="left">Bilingual Markdown chapters (142 EN + 142 ID), search index, nav manifest, reading progress, and automatic SHA-256 asset hashing (<code>?v=&lt;hash&gt;</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Data &amp; Storage</strong></td>
+<td align="left"><code>pkg.krewire.com/go/data</code> (<code>orm</code>, <code>db</code>, <code>sqlite</code>, <code>postgres</code>, <code>mysql</code>, <code>redis</code>, <code>cache</code>, <code>search</code>, <code>storage</code>, <code>fs</code>, <code>file</code>)</td>
+<td align="left">Swappable drivers behind a shared query and migration workflow (<code>krew migrate</code>, <code>krew seed</code>).</td>
+</tr>
+<tr>
+<td align="left"><strong>Single CLI</strong></td>
+<td align="left"><code>krew</code></td>
+<td align="left"><code>new</code>, <code>init</code>, <code>dev</code>, <code>build</code>, <code>bundle</code>, <code>serve</code>, <code>run</code>, <code>test</code>, <code>verify</code>, <code>vet</code>, <code>fmt</code>, <code>migrate</code>, <code>seed</code>, <code>deploy</code>, <code>worker</code>, <code>gateway</code>, <code>mcp</code>, <code>compact</code>, <code>doctor</code>, <code>release</code>, <code>auth</code>.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="core-tenets">Core Tenets</h2>
-<p>Krewire is engineered around four guiding tenets:</p>
+<hr>
+<h2 id="core-engineering-principles">Core Engineering Principles</h2>
 <ol>
-<li><strong>Go as the Architectural Foundation:</strong> Standard Go (<code>net/http</code>, <code>html/template</code>, <code>embed</code>, <code>context</code>, <code>log/slog</code>, <code>flag</code>) powers every layer. Third-party drivers (<code>sqlite</code>, <code>postgres</code>, <code>mysql</code>, <code>redis</code>) and frontend bridges (<code>svelte</code>, <code>tailwind</code>, <code>vue</code>) are strictly isolated in <code>hub/*</code>, keeping <code>krewire/*</code> on the Go standard library (exception: <code>krewire/web</code> image and minification dependencies).</li>
-<li><strong>Modular at Every Scope (SRP &amp; SoC):</strong> Engineered using strict Single Responsibility and High Cohesion principles across five scopes (<code>Workspace ⊃ Module ⊃ Domain ⊃ Service ⊃ Unit</code>). Start with a simple modular monolith and extract services or workers as traffic scales — without rewriting business logic.</li>
-<li><strong>Zero JavaScript Toolchain Fatigue:</strong> Build static sites, documentation portals, and fullstack apps with <code>.kiw</code> components, <strong>KrewireCSS</strong> (<code>kui-*</code> scoped styles and tokens), and <strong>KrewireTS</strong> (<code>data-kui-*</code> zero-dependency reactivity, enter/leave transitions, and scroll-reveal), or compile Go to WebAssembly (<code>runtime</code>) — all without Node.js, <code>npm</code>, or <code>node_modules</code>.</li>
-<li><strong>Zero-Configuration Developer Experience:</strong> Manage your entire software lifecycle through <strong>one CLI binary (<code>krew</code>)</strong>. <code>krew</code> auto-detects your project shape (<code>pages/</code>, <code>content/</code>, <code>go.mod</code>, i18n locales) and infers sensible defaults automatically; zero-configuration conventions is completely optional and only needed for custom overrides.</li>
+<li><strong>Downward-only modular dependencies:</strong> Each library has its own <code>go.mod</code> or <code>package.json</code>. Libraries never import <code>krew</code> or product applications.</li>
+<li><strong>Polyglot ownership without duplication:</strong> Go handles SSR, <code>.kiw</code> parsing, CSS bundling, and backend services; browser interactivity lives strictly in TypeScript under <code>ts/ui/</code> and compiles into <code>assets/krewire.js</code>.</li>
+<li><strong>No hardcoded secrets or stale caches:</strong> Configuration and secrets come from typed config and environment variables. <code>krew build</code> emits assets into <code>.krewire/build/</code> and automatically appends 8-character SHA-256 <code>?v=&lt;hash&gt;</code> query strings.</li>
+<li><strong>One quality gate:</strong> Every Go change is expected to pass <code>gofmt -l .</code>, <code>go vet ./...</code>, <code>go test ./...</code>, and <code>CGO_ENABLED=0 go build ./...</code>.</li>
 </ol>
 <hr>
 <h2 id="documentation-roadmap">Documentation Roadmap</h2>
-<p>Explore the comprehensive manual for the Krewire ecosystem:</p>
 <table>
 <thead>
 <tr>
@@ -690,68 +678,67 @@ Layer 0: Go Standard Library &amp; OS Primitives (net/http, html/template, embed
 <tbody>
 <tr>
 <td align="left"><strong>1.</strong></td>
-<td align="left"><a href="/"><strong>Overview</strong></a></td>
-<td align="left">Ecosystem map, 6-layer architecture, core tenets, three pillars, and workloads overview.</td>
+<td align="left"><a href="/overview"><strong>Overview</strong></a></td>
+<td align="left">Ecosystem inventory, core principles, three pillars, and chapter guide.</td>
 </tr>
 <tr>
 <td align="left"><strong>2.</strong></td>
 <td align="left"><a href="/getting-started"><strong>Getting Started</strong></a></td>
-<td align="left">The beginner track: quickstart, fullstack app tutorial, installation, zero-config defaults, and <code>.kiw</code> DSL.</td>
+<td align="left">Quickstart, fullstack tutorial, installation, <code>.kiw</code> DSL, and Krewire Libraries guide.</td>
 </tr>
 <tr>
 <td align="left"><strong>3.</strong></td>
 <td align="left"><a href="/workloads"><strong>Workloads in Depth</strong></a></td>
-<td align="left">Detailed architecture and guides for all 8 workloads (<code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, <code>infra</code>).</td>
+<td align="left">Guides for <code>app</code>, <code>cli</code>, <code>site</code>, <code>book</code>, <code>worker</code>, <code>service</code>, <code>gateway</code>, and <code>infra</code>.</td>
 </tr>
 <tr>
 <td align="left"><strong>4.</strong></td>
 <td align="left"><a href="/core-libraries"><strong>Core &amp; Foundation Libraries</strong></a></td>
-<td align="left">Fundamental domain model, kernel lifecycle supervisor, config, validation, resilience, and testing.</td>
+<td align="left">Core model, config, lifecycle, validation, resilience, and Testing Library.</td>
 </tr>
 <tr>
 <td align="left"><strong>5.</strong></td>
 <td align="left"><a href="/web-ui"><strong>Web &amp; UI Libraries</strong></a></td>
-<td align="left">Radix HTTP router, application container, WebAssembly runtime, and TUI Library.</td>
+<td align="left">HTTP router, <code>go/app</code> container, WASM runtime, UI Library, and TUI Library.</td>
 </tr>
 <tr>
 <td align="left"><strong>6.</strong></td>
 <td align="left"><a href="/ui"><strong>Krewire UI &amp; Design System</strong></a></td>
-<td align="left">KrewireCSS, KrewireTS, design tokens, and all 66 <code>.kiw</code> components with live previews.</td>
+<td align="left">Modular CSS tokens, glassmorphism, TypeScript behaviors, and <code>.kiw</code> components.</td>
 </tr>
 <tr>
 <td align="left"><strong>7.</strong></td>
 <td align="left"><a href="/data-services"><strong>Data, Storage &amp; Services</strong></a></td>
-<td align="left">Multi-driver ORM (<code>hub/*</code> adapters), object storage, virtual filesystem, caching, transactional mail, and payments.</td>
+<td align="left">ORM (<code>go/data/*</code>), caching, search, filesystem, object storage, mail, and payments.</td>
 </tr>
 <tr>
 <td align="left"><strong>8.</strong></td>
 <td align="left"><a href="/security-platforms"><strong>Security &amp; Ecosystem Platforms</strong></a></td>
-<td align="left">Security controls, <code>auth</code> IAM platform, <code>cloud</code> hybrid PaaS, <code>agent</code> AI engine, and <code>dash</code> virtual workspace.</td>
+<td align="left">Security controls, <code>auth</code>, <code>cloud</code>, <code>agent</code>, and <code>dash</code>.</td>
 </tr>
 <tr>
 <td align="left"><strong>9.</strong></td>
 <td align="left"><a href="/cli-reference"><strong>CLI Reference</strong></a></td>
-<td align="left">Complete <code>krew</code> command catalog, <code>krew</code> CLI flag schema, and task automation.</td>
+<td align="left"><code>krew</code> commands, configuration, and scripting.</td>
 </tr>
 <tr>
 <td align="left"><strong>10.</strong></td>
 <td align="left"><a href="/guides"><strong>Guides &amp; Best Practices</strong></a></td>
-<td align="left">Architectural design invariants, open-core licensing rules, and production deployment playbooks.</td>
+<td align="left">Deployment, operations, agentic development, and open-core licensing.</td>
 </tr>
 <tr>
 <td align="left"><strong>11.</strong></td>
 <td align="left"><a href="/architecture"><strong>Architecture Deep-Dive</strong></a></td>
-<td align="left">Platform engineering: layered pyramid, ecosystem DAG, scope levels, and data flow.</td>
+<td align="left">Dependency boundaries, repo DAG, scope levels, and data flow.</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2 id="next-steps">Next Steps</h2>
-<p>To begin building with Krewire, explore the subchapters in order:</p>
 <ul>
-<li>Proceed to <a href="/overview/why-krewire"><strong>1.1 Why Krewire? →</strong></a></li>
-<li>Jump to <a href="/getting-started"><strong>2. Getting Started →</strong></a></li>
-<li>Or dive into <a href="/workloads"><strong>3. Workloads in Depth →</strong></a></li>
+<li>Read <a href="/overview/why-krewire"><strong>1.1 Why Krewire? →</strong></a></li>
+<li>Start building with <a href="/getting-started"><strong>2. Getting Started →</strong></a></li>
+<li>Browse <a href="/ui"><strong>6. Krewire UI →</strong></a></li>
 </ul>
 </article>
     

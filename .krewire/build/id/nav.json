@@ -4,7 +4,7 @@
   "items": [
     {
       "label": "1",
-      "title": "Ringkasan Ekosistem (Overview)",
+      "title": "Ikhtisar",
       "path": "/id/overview",
       "next": "/id/overview/why-krewire",
       "subs": [
