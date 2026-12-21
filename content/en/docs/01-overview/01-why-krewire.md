@@ -1,117 +1,101 @@
 ---
 title: "Why Krewire?"
-description: "Why Go is the architectural foundation, how Krewire eliminates toolchain fragmentation, and the progressive enhancement pipeline."
-date: "2026-12-02"
+description: "Why Go is the foundation, what Krewire actually ships today, and how modular libraries replace fragmented toolchains."
+date: "2026-12-22"
 ---
 
 # Why Krewire?
 
-Modern software engineering is plagued by **toolchain fragmentation**. Building a production web service typically forces engineering teams to juggle three or four programming languages, disparate configuration formats, and disconnected build pipelines.
+Building a real product usually forces you to maintain three or four languages, separate bundlers, mismatched configs, and fragile deployment pipelines.
 
-Krewire solves this problem by offering **Modular Go Libraries for Every Workload**.
+Krewire replaces that sprawl with **modular Go libraries**, a **thin browser TypeScript layer**, and **one CLI (`krew`)** — with zero vendor lock-in and zero unused dependencies compiled into your binary.
 
 ---
 
-## 1. The Problem: Toolchain Fragmentation
+## 1. The Problem It Solves
 
-A typical web product lifecycle begins simply and quickly fractures as requirements expand:
+A typical web stack splits into disconnected toolchains as soon as a project grows:
 
 ```text
-Typical Modern Stack:
-├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js (JavaScript/TypeScript)
-├── Backend API:     Go (Gin/Fiber) or Python (FastAPI) or Ruby on Rails
-├── Background Jobs: Python + Celery + Redis or Node + BullMQ
-├── CLI Tooling:     Go (Cobra) or Rust (Clap)
-├── Documentation:   Docusaurus or MkDocs or Hugo
-└── Infrastructure:  Terraform/HCL or Pulumi or CloudFormation
+Typical Multi-Stack Project:
+├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js
+├── Backend API:     Go / Python / Node + separate ORM & auth setup
+├── Docs Site:       Docusaurus / MkDocs / Hugo
+├── Background Jobs: Celery + Redis or BullMQ
+├── CLI / TUI Tool:  Separate language or ad-hoc scripts
+└── Assets & Cache:  Manual hash/version wiring across build tools
 ```
 
-### The Cost of Fragmentation
+The cost shows up immediately:
 
-- **Context Switching:** Developers constantly bounce between JavaScript, Python, Go, and HCL syntaxes.
-- **Dependency Hell:** A single `npm install` pulls thousands of unvetted third-party packages, creating security risks, breaking SemVer updates, and massive `node_modules` folders.
-- **Incompatible Deployment Pipelines:** Frontends deploy to Vercel/Netlify; backends run in Docker containers on ECS/Kubernetes; workers run as separate processes; infrastructure deploys via Terraform Cloud.
-- **Rewrite Tax:** When a simple static site requires interactive features or backend APIs, teams are forced into expensive, risky architectural rewrites.
+- **Context switching** across languages, config formats, and build systems.
+- **Heavy dependency trees** where a single `npm install` pulls thousands of transitive packages into CI and production.
+- **Rewrite tax** when a static site needs auth, a database, or interactive components.
 
 ---
 
-## 2. The Krewire Solution
+## 2. What Krewire Actually Ships Today
 
-Krewire unifies all of these workloads under **Go**, **`krew`**, and **zero-configuration convention** (with zero-configuration conventions available strictly as an optional override):
+Every capability below is implemented and used in production across Krewire's own portals (`krewire.com`, `docs.krewire.com`, `auth.krewire.com`, `dash.krewire.com`, `cloud.krewire.com`, `pkg.krewire.com`, `course.krewire.com`, `open.krewire.com`):
 
-| Workload | Traditional Fragmented Approach | The Krewire Approach |
+| Need | Actual Package / Command | What You Get |
 | :--- | :--- | :--- |
-| **Static Site** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts`) |
-| **Documentation** | Docusaurus / GitBook / MkDocs | `krew build --target book` (`book` Markdown engine + hybrid `/docs`) |
-| **Web Monolith** | Laravel / Django / Next.js + Node | `krew run` / `krew dev` (`app`, `web`, `orm`, `hub/*` single binary) |
-| **CLI & TUI** | Python Click / Node / Cobra | `krew run` (`tui/core`, `tui/term` reactive terminal) |
-| **Background Jobs** | Celery + Python + Redis / Sidekiq | `krew worker` (queues, retries, DLQ, cron) |
-| **Microservices** | Spring Boot / Express / Go kit | `krew run` (`cloud`, `resilience`, `observe` OTel) |
-| **Cloud Infra** | Terraform / HCL / CloudFormation | `krew deploy --target infra` (Go IaC declarations) |
-| **API Gateway** | Nginx / Kong / Envoy config | `krew gateway` (`web/gateway` declarative reverse proxy) |
-| **Client Interactivity** | React / Vue / Angular + bundlers | **KrewireTS** (`ui/ts` scoped reactivity) or `krew build --target wasm` (`runtime`) |
+| **Static Docs & Books** | `krew build --target book` (`pkg.krewire.com/go/web/docs`) | Markdown chapters, bilingual i18n, search index, nav manifest, reading progress, and automatic SHA-256 asset hashing (`?v=<hash>`). |
+| **Static Sites & SSR** | `krew build` (`pkg.krewire.com/go/web/http`, `router`, `server`) | `.kiw` templates, server-side rendering, radix routing, and static asset bundling via `krew bundle`. |
+| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **102 `.kiw` components**, modular CSS tokens & glassmorphism (`go/ui/styles/src/`), and pure TypeScript browser modules (`go/ui/ts/embedded/`). |
+| **Application Runtime** | `pkg.krewire.com/go/app` + `@krewire/app` | Dependency container, typed config, HTTP/data/mail/worker wiring, security helpers, and scaffold utilities. |
+| **Database & ORM** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`) | One query & migration workflow (`krew migrate`, `krew seed`) with swappable database and cache drivers. |
+| **TUI Library** | `pkg.krewire.com/go/tui` + `@krewire/tui` | Reactive terminal components and CLI prompt tooling. |
+| **Testing Library** | `pkg.krewire.com/go/app/testkit` + `@krewire/test` | Reusable test harnesses alongside standard `go test` and `krew test`. |
+| **WebAssembly** | `krew build --target wasm` (`pkg.krewire.com/go/runtime`) | Compile interactive Go modules directly to WASM when needed. |
+| **AI & MCP** | `pkg.krewire.com/go/mcp`, `pkg.krewire.com/go/ai`, `krew mcp` | Built-in Model Context Protocol server and agent tooling for coding assistants. |
+| **Single CLI** | `krew` | `new`, `init`, `dev`, `build`, `bundle`, `serve`, `run`, `test`, `verify`, `vet`, `fmt`, `migrate`, `seed`, `deploy`, `worker`, `gateway`, `mcp`, `compact`, `doctor`, `release`, `auth`. |
 
 ---
 
-## 3. The Three Pillars: Secure, Sustainable, Scalable
+## 3. Repository Footprint
 
-Krewire is not a monolithic framework — it is a suite of **modular Go libraries** and an end-to-end **digital SDLC ecosystem**, from the first line of specification (upstream) to production operations and maintenance (downstream). Every capability it ships must pass three pillars before it lands:
+Krewire is organized as **independent, downward-only libraries** — never a monolithic dependency blob:
 
-| Pillar | What it means | What it looks like in Krewire |
-| :--- | :--- | :--- |
-| **Secure** | Safety is the default, not an add-on or a paid tier. | Stdlib-first dependency graph, `SafePath` traversal guards, secure-by-default HTTP primitives, OWASP/CWE-aligned controls, `${env:NAME}` secrets, WASM sandboxing, and spec-traceable tests anyone can check. |
-| **Sustainable** | A single builder can still read, run, and afford it a decade from now. | Single `CGO_ENABLED=0` static binaries with embedded assets, opt-in batteries that cost zero when unused, boring proven parts, no license fees, and a learn-by-shipping community. |
-| **Scalable** | Growth is additive, not a rewrite. | The progressive pipeline (below): each stage is an opt-in, reversible battery, so a $5 VPS product can reach hyperscale without being re-architected. |
+- **16 Go modules** under `pkg.krewire.com/go/*`: `ai`, `api`, `app`, `async`, `cloud`, `core`, `data`, `devtools`, `mcp`, `messaging`, `observability`, `runtime`, `security`, `tui`, `ui`, `web`.
+- **9 TypeScript packages** under `@krewire/*`: `ai`, `app`, `core`, `mcp`, `security`, `test`, `tui`, `ui`, `web`.
+- **142 bilingual docs chapters** (EN at `/` and ID at `/id/`) built directly with `krew build --target book`.
 
-These pillars give "Why Krewire?" a concrete answer for every stage of the lifecycle: one specification discipline, zero-config conventions, one CLI (`krew`), and one language (Go).
+Each module owns its own `go.mod` or `package.json`. If you only need `go/data/orm` or `go/web/docs`, you do not pull `ai`, `cloud`, or `worker` into your build.
 
 ---
 
-## 4. Why Go as the Architectural Foundation?
+## 4. The Three Pillars: Secure, Sustainable, Scalable
 
-Choosing Go is **architectural, not preferential**:
-
-1. **Standard Library Completeness:** Go's standard library (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) provides production-grade networking, templating, and asset embedding out of the box. Foundational `krewire/*` modules remain 100% stdlib, while third-party database drivers and frontend bridges are cleanly isolated in `hub/*`.
-2. **True Static Single Binaries (`CGO_ENABLED=0`):** A single `go build` produces a statically linked, CGO-free binary containing compiled code, `.kiw` templates, and static assets. Binaries start quickly with small memory footprints (10–30 MB RAM is a design target, not yet a published benchmark).
-3. **One Tooling Gate:** A single command pipeline (`gofmt`, `go vet`, `go test`, `krew verify`) checks and formats every workload in your repository — from frontend SSG to cloud infrastructure plans.
-4. **Compile Speed & Concurrency:** Go compiles in seconds and offers lightweight goroutines that handle tens of thousands of concurrent network connections without thread exhaustion.
-5. **No Virtual Machine or Interpreter Tax:** Unlike Node.js or Python, Go requires no runtime environment managers (`nvm`, `venv`), eliminating version drift between local laptops and production containers.
+| Pillar | Concrete Implementation in Krewire |
+| :--- | :--- |
+| **Secure** | Stdlib-first Go modules, typed config & env-based secrets (no hardcoded credentials), path traversal guards, and explicit security/auth modules (`go/security`, `auth.krewire.com`). |
+| **Sustainable** | `CGO_ENABLED=0` static binaries, zero-config `krew build` output in `.krewire/build/`, automatic asset content hashing (`?v=<8-char-sha256>`), and one quality gate (`gofmt`, `go vet`, `go test`, `go build`). |
+| **Scalable** | Independent modules and swappable providers (`sqlite` ↔ `postgres` ↔ `mysql`, local `fs` ↔ `storage`, in-memory ↔ `redis`) so growth is additive instead of a rewrite. |
 
 ---
 
-## 5. The Progressive Pipeline
+## 5. Why Go as the Foundation?
 
-In Krewire, system growth is an **incremental upgrade**, not a rewrite. Your product evolves naturally through standardized pipeline stages:
-
-```text
-[P0] Static Site / Book (site, book)
-       │
-       ▼ (Add KrewireTS reactivity or WebAssembly islands)
-[P1] Interactive Static (ui/ts & runtime WASM)
-       │
-       ▼ (Add server routes, database via hub/*, session auth)
-[P2] Web Monolith (Single Binary app)
-       │
-       ▼ (Refactor into internal domain packages)
-[P3] Modular Monolith
-       │
-       ▼ (Optional: Extract high-traffic modules)
-[P4/P5] Headless Split, Workers & Microservices
-       │
-       ▼ (Automate cloud topology)
-[P6] Cloud Infra & Distributed Mesh
-```
-
-### Why the Progressive Pipeline Matters
-
-- **No File Moved Twice:** You never throw away code. Your `.kiw` components, layouts, and Go business logic carry forward intact from P0 to P6.
-- **Reversible by Provider Swap:** A database (`orm` + `hub/sqlite` → `hub/postgres`), cache (`cache` → `hub/redis`), or service module can run in-process during development and scale out in production by changing configuration — never business logic.
-- **Zero Cost When Unused:** Because every Krewire repository is a multi-module monorepo without a root `go.mod`, a static documentation site never compiles microservice or worker packages into its output.
+1. **Production-ready stdlib:** `net/http`, `html/template`, `embed`, `context`, `log/slog`, and `testing` cover most infrastructure needs without heavy third-party stacks.
+2. **Single static binary (`CGO_ENABLED=0`):** Code, templates, and assets ship as one portable artifact with no runtime version manager (`nvm`, `venv`) on the server.
+3. **One tooling gate:** `gofmt -l .`, `go vet ./...`, `go test ./...`, and `CGO_ENABLED=0 go build ./...` apply uniformly across every Go module.
+4. **Fast compile & built-in concurrency:** Services compile in seconds and handle concurrent I/O natively with goroutines.
+5. **Browser TS where browsers need it:** Client interactivity and DOM behaviors live in pure TypeScript under `ts/ui/` and are bundled cleanly into `assets/krewire.js` — never mixed as unmaintained inline JS strings inside Go templates.
 
 ---
 
-## 6. Summary
+## 6. How Growth Works (Without Rewrites)
 
-Krewire eliminates the cognitive overhead of modern software development. With one language, one CLI, and zero-configuration conventions, developers spend less time fighting build tools and more time shipping software.
+Start with the smallest module you need and add capabilities only when requirements justify them:
 
-Next, discover the underlying principles: proceed to [**1.2 Philosophy →**](/overview/philosophy) or explore [**1.3 Krewire Workloads →**](/overview/krewire-workloads).
+1. **Docs / Static site:** `go/web/docs` or `krew build` → `.krewire/build/` with hashed `krewire.css` & `krewire.js`.
+2. **Interactive UI:** Add `.kiw` components from `go/ui/components` and TypeScript behaviors from `@krewire/ui` (or `krew build --target wasm`).
+3. **Fullstack app:** Compose `go/app`, `go/web`, and `go/data` into one Go binary with SQLite or PostgreSQL and `krew migrate`.
+4. **Distributed services:** Add `go/async`, `go/messaging`, `go/observability`, `go/cloud`, and `krew worker` / `krew gateway` as traffic grows.
+
+No rewrite between stages. Unused modules cost zero bytes.
+
+---
+
+Next: [**1.2 Philosophy →**](/overview/philosophy) or [**1.3 Krewire Workloads →**](/overview/krewire-workloads).

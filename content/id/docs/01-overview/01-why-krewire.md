@@ -1,117 +1,101 @@
 ---
 title: "Mengapa Krewire?"
-description: "Mengapa Go menjadi fondasi arsitektur, bagaimana Krewire mengeliminasi fragmentasi toolchain, dan alur peningkatan progresif."
-date: "2026-12-02"
+description: "Mengapa Go menjadi fondasi, apa yang benar-benar sudah diimplementasikan di Krewire hari ini, dan bagaimana pustaka modular menggantikan toolchain yang terfragmentasi."
+date: "2026-12-22"
 ---
 
 # Mengapa Krewire?
 
-Rekayasa perangkat lunak modern kerap terhambat oleh **fragmentasi toolchain**. Membangun layanan web produksi biasanya memaksa tim rekayasa mengelola tiga atau empat bahasa pemrograman berbeda, format konfigurasi yang terpisah-pisah, dan alur build yang terputus satu sama lain.
+Membangun produk nyata biasanya memaksa tim memelihara tiga sampai empat bahasa pemrograman, bundler yang terpisah, format konfigurasi yang berbeda-beda, dan pipeline deployment yang rapuh.
 
-Krewire memecahkan masalah ini dengan menyediakan **Pustaka Go Modular untuk Setiap Workload**.
+Krewire menggantikan fragmentasi itu dengan **pustaka Go modular**, **lapisan TypeScript ramping untuk browser**, dan **satu CLI (`krew`)** — tanpa *vendor lock-in* dan tanpa dependensi tak terpakai yang ikut terkompilasi ke binary Anda.
 
 ---
 
-## 1. Masalah: Fragmentasi Toolchain
+## 1. Masalah yang Diselesaikan
 
-Siklus hidup produk web pada umumnya dimulai secara sederhana, tetapi cepat terpecah saat kebutuhan fitur bertambah:
+Stack web modern umumnya terpecah menjadi banyak toolchain begitu proyek berkembang:
 
 ```text
-Tumpukan Modern Tipikal:
-├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js (JavaScript/TypeScript)
-├── Backend API:     Go (Gin/Fiber) atau Python (FastAPI) atau Ruby on Rails
-├── Background Jobs: Python + Celery + Redis atau Node + BullMQ
-├── CLI Tooling:     Go (Cobra) atau Rust (Clap)
-├── Dokumentasi:     Docusaurus atau MkDocs atau Hugo
-└── Infrastruktur:   Terraform/HCL atau Pulumi atau CloudFormation
+Proyek Multi-Stack Umum:
+├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js
+├── Backend API:     Go / Python / Node + setup ORM & auth terpisah
+├── Situs Docs:      Docusaurus / MkDocs / Hugo
+├── Background Jobs: Celery + Redis atau BullMQ
+├── CLI / TUI Tool:  Bahasa berbeda atau skrip ad-hoc
+└── Aset & Cache:    Konfigurasi hash/versi manual di tiap build tool
 ```
 
-### Dampak dan Biaya Fragmentasi
+Biayanya langsung terasa:
 
-- **Peralihan Konteks (Context Switching):** Pengembang terus-menerus berpindah antara sintaksis JavaScript, Python, Go, dan HCL.
-- **Neraka Dependensi (Dependency Hell):** Satu perintah `npm install` menarik ribuan paket pihak ketiga tanpa kurasi ketat, memicu risiko keamanan, konflik SemVer, dan direktori `node_modules` yang membengkak.
-- **Alur Deployment yang Tidak Serasi:** Frontend dideploy ke Vercel/Netlify; backend berjalan di container Docker pada ECS/Kubernetes; worker berjalan sebagai proses terpisah; infrastruktur dideploy via Terraform Cloud.
-- **Pajak Penulisan Ulang (Rewrite Tax):** Ketika situs statis sederhana membutuhkan fitur interaktif atau API backend, tim sering kali dipaksa melakukan penulisan ulang arsitektur yang mahal dan berisiko tinggi.
+- **Context switching** antar bahasa, format konfigurasi, dan sistem build.
+- **Pohon dependensi besar** di mana satu `npm install` menarik ribuan paket transitif ke CI dan produksi.
+- **Biaya rewrite** ketika situs statis mulai membutuhkan autentikasi, database, atau komponen interaktif.
 
 ---
 
-## 2. Solusi Krewire
+## 2. Apa yang Benar-Benar Sudah Ada di Krewire
 
-Krewire menyatukan seluruh jenis workload ini di bawah payung **Go**, **`krew`**, dan **konvensi zero-configuration** (dengan konvensi *zero-configuration* tersedia khusus sebagai override opsional):
+Setiap kemampuan berikut sudah diimplementasikan dan dipakai langsung di portal produksi Krewire (`krewire.com`, `docs.krewire.com`, `auth.krewire.com`, `dash.krewire.com`, `cloud.krewire.com`, `pkg.krewire.com`, `course.krewire.com`, `open.krewire.com`):
 
-| Workload | Pendekatan Terfragmentasi Tradisional | Pendekatan Krewire |
+| Kebutuhan | Paket / Perintah Aktual | Yang Anda Dapatkan |
 | :--- | :--- | :--- |
-| **Situs Statis** | Node.js + Astro / Hugo / Next.js | `krew build --target site` (`web/ssg`, `ui/kiw`, `ui/styles`, `ui/ts`) |
-| **Dokumentasi** | Docusaurus / GitBook / MkDocs | `krew build --target book` (engine markdown `book` + mount hybrid `/docs`) |
-| **Monolit Web** | Laravel / Django / Next.js + Node | `krew run` / `krew dev` (`app`, `web`, `orm`, `hub/*` single binary) |
-| **CLI & TUI** | Python Click / Node / Cobra | `krew run` (`tui/core`, `tui/term` antarmuka terminal reaktif) |
-| **Tugas Latar Belakang** | Celery + Python + Redis / Sidekiq | `krew worker` (antrean, retry, DLQ, cron) |
-| **Microservices** | Spring Boot / Express / Go kit | `krew run` (`cloud`, `resilience`, `observe` OTel) |
-| **Infrastruktur Cloud** | Terraform / HCL / CloudFormation | `krew deploy --target infra` (deklarasi Go IaC) |
-| **Gateway API** | Konfigurasi Nginx / Kong / Envoy | `krew gateway` (`web/gateway` reverse proxy deklaratif) |
-| **Interaktivitas Klien** | React / Vue / Angular + bundler | **KrewireTS** (`ui/ts` reaktivitas ter-scope) atau `krew build --target wasm` (`runtime`) |
+| **Dokumentasi & Buku Statis** | `krew build --target book` (`pkg.krewire.com/go/web/docs`) | Bab Markdown, i18n dwibahasa, indeks pencarian, manifest navigasi, progres belajar, dan *content-hash* otomatis SHA-256 (`?v=<hash>`). |
+| **Situs Statis & SSR** | `krew build` (`pkg.krewire.com/go/web/http`, `router`, `server`) | Template `.kiw`, *server-side rendering*, routing radix, dan bundling aset statis via `krew bundle`. |
+| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **102 komponen `.kiw`**, token CSS modular & glassmorphism (`go/ui/styles/src/`), serta modul browser TypeScript murni (`go/ui/ts/embedded/`). |
+| **Runtime Aplikasi** | `pkg.krewire.com/go/app` + `@krewire/app` | Container dependensi, konfigurasi bertipe, wiring HTTP/data/mail/worker, utilitas keamanan, dan scaffolding. |
+| **Database & ORM** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`) | Satu alur query & migrasi (`krew migrate`, `krew seed`) dengan driver database dan cache yang dapat ditukar. |
+| **TUI Library** | `pkg.krewire.com/go/tui` + `@krewire/tui` | Komponen terminal reaktif dan prompt CLI. |
+| **Testing Library** | `pkg.krewire.com/go/app/testkit` + `@krewire/test` | Harness pengujian siap pakai berdampingan dengan `go test` standar dan `krew test`. |
+| **WebAssembly** | `krew build --target wasm` (`pkg.krewire.com/go/runtime`) | Kompilasi modul Go interaktif ke WASM saat dibutuhkan. |
+| **AI & MCP** | `pkg.krewire.com/go/mcp`, `pkg.krewire.com/go/ai`, `krew mcp` | Server Model Context Protocol bawaan dan perkakas agen untuk asisten coding. |
+| **CLI Tunggal** | `krew` | `new`, `init`, `dev`, `build`, `bundle`, `serve`, `run`, `test`, `verify`, `vet`, `fmt`, `migrate`, `seed`, `deploy`, `worker`, `gateway`, `mcp`, `compact`, `doctor`, `release`, `auth`. |
 
 ---
 
-## 3. Tiga Pilar: Secure, Sustainable, Scalable
+## 3. Struktur Repositori Aktual
 
-Krewire bukanlah framework monolitik kaku — Krewire adalah rangkaian **pustaka modular Go** dan ekosistem **SDLC digital menyeluruh**, dari baris spesifikasi pertama (hulu) hingga operasi produksi dan pemeliharaan (hilir). Setiap kapabilitas wajib lolos dari tiga pilar berikut:
+Krewire disusun sebagai **pustaka independen dengan dependensi satu arah ke bawah** — bukan satu paket monolitik besar:
 
-| Pilar | Makna | Penerapan Nyata di Krewire |
-| :--- | :--- | :--- |
-| **Secure** | Keamanan adalah standar utama, bukan fitur tambahan atau paket berbayar. | Grafik dependensi stdlib-first, penjaga traversal `SafePath`, primitif HTTP aman secara default, kontrol selaras OWASP/CWE, rahasia via `${env:NAME}`, isolasi sandbox WASM, dan pengujian berbasis spesifikasi transparan. |
-| **Sustainable** | Pengembang tunggal masih dapat membaca, menjalankan, dan membiayainya satu dekade ke depan. | Binary statis tunggal `CGO_ENABLED=0` dengan aset tersemat, baterai opsional berbiaya nol saat tidak digunakan, komponen teruji, bebas biaya lisensi, dan komunitas belajar sambil berkarya. |
-| **Scalable** | Pertumbuhan bersifat aditif, bukan perombakan total. | Alur bertahap (progressive pipeline): setiap tahap dapat diaktifkan atau dikembalikan secara fleksibel, sehingga produk pada VPS $5 dapat berkembang hingga hyperscale tanpa rombak arsitektur. |
+- **16 modul Go** di `pkg.krewire.com/go/*`: `ai`, `api`, `app`, `async`, `cloud`, `core`, `data`, `devtools`, `mcp`, `messaging`, `observability`, `runtime`, `security`, `tui`, `ui`, `web`.
+- **9 paket TypeScript** di `@krewire/*`: `ai`, `app`, `core`, `mcp`, `security`, `test`, `tui`, `ui`, `web`.
+- **142 bab dokumentasi dwibahasa** (EN di `/` dan ID di `/id/`) yang dibangun langsung dengan `krew build --target book`.
 
-Pilar-pilar ini memberi jawaban konkret untuk setiap tahapan siklus rekayasa: satu disiplin spesifikasi, konvensi zero-configuration, satu CLI (`krew`), dan satu bahasa (Go).
+Setiap modul memiliki `go.mod` atau `package.json` sendiri. Jika Anda hanya membutuhkan `go/data/orm` atau `go/web/docs`, modul `ai`, `cloud`, atau `worker` tidak ikut masuk ke build Anda.
 
 ---
 
-## 4. Mengapa Go sebagai Fondasi Arsitektur?
+## 4. Tiga Pilar: Secure, Sustainable, Scalable
 
-Pemilihan bahasa Go adalah keputusan **arsitektural, bukan sekadar preferensi pribadi**:
-
-1. **Kelengkapan Pustaka Standar (Stdlib):** Pustaka standar Go (`net/http`, `html/template`, `embed`, `context`, `log/slog`, `flag`) menyediakan jaringan kelas produksi, templating, dan penyematan aset bawaan. Modul dasar `krewire/*` tetap 100% stdlib, sementara driver database pihak ketiga dan bridge frontend diisolasi rapi di `hub/*`.
-2. **Binary Statis Tunggal Sejati (`CGO_ENABLED=0`):** Satu perintah `go build` menghasilkan binary mandiri bebas CGO yang memuat kode terkompilasi, template `.kiw`, serta aset web. Binary mulai dengan cepat dan memakai memori kecil (10–30 MB RAM adalah target desain, belum berupa benchmark yang dipublikasikan).
-3. **Satu Gerbang Tooling:** Satu alur perintah (`gofmt`, `go vet`, `go test`, `krew verify`) memvalidasi dan memformat seluruh workload di repositori Anda — dari SSG frontend hingga rancangan infrastruktur cloud.
-4. **Kecepatan Kompilasi & Konkurensi:** Go mengompilasi dalam hitungan detik dan menawarkan goroutine ringan yang mampu menangani puluhan ribu koneksi jaringan konkuren tanpa kehabisan thread.
-5. **Bebas Beban Mesin Virtual atau Interpreter:** Berbeda dengan Node.js atau Python, Go tidak memerlukan pengelolaan environment runtime (`nvm`, `venv`), sehingga terbebas dari masalah perbedaan versi antara laptop pengembang dan server produksi.
+| Pilar | Implementasi Nyata di Krewire |
+| :--- | :--- |
+| **Secure** | Modul Go berbasis stdlib, konfigurasi bertipe & secret berbasis env (tanpa kredensial hardcoded), guard path traversal, serta modul keamanan/autentikasi eksplisit (`go/security`, `auth.krewire.com`). |
+| **Sustainable** | Binary statis `CGO_ENABLED=0`, output `krew build` terstandar di `.krewire/build/`, *content-hash* aset otomatis (`?v=<8-char-sha256>`), dan satu gerbang kualitas (`gofmt`, `go vet`, `go test`, `go build`). |
+| **Scalable** | Modul independen dan provider yang bisa ditukar (`sqlite` ↔ `postgres` ↔ `mysql`, `fs` lokal ↔ `storage`, in-memory ↔ `redis`) sehingga pertumbuhan bersifat aditif, bukan rewrite. |
 
 ---
 
-## 5. Alur Progresif (Progressive Pipeline)
+## 5. Mengapa Go sebagai Fondasi?
 
-Di Krewire, ekspansi sistem adalah **peningkatan bertahap yang mulus**, bukan penulisan ulang. Produk Anda berevolusi secara alami melalui tahapan standar:
-
-```text
-[P0] Situs Statis / Buku Dokumentasi (site, book)
-       │
-       ▼ (Tambahkan reaktivitas KrewireTS atau pulau WebAssembly)
-[P1] Statis Interaktif (ui/ts & runtime WASM)
-       │
-       ▼ (Tambahkan rute server, database via hub/*, sesi auth)
-[P2] Monolit Web (Single Binary app)
-       │
-       ▼ (Refaktor ke paket domain internal)
-[P3] Monolit Modular
-       │
-       ▼ (Opsional: Ekstrak modul dengan beban tinggi)
-[P4/P5] Headless Split, Worker & Microservices
-       │
-       ▼ (Otomasi topologi cloud)
-[P6] Cloud Infra & Distributed Mesh
-```
-
-### Mengapa Alur Progresif Sangat Krusial?
-
-- **Tidak Ada Kode yang Dipindah Dua Kali:** Anda tidak pernah membuang kode yang sudah ditulis. Komponen `.kiw`, layout, dan logika bisnis Go tetap utuh dari P0 hingga P6.
-- **Dapat Dibalikkan dengan Penggantian Provider:** Database (`orm` + `hub/sqlite` → `hub/postgres`), cache (`cache` → `hub/redis`), atau modul service dapat berjalan in-process selama pengembangan dan diskalakan di produksi cukup dengan mengubah konfigurasi — tanpa mengubah logika bisnis.
-- **Biaya Nol Saat Tidak Digunakan:** Karena setiap repositori Krewire adalah monorepo multi-modul tanpa `go.mod` di root, situs dokumentasi statis tidak pernah mengompilasi paket microservice atau worker ke dalam hasil akhirnya.
+1. **Stdlib siap produksi:** `net/http`, `html/template`, `embed`, `context`, `log/slog`, dan `testing` mencakup sebagian besar kebutuhan inti tanpa tumpukan dependensi berat.
+2. **Satu binary statis (`CGO_ENABLED=0`):** Kode, template, dan aset dikemas sebagai satu artefak portabel tanpa runtime manager (`nvm`, `venv`) di server.
+3. **Satu gerbang kualitas:** `gofmt -l .`, `go vet ./...`, `go test ./...`, dan `CGO_ENABLED=0 go build ./...` berlaku seragam di seluruh modul Go.
+4. **Kompilasi cepat & konkurensi bawaan:** Layanan dikompilasi dalam hitungan detik dan menangani I/O konkuren secara alami lewat goroutine.
+5. **TypeScript murni hanya di sisi browser:** Interaktivitas klien dan perilaku DOM hidup di `ts/ui/` lalu dibundel ke `assets/krewire.js` — bukan string JS inline yang sulit dirawat di dalam Go.
 
 ---
 
-## 6. Rangkuman
+## 6. Bertumbuh Tanpa Rewrite
 
-Krewire memangkas beban kognitif dalam pengembangan perangkat lunak modern. Dengan satu bahasa, satu CLI, dan konvensi zero-configuration, para pengembang dapat lebih fokus menciptakan nilai produk daripada berkutat dengan kerumitan alat build.
+Mulai dari modul terkecil yang Anda butuhkan, lalu tambah kapabilitas hanya saat kebutuhan bisnis menuntutnya:
 
-Selanjutnya, pelajari prinsip-prinsip yang mendasarinya: lanjutkan ke [**1.2 Filosofi Inti →**](/overview/philosophy) atau telusuri [**1.3 Workload Krewire →**](/overview/krewire-workloads).
+1. **Dokumentasi / situs statis:** `go/web/docs` atau `krew build` → `.krewire/build/` lengkap dengan hash `krewire.css` & `krewire.js`.
+2. **UI interaktif:** Tambahkan komponen `.kiw` dari `go/ui/components` dan behavior TypeScript dari `@krewire/ui` (atau `krew build --target wasm`).
+3. **Aplikasi fullstack:** Komposisikan `go/app`, `go/web`, dan `go/data` menjadi satu binary Go dengan SQLite atau PostgreSQL serta `krew migrate`.
+4. **Layanan terdistribusi:** Tambahkan `go/async`, `go/messaging`, `go/observability`, `go/cloud`, dan `krew worker` / `krew gateway` seiring skala meningkat.
+
+Tidak ada rewrite antar tahap. Modul yang tidak dipakai tidak menambah ukuran binary.
+
+---
+
+Lanjutkan ke: [**1.2 Filosofi →**](/overview/philosophy) atau [**1.3 Krewire Workloads →**](/overview/krewire-workloads).
