@@ -45,7 +45,7 @@ CGO_ENABLED=0 go build ./...   # Pure-Go build must succeed
 ## 4. Channels
 
 - **Repositories:** [github.com/krewire](https://github.com/krewire)
-- **Discussions:** [github.com/krewire/krewire.com/discussions](https://github.com/krewire/krewire.com/discussions)
+- **Discussions:** [github.com/krewire/krewire/discussions](https://github.com/krewire/krewire/discussions)
 
 ---
 

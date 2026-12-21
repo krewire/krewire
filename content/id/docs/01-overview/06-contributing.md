@@ -45,7 +45,7 @@ CGO_ENABLED=0 go build ./...   # Build pure-Go harus berhasil
 ## 4. Kanal Komunitas
 
 - **Repositori:** [github.com/krewire](https://github.com/krewire)
-- **Diskusi:** [github.com/krewire/krewire.com/discussions](https://github.com/krewire/krewire.com/discussions)
+- **Diskusi:** [github.com/krewire/krewire/discussions](https://github.com/krewire/krewire/discussions)
 
 ---
 
