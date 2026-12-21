@@ -27,5 +27,5 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 )
 
-replace pkg.krewire.com/go/web/router => ../../../go/web/router
+replace pkg.krewire.com/go/web => ../../../go/web
 replace pkg.krewire.com/go/ui => ../../../go/ui
