@@ -21,7 +21,7 @@ Krewire keeps its core libraries, CLI, and documentation open under the MIT Lice
 
 1. **Sponsor maintenance** via [GitHub Sponsors](https://github.com/sponsors/krewire).
 2. **Contribute code or docs** to [github.com/krewire](https://github.com/krewire) — bug fixes, tests, `.kiw` components, and EN/ID documentation improvements.
-3. **Adopt and report feedback** in [GitHub Discussions](https://github.com/krewire/krewire/discussions) when using Krewire in real projects.
+3. **Adopt and report feedback** in [GitHub Discussions](https://github.com/orgs/krewire/discussions) when using Krewire in real projects.
 
 ---
 

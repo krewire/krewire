@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797882255,
+  "generated_at": 1797882293,
   "docs": [
     {
       "id": "/overview",
@@ -2253,6 +2253,7 @@
         "multi-modul",
         "nama",
         "oidc",
+        "orgs",
         "package",
         "parsing",
         "pengujian",

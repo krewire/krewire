@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797882255,
+  "generated_at": 1797882292,
   "docs": [
     {
       "id": "/overview",
@@ -2276,6 +2276,7 @@
         "oidc",
         "one",
         "or",
+        "orgs",
         "output",
         "ownership",
         "package",

@@ -21,7 +21,7 @@ Krewire menjaga pustaka inti, CLI, dan dokumentasinya tetap terbuka di bawah lis
 
 1. **Sponsor pemeliharaan** lewat [GitHub Sponsors](https://github.com/sponsors/krewire).
 2. **Kontribusi kode atau docs** di [github.com/krewire](https://github.com/krewire) — perbaikan bug, test, komponen `.kiw`, dan dokumentasi EN/ID.
-3. **Adopsi dan beri masukan** di [GitHub Discussions](https://github.com/krewire/krewire/discussions) saat memakai Krewire di proyek nyata.
+3. **Adopsi dan beri masukan** di [GitHub Discussions](https://github.com/orgs/krewire/discussions) saat memakai Krewire di proyek nyata.
 
 ---
 
