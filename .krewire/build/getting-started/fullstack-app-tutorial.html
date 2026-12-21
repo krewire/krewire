@@ -663,29 +663,28 @@ import &#34;embed&#34;
 //go:embed *.sql
 var Files embed.FS
 </code></pre>
-<h3 id="24-open-the-database-and-apply-migrations">2.4 Open the database and apply migrations</h3>
-<p>Open the database with <code>data.OpenDatabase</code> and run the migrations embedded in your binary (<code>migrations.Files</code>) via <code>data.MigrateFS</code>:</p>
+<h3 id="24-configure-the-database-in-env">2.4 Configure the database in <code>.env</code></h3>
+<p>Set <code>DATABASE_URL</code> in your <code>.env</code> (or environment):</p>
+<pre><code class="language-env">DATABASE_URL=sqlite://./todo.db
+</code></pre>
+<p>Krewire opens the connection, binds it in the container (<code>a.DB()</code>), runs migrations on boot, and closes it gracefully on shutdown:</p>
 <pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
+	&#34;log&#34;
 
-	&#34;pkg.krewire.com/go/app/data&#34;
-	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/app&#34;
 	_ &#34;modernc.org/sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
 )
 
-func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
-	db, err := data.OpenDatabase(dsn) // e.g. &#34;sqlite://./todo.db&#34; or &#34;postgres://...&#34;
-	if err != nil {
-		return nil, err
-	}
-	if err := data.MigrateFS(ctx, db, migrations.Files); err != nil {
-		return nil, err
-	}
-	return db, nil
+func main() {
+	a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+		WithMigrations(migrations.Files)
+
+	log.Fatal(a.Run(context.Background()))
 }
 </code></pre>
 <p><strong>Managing migrations with <code>krew</code>:</strong></p>

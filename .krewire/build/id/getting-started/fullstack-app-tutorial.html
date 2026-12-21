@@ -663,29 +663,28 @@ import &#34;embed&#34;
 //go:embed *.sql
 var Files embed.FS
 </code></pre>
-<h3 id="24-buka-database-dan-jalankan-migrasi">2.4 Buka database dan jalankan migrasi</h3>
-<p>Buka database dengan <code>data.OpenDatabase</code> dan jalankan file migrasi yang di-embed ke dalam binary (<code>migrations.Files</code>) melalui <code>data.MigrateFS</code>:</p>
+<h3 id="24-atur-database-di-env">2.4 Atur database di <code>.env</code></h3>
+<p>Atur <code>DATABASE_URL</code> di <code>.env</code> (atau environment):</p>
+<pre><code class="language-env">DATABASE_URL=sqlite://./todo.db
+</code></pre>
+<p>Krewire otomatis membuka koneksi, mengikatnya ke container (<code>a.DB()</code>), menjalankan migrasi saat boot, dan menutupnya dengan rapi saat shutdown:</p>
 <pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
+	&#34;log&#34;
 
-	&#34;pkg.krewire.com/go/app/data&#34;
-	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/app&#34;
 	_ &#34;modernc.org/sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
 )
 
-func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
-	db, err := data.OpenDatabase(dsn) // mis. &#34;sqlite://./todo.db&#34; atau &#34;postgres://...&#34;
-	if err != nil {
-		return nil, err
-	}
-	if err := data.MigrateFS(ctx, db, migrations.Files); err != nil {
-		return nil, err
-	}
-	return db, nil
+func main() {
+	a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+		WithMigrations(migrations.Files)
+
+	log.Fatal(a.Run(context.Background()))
 }
 </code></pre>
 <p><strong>Mengelola migrasi dengan <code>krew</code>:</strong></p>

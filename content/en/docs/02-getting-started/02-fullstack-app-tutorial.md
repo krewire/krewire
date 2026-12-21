@@ -173,32 +173,34 @@ import "embed"
 var Files embed.FS
 ```
 
-### 2.4 Open the database and apply migrations
+### 2.4 Configure the database in `.env`
 
-Open the database with `data.OpenDatabase` and run the migrations embedded in your binary (`migrations.Files`) via `data.MigrateFS`:
+Set `DATABASE_URL` in your `.env` (or environment):
+
+```env
+DATABASE_URL=sqlite://./todo.db
+```
+
+Krewire opens the connection, binds it in the container (`a.DB()`), runs migrations on boot, and closes it gracefully on shutdown:
 
 ```go
 package main
 
 import (
 	"context"
+	"log"
 
-	"pkg.krewire.com/go/app/data"
-	"pkg.krewire.com/go/data/orm"
+	"pkg.krewire.com/go/app"
 	_ "modernc.org/sqlite"
 
 	"todo-app/migrations"
 )
 
-func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
-	db, err := data.OpenDatabase(dsn) // e.g. "sqlite://./todo.db" or "postgres://..."
-	if err != nil {
-		return nil, err
-	}
-	if err := data.MigrateFS(ctx, db, migrations.Files); err != nil {
-		return nil, err
-	}
-	return db, nil
+func main() {
+	a := app.New(app.Config{Name: "todo-app"}).
+		WithMigrations(migrations.Files)
+
+	log.Fatal(a.Run(context.Background()))
 }
 ```
 
