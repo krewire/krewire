@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".krewire/build/**"
+      - "Dockerfile.docs"
+      - "docker-compose.docs.yml"
+      - "docker/nginx.docs.conf"
+
+permissions: {}
+
+jobs:
+  verify-deploy-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify docs container build
+        run: docker build -f Dockerfile.docs -t krewire-docs:ci .
