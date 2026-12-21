@@ -6879,3 +6879,19 @@ html.dark .stat-subtitle, [data-theme="dark"] .stat-subtitle, .dark .stat-subtit
 }
 .cpv-code pre code { background: none; color: inherit; padding: 0; white-space: pre; }
 .cpv-fallback { margin: 0; font-size: 0.85rem; color: var(--muted, #57677d); }
+/* === Docs Readability Overrides === */
+body, body::before {
+  background-image: none !important;
+  background-color: var(--bg) !important;
+}
+.learning-progress-stats {
+  color: var(--fg-muted) !important;
+}
+.learning-progress-fill {
+  background: var(--primary) !important;
+}
+@media (min-width: 1024px) {
+  .sidebar-mobile-nav {
+    display: none !important;
+  }
+}
