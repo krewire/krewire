@@ -508,7 +508,7 @@
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
           <span class="lg-pill lg-step">Lesson 3 of 141</span>
-          <span class="lg-pill lg-time">~7 min read</span>
+          <span class="lg-pill lg-time">~4 min read</span>
           
           
         </div>
@@ -525,10 +525,10 @@
         <div class="lg-block">
           <div class="lg-heading-row">
             <p class="lg-heading">Lesson sections</p>
-            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/4</span>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/3</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-the-three-pillars" class="lg-section-link" data-section-id="1-the-three-pillars">1. The Three Pillars</a></li><li><a href="#2-the-seven-foundational-tenets" class="lg-section-link" data-section-id="2-the-seven-foundational-tenets">2. The Seven Foundational Tenets</a></li><li><a href="#3-mapping-foundations-to-the-three-pillars" class="lg-section-link" data-section-id="3-mapping-foundations-to-the-three-pillars">3. Mapping Foundations to the Three Pillars</a></li><li><a href="#4-next-steps" class="lg-section-link" data-section-id="4-next-steps">4. Next Steps</a></li>
+            <li><a href="#1-the-three-pillars" class="lg-section-link" data-section-id="1-the-three-pillars">1. The Three Pillars</a></li><li><a href="#2-seven-practical-principles" class="lg-section-link" data-section-id="2-seven-practical-principles">2. Seven Practical Principles</a></li><li><a href="#3-mapping-principles-to-pillars" class="lg-section-link" data-section-id="3-mapping-principles-to-pillars">3. Mapping Principles to Pillars</a></li>
           </ol>
         </div>
         
@@ -539,103 +539,67 @@
     </section>
     
     <article class="chapter"><h1 id="philosophy">Philosophy</h1>
-<p>Krewire is guided by a fundamental belief — stated as its <a href="/overview/why-krewire">mission</a>: <strong>make it nearly free — in financial cost, operational burden, and cognitive effort — for anyone to build, own, and operate digital products that are secure, sustainable, and scalable.</strong></p>
-<p>Software should turn builders into sovereign producers, not perpetual renters of proprietary platforms. Krewire is delivered as <strong>Modular Libraries</strong>: independent, single-purpose Go packages that you compose behind one unified CLI (<code>krew</code>) and zero-configuration conventions (with zero-configuration conventions available strictly for optional overrides).</p>
+<p>Krewire is built around one practical goal: <strong>make it simple, affordable, and reliable for developers to build, own, and operate software that lasts.</strong></p>
+<p>Every repository and module follows three pillars — <strong>Secure</strong>, <strong>Sustainable</strong>, and <strong>Scalable</strong> — backed by concrete rules enforced in code and CI.</p>
 <hr>
 <h2 id="1-the-three-pillars">1. The Three Pillars</h2>
-<p>Every architectural decision, package, and capability in the Krewire ecosystem must satisfy three non-negotiable pillars:</p>
 <table>
 <thead>
 <tr>
 <th align="left">Pillar</th>
-<th align="left">Principle</th>
-<th align="left">What it Looks Like in Krewire</th>
+<th align="left">What It Means in Practice</th>
+<th align="left">How Krewire Implements It</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td align="left"><strong>Secure</strong></td>
-<td align="left">Safety is the default, not an enterprise add-on.</td>
-<td align="left">Standard library first, strict downward dependency graphs, <code>SafePath</code> traversal guards, secure-by-default HTTP primitives, OWASP/CWE alignment, sandboxed runtimes, and secrets referenced via <code>${env:NAME}</code> rather than committed.</td>
+<td align="left">Safe defaults from the first commit.</td>
+<td align="left">Stdlib-first Go modules, downward-only dependency boundaries, typed config &amp; env-based secrets (never hardcoded), path traversal guards, and explicit security/auth modules (<code>go/security</code>, <code>auth.krewire.com</code>).</td>
 </tr>
 <tr>
 <td align="left"><strong>Sustainable</strong></td>
-<td align="left">Software a single builder can read, run, and afford decades later.</td>
-<td align="left">Single <code>CGO_ENABLED=0</code> static binaries with embedded templates and assets, zero runtime lock-in, opt-in batteries that cost nothing when unused, and a permanent MIT open-core foundation.</td>
+<td align="left">Readable and cheap to run years from now.</td>
+<td align="left"><code>CGO_ENABLED=0</code> static binaries, embedded assets, independent <code>go.mod</code> / <code>package.json</code> per module, modular CSS &amp; pure <code>.ts</code> browser code, and one unified quality gate.</td>
 </tr>
 <tr>
 <td align="left"><strong>Scalable</strong></td>
-<td align="left">Growth is progressive and additive, never a rewrite.</td>
-<td align="left">Reversible provider contracts (<code>hub/*</code>), standard workload kinds, lateral peer decoupling, and the progressive pipeline allowing products to scale from a $5 VPS to hyperscale without rewriting business logic.</td>
+<td align="left">Add capability without rewriting.</td>
+<td align="left">Swappable data/cache/storage providers (<code>go/data/*</code>), decoupled services communicating via API/OIDC/events, and zero bytes paid for unused modules.</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="2-the-seven-foundational-tenets">2. The Seven Foundational Tenets</h2>
-<p>The three pillars are the outcomes; the following seven tenets are the engineering means through which those outcomes are achieved:</p>
-<h3 id="1-ownership-is-power">1. Ownership is Power</h3>
-<p>Software you rent eventually governs you. When third-party platforms control the build pipeline, the runtime environment, or the deployment targets, they dictate the margins, the pricing, and the rules.</p>
-<p>Krewire builds tools whose output builders own outright:</p>
-<ul>
-<li><strong>Single-Binary Deploys:</strong> Applications compile down to self-contained, statically linked, CGO-free machine code (<code>CGO_ENABLED=0</code>).</li>
-<li><strong>Embedded Assets:</strong> Templates, migrations, and static assets reside inside the binary via Go's <code>embed</code> package.</li>
-<li><strong>Self-Sovereign Data:</strong> Databases, file storage, and cache providers are decoupled behind <code>krewire/*</code> interfaces and <code>hub/*</code> adapters, preventing vendor lock-in.</li>
-<li><strong>Zero Runtime Dependencies:</strong> No required external language interpreters, container runtimes, or proprietary cloud engines.</li>
-</ul>
-<h3 id="2-cost-is-a-design-decision">2. Cost is a Design Decision</h3>
-<p>Near-zero cost is engineered, never discounted. Every unnecessary dependency, indirection, and piece of cleverness charges interest forever — in hosting bills, maintenance overhead, security audits, and onboarding time.</p>
-<p>Krewire rejects stacks that silently exclude builders through prohibitive operational costs:</p>
-<ul>
-<li><strong>Standard Library First:</strong> Foundational <code>krewire/*</code> modules are built on Go's standard library (<code>net/http</code>, <code>html/template</code>, <code>log/slog</code>, <code>context</code>, <code>flag</code>), and database and frontend drivers live in <code>hub/*</code>. Current exception: <code>krewire/web</code> uses third-party image and minification libraries (<code>chai2010/webp</code>, <code>disintegration/imaging</code>, <code>tdewolff/minify</code>, <code>golang.org/x/net</code>).</li>
-<li><strong>Modular Packaging:</strong> Each repository is a pure multi-module monorepo with no root <code>go.mod</code>. Projects import only what they use.</li>
-<li><strong>Efficient Compute:</strong> Small single binaries are designed for modest memory use and fast startup so small workloads fit inexpensive VPS hosts. The 10–30 MB figure is a design target, not a published benchmark (claim <code>C-MEMORY</code> in the documentation claim register).</li>
-<li><strong>Permanent Open Core:</strong> Core layers (Layer 0 through Layer 3) remain MIT-licensed forever. No paid license is ever a prerequisite to build, deploy, or operate a complete system.</li>
-</ul>
-<h3 id="3-one-path-beats-many-choices">3. One Path Beats Many Choices</h3>
-<p>Fragmentation taxes hardest those who can least afford it — early-stage teams, students, and independent developers. Infinite optionality creates decision fatigue and friction.</p>
-<p>Committing to one coherent toolchain transforms fragmented exploration into compounding mastery:</p>
-<ul>
-<li><strong>Zero-Configuration First:</strong> <code>krew</code> infers project identity, workload shape, hybrid <code>/docs</code> mounts, <code>content/&lt;locale&gt;/docs</code> i18n trees, and <code>.krewire/build</code> outputs automatically from directory convention. zero-configuration conventions is strictly optional.</li>
-<li><strong>One CLI:</strong> <code>krew</code> handles scaffolding, local development, testing, quality gates, compilation, AI agent workflows, and deployment across all workloads.</li>
-<li><strong>One Language:</strong> Go powers the entire stack — from backend services, <code>.kiw</code> components, KrewireCSS/KrewireTS compilation, and worker queues to client-side WebAssembly runtimes.</li>
-<li><strong>Universal Mental Model:</strong> Eight workload kinds share identical directory semantics and lifecycle phases.</li>
-</ul>
-<h3 id="4-simple-enough-to-teach-boring-enough-to-trust">4. Simple Enough to Teach, Boring Enough to Trust</h3>
-<p>Security, sustainability, and reliability are outcomes of disciplined restraint, not features bolted on after the fact. Security comes from a minimal attack surface and sane defaults; sustainability comes from boring, battle-tested components; scalability comes from honest engineering rather than speculative abstraction.</p>
-<ul>
-<li><strong>Explicit Over Magic:</strong> No hidden reflection magic, unreadable metaprogramming, or implicit global state.</li>
-<li><strong>Legible Architecture:</strong> Every unit and package enforces Single Responsibility (SRP) and clear cohesion boundaries.</li>
-<li><strong>Auditability:</strong> Codebases engineered with Krewire can be read, understood, and audited by a junior engineer or a third-party security reviewer without proprietary training.</li>
-</ul>
-<h3 id="5-learn-by-shipping-ship-by-learning">5. Learn by Shipping, Ship by Learning</h3>
-<p>True engineering competency is developed on production systems, not synthetic exercises. Learners should build software businesses actually run, and businesses should operate software learners can actually inspect and comprehend.</p>
-<ul>
-<li><strong>Production-Grade Scaffolding:</strong> <code>krew new</code> scaffolds real architectural foundations with structured error handling, health checks, and logging from minute one.</li>
-<li><strong>Documentation as a First-Class Product (Docs-as-Code):</strong> Comprehensive, version-controlled guides, architecture decision records (ADRs), and executable examples live alongside the code.</li>
-<li><strong>Community-Driven SDLC:</strong> Fostering an inclusive developer ecosystem where open collaboration bridges the gap between education and industry.</li>
-</ul>
-<h3 id="6-openness-is-how-we-work-not-just-a-license">6. Openness is How We Work, Not Just a License</h3>
-<p>Trust is earned in the open. Krewire commits to radical legibility across its codebase, roadmap, and development standards.</p>
-<ul>
-<li><strong>Transparent Evolution:</strong> Decisions, architectural compromises, and design choices are documented publicly in version-controlled records.</li>
-<li><strong>Honest Open-Core Ladder:</strong> The commercial ladder (<code>free</code> → <code>pro</code> → <code>team</code> → <code>enterprise</code>) is strictly additive. Enterprise platforms (<code>auth</code>, <code>cloud</code>, <code>dash</code>) add multi-tenant governance and compliance automation, while open-core modules are never crippled or feature-gated.</li>
-<li><strong>Shared Standards:</strong> Tools, linters, and conformance gates (<code>gofmt</code>, <code>go vet</code>, <code>go test</code>, <code>CGO_ENABLED=0 go build</code>) run identically on a developer's laptop and in CI/CD pipelines.</li>
-</ul>
-<h3 id="7-modular-libraries-over-monolithic-frameworks">7. Modular Libraries over Monolithic Frameworks</h3>
-<p>Frameworks impose their conventions, lifecycle traps, and rigid class hierarchies onto your application. When requirements change, teams are forced into catastrophic rewrites.</p>
-<p>Krewire approaches architecture through composable, modular libraries:</p>
-<ul>
-<li><strong>Inversion of Control Stays with You:</strong> You compose Krewire packages into your application's <code>main.go</code>, rather than inheriting an opinionated runtime container.</li>
-<li><strong>Progressive Evolution:</strong> Start with a static documentation portal or landing page (<code>site</code>/<code>book</code>), add server-rendered routes and database models (<code>app</code>), extract intensive tasks into background workers (<code>worker</code>), and decompose into autonomous microservices (<code>service</code>) only when organizational scale demands it.</li>
-<li><strong>Zero Rewrite Tax:</strong> Components, domain business logic, and conventions carry forward intact across each stage of growth.</li>
-</ul>
+<h2 id="2-seven-practical-principles">2. Seven Practical Principles</h2>
+<h3 id="1-own-your-output">1. Own Your Output</h3>
+<p>Applications compile to self-contained static binaries (<code>CGO_ENABLED=0</code>) with templates and static assets embedded via Go's <code>embed</code> package. Static sites and docs build cleanly into <code>.krewire/build/</code> as plain HTML, CSS, and JS you can host anywhere — no proprietary runtime required.</p>
+<h3 id="2-cost-is-a-design-decision">2. Cost Is a Design Decision</h3>
+<p>Every extra dependency adds build time, CI weight, CVEs, and hosting cost. Krewire keeps core modules lean and splits functionality into <strong>16 independent Go modules</strong> (<code>pkg.krewire.com/go/*</code>) and <strong>9 TypeScript packages</strong> (<code>@krewire/*</code>) so you only compile and deploy what you actually import.</p>
+<h3 id="3-one-clear-path">3. One Clear Path</h3>
+<p>Instead of mixing four build tools for one product, Krewire standardizes on one developer CLI (<strong><code>krew</code></strong>) for scaffolding, building, bundling, testing, migrations, MCP, and deployment. Conventions handle the common case; explicit flags and <code>krewire.yaml</code> handle overrides.</p>
+<h3 id="4-boring-explicit-auditable-code">4. Boring, Explicit, Auditable Code</h3>
+<p>Prefer explicit interfaces, structured errors, and Go's standard library (<code>net/http</code>, <code>html/template</code>, <code>context</code>, <code>log/slog</code>, <code>testing</code>) over clever reflection or hidden global state. A new teammate should be able to read a package top to bottom without decoding framework magic.</p>
+<h3 id="5-modular-libraries-never-a-monolithic-lock-in">5. Modular Libraries, Never a Monolithic Lock-In</h3>
+<p>You own <code>main.go</code> and compose only the libraries you need — whether that is <code>go/web/docs</code> for documentation, <code>go/ui</code> for components, <code>go/data/orm</code> for SQL, or <code>go/app</code> for fullstack wiring. Libraries never import <code>krew</code> or product applications.</p>
+<h3 id="6-clean-polyglot-boundaries">6. Clean Polyglot Boundaries</h3>
+<p>Each language stays where it is strongest, without duplication:
+- <strong>Go</strong> (<code>go/</code>): backend services, <code>.kiw</code> parsing, SSR, CSS bundling, and static builds.
+- <strong>TypeScript</strong> (<code>ts/ui/</code>): browser reactivity and DOM behaviors, transpiled and bundled into <code>assets/krewire.js</code>.
+- <strong>Single source of truth</strong>: no duplicate inline <code>&lt;style&gt;</code> or <code>&lt;script&gt;</code> copies scattered across templates.</p>
+<h3 id="7-ship-in-the-open-verify-with-one-gate">7. Ship in the Open, Verify with One Gate</h3>
+<p>Every Go change is verified with the same four checks before it ships:</p>
+<pre><code class="language-bash">gofmt -l .
+go vet ./...
+go test ./...
+CGO_ENABLED=0 go build ./...
+</code></pre>
+<p>Docs, libraries, and portals live in version control, and changes are committed with Conventional Commits (<code>&lt;type&gt;(&lt;scope&gt;): &lt;description&gt;</code>).</p>
 <hr>
-<h2 id="3-mapping-foundations-to-the-three-pillars">3. Mapping Foundations to the Three Pillars</h2>
-<p>Each of the seven tenets directly supports and reinforces the primary pillars:</p>
+<h2 id="3-mapping-principles-to-pillars">3. Mapping Principles to Pillars</h2>
 <table>
 <thead>
 <tr>
-<th align="left">Foundational Tenet</th>
+<th align="left">Principle</th>
 <th align="center">Secure</th>
 <th align="center">Sustainable</th>
 <th align="center">Scalable</th>
@@ -643,62 +607,51 @@
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>1. Ownership is Power</strong></td>
+<td align="left"><strong>1. Own Your Output</strong></td>
 <td align="center">✓</td>
 <td align="center">✓</td>
 <td align="center"></td>
 </tr>
 <tr>
-<td align="left"><strong>2. Cost is a Design Decision</strong></td>
+<td align="left"><strong>2. Cost Is a Design Decision</strong></td>
 <td align="center"></td>
 <td align="center">✓</td>
 <td align="center">✓</td>
 </tr>
 <tr>
-<td align="left"><strong>3. One Path Beats Many Choices</strong></td>
+<td align="left"><strong>3. One Clear Path</strong></td>
 <td align="center">✓</td>
 <td align="center">✓</td>
 <td align="center"></td>
 </tr>
 <tr>
-<td align="left"><strong>4. Simple Enough to Teach, Boring Enough to Trust</strong></td>
+<td align="left"><strong>4. Boring, Explicit, Auditable Code</strong></td>
 <td align="center">✓</td>
 <td align="center">✓</td>
 <td align="center"></td>
 </tr>
 <tr>
-<td align="left"><strong>5. Learn by Shipping, Ship by Learning</strong></td>
+<td align="left"><strong>5. Modular Libraries, Never Lock-In</strong></td>
 <td align="center"></td>
 <td align="center">✓</td>
-<td align="center"></td>
+<td align="center">✓</td>
 </tr>
 <tr>
-<td align="left"><strong>6. Openness is How We Work</strong></td>
+<td align="left"><strong>6. Clean Polyglot Boundaries</strong></td>
 <td align="center"></td>
 <td align="center">✓</td>
-<td align="center"></td>
+<td align="center">✓</td>
 </tr>
 <tr>
-<td align="left"><strong>7. Modular Libraries over Monolithic Frameworks</strong></td>
+<td align="left"><strong>7. Ship in the Open, One Gate</strong></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
 <td align="center"></td>
-<td align="center">✓</td>
-<td align="center">✓</td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Security</strong> is anchored in stack ownership (you control patch cycles), the single path (drastically smaller dependency surface), and boring, battle-tested components.</li>
-<li><strong>Sustainability</strong> is preserved through near-zero infrastructure costs, open-source longevity, teachable codebases, and perpetual MIT licensing.</li>
-<li><strong>Scalability</strong> is delivered through composable modules and the progressive pipeline, enabling teams to grow from a hobby server to global distribution without rewriting code.</li>
-</ul>
 <hr>
-<h2 id="4-next-steps">4. Next Steps</h2>
-<p>With Krewire's philosophical foundations established, continue exploring the architecture:</p>
-<ul>
-<li>Proceed to <a href="/overview/krewire-workloads"><strong>1.3 Krewire Workloads →</strong></a> to inspect the 8 execution models.</li>
-<li>Review <a href="/overview/why-krewire"><strong>1.1 Why Krewire? ←</strong></a> to see how Krewire resolves toolchain fragmentation.</li>
-<li>Or jump directly into <a href="/getting-started"><strong>2. Getting Started →</strong></a>.</li>
-</ul>
+<p>Next: <a href="/overview/krewire-workloads"><strong>1.3 Krewire Workloads →</strong></a> or back to <a href="/overview/why-krewire"><strong>1.1 Why Krewire? ←</strong></a>.</p>
 </article>
     
     <div class="learning-chapter-footer">
