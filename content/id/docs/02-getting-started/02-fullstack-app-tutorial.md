@@ -175,7 +175,7 @@ var Files embed.FS
 
 ### 2.4 Buka database dan jalankan migrasi
 
-Buka database dan jalankan migrasi tersemat menggunakan `pkg.krewire.com/go/app/data`:
+Buka database dengan `data.OpenDatabase` dan jalankan file migrasi yang di-embed ke dalam binary (`migrations.Files`) melalui `data.MigrateFS`:
 
 ```go
 package main
@@ -184,6 +184,7 @@ import (
 	"context"
 
 	"pkg.krewire.com/go/app/data"
+	"pkg.krewire.com/go/data/orm"
 	_ "modernc.org/sqlite"
 
 	"todo-app/migrations"
@@ -201,12 +202,14 @@ func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
 }
 ```
 
-**Alur kerja migrasi mulai sekarang:**
+**Mengelola migrasi dengan `krew`:**
 
-1. `krew make migration add_due_date` — berkas baru bertimestamp akan terurut setelah berkas-berkas sebelumnya.
-2. Tulis perubahannya di `-- +up` (misalnya `ALTER TABLE tasks ADD COLUMN due_date DATETIME;`) dan pembaliknya di `-- +down`.
-3. Jalankan ulang aplikasi. `migrate` hanya menerapkan berkas yang belum tercatat di `schema_migrations`.
-4. Untuk rollback secara manual, jalankan SQL `-- +down` lalu hapus barisnya dari `schema_migrations`.
+```bash
+krew make migration add_due_date   # buat file migrasi baru bertimestamp
+krew migrate up                    # terapkan migrasi yang tertunda
+krew migrate status                # cek status migrasi
+krew migrate down                  # rollback migrasi terakhir
+```
 
 > **Jalan pintas untuk prototipe:** `db.AutoMigrate(ctx, &models.Task{})` membuat tabel langsung dari struct (`CREATE TABLE IF NOT EXISTS`). Perintah ini tidak pernah mengubah tabel yang sudah ada, jadi beralihlah ke berkas migrasi begitu Anda memiliki data yang perlu dipertahankan.
 

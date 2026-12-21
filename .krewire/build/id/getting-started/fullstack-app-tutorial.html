@@ -664,13 +664,14 @@ import &#34;embed&#34;
 var Files embed.FS
 </code></pre>
 <h3 id="24-buka-database-dan-jalankan-migrasi">2.4 Buka database dan jalankan migrasi</h3>
-<p>Buka database dan jalankan migrasi tersemat menggunakan <code>pkg.krewire.com/go/app/data</code>:</p>
+<p>Buka database dengan <code>data.OpenDatabase</code> dan jalankan file migrasi yang di-embed ke dalam binary (<code>migrations.Files</code>) melalui <code>data.MigrateFS</code>:</p>
 <pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
 
 	&#34;pkg.krewire.com/go/app/data&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
 	_ &#34;modernc.org/sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
@@ -687,13 +688,12 @@ func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
 	return db, nil
 }
 </code></pre>
-<p><strong>Alur kerja migrasi mulai sekarang:</strong></p>
-<ol>
-<li><code>krew make migration add_due_date</code> — berkas baru bertimestamp akan terurut setelah berkas-berkas sebelumnya.</li>
-<li>Tulis perubahannya di <code>-- +up</code> (misalnya <code>ALTER TABLE tasks ADD COLUMN due_date DATETIME;</code>) dan pembaliknya di <code>-- +down</code>.</li>
-<li>Jalankan ulang aplikasi. <code>migrate</code> hanya menerapkan berkas yang belum tercatat di <code>schema_migrations</code>.</li>
-<li>Untuk rollback secara manual, jalankan SQL <code>-- +down</code> lalu hapus barisnya dari <code>schema_migrations</code>.</li>
-</ol>
+<p><strong>Mengelola migrasi dengan <code>krew</code>:</strong></p>
+<pre><code class="language-bash">krew make migration add_due_date   # buat file migrasi baru bertimestamp
+krew migrate up                    # terapkan migrasi yang tertunda
+krew migrate status                # cek status migrasi
+krew migrate down                  # rollback migrasi terakhir
+</code></pre>
 <blockquote>
 <p><strong>Jalan pintas untuk prototipe:</strong> <code>db.AutoMigrate(ctx, &amp;models.Task{})</code> membuat tabel langsung dari struct (<code>CREATE TABLE IF NOT EXISTS</code>). Perintah ini tidak pernah mengubah tabel yang sudah ada, jadi beralihlah ke berkas migrasi begitu Anda memiliki data yang perlu dipertahankan.</p>
 </blockquote>

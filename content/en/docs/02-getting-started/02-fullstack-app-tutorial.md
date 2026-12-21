@@ -175,7 +175,7 @@ var Files embed.FS
 
 ### 2.4 Open the database and apply migrations
 
-Open the database and apply embedded migrations with `pkg.krewire.com/go/app/data`:
+Open the database with `data.OpenDatabase` and run the migrations embedded in your binary (`migrations.Files`) via `data.MigrateFS`:
 
 ```go
 package main
@@ -184,6 +184,7 @@ import (
 	"context"
 
 	"pkg.krewire.com/go/app/data"
+	"pkg.krewire.com/go/data/orm"
 	_ "modernc.org/sqlite"
 
 	"todo-app/migrations"
@@ -201,12 +202,14 @@ func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
 }
 ```
 
-**The migration workflow from now on:**
+**Managing migrations with `krew`:**
 
-1. `krew make migration add_due_date` — a new timestamped file sorts after the previous ones.
-2. Write the change in `-- +up` (for example `ALTER TABLE tasks ADD COLUMN due_date DATETIME;`) and its reversal in `-- +down`.
-3. Restart the app. `migrate` applies only files not yet recorded in `schema_migrations`.
-4. To roll back by hand, run the `-- +down` SQL and delete the row from `schema_migrations`.
+```bash
+krew make migration add_due_date   # create a new timestamped migration file
+krew migrate up                    # apply pending migrations
+krew migrate status                # inspect applied and pending migrations
+krew migrate down                  # roll back the last applied migration
+```
 
 > **Prototyping shortcut:** `db.AutoMigrate(ctx, &models.Task{})` creates a table straight from the struct (`CREATE TABLE IF NOT EXISTS`). It never alters existing tables, so switch to migration files once you have data to keep.
 

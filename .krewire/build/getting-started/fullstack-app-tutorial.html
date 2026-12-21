@@ -664,13 +664,14 @@ import &#34;embed&#34;
 var Files embed.FS
 </code></pre>
 <h3 id="24-open-the-database-and-apply-migrations">2.4 Open the database and apply migrations</h3>
-<p>Open the database and apply embedded migrations with <code>pkg.krewire.com/go/app/data</code>:</p>
+<p>Open the database with <code>data.OpenDatabase</code> and run the migrations embedded in your binary (<code>migrations.Files</code>) via <code>data.MigrateFS</code>:</p>
 <pre><code class="language-go">package main
 
 import (
 	&#34;context&#34;
 
 	&#34;pkg.krewire.com/go/app/data&#34;
+	&#34;pkg.krewire.com/go/data/orm&#34;
 	_ &#34;modernc.org/sqlite&#34;
 
 	&#34;todo-app/migrations&#34;
@@ -687,13 +688,12 @@ func openDB(ctx context.Context, dsn string) (*orm.DB, error) {
 	return db, nil
 }
 </code></pre>
-<p><strong>The migration workflow from now on:</strong></p>
-<ol>
-<li><code>krew make migration add_due_date</code> — a new timestamped file sorts after the previous ones.</li>
-<li>Write the change in <code>-- +up</code> (for example <code>ALTER TABLE tasks ADD COLUMN due_date DATETIME;</code>) and its reversal in <code>-- +down</code>.</li>
-<li>Restart the app. <code>migrate</code> applies only files not yet recorded in <code>schema_migrations</code>.</li>
-<li>To roll back by hand, run the <code>-- +down</code> SQL and delete the row from <code>schema_migrations</code>.</li>
-</ol>
+<p><strong>Managing migrations with <code>krew</code>:</strong></p>
+<pre><code class="language-bash">krew make migration add_due_date   # create a new timestamped migration file
+krew migrate up                    # apply pending migrations
+krew migrate status                # inspect applied and pending migrations
+krew migrate down                  # roll back the last applied migration
+</code></pre>
 <blockquote>
 <p><strong>Prototyping shortcut:</strong> <code>db.AutoMigrate(ctx, &amp;models.Task{})</code> creates a table straight from the struct (<code>CREATE TABLE IF NOT EXISTS</code>). It never alters existing tables, so switch to migration files once you have data to keep.</p>
 </blockquote>
