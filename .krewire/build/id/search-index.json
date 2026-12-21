@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "book_title": "krewire",
-  "generated_at": 1797881414,
+  "generated_at": 1797881627,
   "docs": [
     {
       "id": "/overview",
@@ -2057,6 +2057,7 @@
         "open",
         "open-core",
         "open-source",
+        "override",
         "paas",
         "pada",
         "paket",

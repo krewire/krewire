@@ -16,8 +16,8 @@ Checked directly from each repository's `LICENSE` file:
 
 | Repository | `LICENSE` File | Role |
 | :--- | :--- | :--- |
-| `go` | MIT License | 16 modular Go libraries (`pkg.krewire.com/go/*`) |
-| `ts` | MIT License | 9 TypeScript packages (`@krewire/*`) |
+| `go` | MIT License (Open-Core Default) | 16 modular Go libraries (`pkg.krewire.com/go/*`; per-module `LICENSE` overrides) |
+| `ts` | MIT License (Open-Core Default) | 9 TypeScript packages (`@krewire/*`; per-module `LICENSE` overrides) |
 | `rs` | MIT License (Open-Core Default) | Rust libraries (per-module `LICENSE` overrides for paid modules) |
 | `php` | MIT License (Open-Core Default) | PHP libraries (per-module `LICENSE` overrides for paid modules) |
 | `py` | MIT License (Open-Core Default) | Python libraries (per-module `LICENSE` overrides for paid modules) |

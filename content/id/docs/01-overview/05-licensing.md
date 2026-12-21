@@ -16,8 +16,8 @@ Diperiksa langsung dari file `LICENSE` di setiap repositori:
 
 | Repositori | File `LICENSE` | Peran |
 | :--- | :--- | :--- |
-| `go` | MIT License | 16 pustaka Go modular (`pkg.krewire.com/go/*`) |
-| `ts` | MIT License | 9 paket TypeScript (`@krewire/*`) |
+| `go` | MIT License (Open-Core Default) | 16 pustaka Go modular (`pkg.krewire.com/go/*`; override `LICENSE` per modul) |
+| `ts` | MIT License (Open-Core Default) | 9 paket TypeScript (`@krewire/*`; override `LICENSE` per modul) |
 | `rs` | MIT License (Open-Core Default) | Pustaka Rust (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `php` | MIT License (Open-Core Default) | Pustaka PHP (`LICENSE` per modul menimpa untuk modul berbayar) |
 | `py` | MIT License (Open-Core Default) | Pustaka Python (`LICENSE` per modul menimpa untuk modul berbayar) |
