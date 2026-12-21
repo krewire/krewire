@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ecosystem — Krewire</title>
+<link rel="stylesheet" href="/assets/krewire.css?v=d59331e2">
+<style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
+<body>
+<div class="kui-reading-progress-bar" aria-hidden="true"><div class="kui-reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/id/docs/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 1254 1254" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire</span>
+      
+    </a>
+    <div class="nav-links">
+      
+      <a class="nav-link" href="/id/docs">Docs</a>
+      
+      <a class="nav-link" href="/#architecture">Architecture</a>
+      
+      <a class="nav-link" href="https://pkg.krewire.com/">Packages</a>
+      
+      <a class="nav-link" href="/id/cloud">Cloud</a>
+      
+      <a class="nav-link" href="/id/dash">Dash</a>
+      
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">ID</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="kui-layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+      </button>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search">
+    <span class="search-icon-box" aria-hidden="true">
+      <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+    </span>
+    <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+    <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+    <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/docs/" data-total-steps="141">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Progres Belajar</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/141</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">Navigation</div>
+    <div class="sidebar-mobile-nav-links">
+      
+      <a class="sidebar-nav-link" href="/id/docs">
+        <span>Docs</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/#architecture">
+        <span>Architecture</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com/">
+        <span>Packages</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/id/cloud">
+        <span>Cloud</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/id/dash">
+        <span>Dash</span>
+      </a>
+      
+    </div>
+  </div>
+  
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Ringkasan Ekosistem (Overview)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Ringkasan Ekosistem (Overview)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Mengapa Krewire?</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Filosofi Inti</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Workload Krewire</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Pembaruan (Upgrade Guide)</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Lisensi</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Panduan Kontribusi</span></a>
+            
+          
+            
+            <a href="/id/docs/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Memulai (Getting Started)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Memulai (Getting Started)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/fullstack-app-tutorial" class="toc-sub"><span class="num">2.2</span> <span class="toc-text">Membangun Aplikasi Fullstack dalam 15 Menit</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Instalasi</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/configuration" class="toc-sub"><span class="num">2.4</span> <span class="toc-text">Konfigurasi</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Struktur Direktori</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Pengembangan Agentik</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Server Model Context Protocol (MCP)</span></a>
+            
+          
+            
+            <a href="/id/docs/getting-started/krewire-framework" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Membangun Aplikasi dengan Krewire Framework</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workload Mendalam</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workload Mendalam">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Monolit Fullstack (`app`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Generator Situs Statis (`site`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Buku Dokumentasi (`book`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Worker Latar Belakang (`worker`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Infrastruktur Cloud sebagai Kode (`infra`)</span></a>
+            
+          
+            
+            <a href="/id/docs/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Pustaka Inti &amp; Fondasi</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Inti &amp; Fondasi">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Model Workload &amp; Primitif Domain (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/id/docs/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Supervisi Siklus Hidup &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/id/docs/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Konfigurasi Deklaratif (`config`)</span></a>
+            
+          
+            
+            <a href="/id/docs/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Validasi Struct Deklaratif (`validation`)</span></a>
+            
+          
+            
+            <a href="/id/docs/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Pola Resiliensi &amp; Circuit Breaker (`resilience`)</span></a>
+            
+          
+            
+            <a href="/id/docs/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Utilitas Pengujian &amp; Asersi (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Framework Web &amp; UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Framework Web &amp; UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; Perutean HTTP (`web`)</span></a>
+            
+          
+            
+            <a href="/id/docs/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Wadah Aplikasi &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/id/docs/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/id/docs/web-ui/ui" class="toc-sub"><span class="num">5.4</span> <span class="toc-text">Komponen Web UI &amp; Design System</span></a>
+            
+          
+            
+            <a href="/id/docs/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Toolkit Terminal UI (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup open" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/id/docs/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Katalog Komponen Krewire UI</span></a>
+                <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Katalog Komponen Krewire UI">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/id/docs/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/id/docs/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/id/docs/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/id/docs/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/id/docs/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/id/docs/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/id/docs/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/id/docs/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/id/docs/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/id/docs/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/id/docs/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/id/docs/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/id/docs/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/id/docs/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/id/docs/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/id/docs/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/id/docs/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/id/docs/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/id/docs/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/id/docs/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/id/docs/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/id/docs/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/id/docs/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/id/docs/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/id/docs/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/id/docs/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/id/docs/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/id/docs/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/id/docs/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/id/docs/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/id/docs/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/id/docs/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/id/docs/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/id/docs/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/id/docs/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/id/docs/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/id/docs/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/id/docs/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/id/docs/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/id/docs/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/id/docs/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/id/docs/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/id/docs/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/id/docs/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/id/docs/ui/components/ecosystem" class="toc-sub nested active"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/id/docs/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/id/docs/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/id/docs/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/id/docs/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/id/docs/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/id/docs/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/id/docs/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/id/docs/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/id/docs/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/id/docs/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/id/docs/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/id/docs/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/id/docs/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/id/docs/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/id/docs/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/id/docs/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/id/docs/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/id/docs/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/id/docs/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/id/docs/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/id/docs/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Penyimpanan &amp; Layanan</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Penyimpanan &amp; Layanan">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/id/docs/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Penyimpanan Objek Multi-Driver (`storage`)</span></a>
+            
+          
+            
+            <a href="/id/docs/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Sistem Berkas Virtual &amp; I/O Atomik (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/id/docs/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Cache Multi-Driver (`cache`)</span></a>
+            
+          
+            
+            <a href="/id/docs/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Mailer Transaksional (`mail`)</span></a>
+            
+          
+            
+            <a href="/id/docs/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Gateway Pembayaran Indonesia (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Keamanan &amp; Platform Ekosistem</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Keamanan &amp; Platform Ekosistem">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Kontrol Keamanan &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Primitif Autentikasi (`auth`)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Platform Identitas &amp; Autentikasi Enterprise (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Sistem Terdistribusi (`cloud`)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Platform Hybrid PaaS (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agen Otonom (`ai`)</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Mesin Agen AI Otonom</span></a>
+            
+          
+            
+            <a href="/id/docs/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">Workspace Virtual Native AI (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">Referensi CLI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Referensi CLI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Katalog Perintah</span></a>
+            
+          
+            
+            <a href="/id/docs/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Skema Konfigurasi (konvensi *zero-configuration*)</span></a>
+            
+          
+            
+            <a href="/id/docs/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Otomasi Tugas &amp; Skrip</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Panduan &amp; Praktik Terbaik</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Panduan &amp; Praktik Terbaik">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Lisensi</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operasional</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Pengembangan Berbasis Agen Otonom</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">PaaS Hibrida &amp; Cloud Terkelola (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/docs/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Membangun Toko Online</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/docs/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Pendalaman Arsitektur (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pendalaman Arsitektur (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/docs/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Piramida Berlapis &amp; Invarian</span></a>
+            
+          
+            
+            <a href="/id/docs/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">DAG Ekosistem</span></a>
+            
+          
+            
+            <a href="/id/docs/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Level Cakupan</span></a>
+            
+          
+            
+            <a href="/id/docs/architecture/data-flow" class="toc-sub"><span class="num">11.4</span> <span class="toc-text">Alur Data: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="kui-crumbs" aria-label="Breadcrumb">
+      <a href="/id/docs/">Home</a><span class="kui-sep">/</span><a href="/id/docs/ui">Krewire UI</a><span class="kui-sep">/</span><a href="/id/docs/ui/components">Katalog Komponen Krewire UI</a><span class="kui-sep">/</span><span class="current">Ecosystem</span>
+    </nav>
+    
+    
+    <section class="kui-learning-guide" aria-label="Panduan Belajar">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
+          <span class="lg-pill lg-step">Pelajaran 87 dari 141</span>
+          <span class="lg-pill lg-time">~1 menit baca</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/docs/ui/components/ecosystem" data-progress-toggle="/id/docs/ui/components/ecosystem" data-progress-title="Ecosystem" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Tandai selesai</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Peta bagian pelajaran ini</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/3</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#contoh-penggunaan-dasar" class="lg-section-link" data-section-id="contoh-penggunaan-dasar">Contoh Penggunaan Dasar</a></li><li><a href="#properti-atribut" class="lg-section-link" data-section-id="properti-atribut">Properti &amp; Atribut</a></li><li><a href="#token-visual-aksesibilitas" class="lg-section-link" data-section-id="token-visual-aksesibilitas">Token Visual &amp; Aksesibilitas</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="kui-chapter"><h1 id="ecosystem">Ecosystem</h1>
+<p>Kategori: <strong>Tampilan Data &amp; Konten</strong></p>
+<p>Komponen grid interaktif untuk menampilkan arsitektur 11 repositori Krewire.</p>
+<hr>
+<h2 id="contoh-penggunaan-dasar">Contoh Penggunaan Dasar</h2>
+<p>Gunakan <code>&lt;Ecosystem /&gt;</code> langsung di dalam halaman <code>.kiw</code> atau template tata letak:</p>
+<pre><code class="language-html">&lt;Ecosystem class=&#34;kustom-ecosystem&#34;&gt;
+  &lt;!-- Konten slot atau properti --&gt;
+&lt;/Ecosystem&gt;
+</code></pre>
+<hr>
+<h2 id="properti-atribut">Properti &amp; Atribut</h2>
+<ul>
+<li><code>badge</code>: Mengonfigurasi atribut atau perilaku <code>badge</code>.</li>
+<li><code>header</code>: Mengonfigurasi atribut atau perilaku <code>header</code>.</li>
+<li><code>lead</code>: Mengonfigurasi atribut atau perilaku <code>lead</code>.</li>
+<li><code>title</code>: Mengonfigurasi atribut atau perilaku <code>title</code>.</li>
+</ul>
+<ul>
+<li><code>class</code>: Kelas CSS kustom tambahan yang ingin ditambahkan pada elemen utama komponen.</li>
+</ul>
+<hr>
+<h2 id="token-visual-aksesibilitas">Token Visual &amp; Aksesibilitas</h2>
+<ul>
+<li><strong>Stylesheet Design System</strong>: Mewarisi token CSS terpusat dari <code>krewire-ui.css</code> (<code>--border</code>, <code>--radius</code>, <code>--pop-shadow</code>).</li>
+<li><strong>Mode Gelap (Dark Mode)</strong>: Warna permukaan dan teks otomatis dibalik saat <code>data-theme=&#34;dark&#34;</code> atau class <code>.dark</code> diterapkan pada <code>:root</code>.</li>
+<li><strong>Zero-Bloat</strong>: Dibangun secara native menggunakan elemen primitif HTML standar tanpa ketergantungan npm atau JavaScript berat.</li>
+</ul>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Selesai membaca bab ini?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/docs/ui/components/ecosystem" data-progress-toggle="/id/docs/ui/components/ecosystem" data-progress-title="Ecosystem" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Tandai selesai</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/id/docs/ui/components/list">&larr; List</a>
+      <a class="next" href="/id/docs/ui/components/form">Form &rarr;</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/assets/krewire.js?v=ed891c9c" defer></script>
+</body>
+</html>

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Build an Online Store — Krewire</title>
+<link rel="stylesheet" href="/assets/krewire.css?v=d59331e2">
+<style>:root{--base-1: #FFFFFF;--base-1-content: #111613;--base-2: #F6F8F7;--base-2-content: #475569;--base-3: #ECEFEE;--base-3-content: #334155;--primary: #39D353;--primary-content: #06130B;--secondary: #FFFFFF;--secondary-content: #111613;--accent: #15803D;--accent-content: #ffffff;--ghost: #F6F8F7;--ghost-content: #475569;--neutral: #ECEFEE;--neutral-content: #475569;--success: #39D353;--success-content: #0B1F3B;--info: #15803D;--info-content: #0B1F3B;--warning: #B45309;--warning-content: #0B1F3B;--error: #B91C1C;--error-content: #ffffff;}:root[data-theme="dark"]{--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}@media (prefers-color-scheme: dark){:root:not([data-theme]){--base-1: #090C0A;--base-1-content: #F2F5F3;--base-2: #101512;--base-2-content: #8fa2bc;--base-3: #171E1A;--base-3-content: #c4d1e2;--primary: #39D353;--primary-content: #06130B;--secondary: #121915;--secondary-content: #F2F5F3;--accent: #22C55E;--accent-content: #ffffff;--ghost: #101512;--ghost-content: #8fa2bc;--neutral: #171E1A;--neutral-content: #8fa2bc;--success: #39D353;--success-content: #0B1F3B;--info: #22C55E;--info-content: #0B1F3B;--warning: #D97706;--warning-content: #0B1F3B;--error: #DC2626;--error-content: #ffffff;}}</style><script>(function(){var k="krewire-theme",d="auto",t=d;try{t=localStorage.getItem(k)||d}catch(e){}var m=window.matchMedia('(prefers-color-scheme: dark)');function apply(){var dark=t==='dark'||(t==='auto'&&m.matches);var r=document.documentElement;r.dataset.theme=dark?'dark':'light';r.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="color-scheme"]');if(meta)meta.content=dark?'dark':'light'}apply();if(m.addEventListener){m.addEventListener('change',function(){if(t==='auto')apply()})}window.krewireTheme={get:function(){return t},set:function(x){t=x;try{localStorage.setItem(k,x)}catch(e){}apply()},toggle:function(){var dark=t==='dark'||(t==='auto'&&m.matches);window.krewireTheme.set(dark?'light':'dark')}};if(!window._krewireThemeBound){window._krewireThemeBound=true;document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-theme-toggle]'):null;if(el){e.preventDefault();window.krewireTheme.toggle()}})}})();</script></head>
+<body>
+<div class="kui-reading-progress-bar" aria-hidden="true"><div class="kui-reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav>
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 1254 1254" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire</span>
+      
+    </a>
+    <div class="nav-links">
+      
+      <a class="nav-link" href="/docs">Docs</a>
+      
+      <a class="nav-link" href="/#architecture">Architecture</a>
+      
+      <a class="nav-link" href="https://pkg.krewire.com/">Packages</a>
+      
+      <a class="nav-link" href="/cloud">Cloud</a>
+      
+      <a class="nav-link" href="/dash">Dash</a>
+      
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">EN</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="kui-layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+      </button>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search">
+    <span class="search-icon-box" aria-hidden="true">
+      <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+    </span>
+    <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+    <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+    <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/docs/" data-total-steps="141">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Learning Progress</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/141</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">Navigation</div>
+    <div class="sidebar-mobile-nav-links">
+      
+      <a class="sidebar-nav-link" href="/docs">
+        <span>Docs</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/#architecture">
+        <span>Architecture</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com/">
+        <span>Packages</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/cloud">
+        <span>Cloud</span>
+      </a>
+      
+      <a class="sidebar-nav-link" href="/dash">
+        <span>Dash</span>
+      </a>
+      
+    </div>
+  </div>
+  
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Overview</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Overview">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Why Krewire?</span></a>
+            
+          
+            
+            <a href="/docs/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Philosophy</span></a>
+            
+          
+            
+            <a href="/docs/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Krewire Workloads</span></a>
+            
+          
+            
+            <a href="/docs/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Upgrade Guide</span></a>
+            
+          
+            
+            <a href="/docs/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Licensing</span></a>
+            
+          
+            
+            <a href="/docs/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Contributing</span></a>
+            
+          
+            
+            <a href="/docs/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Getting Started</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Getting Started">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/fullstack-app-tutorial" class="toc-sub"><span class="num">2.2</span> <span class="toc-text">Build a Fullstack App in 15 Minutes</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Installation</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/configuration" class="toc-sub"><span class="num">2.4</span> <span class="toc-text">Configuration</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Directory Structure</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Agentic Development</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Model Context Protocol (MCP) Server</span></a>
+            
+          
+            
+            <a href="/docs/getting-started/krewire-framework" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Building Applications with Krewire Framework</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workloads</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workloads">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Fullstack Monolith (`app`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Static Site Generator (`site`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Documentation Book (`book`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Background Worker (`worker`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Cloud Infrastructure as Code (`infra`)</span></a>
+            
+          
+            
+            <a href="/docs/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Core &amp; Foundation Libraries</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Core &amp; Foundation Libraries">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Workload Model &amp; Domain Primitives (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/docs/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Lifecycle Supervision &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/docs/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Declarative Configuration (`config`)</span></a>
+            
+          
+            
+            <a href="/docs/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Declarative Struct Validation (`validation`)</span></a>
+            
+          
+            
+            <a href="/docs/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Resilience Patterns &amp; Circuit Breakers (`resilience`)</span></a>
+            
+          
+            
+            <a href="/docs/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Testing Utilities &amp; Assertions (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Web &amp; UI Framework</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Web &amp; UI Framework">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; HTTP Routing (`web`)</span></a>
+            
+          
+            
+            <a href="/docs/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Application Container &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/docs/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/docs/web-ui/ui" class="toc-sub"><span class="num">5.4</span> <span class="toc-text">Web UI Components &amp; Design System</span></a>
+            
+          
+            
+            <a href="/docs/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Terminal UI Toolkit (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/docs/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Krewire UI Components Catalog</span></a>
+                <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI Components Catalog">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/docs/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/docs/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/docs/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/docs/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/docs/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/docs/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/docs/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/docs/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/docs/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/docs/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/docs/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/docs/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/docs/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/docs/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/docs/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/docs/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/docs/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/docs/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/docs/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/docs/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/docs/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/docs/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/docs/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/docs/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/docs/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/docs/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/docs/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/docs/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/docs/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/docs/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/docs/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/docs/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/docs/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/docs/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/docs/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/docs/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/docs/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/docs/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/docs/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/docs/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/docs/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/docs/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/docs/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/docs/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/docs/ui/components/ecosystem" class="toc-sub nested"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/docs/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/docs/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/docs/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/docs/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/docs/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/docs/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/docs/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/docs/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/docs/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/docs/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/docs/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/docs/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/docs/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/docs/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/docs/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/docs/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/docs/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/docs/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/docs/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/docs/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/docs/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Storage &amp; Services</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Storage &amp; Services">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/docs/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Multi-Driver Object Storage (`storage`)</span></a>
+            
+          
+            
+            <a href="/docs/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Virtual Filesystem &amp; Atomic I/O (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/docs/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Multi-Driver Cache (`cache`)</span></a>
+            
+          
+            
+            <a href="/docs/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Transactional Mailer (`mail`)</span></a>
+            
+          
+            
+            <a href="/docs/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Indonesian Payment Gateway (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Security &amp; Ecosystem Platforms</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Security &amp; Ecosystem Platforms">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Security Controls &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Authentication Primitives (`auth`)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Enterprise Identity &amp; Auth Platform (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Distributed Systems (`cloud`)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Hybrid PaaS Platform (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agents (`ai`)</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Autonomous AI Agent Engine</span></a>
+            
+          
+            
+            <a href="/docs/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">AI-Native Virtual Workspace (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">CLI Reference</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for CLI Reference">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Command Catalog</span></a>
+            
+          
+            
+            <a href="/docs/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Configuration Schema (zero-configuration conventions)</span></a>
+            
+          
+            
+            <a href="/docs/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Task Automation &amp; Scripting</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Guides &amp; Best Practices</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Guides &amp; Best Practices">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Licensing</span></a>
+            
+          
+            
+            <a href="/docs/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operations</span></a>
+            
+          
+            
+            <a href="/docs/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Autonomous Agentic Development</span></a>
+            
+          
+            
+            <a href="/docs/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">Hybrid PaaS &amp; Managed Cloud (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/docs/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            
+          
+            
+            <a href="/docs/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/docs/guides/build-an-online-store" class="toc-sub active"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/docs/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Architecture Deep-Dive (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Architecture Deep-Dive (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/docs/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Layered Pyramid &amp; Invariants</span></a>
+            
+          
+            
+            <a href="/docs/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">Ecosystem DAG</span></a>
+            
+          
+            
+            <a href="/docs/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Scope Levels</span></a>
+            
+          
+            
+            <a href="/docs/architecture/data-flow" class="toc-sub"><span class="num">11.4</span> <span class="toc-text">Data Flow: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="kui-crumbs" aria-label="Breadcrumb">
+      <a href="/docs/">Home</a><span class="kui-sep">/</span><a href="/docs/guides">Guides &amp; Best Practices</a><span class="kui-sep">/</span><span class="current">Build an Online Store</span>
+    </nav>
+    
+    
+    <section class="kui-learning-guide" aria-label="Learning Guide">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Learning Guide</span>
+          <span class="lg-pill lg-step">Lesson 136 of 141</span>
+          <span class="lg-pill lg-time">~12 min read</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/docs/guides/build-an-online-store" data-progress-toggle="/docs/guides/build-an-online-store" data-progress-title="Build an Online Store" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Mark as completed</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Lesson sections</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/9</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#1-create-and-run-the-project" class="lg-section-link" data-section-id="1-create-and-run-the-project">1. Create and run the project</a></li><li><a href="#2-create-a-product" class="lg-section-link" data-section-id="2-create-a-product">2. Create a product</a></li><li><a href="#3-check-out-and-pay" class="lg-section-link" data-section-id="3-check-out-and-pay">3. Check out and pay</a></li><li><a href="#4-open-your-own-store-with-a-landing-page" class="lg-section-link" data-section-id="4-open-your-own-store-with-a-landing-page">4. Open your own store with a landing page</a></li><li><a href="#5-configure-the-store" class="lg-section-link" data-section-id="5-configure-the-store">5. Configure the store</a></li><li><a href="#6-switch-to-a-payment-sandbox" class="lg-section-link" data-section-id="6-switch-to-a-payment-sandbox">6. Switch to a payment sandbox</a></li><li><a href="#7-deploy" class="lg-section-link" data-section-id="7-deploy">7. Deploy</a></li><li><a href="#8-troubleshooting" class="lg-section-link" data-section-id="8-troubleshooting">8. Troubleshooting</a></li><li><a href="#9-what-is-included-and-what-is-planned" class="lg-section-link" data-section-id="9-what-is-included-and-what-is-planned">9. What is included and what is planned</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="kui-chapter"><h1 id="build-an-online-store">Build an Online Store</h1>
+<p>In this guide you generate a store, sell a product with a fake payment provider, publish your own store and landing page, connect a payment sandbox, and prepare the deployment. Every step ends with a command or an output to check.</p>
+<blockquote>
+<p><strong>Not released yet.</strong> This guide requires Krewire core and <code>krew</code> versions <strong>after the commerce release</strong>. With an earlier <code>krew</code>, the <code>--store</code> option does not exist. Progress: <a href="https://github.com/krewire/krewire/issues/833">krewire/krewire#833</a> (commerce) and <a href="https://github.com/krewire/krewire/issues/853">krewire/krewire#853</a> (store starter).</p>
+</blockquote>
+<p>You need Go 1.27.3 or newer, git, <a href="/docs/getting-started/installation">krew</a> and <code>curl</code>. You do not need a database, a mail server or a payment account.</p>
+<hr>
+<h2 id="1-create-and-run-the-project">1. Create and run the project</h2>
+<p>The name must be a lower-case slug: letters, digits and dashes, starting with a letter.</p>
+<pre><code class="language-bash">krew new my-shop --store --module example.com/my-shop
+cd my-shop
+go mod tidy
+krew dev
+</code></pre>
+<p><code>krew new</code> writes the files and creates a git repository. It does not download anything; <code>go mod tidy</code> does. Leave <code>krew dev</code> running and use a second terminal for the next commands.</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-bash">curl -s http://localhost:8080/healthz
+</code></pre>
+<pre><code class="language-json">{&#34;payment_provider&#34;:&#34;fake&#34;,&#34;status&#34;:&#34;ok&#34;}
+</code></pre>
+<p>Now open <code>http://demo.localhost:8080</code>. You see the landing page of a sample store. <code>http://kopi.localhost:8080</code> is a second one.</p>
+<h3 id="how-stores-are-addressed">How stores are addressed</h3>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>localhost:8080</code></td>
+<td>The main site. It also receives payment notifications</td>
+</tr>
+<tr>
+<td><code>demo.localhost:8080</code></td>
+<td>The store <code>demo</code></td>
+</tr>
+<tr>
+<td><code>unknown.localhost:8080</code></td>
+<td><code>404</code>. An unknown host never shows another store</td>
+</tr>
+</tbody>
+</table>
+<p>Browsers and current versions of <code>curl</code> resolve <code>*.localhost</code> to your own machine. With other tools, send the host yourself: <code>curl -H &#39;Host: demo.localhost&#39; http://127.0.0.1:8080/</code>.</p>
+<hr>
+<h2 id="2-create-a-product">2. Create a product</h2>
+<p>Staff use an HTTP API under <code>/admin/</code> on the address of the store. In development, the main site hands out a token for a sample user:</p>
+<pre><code class="language-bash">TOKEN=$(curl -s -X POST http://localhost:8080/dev/token/owner | sed &#39;s/.*&#34;token&#34;:&#34;\([^&#34;]*\)&#34;.*/\1/&#39;)
+
+curl -s -X PUT http://demo.localhost:8080/admin/products/sticker \
+  -H &#34;Authorization: Bearer $TOKEN&#34; \
+  -d &#39;{&#34;name&#34;:&#34;Sticker pack&#34;,&#34;kind&#34;:&#34;digital&#34;,&#34;price&#34;:{&#34;minor&#34;:5000,&#34;currency&#34;:&#34;IDR&#34;},&#34;delivery_url&#34;:&#34;https://example.com/downloads/stickers&#34;}&#39;
+</code></pre>
+<p><code>minor</code> is the amount in the smallest unit of the currency. For rupiah, <code>5000</code> is Rp5.000.</p>
+<p><strong>Check:</strong> open <code>http://demo.localhost:8080/products/sticker</code>. The page shows the product and an order form.</p>
+<p>The token only says who the user is. The role comes from the membership record of the store, so the owner of <code>demo</code> gets <code>404</code> on the staff API of <code>kopi</code>.</p>
+<hr>
+<h2 id="3-check-out-and-pay">3. Check out and pay</h2>
+<p>Fill in the form on the product page and press <strong>Continue to payment</strong>, then <strong>Pay</strong> on the fake payment page. To do the same from the terminal, first place an order:</p>
+<pre><code class="language-bash">ORDER=$(curl -s -X POST http://demo.localhost:8080/checkout \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&#34;idempotency_key&#34;:&#34;first-order&#34;,&#34;buyer&#34;:{&#34;name&#34;:&#34;Sari&#34;,&#34;email&#34;:&#34;sari@example.com&#34;,&#34;phone&#34;:&#34;081234567890&#34;},&#34;cart&#34;:{&#34;lines&#34;:[{&#34;product_id&#34;:&#34;sticker&#34;,&#34;quantity&#34;:2}]}}&#39; \
+  | sed &#39;s/.*&#34;order_id&#34;:&#34;\([^&#34;]*\)&#34;.*/\1/&#39;)
+
+curl -s -H &#39;Accept: application/json&#39; http://demo.localhost:8080/orders/$ORDER
+</code></pre>
+<p><strong>Check:</strong> the order has the status <code>pending_payment</code>.</p>
+<pre><code class="language-json">{&#34;order_id&#34;:&#34;ORD-…&#34;,&#34;status&#34;:&#34;pending_payment&#34;,&#34;paid&#34;:false,&#34;mode&#34;:&#34;pending&#34;}
+</code></pre>
+<p>The server calculates the total again from the catalog, so a changed price in the browser has no effect. Sending the same <code>idempotency_key</code> again returns the same order.</p>
+<h3 id="how-an-order-becomes-paid">How an order becomes paid</h3>
+<p>Only <code>POST /webhooks/payment</code> can mark an order paid. The store verifies the notification, asks the provider for the status, compares the amount and applies the change once. The staff API cannot skip this:</p>
+<pre><code class="language-bash">curl -s -X POST http://demo.localhost:8080/admin/orders/$ORDER/status \
+  -H &#34;Authorization: Bearer $TOKEN&#34; -d &#39;{&#34;status&#34;:&#34;paid&#34;}&#39;
+</code></pre>
+<p><strong>Check:</strong> the answer is <code>409 Conflict</code>: <code>paid</code> is applied only by a confirmed settlement.</p>
+<h3 id="pay">Pay</h3>
+<p>Now press the <strong>Pay</strong> button of the fake provider from the terminal:</p>
+<pre><code class="language-bash">curl -s -o /dev/null -X POST http://localhost:8080/dev/pay/$ORDER
+curl -s -H &#39;Accept: application/json&#39; http://demo.localhost:8080/orders/$ORDER
+</code></pre>
+<p><strong>Check:</strong> the order is paid.</p>
+<pre><code class="language-json">{&#34;order_id&#34;:&#34;ORD-…&#34;,&#34;status&#34;:&#34;paid&#34;,&#34;paid&#34;:true,&#34;mode&#34;:&#34;page&#34;}
+</code></pre>
+<h3 id="the-receipt">The receipt</h3>
+<p>Without a mail server, mail stays in memory. Read it on the main site:</p>
+<pre><code class="language-bash">curl -s http://localhost:8080/dev/mail
+</code></pre>
+<p><strong>Check:</strong> the message has the subject <code>Payment received for order …</code> and contains the download link.</p>
+<hr>
+<h2 id="4-open-your-own-store-with-a-landing-page">4. Open your own store with a landing page</h2>
+<p><code>demo</code> and <code>kopi</code> are sample data and exist only in development. Add your own store in code. A landing page is data: a list of typed sections in a JSON file.</p>
+<p>Create <code>internal/shop/seed/my-store.json</code>:</p>
+<pre><code class="language-json">{
+  &#34;schemaVersion&#34;: 2,
+  &#34;slug&#34;: &#34;index&#34;,
+  &#34;title&#34;: &#34;My Store&#34;,
+  &#34;description&#34;: &#34;Templates for small businesses.&#34;,
+  &#34;lang&#34;: &#34;en&#34;,
+  &#34;sections&#34;: [
+    {&#34;id&#34;: &#34;hero&#34;, &#34;type&#34;: &#34;text&#34;, &#34;props&#34;: {&#34;level&#34;: &#34;1&#34;, &#34;heading&#34;: &#34;Start selling today&#34;, &#34;text&#34;: &#34;&lt;p&gt;One kit with everything you need.&lt;/p&gt;&#34;}},
+    {&#34;id&#34;: &#34;cta&#34;, &#34;type&#34;: &#34;buttons&#34;, &#34;props&#34;: {&#34;items&#34;: [
+      {&#34;label&#34;: &#34;Buy the starter kit&#34;, &#34;link&#34;: {&#34;kind&#34;: &#34;product&#34;, &#34;target&#34;: &#34;starter-kit&#34;}, &#34;variant&#34;: &#34;primary&#34;}
+    ]}}
+  ]
+}
+</code></pre>
+<p>Create <code>internal/shop/open.go</code>:</p>
+<pre><code class="language-go">package shop
+
+import (
+	&#34;context&#34;
+
+	&#34;github.com/krewire/krewire/auth/authz&#34;
+	&#34;github.com/krewire/krewire/commerce&#34;
+	&#34;github.com/krewire/krewire/commerce/storeaccess&#34;
+	&#34;github.com/krewire/krewire/web/landing&#34;
+)
+
+// Open opens your own stores. Unlike Seed, it also runs in production.
+func Open(ctx context.Context, shops *Shops, editor *landing.Editor, staff *storeaccess.Service) error {
+	store := storeaccess.Store{ID: &#34;my-store&#34;, TenantID: &#34;ten_my_store&#34;}
+	sh := shops.Add(store, &#34;My Store&#34;)
+	if err := sh.Catalog.PutProduct(ctx, commerce.Product{ID: &#34;starter-kit&#34;, Name: &#34;Starter kit&#34;, Kind: commerce.ProductDigital,
+		Price: commerce.IDR(50_000), DeliveryURL: &#34;https://example.com/downloads/starter-kit&#34;}); err != nil {
+		return err
+	}
+	owner := authz.Principal{Subject: &#34;user-1&#34;, Kind: authz.KindUser, TenantID: store.TenantID}
+	if _, err := staff.Found(ctx, owner, store); err != nil {
+		return err
+	}
+	return seedPage(ctx, editor, store.ID) // publishes seed/my-store.json
+}
+</code></pre>
+<p>The store ID is the subdomain. <code>Found</code> makes <code>user-1</code> the owner of the store and fails if the store already has staff. When you move to durable data (step 7), run this code once for each new store, not at every start.</p>
+<p>Add this method to <code>internal/server/server.go</code>:</p>
+<pre><code class="language-go">// Open opens your own stores.
+func (s *Server) Open(ctx context.Context) error { return shop.Open(ctx, s.shops, s.editor, s.staff) }
+</code></pre>
+<p>Call it in <code>main.go</code>, just before <code>net.Listen</code>:</p>
+<pre><code class="language-go">	if err := srv.Open(ctx); err != nil {
+		return err
+	}
+</code></pre>
+<p><strong>Check:</strong> stop <code>krew dev</code> with Ctrl+C, start it again and open <code>http://my-store.localhost:8080</code>. The heading is &quot;Start selling today&quot;.</p>
+<p><code>krew dev</code> restarts the store when a Go file changes, but not when a JSON file in <code>internal/</code> changes. Restart it yourself after editing the page. An invalid page stops the program at start-up and the message names the wrong field, for example <code>/sections/0/type: unknown_type</code>.</p>
+<hr>
+<h2 id="5-configure-the-store">5. Configure the store</h2>
+<p>The store reads environment variables. <code>krew dev</code> takes them from your shell and from the file <code>.env</code>:</p>
+<pre><code class="language-bash">cp .env.example .env
+krew dev
+</code></pre>
+<p>Without <code>krew dev</code>, load the file yourself: <code>set -a; . ./.env; set +a; go run .</code>. Restart the store after a change. <code>.gitignore</code> already excludes <code>.env</code>. Never commit real credentials. To use another port, change both <code>ADDR</code> and <code>PUBLIC_URL</code>; <code>krew dev --addr</code> has no effect on this starter.</p>
+<h3 id="email">Email</h3>
+<p>Set <code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code> and <code>MAIL_FROM</code> with the values of your mail provider. The starter uses STARTTLS, normally on port 587. If your provider only offers implicit TLS (port 465), change <code>mail.SMTPEncryptionSTARTTLS</code> to <code>mail.SMTPEncryptionTLS</code> in <code>internal/server/server.go</code>.</p>
+<p><strong>Check:</strong> pay a test order with your own address. The receipt arrives, and <code>/dev/mail</code> now answers <code>404</code> because mail is no longer kept in memory.</p>
+<hr>
+<h2 id="6-switch-to-a-payment-sandbox">6. Switch to a payment sandbox</h2>
+<p>The fake provider is for development only. To test a real one, choose a provider and use its <strong>sandbox</strong> credentials. Leave <code>PAYMENT_MODE=sandbox</code>; the store calls the production environment only when you set <code>PAYMENT_MODE=live</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>PAYMENT_PROVIDER</code></th>
+<th>Variables</th>
+<th>Provider documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>doku</code></td>
+<td><code>DOKU_CLIENT_ID</code>, <code>DOKU_SECRET_KEY</code>, <code>DOKU_CHANNELS</code></td>
+<td><a href="https://developers.doku.com/accept-payments/doku-checkout/integration-guide/backend-integration">DOKU Checkout</a>, <a href="https://developers.doku.com/accept-payments/doku-checkout/configuration/supported-payment-methods">payment channels</a></td>
+</tr>
+<tr>
+<td><code>xendit</code></td>
+<td><code>XENDIT_SECRET_KEY</code>, <code>XENDIT_CALLBACK_TOKEN</code></td>
+<td><a href="https://docs.xendit.co/docs/api-keys">API keys</a>, <a href="https://docs.xendit.co/docs/handling-webhooks">webhooks</a></td>
+</tr>
+<tr>
+<td><code>midtrans</code></td>
+<td><code>MIDTRANS_SERVER_KEY</code>, <code>MIDTRANS_CLIENT_KEY</code></td>
+<td><a href="https://docs.midtrans.com/docs/midtrans-account">Account and keys</a>, <a href="https://docs.midtrans.com/docs/https-notification-webhooks">notifications</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>DOKU_CHANNELS</code> is a comma-separated list of the channels that DOKU has activated for your account.</p>
+<p><strong>Check:</strong> after a restart, the health check names the new provider. This works even before you enter real sandbox keys for DOKU and Midtrans, because the store makes no payment call at start-up.</p>
+<pre><code class="language-bash">curl -s http://localhost:8080/healthz
+</code></pre>
+<h3 id="receive-notifications">Receive notifications</h3>
+<p>The provider must be able to reach <code>https://&lt;your main host&gt;/webhooks/payment</code>. Register this one URL for all stores; the store finds the right order itself. There are two ways to test it:</p>
+<ol>
+<li><strong>Staging server (recommended).</strong> Deploy as in step 7 with sandbox credentials and <code>PAYMENT_MODE=sandbox</code>.</li>
+<li><strong>Tunnel to your machine.</strong> The tunnel must replace the host with <code>localhost:8080</code>. If it forwards its own host name, the store answers <code>404 store not found</code>. With Cloudflare Tunnel the option is <code>--http-host-header</code> (illustrative, not part of the starter):</li>
+</ol>
+<pre><code class="language-bash">cloudflared tunnel --url http://localhost:8080 --http-host-header localhost:8080
+</code></pre>
+<p>While the tunnel is open, the <code>/dev/</code> routes can be reached through it too, and they hand out staff tokens. Use sample data only and close the tunnel after the test.</p>
+<p>Before you go live, enter the fees of your own contract in <code>internal/shop/shop.go</code>. The starter calculates with a fee of zero.</p>
+<hr>
+<h2 id="7-deploy">7. Deploy</h2>
+<h3 id="before-production">Before production</h3>
+<p>The starter keeps orders, products, pages and staff <strong>in memory</strong>, and they are lost on restart. This is fine for a staging test, not for real sales. First replace the fields of <code>MemoryBackends</code> in <code>internal/shop/shop.go</code> with durable implementations. The <code>README.md</code> of your project lists every interface and what it must guarantee. Replace <code>Orders</code> and <code>Processed</code> together.</p>
+<h3 id="build">Build</h3>
+<pre><code class="language-bash">gofmt -l . &amp;&amp; go vet ./... &amp;&amp; go test ./...
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/ .
+</code></pre>
+<p><strong>Check:</strong> <code>bin/</code> contains one file, <code>my-shop</code>. Build releases from a fresh <code>git clone</code>, so that a file ignored by git cannot be missing unnoticed.</p>
+<h3 id="environment">Environment</h3>
+<p>Create a file such as <code>/etc/my-shop.env</code> that only the service can read. The values in angle brackets are placeholders:</p>
+<pre><code class="language-bash">APP_ENV=production
+ADDR=127.0.0.1:8080
+PUBLIC_URL=https://shop.example
+AUTH_JWT_SECRET=&lt;at least 32 random bytes&gt;
+PAYMENT_PROVIDER=doku
+PAYMENT_MODE=sandbox
+DOKU_CLIENT_ID=&lt;client id&gt;
+DOKU_SECRET_KEY=&lt;secret key&gt;
+DOKU_CHANNELS=QRIS
+SMTP_HOST=&lt;mail host&gt;
+SMTP_USERNAME=&lt;mail user&gt;
+SMTP_PASSWORD=&lt;mail password&gt;
+MAIL_FROM=orders@shop.example
+UPLOAD_DIR=/var/lib/my-shop/uploads
+</code></pre>
+<p><code>openssl rand -hex 32</code> creates a suitable secret. With <code>APP_ENV=production</code> the program refuses to start with the fake provider, a public URL without HTTPS or a short secret. The <code>/dev/</code> routes and the sample stores do not exist, and your staff tokens must come from your own login service, signed with the same secret (the claims are in the <code>README.md</code> of your project). The service user needs write access to <code>UPLOAD_DIR</code>.</p>
+<p>Run the binary as a service as described in <a href="/docs/guides/deployment-and-operations">Deployment &amp; Operations</a>, with <code>EnvironmentFile=/etc/my-shop.env</code> instead of the <code>Environment=</code> lines.</p>
+<h3 id="wildcard-dns-and-tls">Wildcard DNS and TLS</h3>
+<p>Every store is a subdomain, so you need both of these:</p>
+<ol>
+<li><strong>DNS:</strong> one record for <code>shop.example</code> and one wildcard record for <code>*.shop.example</code>, pointing at your server.</li>
+<li><strong>TLS:</strong> a certificate that covers <code>shop.example</code> <strong>and</strong> <code>*.shop.example</code>.</li>
+</ol>
+<p>A wildcard certificate cannot be issued with the HTTP-01 challenge, so the <code>certbot --nginx</code> command from the deployment guide is not enough. Use the <a href="https://letsencrypt.org/docs/challenge-types/">DNS-01 challenge</a>, or an <a href="https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/">origin certificate</a> if your domain is behind a proxy such as Cloudflare. Certificates issued by Krewire itself are planned in <a href="https://github.com/krewire/krewire/issues/284">krewire/krewire#284</a>.</p>
+<p>The reverse proxy must pass the original host to the store:</p>
+<pre><code class="language-nginx">server {
+    listen 443 ssl;
+    server_name shop.example *.shop.example;
+
+    ssl_certificate     /etc/ssl/shop.example/fullchain.pem;
+    ssl_certificate_key /etc/ssl/shop.example/privkey.pem;
+
+    client_max_body_size 8m;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+</code></pre>
+<p>Leave <code>TRUSTED_PROXIES</code> empty with this configuration. Set it, as CIDR prefixes, only if your proxy changes <code>Host</code> and sends the original name in <code>X-Forwarded-Host</code>. The store ignores that header from every other address.</p>
+<p><strong>Check:</strong></p>
+<pre><code class="language-bash">curl -s https://shop.example/healthz
+curl -s -o /dev/null -w &#39;%{http_code}\n&#39; https://my-store.shop.example/
+curl -s -o /dev/null -w &#39;%{http_code}\n&#39; https://unknown.shop.example/
+</code></pre>
+<p>The answers are the health check, <code>200</code> and <code>404</code>. Then pay one sandbox order from start to finish before you set <code>PAYMENT_MODE=live</code> with production credentials.</p>
+<hr>
+<h2 id="8-troubleshooting">8. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The program stops with <code>doku config: ClientID is empty</code> or <code>xendit config: …</code></td>
+<td>A credential is missing, or a Xendit key belongs to the other mode. Xendit test keys start with <code>xnd_development</code>.</td>
+</tr>
+<tr>
+<td>Midtrans starts, but every checkout fails</td>
+<td>The store does not check the Midtrans keys at start-up. Make sure that both are set and belong to the sandbox or production environment you selected.</td>
+</tr>
+<tr>
+<td>Checkout answers <code>500</code> and the log says <code>checkout: create payment …</code></td>
+<td>The provider refused the request or could not be reached. The log line has the reason. Check that the keys match <code>PAYMENT_MODE</code>.</td>
+</tr>
+<tr>
+<td>One payment method fails, others work</td>
+<td>The provider has not activated the channel for your account. Ask the provider, and list only active channels in <code>DOKU_CHANNELS</code>.</td>
+</tr>
+<tr>
+<td>The buyer paid, but the order stays <code>pending_payment</code></td>
+<td>The notification did not arrive or was rejected. Look at the delivery log of the provider and find the answer in the next three rows.</td>
+</tr>
+<tr>
+<td>Webhook answer <code>404 store not found</code></td>
+<td>The host is not your main host. Register the URL on the host of <code>PUBLIC_URL</code>, or let the tunnel replace the host.</td>
+</tr>
+<tr>
+<td>Webhook answer <code>401</code> with <code>signature_invalid</code></td>
+<td>The secret key or callback token is wrong, or a proxy changed the body or the path.</td>
+</tr>
+<tr>
+<td>Webhook answer <code>503</code> with <code>retry-later</code></td>
+<td>The provider has not confirmed the payment yet. It sends the notification again later.</td>
+</tr>
+<tr>
+<td>A store answers <code>404</code> on its subdomain</td>
+<td>The store was not opened (step 4), or the proxy does not pass <code>Host</code>.</td>
+</tr>
+<tr>
+<td>A store does not resolve, or the browser shows a certificate warning</td>
+<td>The wildcard DNS record is missing, or the certificate covers only <code>shop.example</code>.</td>
+</tr>
+<tr>
+<td>The order is paid, but no receipt arrives</td>
+<td>The log says <code>receipt not sent</code> with the reason. A mail failure never cancels a payment. Check host, port, user and <code>MAIL_FROM</code>.</td>
+</tr>
+<tr>
+<td><code>PUBLIC_URL must be a localhost URL unless APP_ENV=production</code></td>
+<td>Outside production, the store only runs on your own machine, because the development helpers are active.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="9-what-is-included-and-what-is-planned">9. What is included and what is planned</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>State</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Store starter and <code>krew new --store</code></td>
+<td>Implemented, not released yet</td>
+<td><a href="https://github.com/krewire/krewire/issues/853">#853</a></td>
+</tr>
+<tr>
+<td>Payment contract with confirmed settlement; DOKU and Xendit adapters</td>
+<td>Implemented, not released yet</td>
+<td><a href="https://github.com/krewire/krewire/issues/834">#834</a>, <a href="https://github.com/krewire/krewire/issues/835">#835</a>, <a href="https://github.com/krewire/krewire/issues/837">#837</a></td>
+</tr>
+<tr>
+<td>Stores by host name, landing page sections</td>
+<td>Implemented, not released yet</td>
+<td><a href="https://github.com/krewire/krewire/issues/842">#842</a>, <a href="https://github.com/krewire/krewire/issues/843">#843</a></td>
+</tr>
+<tr>
+<td>Shipping rates</td>
+<td>Library only; the starter arranges shipping with the buyer after the order</td>
+<td><a href="https://github.com/krewire/krewire/issues/852">#852</a></td>
+</tr>
+<tr>
+<td>Email campaigns</td>
+<td>Library only; the starter sends receipts</td>
+<td><a href="https://github.com/krewire/krewire/issues/846">#846</a></td>
+</tr>
+<tr>
+<td>Durable database stores</td>
+<td>Not included; you implement the interfaces</td>
+<td><a href="https://github.com/krewire/krewire/issues/853">#853</a></td>
+</tr>
+<tr>
+<td>Admin pages in the browser</td>
+<td>Not included; the starter has an HTTP API for staff</td>
+<td><a href="https://github.com/krewire/krewire/issues/853">#853</a></td>
+</tr>
+<tr>
+<td>Automatic wildcard certificates</td>
+<td>Planned</td>
+<td><a href="https://github.com/krewire/krewire/issues/284">#284</a></td>
+</tr>
+</tbody>
+</table>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Finished this lesson?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/docs/guides/build-an-online-store" data-progress-toggle="/docs/guides/build-an-online-store" data-progress-title="Build an Online Store" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Mark as completed</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/docs/guides/community-ecosystem">&larr; Community Ecosystem &amp; Plugin Authoring</a>
+      <a class="next" href="/docs/architecture">Architecture Deep-Dive (Platform Engineering) &rarr;</a>
+    </nav>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/assets/krewire.js?v=ed891c9c" defer></script>
+</body>
+</html>
