@@ -13,8 +13,9 @@ Krewire Framework composes existing ecosystem libraries into a cohesive applicat
 | `data/` | Swappable cache/data ports without driver lock-in | `pkg.krewire.com/go/data/cache` |
 | `ui/` | `.kiw` SSG/SSR mounting, static FS, and `node.Node` rendering | `pkg.krewire.com/go/web/server/ssg`, `pkg.krewire.com/go/ui/node` |
 | `tui/` | Terminal capability detection, prompts, and startup banners | `pkg.krewire.com/go/tui/core/prompt`, `pkg.krewire.com/go/tui/term` |
-| `testkit/` | BDD & HTTP integration test harness | `github.com/krewire/test` |
-| `ts/` (`@krewire/framework`) | Modular TypeScript framework (`container.ts`, `http.ts`, `bridges.ts`, `index.ts`) | `@krewire/config`, `@krewire/errors`, `@krewire/log`, `@krewire/ui`, `@krewire/tui`, `@krewire/test` |
+| `testkit/` | BDD & HTTP integration test harness | `pkg.krewire.com/go/devtools/krewtest` |
+| `pkg-site/` & `cmd/krewire-pkg/` | Unified polyglot package registry (`pkg.krewire.com`) | `pkg.krewire.com/go/web/registry`, Krewire UI (`.kiw`) |
+| `ts/` (`@krewire/framework`) | Modular TypeScript framework (`container.ts`, `http.ts`, `bridges.ts`, `index.ts`) | `@krewire/core`, `@krewire/ui`, `@krewire/tui`, `@krewire/test` |
 
 ## Quality Gates
 
