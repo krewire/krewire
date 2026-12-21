@@ -55,10 +55,10 @@ cd my-site
 `krew` mencetak berkas-berkas yang dibuatnya:
 
 ```text
-created my-site/konvensi zero-configuration
-created my-site/pages/index.kiw
-created my-site/layouts/Base.kiw
-created my-site/components/Hero.kiw
+created my-site/krewire.yaml
+created my-site/views/pages/index.kiw
+created my-site/views/layouts/Base.kiw
+created my-site/views/components/Hero.kiw
 created my-site/public/favicon.svg
 created my-site/README.md
 ```
@@ -67,14 +67,15 @@ Kegunaan masing-masing berkas:
 
 ```text
 my-site/
-├── go.mod               # Go module (created by krew new)
-├── pages/index.kiw      # the home page → /
-├── layouts/Base.kiw     # the HTML shell every page renders inside
-├── components/Hero.kiw  # a reusable component, used as <Hero /> in index.kiw
-└── public/favicon.svg   # copied as-is into the build
+├── go.mod                      # Go module (created by krew new)
+├── views/
+│   ├── pages/index.kiw         # the home page → /
+│   ├── layouts/Base.kiw        # the HTML shell every page renders inside
+│   └── components/Hero.kiw     # a reusable component, used as <Hero /> in index.kiw
+└── public/favicon.svg          # copied as-is into the build
 ```
 
-Berkas di `pages/` menjadi URL, berkas di `components/` menjadi tag, dan berkas di `layouts/` membungkus halaman. Itulah seluruh model mental untuk sebuah situs.
+Berkas di `views/pages/` menjadi URL, berkas di `views/components/` menjadi tag, dan berkas di `views/layouts/` membungkus halaman. Itulah seluruh model mental untuk sebuah situs.
 
 ---
 
@@ -95,7 +96,7 @@ Buka <http://localhost:8080>. Biarkan server tetap berjalan untuk langkah-langka
 
 ## Langkah 4: Ubah Halaman
 
-Ganti isi `pages/index.kiw` dengan:
+Ganti isi `views/pages/index.kiw` dengan:
 
 ```html
 ---
@@ -124,7 +125,7 @@ layout: Base
 
 Simpan. Terminal mencatat `site rebuilt successfully` dan peramban menampilkan judul yang baru.
 
-- Blok di antara baris `---` adalah **frontmatter**: `title` tersedia sebagai `{{.Title}}`, `layout: Base` memilih `layouts/Base.kiw`.
+- Blok di antara baris `---` adalah **frontmatter**: `title` tersedia sebagai `{{.Title}}`, `layout: Base` memilih `views/layouts/Base.kiw`.
 - `<Badge … />` adalah komponen dari **Krewire UI** — 102 komponen bawaan tersedia di setiap situs tanpa perlu menginstal apa pun. Jelajahi semuanya di [katalog UI](/id/ui/components).
 - Blok `<style>` bersifat **scoped**: aturannya hanya berlaku untuk markup halaman ini.
 
@@ -132,7 +133,7 @@ Simpan. Terminal mencatat `site rebuilt successfully` dan peramban menampilkan j
 
 ## Langkah 5: Tambahkan Komponen Anda Sendiri
 
-Buat `components/Feature.kiw`:
+Buat `views/components/Feature.kiw`:
 
 ```html
 <div class="feature">
@@ -154,7 +155,7 @@ Buat `components/Feature.kiw`:
 </style>
 ```
 
-`{title}` membaca atribut `title`; `{body}` adalah apa pun yang Anda letakkan di antara tag pembuka dan penutup. Gunakan di `pages/index.kiw`, di bawah badge:
+`{title}` membaca atribut `title`; `{body}` adalah apa pun yang Anda letakkan di antara tag pembuka dan penutup. Gunakan di `views/pages/index.kiw`, di bawah badge:
 
 ```html
   <div class="features">
@@ -165,7 +166,7 @@ Buat `components/Feature.kiw`:
 
 lalu tambahkan `.features { display: grid; gap: 1rem; margin-top: 2rem; }` ke blok `<style>` halaman tersebut. Simpan, dan kedua kartu akan muncul.
 
-> **Tips:** `krew make component Feature` juga membuatkan `components/Feature.kiw` untuk Anda, sebagai titik awal untuk diedit.
+> **Tips:** `krew make component Feature` juga membuatkan `views/components/Feature.kiw` untuk Anda, sebagai titik awal untuk diedit.
 
 ---
 
@@ -198,9 +199,9 @@ lalu buka <http://localhost:3000>.
 
 | Konsep | Letaknya |
 | :--- | :--- |
-| Halaman adalah berkas | `pages/*.kiw` → masing-masing satu URL |
-| Layout membungkus halaman | `layout: Base` → `layouts/Base.kiw` |
-| Komponen adalah tag | `components/Feature.kiw` → `<Feature>` |
+| Halaman adalah berkas | `views/pages/*.kiw` → masing-masing satu URL |
+| Layout membungkus halaman | `layout: Base` → `views/layouts/Base.kiw` |
+| Komponen adalah tag | `views/components/Feature.kiw` → `<Feature>` |
 | UI bawaan | `<Badge>`, `<Button>`, `<Card>`, … dari Krewire UI |
 | Satu perintah per langkah | `krew new` → `krew dev` → `krew build` → `krew serve` |
 

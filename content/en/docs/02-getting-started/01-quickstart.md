@@ -56,9 +56,9 @@ cd my-site
 
 ```text
 created my-site/krewire.yaml
-created my-site/pages/index.kiw
-created my-site/layouts/Base.kiw
-created my-site/components/Hero.kiw
+created my-site/views/pages/index.kiw
+created my-site/views/layouts/Base.kiw
+created my-site/views/components/Hero.kiw
 created my-site/public/favicon.svg
 created my-site/README.md
 ```
@@ -67,14 +67,15 @@ What each one is for:
 
 ```text
 my-site/
-├── go.mod               # Go module (created by krew new)
-├── pages/index.kiw      # the home page → /
-├── layouts/Base.kiw     # the HTML shell every page renders inside
-├── components/Hero.kiw  # a reusable component, used as <Hero /> in index.kiw
-└── public/favicon.svg   # copied as-is into the build
+├── go.mod                      # Go module (created by krew new)
+├── views/
+│   ├── pages/index.kiw         # the home page → /
+│   ├── layouts/Base.kiw        # the HTML shell every page renders inside
+│   └── components/Hero.kiw     # a reusable component, used as <Hero /> in index.kiw
+└── public/favicon.svg          # copied as-is into the build
 ```
 
-A file in `pages/` becomes a URL, a file in `components/` becomes a tag, and a file in `layouts/` wraps pages. That is the whole mental model for a site.
+A file in `views/pages/` becomes a URL, a file in `views/components/` becomes a tag, and a file in `views/layouts/` wraps pages. That is the whole mental model for a site.
 
 ---
 
@@ -95,7 +96,7 @@ Open <http://localhost:8080>. Leave the server running for the next steps.
 
 ## Step 4: Edit the Page
 
-Replace the contents of `pages/index.kiw` with:
+Replace the contents of `views/pages/index.kiw` with:
 
 ```html
 ---
@@ -124,7 +125,7 @@ layout: Base
 
 Save. The terminal logs `site rebuilt successfully` and the browser shows the new heading.
 
-- The block between `---` lines is **frontmatter**: `title` is available as `{{.Title}}`, `layout: Base` picks `layouts/Base.kiw`.
+- The block between `---` lines is **frontmatter**: `title` is available as `{{.Title}}`, `layout: Base` picks `views/layouts/Base.kiw`.
 - `<Badge … />` is a component from **Krewire UI** — 102 built-in components are available in every site without installing anything. Browse them in the [UI catalog](/ui/components).
 - The `<style>` block is **scoped**: its rules only apply to this page's markup.
 
@@ -132,7 +133,7 @@ Save. The terminal logs `site rebuilt successfully` and the browser shows the ne
 
 ## Step 5: Add Your Own Component
 
-Create `components/Feature.kiw`:
+Create `views/components/Feature.kiw`:
 
 ```html
 <div class="feature">
@@ -154,7 +155,7 @@ Create `components/Feature.kiw`:
 </style>
 ```
 
-`{title}` reads the `title` attribute; `{body}` is whatever you put between the opening and closing tags. Use it in `pages/index.kiw`, below the badge:
+`{title}` reads the `title` attribute; `{body}` is whatever you put between the opening and closing tags. Use it in `views/pages/index.kiw`, below the badge:
 
 ```html
   <div class="features">
@@ -165,7 +166,7 @@ Create `components/Feature.kiw`:
 
 and add `.features { display: grid; gap: 1rem; margin-top: 2rem; }` to the page's `<style>` block. Save, and the two cards appear.
 
-> **Tip:** `krew make component Feature` also creates `components/Feature.kiw` for you, as a starting point to edit.
+> **Tip:** `krew make component Feature` also creates `views/components/Feature.kiw` for you, as a starting point to edit.
 
 ---
 
@@ -198,9 +199,9 @@ and open <http://localhost:3000>.
 
 | Concept | Where it lives |
 | :--- | :--- |
-| Pages are files | `pages/*.kiw` → one URL each |
-| Layouts wrap pages | `layout: Base` → `layouts/Base.kiw` |
-| Components are tags | `components/Feature.kiw` → `<Feature>` |
+| Pages are files | `views/pages/*.kiw` → one URL each |
+| Layouts wrap pages | `layout: Base` → `views/layouts/Base.kiw` |
+| Components are tags | `views/components/Feature.kiw` → `<Feature>` |
 | Built-in UI | `<Badge>`, `<Button>`, `<Card>`, … from Krewire UI |
 | One command per step | `krew new` → `krew dev` → `krew build` → `krew serve` |
 
