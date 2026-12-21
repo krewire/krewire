@@ -528,7 +528,7 @@
             <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/10</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#langkah-1-scaffold-aplikasi" class="lg-section-link" data-section-id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a></li><li><a href="#langkah-2-definisikan-model-data-dan-migrasi" class="lg-section-link" data-section-id="langkah-2-definisikan-model-data-dan-migrasi">Langkah 2: Definisikan Model Data dan Migrasi</a></li><li><a href="#langkah-3-tambah-query-domain-di-repository" class="lg-section-link" data-section-id="langkah-3-tambah-query-domain-di-repository">Langkah 3: Tambah Query Domain di Repository</a></li><li><a href="#langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui" class="lg-section-link" data-section-id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam .kiw dengan Krewire UI</a></li><li><a href="#langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf" class="lg-section-link" data-section-id="langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf">Langkah 5: Tangani Form dengan Validasi dan Proteksi CSRF</a></li><li><a href="#langkah-6-jalankan-dan-uji" class="lg-section-link" data-section-id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a></li><li><a href="#langkah-7-build-satu-binary-dan-deploy" class="lg-section-link" data-section-id="langkah-7-build-satu-binary-dan-deploy">Langkah 7: Build Satu Binary dan Deploy</a></li><li><a href="#proyek-pendamping" class="lg-section-link" data-section-id="proyek-pendamping">Proyek Pendamping</a></li><li><a href="#rangkuman" class="lg-section-link" data-section-id="rangkuman">Rangkuman</a></li><li><a href="#langkah-selanjutnya" class="lg-section-link" data-section-id="langkah-selanjutnya">Langkah Selanjutnya</a></li>
+            <li><a href="#langkah-1-scaffold-aplikasi" class="lg-section-link" data-section-id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a></li><li><a href="#langkah-2-definisikan-model-data-dan-migrasi" class="lg-section-link" data-section-id="langkah-2-definisikan-model-data-dan-migrasi">Langkah 2: Definisikan Model Data dan Migrasi</a></li><li><a href="#langkah-3-tambah-query-domain" class="lg-section-link" data-section-id="langkah-3-tambah-query-domain">Langkah 3: Tambah Query Domain</a></li><li><a href="#langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui" class="lg-section-link" data-section-id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam .kiw dengan Krewire UI</a></li><li><a href="#langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf" class="lg-section-link" data-section-id="langkah-5-tangani-form-dengan-validasi-dan-proteksi-csrf">Langkah 5: Tangani Form dengan Validasi dan Proteksi CSRF</a></li><li><a href="#langkah-6-jalankan-dan-uji" class="lg-section-link" data-section-id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a></li><li><a href="#langkah-7-build-satu-binary-dan-deploy" class="lg-section-link" data-section-id="langkah-7-build-satu-binary-dan-deploy">Langkah 7: Build Satu Binary dan Deploy</a></li><li><a href="#proyek-pendamping" class="lg-section-link" data-section-id="proyek-pendamping">Proyek Pendamping</a></li><li><a href="#rangkuman" class="lg-section-link" data-section-id="rangkuman">Rangkuman</a></li><li><a href="#langkah-selanjutnya" class="lg-section-link" data-section-id="langkah-selanjutnya">Langkah Selanjutnya</a></li>
           </ol>
         </div>
         
@@ -698,9 +698,8 @@ krew migrate fresh                 # reset semua migrasi lalu jalankan dari awal
 krew migrate redo                  # rollback migrasi terakhir lalu terapkan ulang
 </code></pre>
 <hr>
-<h2 id="langkah-3-tambah-query-domain-di-repository">Langkah 3: Tambah Query Domain di Repository</h2>
-<p><code>Repository</code> sudah mewarisi <code>Create</code>, <code>FindByID</code>, <code>FindAll</code>, <code>FindWhere</code>, <code>FirstWhere</code>, <code>Count</code>, <code>Exists</code>, <code>Paginate</code>, <code>Update</code>, <code>Save</code>, <code>Delete</code>, dan <code>Transaction</code> dari <code>*repository.BaseRepository[Task]</code>.</p>
-<p>Tambahkan hanya method spesifik domain (<code>List</code> dan <code>Toggle</code>) di <code>app/modules/tasks/repository.go</code>:</p>
+<h2 id="langkah-3-tambah-query-domain">Langkah 3: Tambah Query Domain</h2>
+<p><code>Repository</code> sudah menyediakan method CRUD, filter, paginasi, dan transaksi. Tambahkan hanya query spesifik domain di <code>app/modules/tasks/repository.go</code>:</p>
 <pre><code class="language-go">// List returns open tasks first, newest first.
 func (r *Repository) List(ctx context.Context) ([]*Task, error) {
 	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
@@ -718,7 +717,6 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	return r.Update(ctx, t)
 }
 </code></pre>
-<p>Gunakan <code>r.Create(ctx, &amp;task)</code> dan <code>r.Delete(ctx, id)</code> langsung dari <code>*repository.BaseRepository[Task]</code> tanpa menulis wrapper CRUD ulang. Nilai selalu dikirim sebagai parameter terikat (bound parameter).</p>
 <hr>
 <h2 id="langkah-4-bangun-halaman-dalam-kiw-dengan-krewire-ui">Langkah 4: Bangun Halaman dalam <code>.kiw</code> dengan Krewire UI</h2>
 <h3 id="41-view">4.1 View</h3>

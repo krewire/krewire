@@ -219,11 +219,9 @@ krew migrate redo                  # roll back the last migration and re-apply i
 
 ---
 
-## Step 3: Add Domain Queries to the Repository
+## Step 3: Add Domain Queries
 
-`Repository` already inherits `Create`, `FindByID`, `FindAll`, `FindWhere`, `FirstWhere`, `Count`, `Exists`, `Paginate`, `Update`, `Save`, `Delete`, and `Transaction` from `*repository.BaseRepository[Task]`.
-
-Add only the domain-specific methods (`List` and `Toggle`) in `app/modules/tasks/repository.go`:
+`Repository` includes built-in CRUD, filtering, pagination, and transaction methods. Add only domain-specific queries in `app/modules/tasks/repository.go`:
 
 ```go
 // List returns open tasks first, newest first.
@@ -243,8 +241,6 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	return r.Update(ctx, t)
 }
 ```
-
-Use `r.Create(ctx, &task)` and `r.Delete(ctx, id)` directly from `*repository.BaseRepository[Task]` without writing CRUD wrappers. Values always travel as bound parameters.
 
 ---
 

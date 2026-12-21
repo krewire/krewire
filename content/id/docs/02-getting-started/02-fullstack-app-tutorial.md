@@ -219,11 +219,9 @@ krew migrate redo                  # rollback migrasi terakhir lalu terapkan ula
 
 ---
 
-## Langkah 3: Tambah Query Domain di Repository
+## Langkah 3: Tambah Query Domain
 
-`Repository` sudah mewarisi `Create`, `FindByID`, `FindAll`, `FindWhere`, `FirstWhere`, `Count`, `Exists`, `Paginate`, `Update`, `Save`, `Delete`, dan `Transaction` dari `*repository.BaseRepository[Task]`.
-
-Tambahkan hanya method spesifik domain (`List` dan `Toggle`) di `app/modules/tasks/repository.go`:
+`Repository` sudah menyediakan method CRUD, filter, paginasi, dan transaksi. Tambahkan hanya query spesifik domain di `app/modules/tasks/repository.go`:
 
 ```go
 // List returns open tasks first, newest first.
@@ -243,8 +241,6 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	return r.Update(ctx, t)
 }
 ```
-
-Gunakan `r.Create(ctx, &task)` dan `r.Delete(ctx, id)` langsung dari `*repository.BaseRepository[Task]` tanpa menulis wrapper CRUD ulang. Nilai selalu dikirim sebagai parameter terikat (bound parameter).
 
 ---
 

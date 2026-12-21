@@ -528,7 +528,7 @@
             <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/10</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#step-1-scaffold-the-app" class="lg-section-link" data-section-id="step-1-scaffold-the-app">Step 1: Scaffold the App</a></li><li><a href="#step-2-define-the-data-model-and-migration" class="lg-section-link" data-section-id="step-2-define-the-data-model-and-migration">Step 2: Define the Data Model and Migration</a></li><li><a href="#step-3-add-domain-queries-to-the-repository" class="lg-section-link" data-section-id="step-3-add-domain-queries-to-the-repository">Step 3: Add Domain Queries to the Repository</a></li><li><a href="#step-4-build-the-page-in-kiw-with-krewire-ui" class="lg-section-link" data-section-id="step-4-build-the-page-in-kiw-with-krewire-ui">Step 4: Build the Page in .kiw with Krewire UI</a></li><li><a href="#step-5-handle-forms-with-validation-and-csrf-protection" class="lg-section-link" data-section-id="step-5-handle-forms-with-validation-and-csrf-protection">Step 5: Handle Forms with Validation and CSRF Protection</a></li><li><a href="#step-6-run-and-test-it" class="lg-section-link" data-section-id="step-6-run-and-test-it">Step 6: Run and Test It</a></li><li><a href="#step-7-build-a-single-binary-and-deploy" class="lg-section-link" data-section-id="step-7-build-a-single-binary-and-deploy">Step 7: Build a Single Binary and Deploy</a></li><li><a href="#the-companion-project" class="lg-section-link" data-section-id="the-companion-project">The Companion Project</a></li><li><a href="#recap" class="lg-section-link" data-section-id="recap">Recap</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
+            <li><a href="#step-1-scaffold-the-app" class="lg-section-link" data-section-id="step-1-scaffold-the-app">Step 1: Scaffold the App</a></li><li><a href="#step-2-define-the-data-model-and-migration" class="lg-section-link" data-section-id="step-2-define-the-data-model-and-migration">Step 2: Define the Data Model and Migration</a></li><li><a href="#step-3-add-domain-queries" class="lg-section-link" data-section-id="step-3-add-domain-queries">Step 3: Add Domain Queries</a></li><li><a href="#step-4-build-the-page-in-kiw-with-krewire-ui" class="lg-section-link" data-section-id="step-4-build-the-page-in-kiw-with-krewire-ui">Step 4: Build the Page in .kiw with Krewire UI</a></li><li><a href="#step-5-handle-forms-with-validation-and-csrf-protection" class="lg-section-link" data-section-id="step-5-handle-forms-with-validation-and-csrf-protection">Step 5: Handle Forms with Validation and CSRF Protection</a></li><li><a href="#step-6-run-and-test-it" class="lg-section-link" data-section-id="step-6-run-and-test-it">Step 6: Run and Test It</a></li><li><a href="#step-7-build-a-single-binary-and-deploy" class="lg-section-link" data-section-id="step-7-build-a-single-binary-and-deploy">Step 7: Build a Single Binary and Deploy</a></li><li><a href="#the-companion-project" class="lg-section-link" data-section-id="the-companion-project">The Companion Project</a></li><li><a href="#recap" class="lg-section-link" data-section-id="recap">Recap</a></li><li><a href="#next-steps" class="lg-section-link" data-section-id="next-steps">Next Steps</a></li>
           </ol>
         </div>
         
@@ -698,9 +698,8 @@ krew migrate fresh                 # drop all migrations and re-run from scratch
 krew migrate redo                  # roll back the last migration and re-apply it
 </code></pre>
 <hr>
-<h2 id="step-3-add-domain-queries-to-the-repository">Step 3: Add Domain Queries to the Repository</h2>
-<p><code>Repository</code> already inherits <code>Create</code>, <code>FindByID</code>, <code>FindAll</code>, <code>FindWhere</code>, <code>FirstWhere</code>, <code>Count</code>, <code>Exists</code>, <code>Paginate</code>, <code>Update</code>, <code>Save</code>, <code>Delete</code>, and <code>Transaction</code> from <code>*repository.BaseRepository[Task]</code>.</p>
-<p>Add only the domain-specific methods (<code>List</code> and <code>Toggle</code>) in <code>app/modules/tasks/repository.go</code>:</p>
+<h2 id="step-3-add-domain-queries">Step 3: Add Domain Queries</h2>
+<p><code>Repository</code> includes built-in CRUD, filtering, pagination, and transaction methods. Add only domain-specific queries in <code>app/modules/tasks/repository.go</code>:</p>
 <pre><code class="language-go">// List returns open tasks first, newest first.
 func (r *Repository) List(ctx context.Context) ([]*Task, error) {
 	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
@@ -718,7 +717,6 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
 	return r.Update(ctx, t)
 }
 </code></pre>
-<p>Use <code>r.Create(ctx, &amp;task)</code> and <code>r.Delete(ctx, id)</code> directly from <code>*repository.BaseRepository[Task]</code> without writing CRUD wrappers. Values always travel as bound parameters.</p>
 <hr>
 <h2 id="step-4-build-the-page-in-kiw-with-krewire-ui">Step 4: Build the Page in <code>.kiw</code> with Krewire UI</h2>
 <h3 id="41-the-view">4.1 The view</h3>
