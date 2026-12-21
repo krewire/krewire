@@ -1185,6 +1185,16 @@
       });
     });
 
+    (function () {
+      var saved = null;
+      try { saved = root.localStorage.getItem('krewire-theme'); } catch (_) {}
+      if (saved === 'dark' || saved === 'light') {
+        doc.documentElement.setAttribute('data-theme', saved);
+        doc.documentElement.classList.toggle('dark', saved === 'dark');
+        doc.documentElement.style.colorScheme = saved;
+      }
+    })();
+
     qsa(doc, '[data-theme-toggle], .theme-toggle').forEach(function (btn) {
       if (bound(btn, 'reader-theme')) return;
       btn.addEventListener('click', function () {
@@ -1195,6 +1205,8 @@
         var cur = doc.documentElement.getAttribute('data-theme') || 'dark';
         var next = cur === 'dark' ? 'light' : 'dark';
         doc.documentElement.setAttribute('data-theme', next);
+        doc.documentElement.classList.toggle('dark', next === 'dark');
+        doc.documentElement.style.colorScheme = next;
         try { root.localStorage.setItem('krewire-theme', next); } catch (_) {}
       });
     });

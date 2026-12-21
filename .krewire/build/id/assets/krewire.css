@@ -81,8 +81,8 @@
   --ui-space-24: 6rem;     /* 96px */
 
   /* Layout dimensions */
-  --ui-max-width: 75rem;
-  --ui-max-width-site: 75rem;
+  --ui-max-width: 82.5rem;
+  --ui-max-width-site: 82.5rem;
   --ui-gap: var(--ui-space-6);
 
   /* Responsive / Fluid Spacing & Layout Gutters */
@@ -511,43 +511,26 @@ button:disabled, input:disabled, textarea:disabled, select:disabled {
    ========================================================================= */
 .container {
   width: 100%;
+  min-width: 0;
   max-width: var(--ui-max-width, 75rem);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
   box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .container {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-}
-@media (min-width: 768px) {
-  .container {
     padding-left: 2rem;
     padding-right: 2rem;
-  }
-}
-@media (min-width: 1024px) {
-  .container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-@media (min-width: 1280px) {
-  .container {
-    padding-left: 3rem;
-    padding-right: 3rem;
   }
 }
 
@@ -565,50 +548,8 @@ button:disabled, input:disabled, textarea:disabled, select:disabled {
 }
 @media (min-width: 1024px) {
   .container-fluid {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-
-.container {
-  width: 100%;
-  min-width: 0;
-  max-width: var(--ui-max-width-site);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
-  box-sizing: border-box;
-}
-
-@media (min-width: 640px) {
-  .container {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-}
-@media (min-width: 768px) {
-  .container {
     padding-left: 2rem;
     padding-right: 2rem;
-  }
-}
-@media (min-width: 1024px) {
-  .container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-@media (min-width: 1280px) {
-  .container {
-    padding-left: 3rem;
-    padding-right: 3rem;
-  }
-}
-@media (min-width: 1536px) {
-  .container {
-    padding-left: 4rem;
-    padding-right: 4rem;
   }
 }
 
@@ -833,9 +774,7 @@ html[data-theme="dark"] .navbar,
 .border-transparent { border-color: transparent; }
 .bottom-0 { bottom: 0px; }
 .capitalize { text-transform: capitalize; }
-.container { width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
 .container-fluid { width: 100%; padding-left: 1rem; padding-right: 1rem; margin-left: auto; margin-right: auto; }
-.container { width: 100%; min-width: 0; max-width: var(--ui-max-width, 75rem); margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
 .cursor-default { cursor: default; }
 .cursor-not-allowed { cursor: not-allowed; }
 .cursor-pointer { cursor: pointer; }
@@ -3145,13 +3084,13 @@ error-code {
    ============================================================================ */
 
 :root {
-  --code-bg: #071527;
-  --code-fg: #FAF8F4;
-  --code-bar: #040d1a;
+  --code-bg: var(--bg-code, #071527);
+  --code-fg: var(--fg-code, #FAF8F4);
+  --code-bar: var(--bg-code-bar, #040d1a);
 }
 
 .theme-toggle {
-  border: 1px solid color-mix(in srgb, var(--secondary, #15803D) 24%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
   box-shadow: var(--shadow-sm);
   border-radius: 10px;
   background: var(--surface-glass, var(--bg-2));
@@ -3178,7 +3117,7 @@ error-code {
 /* ── Topbar (Reader Header Chrome) ─────────────────────────────────────────── */
 .topbar {
   background: var(--surface-glass, var(--bg));
-  border-bottom: 1px solid color-mix(in srgb, var(--secondary, #15803D) 24%, var(--border));
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
   position: sticky;
   top: 0;
   z-index: 40;
@@ -3186,9 +3125,8 @@ error-code {
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 .topbar nav {
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 0.75rem 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -3281,13 +3219,11 @@ error-code {
 .sidebar-toggle:hover { border-color: var(--secondary); }
 
 /* ── Unified Reader & Docs Layout Grid ─────────────────────────────────────── */
-.layout,
-.docs-layout {
+.layout {
   flex: 1;
   width: 100%;
-  max-width: 88rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
@@ -3337,7 +3273,7 @@ error-code {
 }
 .toc-action-btn:hover { background: var(--primary); color: var(--primary-content); border-color: var(--primary); }
 .sidebar-close { display: none; font-size: 16px; font-weight: 800; color: var(--fg); }
-.sidebar-close:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.sidebar-close:hover { background: var(--accent); color: var(--accent-content); border-color: var(--accent); }
 .sidebar-overlay { display: none; }
 
 /* Sidebar Search Filter */
@@ -3439,7 +3375,7 @@ error-code {
   background: var(--surface-glass, var(--bg-2)); color: var(--fg-muted); cursor: pointer;
   transition: all 0.16s ease;
 }
-.toc-toggle:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.toc-toggle:hover { background: var(--accent); color: var(--accent-content); border-color: var(--accent); }
 .toc-toggle svg { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
 .toc-group.open > .toc-parent-row .toc-toggle svg,
 .toc-subgroup.open > .toc-parent-row .toc-toggle svg { transform: rotate(90deg); }
@@ -3456,7 +3392,7 @@ error-code {
 .toc-sub.nested { padding-left: 0.6rem; font-size: 12.5px; opacity: 0.92; }
 
 /* ── Main Content & Chapter Prose ─────────────────────────────────────────── */
-.layout > main, .layout main, .docs-main { min-width: 0; }
+.layout > main, .layout main, .layout > article { min-width: 0; }
 .crumbs {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
   font-size: 12.5px; font-weight: 600; color: var(--fg-muted);
@@ -3513,8 +3449,8 @@ error-code {
   position: absolute; top: 10px; right: 10px;
   font-family: var(--font-mono); font-size: 11px; font-weight: 700;
   padding: 4px 10px; border-radius: 7px; cursor: pointer;
-  background: rgba(16, 21, 18, 0.82); color: #F2F5F3;
-  border: 1px solid rgba(57, 211, 83, 0.36);
+  background: color-mix(in srgb, var(--code-bg) 82%, transparent); color: var(--code-fg);
+  border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
   backdrop-filter: blur(8px);
   opacity: 0; pointer-events: none;
   transition: opacity 0.16s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -3608,11 +3544,12 @@ nav.pager a.next::before { content: "Next Chapter"; font-size: 11px; text-transf
 .site-footer {
   border-top: 1px solid color-mix(in srgb, var(--secondary) 20%, var(--border));
   background: var(--surface-glass, var(--bg));
-  padding: 1.5rem 1.25rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
   color: var(--fg-muted);
   font-size: 0.85rem;
 }
-.site-footer .inner { max-width: 88rem; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.site-footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
 .site-footer a { color: var(--primary); font-weight: 600; text-decoration: none; }
 
 /* ── Learning Guide & Progress Telemetry ───────────────────────────────────── */
@@ -3809,18 +3746,14 @@ details.dropdown-container[open] .dropdown-chevron { transform: rotate(180deg); 
 
 @media (min-width: 64rem) {
   .layout {
-    grid-template-columns: 18.5rem minmax(0, 1fr);
-    gap: 3rem;
-    padding: 2.25rem 1.5rem 4rem;
-  }
-  .docs-layout {
-    grid-template-columns: 18.5rem minmax(0, 1fr);
-    gap: 3rem;
-    padding: 2.25rem 1.5rem 4rem;
-  }
-  .docs-layout:has(> .right-rail) {
-    grid-template-columns: 17.5rem minmax(0, 1fr) 15rem;
+    grid-template-columns: 17rem minmax(0, 1fr);
     gap: 2.5rem;
+    padding-top: 2.25rem;
+    padding-bottom: 4rem;
+  }
+  .layout:has(> .right-rail) {
+    grid-template-columns: 17rem minmax(0, 1fr) 13.5rem;
+    gap: 2rem;
   }
   .sidebar {
     align-self: start; position: sticky; top: 4.85rem;
