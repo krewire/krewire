@@ -7,3 +7,7 @@ Agent guide for `github.com/krewire/krewire` ([https://github.com/krewire/krewir
 ## Quality Gates
 - Go: `gofmt -l .`, `go vet ./...`, `go test ./...`, `CGO_ENABLED=0 go build ./...`
 - TypeScript: `cd ts && npm run build && npm test`
+
+## Closing Replies
+
+- End every task reply with a concise, actionable **Next Steps** recommendation (1–3 concrete follow-ups relevant to the completed work).
