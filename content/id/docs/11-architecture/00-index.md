@@ -35,7 +35,7 @@ Bab ini ditujukan bagi **platform engineer, arsitek, dan kontributor** repositor
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Layer 0–5, impor ketat hanya ke arah bawah, pemisahan peer melalui bridge dan gateway, Single Source of Truth, dan aturan Go murni.
+      Layer 0–5, tanpa impor ke atas dan tanpa siklus, impor satu lapisan selama asiklik, pengecualian driver resmi, pemisahan peer melalui bridge dan gateway, Single Source of Truth, dan aturan Go murni.
     </p>
   </div>
 
@@ -131,7 +131,8 @@ Tim rekayasa yang mengadopsi Krewire di beberapa produk dapat mengikuti jalur en
 
 Aturan di halaman-halaman ini merangkum spesifikasi di repositori inti, yang tetap menjadi acuan resmi:
 
-- `krewire/docs/foundation/architecture.md` — lapisan monorepo dan enam invarian lapisan.
+- `krewire/go` → [`docs/foundation/dependency-policy.md`](https://github.com/krewire/go/blob/main/docs/foundation/dependency-policy.md) — kebijakan dependensi normatif (lapisan, aturan satu lapisan dan siklus, pengecualian driver resmi) dan `devtools/conformance/architecture.json`, kontrak yang dapat dibaca mesin.
+- `krewire/go` → `docs/foundation/architecture.md` — lapisan workspace dan invarian lapisan.
 - `krewire/docs/foundation/ecosystem-dag.md` — DAG ekosistem serta batas waktu kompilasi vs runtime.
 - `krewire/model/scope.go` — hierarki cakupan dalam bentuk kode.
-- `krewire/layering_test.go` — tes yang menegakkan pelapisan.
+- `krewire/go` → `devtools/conformance/archcheck` — validator yang menegakkan pelapisan (`go run ./devtools/conformance/cmd/archcheck`).

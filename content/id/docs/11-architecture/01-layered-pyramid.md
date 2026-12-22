@@ -1,6 +1,6 @@
 ---
 title: "Piramida Berlapis & Invarian"
-description: "Invarian arsitektur inti: piramida Layer 0–5, dependensi ketat ke arah bawah, pemisahan peer melalui Bridge/Gateway, Single Source of Truth (SSOT), dan aturan Go murni."
+description: "Invarian arsitektur inti: piramida Layer 0–5, tanpa dependensi ke atas dan tanpa siklus, impor satu lapisan selama asiklik, pengecualian driver resmi, pemisahan peer melalui Bridge/Gateway, Single Source of Truth (SSOT), dan aturan Go murni."
 date: "2026-11-09"
 ---
 
@@ -30,7 +30,7 @@ Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krew
 
 Setiap tahapan progresi ini digerakkan dan dikelola secara penuh oleh CLI developer `krew` serta dikonfigurasi secara deklaratif melalui konvensi proyek `krew`.
 
-## 2. Piramida Ekosistem (Dependensi Ketat ke Arah Bawah)
+## 2. Piramida Ekosistem (Tanpa Dependensi ke Atas)
 
 Dilihat dari ekosistem secara keseluruhan, setiap repositori berada pada satu lapisan piramida (sumber: `krewire/docs/foundation/ecosystem-dag.md`):
 
@@ -48,32 +48,71 @@ Layer 1: Core Foundation & Kernel          model · errs · version · lifecycle
 Layer 0: Go Standard Library & OS Primitives
 ```
 
-- **Ketat hanya ke arah bawah:** sebuah lapisan hanya boleh mengimpor lapisan di bawahnya (`Layer N → Layer < N`). Impor ke atas dilarang dan terdeteksi oleh `layering_test.go`.
+- **Tanpa dependensi ke atas:** sebuah lapisan boleh mengimpor lapisan yang sama atau lebih rendah (`Layer N → Layer ≤ N`). Impor satu lapisan hanya diizinkan selama grafiknya tetap asiklik; impor ke atas dan setiap siklus langsung maupun tidak langsung dilarang. Produk dan platform pada satu lapisan tetap menjadi peer yang terisolasi (bagian 4).
 - **Isolasi kernel:** `model` hanya bergantung pada pustaka standar dan `errs`.
 - **Enkapsulasi CLI:** tidak ada pustaka atau paket platform yang boleh mengimpor `krew`. Proyek pengguna yang dihasilkan bergantung pada pustaka Krewire, tidak pernah pada CLI.
 
-## 3. Di Dalam Repositori Inti
+## 3. Di Dalam Go Libraries (`krewire/go`)
 
-Jika diperbesar ke `github.com/krewire/krewire`, gagasan yang sama diterapkan sebagai tangga paket yang berperingkat (sumber: `krewire/docs/foundation/architecture.md`):
+Krewire Go Libraries (`pkg.krewire.com/go/*`, repositori `krewire/go`) menerapkan gagasan yang sama per modul. Aturan
+normatifnya adalah [Kebijakan Dependensi](https://github.com/krewire/go/blob/main/docs/foundation/dependency-policy.md) (berbahasa Inggris); bagian ini merangkumnya. Lapisan dinomori
+menurut `id` di kontrak yang dapat dibaca mesin `devtools/conformance/architecture.json`: **lapisan yang lebih tinggi
+memiliki nomor yang lebih besar**, "ke atas" berarti menuju nomor yang lebih besar, "ke bawah" menuju nomor yang lebih kecil.
 
-| Layer | Isi | Boleh mengimpor |
+| Layer | Modul Go Libraries (dari kontrak) | Boleh mengimpor |
 | :--- | :--- | :--- |
-| 5 | Blueprint scaffolding (`templates/*`) | Layer 0–4 |
-| 4 | Perkakas pengembang (`krew`) | Layer 0–3 |
-| 3 | Pustaka domain (`web`, `sec`, `orm`, `ui`, …) | Layer 0–2 dan paket domain sejajar, secara asiklik |
-| 2 | Eksekusi & supervisi (`lifecycle`, `env`, `log`) | Layer 0–1 |
-| 1 | Inti deklaratif (`errs`, `model`, `version`) | Pustaka standar (`model`, `version` boleh mengimpor `errs`) |
+| 3 | `devtools`, `app` | Layer 0–2, dan Layer 3 selama asiklik |
+| 2 | `api`, `data`, `security`, `messaging`, `observability`, `async`, `runtime`, `web`, `ui`, `tui`, `cloud`, `ai`, `mcp`, `testing` | Layer 0–1, dan Layer 2 selama asiklik |
+| 1 | `core` | Layer 0, dan Layer 1 selama asiklik |
 | 0 | Pustaka standar Go | — |
 
-Lima invarian menjaga tangga ini tetap konsisten:
+Sebuah pustaka hanya boleh mengimpor tiga jenis kode: **pustaka standar Go**, **Krewire Libraries first-party pada
+lapisan yang sama atau lebih rendah**, dan **driver resmi yang disetujui** dari paket adaptor yang disebut oleh catatan
+pengecualiannya.
 
-| # | Invarian | Ditegakkan oleh |
+| # | Aturan | Aturan validator |
 | :--- | :--- | :--- |
-| 1 | **Arah hanya ke bawah** — setiap sisi impor mengarah ke lapisan yang lebih rendah, atau tetap asiklik di dalam Layer 3. | `TestFoundationLayering`, `TestUIDoesNotImportWeb` di `layering_test.go` |
-| 2 | **Lantai dasar** — `errs` hanya mengimpor pustaka standar; `model` dan `version` hanya menambahkan `errs`. | `errs/dependency_test.go`, `model/dependency_test.go` |
-| 3 | **Tanpa nama ke atas** — paket fondasi tidak berisi string literal yang menyebut paket di atasnya. | `TestFoundationNamesNoHigherPackage` |
-| 4 | **Inti hermetis** — `model` tidak memiliki impor pihak ketiga maupun impor Krewire lainnya. | `TestModel_StdlibBoundary` |
-| 5 | **Isolasi perkakas** — tidak ada apa pun di bawah modul `krewire` atau `templates/` yang mengimpor `krew`. | `TestPackagesNeverImportKiw` |
+| 1 | **Interoperabilitas satu lapisan** — dua pustaka pada lapisan yang sama boleh saling mengimpor paket selama grafiknya tetap asiklik. Larangan ketat satu lapisan dan urutan kernel "ranked" sebelumnya sudah usang. | — |
+| 2 | **Impor ke bawah** tetap diizinkan. | — |
+| 3 | **Tanpa impor ke atas** — tidak pernah dari lapisan lebih rendah ke lapisan lebih tinggi, baik di kode produksi maupun tes. | `ARCH-L001` |
+| 4 | **Tanpa siklus** — langsung maupun tidak langsung, di dalam satu lapisan maupun lintas lapisan, antar-modul maupun antar-paket, termasuk siklus yang hanya ditutup oleh impor tes. | `ARCH-L003`, `ARCH-L006` |
+| 5 | **Isolasi peer produk/platform** tidak berubah: produk dan platform tidak pernah saling mengimpor. | `ARCH-L002` |
+| 6 | **Tanpa kode pihak ketiga** kecuali driver resmi yang disetujui, dan tanpa requirement `go.mod` di luar closure yang tercatat. `golang.org/x/...` termasuk pihak ketiga. | `ARCH-P001`, `ARCH-P002` |
+
+Matriks dependensi (baris mengimpor, kolom diimpor):
+
+| Pengimpor \ Diimpor | Stdlib | `core` (L1) | Pustaka (L2) | `devtools`, `app` (L3) | Produk (L4/L5) | Driver disetujui | Pihak ketiga lain |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `core` (L1) | ✓ | asiklik | ✗ ke atas | ✗ ke atas | ✗ ke atas | hanya adaptor | ✗ |
+| Pustaka (L2) | ✓ | ✓ | asiklik | ✗ ke atas | ✗ ke atas | hanya adaptor | ✗ |
+| `devtools`, `app` (L3) | ✓ | ✓ | ✓ | asiklik | ✗ ke atas | hanya adaptor | ✗ |
+| Produk (L4/L5) | ✓ | ✓ | ✓ | ✓ | ✗ antar-peer | kebijakan sendiri | kebijakan sendiri |
+
+Contoh:
+
+- Diizinkan: `web/server` → `ui/components` (satu lapisan, tanpa jalur balik); `data/orm` → `core/errors` (ke bawah).
+- Dilarang: `core/app` → `cloud/service` (ke atas); `ai` → `mcp` sementara `mcp` → `ai` (siklus satu lapisan); tes
+  `cloud` yang mengimpor `api` padahal `api` sudah menjangkau `cloud` (siklus lewat tes); `web` → `gopkg.in/yaml.v3`
+  (utilitas pihak ketiga); mengimpor driver di luar paket adaptornya.
+
+### Pengecualian driver resmi
+
+**Driver resmi terverifikasi** adalah modul yang pemilik upstream kanonikalnya adalah vendor database atau sistem
+tersebut, atau proyek yang diakui sistem itu sebagai driver Go-nya — diverifikasi dari `go.mod` modul, origin
+module proxy, pemilik repositori, dan berkas lisensinya, tidak pernah dari popularitas atau nama yang memuat "driver".
+Driver hanya diimpor oleh paket adaptor tersempit (biasanya blank import yang mendaftarkan driver `database/sql`), tidak
+ada tipe driver yang melewati API paket tersebut, dan catatan pengecualiannya memuat: modul dan paket, sumber kanonikal
+dan pemilik, target integrasi, versi persis, lisensi, tinjauan pemeliharaan dan keamanan, closure transitif, alasan,
+maintainer, serta tanggal tinjauan. Utilitas, wrapper, ORM, framework, dan SDK luas tidak pernah memenuhi syarat.
+Catatan saat ini beserta statusnya ada di [audit dependensi](https://github.com/krewire/go/blob/main/docs/foundation/dependency-audit.md).
+
+### Penegakan
+
+`go run ./devtools/conformance/cmd/archcheck` di `krewire/go` memeriksa setiap berkas Go di setiap modul (semua build
+tag, termasuk tes) terhadap kontrak dan mencetak, untuk setiap pelanggaran, paket pengimpor, paket yang diimpor, dan
+aturannya; impor ke atas, siklus, dan impor pihak ketiga memiliki pesan yang berbeda. Job `architecture` di CI
+menjalankannya dan gagal pada pelanggaran apa pun. Lantai dasar tetap berlaku: `core/errors` hanya mengimpor pustaka
+standar, dan tidak ada pustaka yang mengimpor `krew`.
 
 ## 4. Pemisahan Peer & Pola Bridge/Gateway
 
@@ -99,7 +138,7 @@ Nilai yang harus disepakati oleh seluruh ekosistem dideklarasikan **satu kali**,
 
 ## 6. Go Murni (`CGO_ENABLED=0`)
 
-Setiap pustaka dan binary workload harus dapat dikompilasi silang (cross-compile) ke Linux, macOS (`darwin/arm64`), dan Windows (`windows/amd64`) tanpa toolchain C. CI memeriksanya dengan `CGO_ENABLED=0 go build ./...`. Saat aplikasi membutuhkan driver database, pilih driver Go murni — [tutorial fullstack](/getting-started/fullstack-app-tutorial) menggunakan `modernc.org/sqlite` tepat karena alasan ini.
+Setiap pustaka dan binary workload harus dapat dikompilasi silang (cross-compile) ke Linux, macOS (`darwin/arm64`), dan Windows (`windows/amd64`) tanpa toolchain C. CI memeriksanya dengan `CGO_ENABLED=0 go build ./...`. Saat aplikasi membutuhkan driver database, pilih driver Go murni — [tutorial fullstack](/getting-started/fullstack-app-tutorial) menggunakan `modernc.org/sqlite` tepat karena alasan ini. Pilihan itu milik aplikasi Anda; di dalam Krewire Go Libraries, driver pihak ketiga hanya diizinkan melalui pengecualian driver resmi (bagian 3).
 
 ---
 
