@@ -1,0 +1,85 @@
+{{define "sidebar"}}
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+    <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all" style="flex-shrink:0;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+    </button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  {{if gt .TotalSteps 0}}
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="{{.ProgressKey}}" data-total-steps="{{.TotalSteps}}">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">{{if eq .Locale "id"}}Progres Belajar{{else}}Learning Progress{{end}}</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/{{.TotalSteps}}</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  {{end}}
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">{{if eq .Locale "id"}}Navigasi{{else}}Navigation{{end}}</div>
+    <div class="sidebar-mobile-nav-links">
+      <a class="sidebar-nav-link" href="https://krewire.com"><span>Home</span></a>
+      <a class="sidebar-nav-link" href="https://course.krewire.com"><span>Courses</span></a>
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com"><span>Packages</span></a>
+      <a class="sidebar-nav-link sidebar-nav-github" href="https://github.com/krewire" target="_blank" rel="noopener"><span>GitHub</span><span class="ext-icon">↗</span></a>
+    </div>
+  </div>
+  <nav class="toc" id="sidebar-toc">
+    {{range .Toc}}
+      {{if .HasSubs}}
+      <div class="toc-group{{if .Open}} open{{end}}" data-group>
+        <div class="toc-parent-row">
+          <a href="{{.Link}}" class="toc-link{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+          <button class="toc-toggle" aria-expanded="{{if .Open}}true{{else}}false{{end}}" aria-label="Toggle submenu for {{.Title}}">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          {{range .Subs}}
+            {{if .HasSubs}}
+            <div class="toc-group toc-subgroup{{if .Open}} open{{end}}" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="{{.Link}}" class="toc-sub{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+                <button class="toc-toggle" aria-expanded="{{if .Open}}true{{else}}false{{end}}" aria-label="Toggle submenu for {{.Title}}">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                {{range .Subs}}<a href="{{.Link}}" class="toc-sub nested{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>{{end}}
+              </div>
+            </div>
+            {{else}}
+            <a href="{{.Link}}" class="toc-sub{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+            {{end}}
+          {{end}}
+        </div>
+      </div>
+      {{else}}
+      <a href="{{.Link}}" class="toc-link{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+      {{end}}
+    {{end}}
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+{{end}}
