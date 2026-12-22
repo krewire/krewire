@@ -8,10 +8,9 @@
 </head>
 <body class="min-h-screen flex flex-col">
   <Navbar BrandName="Krewire" BrandBadge="Registry"
-          showEcosystemMenu=true
           gitHubURL="https://github.com/krewire/krewire">
     <a href="https://krewire.com/" class="text-sm font-bold px-3 py-1.5 rounded-md">Home</a>
-    <a href="https://krewire.com/docs" class="text-sm font-bold px-3 py-1.5 rounded-md">Docs</a>
+    <a href="https://docs.krewire.com" class="text-sm font-bold px-3 py-1.5 rounded-md">Docs</a>
     <a href="/v1/index.json" class="text-sm font-bold px-3 py-1.5 rounded-md">JSON Index</a>
   </Navbar>
 
