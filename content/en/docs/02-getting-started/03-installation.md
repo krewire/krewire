@@ -1,7 +1,7 @@
 ---
 title: "Installation"
 description: "Comprehensive installation guide for the krew CLI developer toolchain on Linux, macOS, and Windows."
-date: "2026-09-29"
+date: "2026-12-22"
 ---
 
 # Installation
@@ -50,7 +50,7 @@ curl -fsSL https://krewire.com/install.sh | sh
 1. **Platform Detection:** Inspects your kernel (`Linux`/`Darwin`) and CPU architecture (`x86_64`/`arm64`).
 2. **Release Resolution:** Queries GitHub Releases for precompiled binary archives. If pre-built binaries are not available for your platform, it automatically falls back to `go install github.com/krewire/krew/cli@latest`.
 3. **Checksum Verification:** Downloads the official `krew_checksums.txt` manifest and cryptographically validates the SHA256 hash before extraction.
-4. **Atomic Placement:** Places `krew` into `/usr/local/bin` using `install -m 755` (or falls back to `~/.local/bin` if running without root permissions). It also automatically creates a `kiw` alias symlink.
+4. **Atomic Placement:** Places `krew` into `/usr/local/bin` using `install -m 755` (or falls back to `~/.local/bin` if running without root permissions).
 5. **Secure Cleanup:** Traps exit signals to ensure temporary directories are immediately erased.
 
 To customize the installation directory:
@@ -74,7 +74,7 @@ irm https://krewire.com/install.ps1 | iex
 #### How the PowerShell Installer Works:
 1. Detects `amd64` or `arm64` Windows architecture.
 2. Downloads and validates the precompiled binary archive or compiles via `go install`.
-3. Installs `krew.exe` and `kiw.exe` into `$env:LOCALAPPDATA\Programs\krew`.
+3. Installs `krew.exe` into `$env:LOCALAPPDATA\Programs\krew`.
 4. Adds the installation directory to your User `PATH` environment variable automatically.
 
 ---
@@ -87,10 +87,10 @@ If you already have Go installed and `$GOPATH/bin` in your system `PATH`, instal
 go install github.com/krewire/krew/cli@latest
 ```
 
-To pin a specific version (e.g. `v0.2.3`):
+To pin a specific version (e.g. `v0.4.3`):
 
 ```bash
-go install github.com/krewire/krew/cli@v0.2.3
+go install github.com/krewire/krew/cli@v0.4.3
 ```
 
 #### Configuring Your PATH:
@@ -126,7 +126,7 @@ krew version
 
 Output:
 ```text
-krew v0.2.3 (darwin/arm64) commit 7a8f9c1 built 2026-11-20
+krew v0.4.3 (darwin/arm64)
 ```
 
 ### 2. Interactive Help & Command Map
@@ -142,8 +142,11 @@ krew help
 With `krew` installed, you can initialize a new project in under 30 seconds:
 
 ```bash
-# Scaffold a new fullstack project
-krew new my-app
+# Scaffold a new fullstack application
+krew new --app my-app
+
+# Or scaffold a static site
+# krew new --site my-site
 
 # Navigate to the workspace
 cd my-app
