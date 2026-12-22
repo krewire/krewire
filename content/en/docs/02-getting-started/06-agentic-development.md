@@ -1,14 +1,14 @@
 ---
 title: "Agentic Development"
 description: "Equip your Krewire projects with autonomous AI agents using Krewire Boost — unified constitutions, agent skills, and automated quality gates."
-date: "2026-09-29"
+date: "2026-12-22"
 ---
 
 # Agentic Development
 
 Modern software engineering is rapidly shifting toward collaboration between human developers and autonomous AI coding agents. However, unguided AI agents frequently hallucinate architectures, break conventions, or introduce dependency bloat.
 
-Krewire solves this through **Krewire Boost** (`templates/boost` in `github.com/krewire/krew`)—an embedded agentic framework and configuration standard that equips AI agents with deep, intrinsic knowledge of the Krewire ecosystem, its 8 workloads, the `krew` CLI, and strict automated quality gates.
+Krewire solves this through **Krewire Boost**—an embedded agentic framework and configuration standard that equips AI agents with deep knowledge of the Krewire ecosystem, its 8 workloads, the `krew` CLI, and strict automated quality gates.
 
 ---
 
@@ -40,7 +40,7 @@ krew boost install .
 
 *Terminal output:*
 ```text
-2026/09/29 21:00:00 INFO installing Krewire Boost into .
+2026/12/22 21:00:00 INFO installing Krewire Boost into .
 created AGENTS.md
 created opencode.json
 created .agents/agents/build.md
@@ -50,7 +50,7 @@ created .agents/agents/tester.md
 created .agents/commands/kickoff.md
 created .agents/commands/spec.md
 created .agents/skills/quality-gate/SKILL.md
-2026/09/29 21:00:00 INFO Boost installation complete: 42 files written
+2026/12/22 21:00:00 INFO Boost installation complete: 42 files written
 ```
 
 ### CLI Flags:
@@ -145,7 +145,7 @@ krew test && krew vet
 An agent is forbidden from reporting a task complete if tests fail or unformatted code exists.
 
 ### 6. Summarize
-The agent delivers a concise, verifiable summary of changes, file citations (`https://github.com/krewire/...`), and gate verification results.
+The agent delivers a concise, verifiable summary of changes, affected file paths, and quality gate verification results.
 
 ---
 

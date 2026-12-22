@@ -204,18 +204,7 @@ auto_assets:
 
 ---
 
-### 3.6 Book Layout Overrides
-
-For documentation books (`krew build --target book`), you can customize the navbar, sidebar, or other shell partials by placing `*.tmpl` override files in `views/layouts/` (or `layouts/`):
-
-- `views/layouts/navbar.tmpl` — Customizes top navigation links and actions.
-- `views/layouts/sidebar.tmpl` — Customizes sidebar sections and mobile navigation links.
-
-`krew` discovers `views/layouts/` automatically without adding extra entries to `krewire.yaml`.
-
----
-
-### 3.7 Application Runtime Defaults
+### 3.6 Application Runtime Defaults
 
 Applications created with `krewire.New(krewire.Config{...})` enable **CSRF protection automatically** for all state-changing HTTP requests (`POST`, `PUT`, `PATCH`, `DELETE`). For stateless or public read-only services that do not use cookie sessions, opt out explicitly:
 
@@ -228,7 +217,7 @@ app := krewire.New(krewire.Config{
 
 ---
 
-### 3.8 Scripts Task Runner (`scripts:`)
+### 3.7 Scripts Task Runner (`scripts:`)
 
 Krewire includes an integrated task runner, eliminating the need for `Makefile` or external runners. Any task declared in `scripts:` can be executed directly via `krew run <task>`:
 

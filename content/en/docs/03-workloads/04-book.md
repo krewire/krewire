@@ -1,14 +1,14 @@
 ---
 title: "Documentation Book (book)"
 description: "Compile Markdown manuscripts into responsive, book-shaped documentation portals with Krewire native book engine, automated chapter ordering, search, and themes."
-date: "2026-10-08"
+date: "2026-12-22"
 ---
 
 # Documentation Book (`book`)
 
 The **`book`** workload compiles folders of Markdown manuscripts into structured, responsive, book-shaped documentation portals.
 
-Powered by Krewire's native **`book`** engine (`github.com/krewire/krewire/book`), the book engine operates with zero external dependencies and compiles hundreds of documentation pages into static HTML in less than **15 milliseconds**.
+Powered by Krewire's built-in **`book`** engine, it operates with zero external dependencies and compiles hundreds of documentation pages into static HTML in less than **15 milliseconds**.
 
 ---
 
@@ -71,7 +71,7 @@ The book compiler tolerates YAML frontmatter blocks, allowing manuscript files t
 ---
 title: "Installation Guide"
 description: "How to set up the toolchain on Linux and macOS"
-date: "2026-10-08"
+date: "2026-12-22"
 ---
 
 # Installation Guide
@@ -83,12 +83,12 @@ The frontmatter is automatically stripped before Markdown rendering, ensuring cl
 
 ---
 
-## Configuration (zero-configuration conventions)
+## Configuration (`krewire.yaml`)
 
 ```yaml
 project:
   name: "ecosystem-docs"
-  version: "0.1.0"
+  version: "v0.4.3"
 
 # Source directory containing markdown manuscripts
 input: "content"
@@ -97,6 +97,60 @@ build:
   output: ".krewire/build"
   base: "/"
 ```
+
+---
+
+## Customizing Layout
+
+By default, every book ships with a complete responsive navbar, collapsible sidebar, search filter, and dark/light theme switcher — no extra template files are needed.
+
+If you want to customize the top navigation bar or sidebar structure, place Go `html/template` partial overrides inside `views/layouts/` (or `layouts/`):
+
+- `views/layouts/navbar.tmpl` — Must define `{{define "navbar"}}...{{end}}`.
+- `views/layouts/sidebar.tmpl` — Must define `{{define "sidebar"}}...{{end}}`.
+
+`krew build --target book` discovers these files automatically.
+
+### Minimal `navbar.tmpl` Example
+
+```html
+{{define "navbar"}}
+<header class="topbar">
+  <nav class="container">
+    <a class="brand" href="{{if .HomeURL}}{{.HomeURL}}{{else}}{{.BasePath}}{{end}}">
+      <span class="brand-text">{{.Book.Title}}</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="{{.BasePath}}">Docs</a>
+      <a class="nav-link" href="https://github.com/your-org/your-repo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="topbar-actions">
+      {{if .Theme}}{{.Theme.Button}}{{end}}
+    </div>
+  </nav>
+</header>
+{{end}}
+```
+
+### Available Template Variables
+
+| Variable | Type | Description |
+| :--- | :--- | :--- |
+| `.BasePath` | `string` | Base URL path for the book (e.g., `/` or `/id/`). |
+| `.HomeURL` | `string` | Optional home link URL for the brand logo. |
+| `.Locale` | `string` | Active locale code (e.g., `en`, `id`). |
+| `.Book` | `*Book` | Book metadata (`Title`, `Description`, etc.). |
+| `.Chapter` | `*Chapter` | Active chapter data on chapter pages. |
+| `.Toc` | `[]tocEntry` | Nested table-of-contents tree for the sidebar. |
+| `.Crumbs` | `[]crumb` | Breadcrumb items for the current page. |
+| `.NavLinks` | `[]Link` | Optional configured navigation links. |
+| `.FooterText` | `string` | Optional footer text. |
+| `.Version` | `string` | Project version string. |
+| `.Theme` | `*Theme` | Theme helper providing `{{.Theme.Button}}`. |
+| `.StepIndex` / `.TotalSteps` | `int` | Current step index and total steps for progress tracking. |
+| `.ProgressKey` | `string` | `localStorage` key used for learning progress. |
+| `.CurrentLink` | `string` | Canonical URL path of the active page. |
+| `.Stylesheet` / `.Script` | `string` | Resolved URLs for the unified Krewire UI CSS and JS bundle. |
 
 ---
 

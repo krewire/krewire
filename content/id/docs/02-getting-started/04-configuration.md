@@ -186,18 +186,7 @@ auto_assets:
 
 ---
 
-### 3.6 Override Layout Buku
-
-Untuk buku dokumentasi (`krew build --target book`), Anda dapat menyesuaikan navbar, sidebar, atau partial lainnya dengan menempatkan berkas override `*.tmpl` di dalam `views/layouts/` (atau `layouts/`):
-
-- `views/layouts/navbar.tmpl` — Menyesuaikan tautan dan tombol navigasi atas.
-- `views/layouts/sidebar.tmpl` — Menyesuaikan bagian sidebar dan tautan navigasi mobile.
-
-`krew` menemukan `views/layouts/` secara otomatis tanpa perlu menambahkan entri tambahan di `krewire.yaml`.
-
----
-
-### 3.7 Default Runtime Aplikasi
+### 3.6 Default Runtime Aplikasi
 
 Aplikasi yang dibuat dengan `krewire.New(krewire.Config{...})` mengaktifkan **proteksi CSRF secara otomatis** untuk semua permintaan HTTP yang mengubah state (`POST`, `PUT`, `PATCH`, `DELETE`). Untuk layanan stateless atau read-only yang tidak menggunakan sesi cookie, nonaktifkan secara eksplisit:
 
@@ -210,7 +199,7 @@ app := krewire.New(krewire.Config{
 
 ---
 
-### 3.8 Task Runner Scripts (`scripts:`)
+### 3.7 Task Runner Scripts (`scripts:`)
 
 Krewire menyertakan task runner terintegrasi, menghilangkan kebutuhan akan `Makefile` atau alat eksternal tambahan. Setiap tugas yang dideklarasikan dalam `scripts:` dapat dieksekusi langsung melalui `krew run <task>`:
 

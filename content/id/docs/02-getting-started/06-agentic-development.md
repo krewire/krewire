@@ -1,14 +1,14 @@
 ---
 title: "Pengembangan Agentik"
 description: "Lengkapi proyek Krewire Anda dengan agen AI otonom menggunakan Krewire Boost — konstitusi terpadu, skill agen, dan quality gate otomatis."
-date: "2026-09-29"
+date: "2026-12-22"
 ---
 
 # Pengembangan Agentik
 
 Rekayasa perangkat lunak modern bergerak cepat menuju kolaborasi antara pengembang manusia dan agen coding AI otonom. Namun, agen AI tanpa panduan sering kali berhalusinasi tentang arsitektur, melanggar konvensi, atau memasukkan dependensi yang berlebihan (bloat).
 
-Krewire menyelesaikan tantangan ini melalui **Krewire Boost** (`templates/boost` di `github.com/krewire/krew`)—sebuah perangkat agentik dan standar konfigurasi tersemat yang membekali agen AI dengan pengetahuan mendalam dan intrinsik tentang ekosistem Krewire, 8 workload-nya, CLI `krew`, serta quality gate otomatis yang ketat.
+Krewire menyelesaikan tantangan ini melalui **Krewire Boost**—perangkat agentik dan standar konfigurasi tersemat yang membekali agen AI dengan pemahaman mendalam tentang ekosistem Krewire, 8 workload-nya, CLI `krew`, serta quality gate otomatis yang ketat.
 
 ---
 
@@ -40,7 +40,7 @@ krew boost install .
 
 *Output terminal:*
 ```text
-2026/09/29 21:00:00 INFO installing Krewire Boost into .
+2026/12/22 21:00:00 INFO installing Krewire Boost into .
 created AGENTS.md
 created opencode.json
 created .agents/agents/build.md
@@ -50,7 +50,7 @@ created .agents/agents/tester.md
 created .agents/commands/kickoff.md
 created .agents/commands/spec.md
 created .agents/skills/quality-gate/SKILL.md
-2026/09/29 21:00:00 INFO Boost installation complete: 42 files written
+2026/12/22 21:00:00 INFO Boost installation complete: 42 files written
 ```
 
 ### Flag CLI:
@@ -145,7 +145,7 @@ krew test && krew vet
 Agen dilarang keras melaporkan suatu tugas selesai jika pengujian gagal atau masih terdapat kode yang belum diformat dengan rapi.
 
 ### 6. Ringkas (Summarize)
-Agen memberikan ringkasan perubahan yang ringkas dan dapat diverifikasi, sitasi berkas (`https://github.com/krewire/...`), serta hasil verifikasi quality gate.
+Agen memberikan ringkasan perubahan yang ringkas dan dapat diverifikasi, path berkas yang terdampak, serta hasil verifikasi quality gate.
 
 ---
 
@@ -159,7 +159,7 @@ Buka proyek Anda di OpenCode atau lingkungan berbasis AI pilihan Anda dan jalank
 /kickoff
 ```
 
-Agen akan memeriksa tata letak direktori (serta konvensi *zero-configuration* jika ada), memeriksa dependensi Go, mendeteksi bahwa workload-nya adalah `site`, dan merespons:
+Agen akan memeriksa tata letak direktori (serta `krewire.yaml` jika ada), memeriksa dependensi Go, mendeteksi bahwa workload-nya adalah `site`, dan merespons:
 
 ```text
 ✓ Identified Krewire project: "my-first-app" (workload: site)

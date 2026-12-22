@@ -19,12 +19,12 @@ my-project/
 ├── go.mod                # Definisi modul Go
 ├── go.sum                # Checksum dependensi
 │
-├── views/                # Template UI (.kiw) dan override buku opsional (*.tmpl)
+├── views/                # Template UI (.kiw)
 │   ├── pages/            # Rute berbasis berkas (.kiw)
 │   │   ├── index.kiw     # Menyajikan "/"
 │   │   ├── about.kiw     # Menyajikan "/about"
 │   │   └── 404.kiw       # Halaman error kustom
-│   ├── layouts/          # Pembungkus halaman (.kiw) atau override buku (*.tmpl)
+│   ├── layouts/          # Pembungkus halaman bersama (.kiw)
 │   │   ├── Base.kiw      # Layout dokumen HTML default
 │   │   └── Landing.kiw   # Layout halaman landing full-bleed
 │   └── components/       # Komponen UI ber-scope yang dapat digunakan kembali (.kiw)
@@ -73,7 +73,7 @@ Setiap berkas halaman `.kiw` merangkum frontmatter YAML, markup template HTML, d
 
 ---
 
-### `views/layouts/` (Cangkang Dokumen & Override Buku)
+### `views/layouts/` (Cangkang Dokumen)
 Layout menyediakan cangkang luar HTML (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) yang membungkus konten halaman melalui `{{.Content}}`. Halaman mendeklarasikan layout yang diinginkan di frontmatter:
 
 ```yaml
@@ -83,7 +83,7 @@ layout: AppLayout
 ---
 ```
 
-Untuk buku dokumentasi (`book`), menempatkan `navbar.tmpl` atau `sidebar.tmpl` di dalam `views/layouts/` akan meng-override tampilan bawaan secara otomatis.
+Untuk menyesuaikan navigasi buku dokumentasi, lihat [**Buku Dokumentasi (`book`) →**](/id/workloads/book#kustomisasi-layout).
 
 ---
 
@@ -142,8 +142,6 @@ my-site/
 ```text
 my-docs/
 ├── go.mod
-├── views/
-│   └── layouts/          # Override navbar.tmpl / sidebar.tmpl opsional
 └── content/
     └── docs/
         ├── 01-introduction.md

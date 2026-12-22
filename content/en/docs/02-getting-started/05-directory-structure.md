@@ -19,12 +19,12 @@ my-project/
 ├── go.mod                # Go module definition
 ├── go.sum                # Dependency checksums
 │
-├── views/                # UI templates (.kiw) and optional book overrides (*.tmpl)
+├── views/                # UI templates (.kiw)
 │   ├── pages/            # File-based routes (.kiw)
 │   │   ├── index.kiw     # Serves "/"
 │   │   ├── about.kiw     # Serves "/about"
 │   │   └── 404.kiw       # Custom error page
-│   ├── layouts/          # Shared page wrappers (.kiw) or book overrides (*.tmpl)
+│   ├── layouts/          # Shared page wrappers (.kiw)
 │   │   ├── Base.kiw      # Default HTML document layout
 │   │   └── Landing.kiw   # Full-bleed landing page layout
 │   └── components/       # Reusable scoped UI components (.kiw)
@@ -73,7 +73,7 @@ Each `.kiw` page file encapsulates its YAML frontmatter, HTML template markup, a
 
 ---
 
-### `views/layouts/` (Document Shells & Book Overrides)
+### `views/layouts/` (Document Shells)
 Layouts provide the outer HTML shell (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) wrapping page content via `{{.Content}}`. Pages declare their desired layout in frontmatter:
 
 ```yaml
@@ -83,7 +83,7 @@ layout: AppLayout
 ---
 ```
 
-For documentation books (`book`), placing `navbar.tmpl` or `sidebar.tmpl` in `views/layouts/` overrides the built-in book chrome automatically.
+To customize the navigation chrome of a documentation book, see [**Documentation Book (`book`) →**](/workloads/book#customizing-layout).
 
 ---
 
@@ -144,8 +144,6 @@ my-site/
 ```text
 my-docs/
 ├── go.mod
-├── views/
-│   └── layouts/          # Optional navbar.tmpl / sidebar.tmpl overrides
 └── content/
     └── docs/
         ├── 01-introduction.md

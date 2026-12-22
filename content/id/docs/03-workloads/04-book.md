@@ -1,14 +1,14 @@
 ---
 title: "Buku Dokumentasi (book)"
 description: "Kompilasi manuskrip Markdown menjadi portal dokumentasi berbentuk buku yang responsif dengan engine book bawaan Krewire, pengurutan bab otomatis, pencarian, dan tema."
-date: "2026-10-08"
+date: "2026-12-22"
 ---
 
 # Buku Dokumentasi (`book`)
 
 Workload **`book`** mengompilasi folder-folder manuskrip Markdown menjadi portal dokumentasi yang terstruktur, responsif, dan berbentuk buku.
 
-Ditenagai oleh engine bawaan Krewire **`book`** (`github.com/krewire/krewire/book`), engine buku beroperasi tanpa dependensi eksternal apa pun dan mengompilasi ratusan halaman dokumentasi menjadi HTML statis dalam waktu kurang dari **15 milidetik**.
+Ditenagai oleh engine bawaan Krewire **`book`**, engine buku beroperasi tanpa dependensi eksternal apa pun dan mengompilasi ratusan halaman dokumentasi menjadi HTML statis dalam waktu kurang dari **15 milidetik**.
 
 ---
 
@@ -71,7 +71,7 @@ Compiler buku menerima blok frontmatter YAML, sehingga file manuskrip dapat digu
 ---
 title: "Panduan Instalasi"
 description: "Cara menyiapkan toolchain di Linux dan macOS"
-date: "2026-10-08"
+date: "2026-12-22"
 ---
 
 # Panduan Instalasi
@@ -83,12 +83,12 @@ Frontmatter akan dihapus otomatis sebelum perenderan Markdown untuk memastikan k
 
 ---
 
-## Konfigurasi (konvensi *zero-configuration*)
+## Konfigurasi (`krewire.yaml`)
 
 ```yaml
 project:
   name: "ecosystem-docs"
-  version: "0.1.0"
+  version: "v0.4.3"
 
 # Direktori sumber manuskrip markdown
 input: "content"
@@ -97,6 +97,60 @@ build:
   output: ".krewire/build"
   base: "/"
 ```
+
+---
+
+## Kustomisasi Layout
+
+Secara default, setiap buku sudah dilengkapi navbar responsif, sidebar yang dapat dilipat, filter pencarian, dan pengalih tema gelap/terang — tanpa perlu berkas template tambahan.
+
+Jika Anda ingin menyesuaikan bilah navigasi atas atau struktur sidebar, tempatkan berkas override partial Go `html/template` di dalam `views/layouts/` (atau `layouts/`):
+
+- `views/layouts/navbar.tmpl` — Harus mendefinisikan `{{define "navbar"}}...{{end}}`.
+- `views/layouts/sidebar.tmpl` — Harus mendefinisikan `{{define "sidebar"}}...{{end}}`.
+
+`krew build --target book` akan mendeteksi berkas-berkas ini secara otomatis.
+
+### Contoh Minimal `navbar.tmpl`
+
+```html
+{{define "navbar"}}
+<header class="topbar">
+  <nav class="container">
+    <a class="brand" href="{{if .HomeURL}}{{.HomeURL}}{{else}}{{.BasePath}}{{end}}">
+      <span class="brand-text">{{.Book.Title}}</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="{{.BasePath}}">Docs</a>
+      <a class="nav-link" href="https://github.com/your-org/your-repo" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="topbar-actions">
+      {{if .Theme}}{{.Theme.Button}}{{end}}
+    </div>
+  </nav>
+</header>
+{{end}}
+```
+
+### Variabel Template yang Tersedia
+
+| Variabel | Tipe | Deskripsi |
+| :--- | :--- | :--- |
+| `.BasePath` | `string` | Path URL dasar buku (mis. `/` atau `/id/`). |
+| `.HomeURL` | `string` | URL beranda opsional untuk logo brand. |
+| `.Locale` | `string` | Kode lokal aktif (mis. `en`, `id`). |
+| `.Book` | `*Book` | Metadata buku (`Title`, `Description`, dll.). |
+| `.Chapter` | `*Chapter` | Data bab aktif pada halaman bab. |
+| `.Toc` | `[]tocEntry` | Pohon daftar isi bersarang untuk sidebar. |
+| `.Crumbs` | `[]crumb` | Item breadcrumb untuk halaman saat ini. |
+| `.NavLinks` | `[]Link` | Daftar tautan navigasi opsional. |
+| `.FooterText` | `string` | Teks footer opsional. |
+| `.Version` | `string` | Versi proyek. |
+| `.Theme` | `*Theme` | Helper tema yang menyediakan `{{.Theme.Button}}`. |
+| `.StepIndex` / `.TotalSteps` | `int` | Indeks langkah aktif dan total langkah untuk pelacakan progres. |
+| `.ProgressKey` | `string` | Kunci `localStorage` untuk menyimpan progres belajar. |
+| `.CurrentLink` | `string` | Path URL kanonikal halaman aktif. |
+| `.Stylesheet` / `.Script` | `string` | URL bundle CSS dan JS Krewire UI yang telah di-resolve. |
 
 ---
 
