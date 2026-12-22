@@ -24,7 +24,7 @@ Basis kode Krewire diatur oleh invarian arsitektur yang tidak dapat ditawar di s
 Seluruh ekosistem Krewire berjalan di atas progresi baterai arsitektur terpadu:
 
 ```text
-Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Agent ──► Krewire Cloud ──► Krewire Dash
+Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth ──► Krewire Cloud ──► Krewire Dash
                                                                                                   (Workspace Terpadu)
 ```
 

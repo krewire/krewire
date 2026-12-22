@@ -71,7 +71,6 @@ Licenses are granted per repository by each repository's root `LICENSE` file. If
 | :--- | :--- | :--- |
 | [`krewire`](https://github.com/krewire/krewire/blob/main/LICENSE) | Public | MIT |
 | [`krew`](https://github.com/krewire/krew/blob/main/LICENSE) | Public | MIT |
-| [`agent`](https://github.com/krewire/agent/blob/main/LICENSE) | Public | MIT |
 | [`hub`](https://github.com/krewire/hub/blob/main/LICENSE) | Public | MIT |
 | [`tui`](https://github.com/krewire/tui/blob/main/LICENSE) | Public | MIT |
 | [`ui`](https://github.com/krewire/ui/blob/main/LICENSE) | Public | MIT |

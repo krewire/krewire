@@ -44,7 +44,7 @@ The Krewire ecosystem coordinates AI engineering across three decoupled boundari
 
 ```text
                ┌───────────────────────────────────────────────────┐
-               │              Krewire Agent (Layer 4)               │
+               │             Krewire AI Runtime (go/ai)            │
                │         Autonomous ReAct Execution Engine         │
                │    Embed · CLI · HTTP/SSE · Model Context Protocol │
                └─────────────────────────┬─────────────────────────┘

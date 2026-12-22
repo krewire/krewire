@@ -24,7 +24,7 @@ The Krewire codebase is governed by non-negotiable architectural invariants acro
 The entire Krewire ecosystem flows through a unified architectural battery progression:
 
 ```text
-Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Agent ──► Krewire Cloud ──► Krewire Dash
+Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth ──► Krewire Cloud ──► Krewire Dash
                                                                                                   (Unified Workspace)
 ```
 

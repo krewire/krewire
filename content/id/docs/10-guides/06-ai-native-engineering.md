@@ -44,7 +44,7 @@ Ekosistem Krewire mengoordinasikan rekayasa AI melalui tiga batasan yang terpisa
 
 ```text
                ┌───────────────────────────────────────────────────┐
-               │              Krewire Agent (Layer 4)               │
+               │             Krewire AI Runtime (go/ai)            │
                │            Engine Eksekusi ReAct Otonom           │
                │    Embed · CLI · HTTP/SSE · Model Context Protocol │
                └─────────────────────────┬─────────────────────────┘

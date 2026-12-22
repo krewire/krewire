@@ -71,7 +71,6 @@ Lisensi diberikan per repositori melalui berkas `LICENSE` di root masing-masing 
 | :--- | :--- | :--- |
 | [`krewire`](https://github.com/krewire/krewire/blob/main/LICENSE) | Publik | MIT |
 | [`krew`](https://github.com/krewire/krew/blob/main/LICENSE) | Publik | MIT |
-| [`agent`](https://github.com/krewire/agent/blob/main/LICENSE) | Publik | MIT |
 | [`hub`](https://github.com/krewire/hub/blob/main/LICENSE) | Publik | MIT |
 | [`tui`](https://github.com/krewire/tui/blob/main/LICENSE) | Publik | MIT |
 | [`ui`](https://github.com/krewire/ui/blob/main/LICENSE) | Publik | MIT |

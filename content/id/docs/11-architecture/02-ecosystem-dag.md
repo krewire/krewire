@@ -24,7 +24,7 @@ Krewire bukan satu repositori. Pustaka inti dan CLI, katalog UI, engine agen, la
 Seluruh komponen, platform, dan workload berjalan di atas progresi baterai arsitektur terpadu, dikelola penuh oleh CLI `krew` dan skema deklaratif konvensi *zero-configuration*:
 
 ```text
-Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth | Krewire Agent ──► Krewire Cloud ──► Krewire Dash
+Go Stdlib ──► Krewire Libraries ──► Krewire UI | Krewire Auth ──► Krewire Cloud ──► Krewire Dash
                                                                                                   (Workspace Terpadu)
 ```
 
