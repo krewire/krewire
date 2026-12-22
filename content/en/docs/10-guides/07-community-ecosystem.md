@@ -28,7 +28,7 @@ Manage installed plugins with `krew plugin list` and `krew plugin remove hello`.
 
 ### Hub Port & Adapter Modules
 
-Third-party database drivers, cache backends, and frontend bridges implement core interfaces (such as `orm.DB`, `cache.Driver`, or `storage.Provider`) and follow the `github.com/krewire/hub/plugin` contract. Community authors can publish Go modules in their own repositories and register them in the ecosystem index.
+Third-party database drivers, cache backends, and frontend bridges implement core interfaces (such as `orm.DB`, `cache.Driver`, or `storage.Provider`) and follow the `pkg.krewire.com/go/core/plugin` contract. Community authors can publish Go modules in their own repositories and register them in the ecosystem index.
 
 ### `.kiw` UI Packages & Starter Templates
 
@@ -77,6 +77,8 @@ Licenses are granted per repository by each repository's root `LICENSE` file. If
 | [`krewire.com`](https://github.com/krewire/krewire.com/blob/main/LICENSE) | Public | MIT |
 | [`krewire.github.io`](https://github.com/krewire/krewire.github.io/blob/main/LICENSE) | Public | MIT |
 | `auth`, `cloud`, `dash`, `internal` | Private | Proprietary |
+
+> **Repository inventory drift (2026-12-22):** the `hub`, `tui`, `ui`, and `internal` repositories listed above are no longer in the Krewire organization. The `hub`, `tui`, and `ui` code now lives in [`krewire/go`](https://github.com/krewire/go) (MIT); the `krewire` row predates the rename of the libraries repository to `krewire/go`. Re-verifying this table is tracked in [krewire/go#831](https://github.com/krewire/go/issues/831).
 
 - **MIT foundation**: The MIT License of a repository applies to that repository's code only. It is not a license grant for any other repository or for Krewire's products and services as a whole.
 - **Proprietary components**: `auth`, `cloud`, and `dash` are private enterprise platforms and `internal` is the private maintainer hub. Their code is proprietary and is not covered by the MIT foundation or the open-core guarantee.

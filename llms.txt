@@ -3,7 +3,7 @@
 Composite Layer 3 application framework unifying Krewire Libraries + UI + TUI + Testing without vendor lock-in.
 
 ## Key Paths
-- `go.mod`: Go module wiring `pkg.krewire.com/go/*` and `github.com/krewire/test`.
+- Go libraries: `pkg.krewire.com/go/*` from [krewire/go](https://github.com/krewire/go) (including `testing`); TypeScript test helpers: `@krewire/test` from [krewire/ts](https://github.com/krewire/ts).
 - `scaffold/`: Project and app scaffolding generators.
 - `http/`: HTTP kernel and middleware composition.
 - `security/`: Security composition wrapping `pkg.krewire.com/go/security/*`.

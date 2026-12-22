@@ -92,12 +92,12 @@ Keduanya tidak saling bergantung, baik saat kompilasi maupun saat deployment, se
 
 | Pemeriksaan | Lokasi |
 | :--- | :--- |
-| Impor hanya ke arah bawah dan peringkat fondasi | `krewire/layering_test.go` |
+| Tanpa impor ke atas, tanpa siklus (termasuk tes), tanpa impor pihak ketiga yang tidak disetujui di dalam Go Libraries | `archcheck` di `krewire/go` (job CI `architecture`) |
 | kui tidak memiliki dependensi modul | `ui/components/contract_test.go` |
 | Portabilitas Go murni | `CGO_ENABLED=0 go build ./...` di CI |
 | Pemformatan dan vet | `gofmt -l .`, `go vet ./...` |
 
-Saat Anda menambahkan repositori atau impor baru antar-repositori, tempatkan terlebih dahulu pada sebuah lapisan, lalu pastikan sisi barunya mengarah ke bawah. Jika dua peer perlu bekerja sama, tambahkan protokol (API, token, event) — bukan impor.
+Saat Anda menambahkan repositori atau impor baru antar-repositori, tempatkan terlebih dahulu pada sebuah lapisan, lalu pastikan sisi barunya mengarah ke lapisan yang sama atau lebih rendah tanpa menutup siklus. Jika dua produk atau platform perlu bekerja sama, tambahkan protokol (API, token, event) — bukan impor.
 
 ---
 

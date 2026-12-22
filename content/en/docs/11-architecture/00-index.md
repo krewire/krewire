@@ -35,7 +35,7 @@ This chapter is for **platform engineers, architects, and contributors** to the 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Layers 0–5, strict downward-only imports, peer decoupling through bridges and gateways, Single Source of Truth, and the pure-Go rule.
+      Layers 0–5, no upward imports and no cycles, same-layer imports while acyclic, the official-driver exception, peer decoupling through bridges and gateways, Single Source of Truth, and the pure-Go rule.
     </p>
   </div>
 
@@ -131,7 +131,8 @@ Engineering teams adopting Krewire across several products can follow this six-s
 
 The rules on these pages summarize the specifications in the core repository, which remain authoritative:
 
-- `krewire/docs/foundation/architecture.md` — monorepo layers and the six layering invariants.
+- `krewire/go` → [`docs/foundation/dependency-policy.md`](https://github.com/krewire/go/blob/main/docs/foundation/dependency-policy.md) — the normative dependency policy (layers, same-layer and cycle rules, official-driver exception) and `devtools/conformance/architecture.json`, its machine-readable contract.
+- `krewire/go` → `docs/foundation/architecture.md` — workspace layers and the layering invariants.
 - `krewire/docs/foundation/ecosystem-dag.md` — the ecosystem DAG and compile-time vs runtime boundaries.
 - `krewire/model/scope.go` — the scope hierarchy as code.
-- `krewire/layering_test.go` — the tests that enforce the layering.
+- `krewire/go` → `devtools/conformance/archcheck` — the validator that enforces the layering (`go run ./devtools/conformance/cmd/archcheck`).

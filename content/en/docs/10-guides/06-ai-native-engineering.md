@@ -6,7 +6,7 @@ date: "2026-11-21"
 
 # AI-Native Engineering Handbook
 
-> **Reference Initiative**: [Ecosystem AI-Native Engineering Baseline (internal#8)](https://github.com/krewire/internal/issues/8) · [krewire.com#31](https://github.com/krewire/krewire.com/issues/31)  
+> **Reference Initiative**: Ecosystem AI-Native Engineering Baseline (formerly `krewire/internal#8`; that repository is no longer available) · [krewire.com#31](https://github.com/krewire/krewire.com/issues/31)  
 > **Status**: Canonical Engineering Guide  
 > **Alignment**: Governed SDLC across Krew, Boost, and the `krew` toolchain  
 

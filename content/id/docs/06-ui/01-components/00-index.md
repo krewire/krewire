@@ -124,7 +124,7 @@ Impor komponen berdasarkan nama:
 Impor modul domain komponen:
 
 ```go
-import "github.com/krewire/ui/components"
+import "pkg.krewire.com/go/ui/components"
 ```
 
 ### Kustomisasi Lokal (Opt-in)

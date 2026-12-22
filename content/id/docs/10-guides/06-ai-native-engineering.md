@@ -6,7 +6,7 @@ date: "2026-11-21"
 
 # Buku Panduan AI-Native Engineering
 
-> **Inisiatif Referensi**: [Baseline AI-Native Engineering Ekosistem (internal#8)](https://github.com/krewire/internal/issues/8) · [krewire.com#31](https://github.com/krewire/krewire.com/issues/31)  
+> **Inisiatif Referensi**: Baseline AI-Native Engineering Ekosistem (sebelumnya `krewire/internal#8`; repositori itu sudah tidak tersedia) · [krewire.com#31](https://github.com/krewire/krewire.com/issues/31)  
 > **Status**: Panduan Rekayasa Kanonikal  
 > **Penyelarasan**: SDLC Terkelola di seluruh Krew, Boost, dan Toolchain `krew`  
 

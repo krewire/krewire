@@ -117,7 +117,7 @@ Every tool is read-only. A successful call returns `isError: false`, a typed obj
 
 ### Where the data comes from
 
-- **Components** are compiled from the `krewire/ui` components module. The pinned upstream revision is recorded in `mcp/mcp/components.lock.json` in the `krewire.com` repository and checked in CI; `list_components` reports it in `catalog.ui_revision` and `catalog.parity_verified`.
+- **Components** are compiled from the `ui/components` package of [`krewire/go`](https://github.com/krewire/go) (formerly the `krewire/ui` repository). The pinned upstream revision is recorded in `mcp/mcp/components.lock.json` in the `krewire.com` repository and checked in CI; `list_components` reports it in `catalog.ui_revision` and `catalog.parity_verified`.
 - **Ecosystem data** comes from the reviewed manifest `mcp/mcp/ecosystem.json`, compared against the GitHub organization inventory. Private repositories are summarized (name, layer, role, status) without module lists or descriptions.
 
 ---

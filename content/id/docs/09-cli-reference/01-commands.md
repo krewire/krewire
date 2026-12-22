@@ -113,7 +113,7 @@ Menambahkan modul Go, plugin eksternal, atau menyalin komponen Krewire UI ke `./
 ```bash
 krew add ui/button ui:minimal      # Memasang komponen ke dalam ./components/
 krew add twcss                     # Mengaktifkan compiler runner Tailwind CSS
-krew add github.com/krewire/ui     # Menambahkan paket komponen UI Go
+krew add pkg.krewire.com/go/ui     # Menambahkan paket komponen UI Go
 ```
 
 ### `krew dash` (alias: `krew dashboard`)
