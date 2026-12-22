@@ -1,12 +1,12 @@
 ---
 title: "Configuration"
 description: "Zero-configuration defaults in krew and the optional `krewire.yaml` override schema."
-date: "2026-12-02"
+date: "2026-12-22"
 ---
 
 # Configuration
 
-Krewire is **zero-configuration by default**. Standard projects (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) build, run, and deploy without any zero-configuration layout.
+Krewire is **zero-configuration by default**. Standard projects (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) build, run, and deploy without a configuration file.
 
 When you need custom overrides (such as a non-default port, output path, or `gateway` route table), you can provide an optional **`krewire.yaml`**.
 
@@ -18,7 +18,7 @@ When `krewire.yaml` is absent, `krew` automatically infers your configuration fr
 
 1. **Project Name & Title:** Inferred from your `go.mod` module basename or workspace directory name.
 2. **Build Output & Base URL:** Defaults to `.krewire/build` and `/` (override anytime with `--output` or `--base`).
-3. **Hybrid Site + Docs Mounting:** When both `pages/` and `content/` exist, `krew` automatically mounts the book at `/docs` with `book.toc: true`, while `pages/` owns `/`.
+3. **Hybrid Site + Docs Mounting:** When both `views/pages/` (or `pages/`) and `content/` exist, `krew` automatically mounts the book at `/docs` with `book.toc: true`, while `pages/` owns `/`.
 4. **Multilingual i18n Discovery:** Localized directories under `content/<locale>/docs` (e.g. `content/en/docs`, `content/id/docs`) are discovered automatically, preferring `en` as the default/fallback locale.
 5. **Scoped Asset Prefix:** KrewireCSS and KrewireTS use prefix-free classes by default.
 6. **Decoupled Toolchain:** Go workloads compile cleanly with standard `go build` without needing `krewire.yaml`.
@@ -37,10 +37,10 @@ Below is the complete, canonical schema of `krewire.yaml` with production defaul
 # Project Identity
 project:
   name: "my-service"            # Project identifier (read by the site loader)
-  version: "v0.2.0"             # Semantic version injected as `.Version` into pages
+  version: "v0.4.3"             # Semantic version injected as `.Version` into pages
   dirs:                         # Optional: Override canonical folder locations
-    web: "web"                  # Web handlers and templates
-    public: "public"            # Raw static assets
+    web: "views"                # Templates, layouts, and components
+    public: "public"            # Raw static assets served under /assets/
     internal: "internal"        # Private domain packages
     cmd: "cmd"                  # Executable entry points
 
@@ -204,7 +204,31 @@ auto_assets:
 
 ---
 
-### 3.6 Scripts Task Runner (`scripts:`)
+### 3.6 Book Layout Overrides
+
+For documentation books (`krew build --target book`), you can customize the navbar, sidebar, or other shell partials by placing `*.tmpl` override files in `views/layouts/` (or `layouts/`):
+
+- `views/layouts/navbar.tmpl` — Customizes top navigation links and actions.
+- `views/layouts/sidebar.tmpl` — Customizes sidebar sections and mobile navigation links.
+
+`krew` discovers `views/layouts/` automatically without adding extra entries to `krewire.yaml`.
+
+---
+
+### 3.7 Application Runtime Defaults
+
+Applications created with `krewire.New(krewire.Config{...})` enable **CSRF protection automatically** for all state-changing HTTP requests (`POST`, `PUT`, `PATCH`, `DELETE`). For stateless or public read-only services that do not use cookie sessions, opt out explicitly:
+
+```go
+app := krewire.New(krewire.Config{
+    Name:        "my-service",
+    DisableCSRF: true,
+})
+```
+
+---
+
+### 3.8 Scripts Task Runner (`scripts:`)
 
 Krewire includes an integrated task runner, eliminating the need for `Makefile` or external runners. Any task declared in `scripts:` can be executed directly via `krew run <task>`:
 

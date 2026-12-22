@@ -1,7 +1,7 @@
 ---
 title: "Struktur Direktori"
 description: "Anatomi dan konvensi tata letak direktori proyek Krewire di semua varian workload."
-date: "2026-09-29"
+date: "2026-12-22"
 ---
 
 # Struktur Direktori
@@ -19,19 +19,18 @@ my-project/
 ├── go.mod                # Definisi modul Go
 ├── go.sum                # Checksum dependensi
 │
-├── pages/                # Rute berbasis berkas (berkas komponen .kiw)
-│   ├── index.kiw         # Menyajikan "/"
-│   ├── about.kiw         # Menyajikan "/about"
-│   └── 404.kiw           # Halaman error kustom
-│
-├── layouts/              # Pembungkus halaman bersama (.kiw)
-│   ├── Base.kiw          # Layout dokumen HTML default
-│   └── Landing.kiw       # Layout halaman landing full-bleed
-│
-├── components/           # Komponen UI ber-scope yang dapat digunakan kembali (.kiw)
-│   ├── Header.kiw        # Bilah navigasi
-│   ├── Footer.kiw        # Bagian footer
-│   └── CodeBlock.kiw     # Komponen syntax highlighter
+├── views/                # Template UI (.kiw) dan override buku opsional (*.tmpl)
+│   ├── pages/            # Rute berbasis berkas (.kiw)
+│   │   ├── index.kiw     # Menyajikan "/"
+│   │   ├── about.kiw     # Menyajikan "/about"
+│   │   └── 404.kiw       # Halaman error kustom
+│   ├── layouts/          # Pembungkus halaman (.kiw) atau override buku (*.tmpl)
+│   │   ├── Base.kiw      # Layout dokumen HTML default
+│   │   └── Landing.kiw   # Layout halaman landing full-bleed
+│   └── components/       # Komponen UI ber-scope yang dapat digunakan kembali (.kiw)
+│       ├── Header.kiw    # Bilah navigasi
+│       ├── Footer.kiw    # Bagian footer
+│       └── CodeBlock.kiw # Komponen syntax highlighter
 │
 ├── content/              # Manuskrip & buku dokumentasi (book)
 │   ├── 01-overview/      # Direktori Bab 1
@@ -63,18 +62,18 @@ my-project/
 
 ## 2. Peran & Tanggung Jawab Direktori
 
-### `pages/` (Perutean Berbasis Berkas / File-Based Routing)
-Berkas di dalam `pages/` dipetakan langsung ke rute URL publik:
+### `views/pages/` (Perutean Berbasis Berkas / File-Based Routing)
+Berkas di dalam `views/pages/` dipetakan langsung ke rute URL publik:
 
-- `pages/index.kiw` → `https://example.com/`
-- `pages/pricing.kiw` → `https://example.com/pricing`
-- `pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
+- `views/pages/index.kiw` → `https://example.com/`
+- `views/pages/pricing.kiw` → `https://example.com/pricing`
+- `views/pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
 
 Setiap berkas halaman `.kiw` merangkum frontmatter YAML, markup template HTML, dan blok `<style>` yang memiliki scope lokal.
 
 ---
 
-### `layouts/` (Cangkang Dokumen)
+### `views/layouts/` (Cangkang Dokumen & Override Buku)
 Layout menyediakan cangkang luar HTML (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) yang membungkus konten halaman melalui `{{.Content}}`. Halaman mendeklarasikan layout yang diinginkan di frontmatter:
 
 ```yaml
@@ -84,9 +83,11 @@ layout: AppLayout
 ---
 ```
 
+Untuk buku dokumentasi (`book`), menempatkan `navbar.tmpl` atau `sidebar.tmpl` di dalam `views/layouts/` akan meng-override tampilan bawaan secara otomatis.
+
 ---
 
-### `components/` (Blok UI Ber-Scope yang Dapat Digunakan Kembali)
+### `views/components/` (Blok UI Ber-Scope yang Dapat Digunakan Kembali)
 Komponen adalah berkas `.kiw` mandiri yang disusun menggunakan sintaksis mirip JSX `<ComponentName />` atau helper template `{{component "Name" .}}` yang kompatibel. Style di dalam komponen secara otomatis diisolasi (scoped) saat waktu kompilasi tanpa ada tabrakan CSS.
 
 ---
@@ -127,18 +128,22 @@ Saat membuat proyek baru melalui `krew new <project> [flags]`, `krew` akan menyi
 ```text
 my-site/
 ├── go.mod
-├── pages/
-│   └── index.kiw
-├── layouts/
-│   └── Base.kiw
-├── components/
+├── views/
+│   ├── pages/
+│   │   └── index.kiw
+│   ├── layouts/
+│   │   └── Base.kiw
+│   └── components/
 └── public/
+    └── assets/
 ```
 
 ### 2. Buku Dokumentasi (`krew new my-docs --book`)
 ```text
 my-docs/
 ├── go.mod
+├── views/
+│   └── layouts/          # Override navbar.tmpl / sidebar.tmpl opsional
 └── content/
     └── docs/
         ├── 01-introduction.md
@@ -149,28 +154,23 @@ my-docs/
 ```text
 my-app/
 ├── go.mod
-├── main.go
+├── cmd/
+│   └── my-app/
+│       └── main.go
 ├── internal/
 │   ├── app/
-│   │   └── app.go
 │   ├── config/
-│   │   └── config.go
 │   └── http/
-│       └── http.go
-├── web/
+├── views/
 │   ├── layouts/
-│   │   └── shell.go
+│   │   └── Base.kiw
 │   ├── pages/
-│   │   └── pages.go
-│   ├── components/
-│   │   └── components.go
-│   └── theme/
-│       └── theme.go
-├── assets/
-│   ├── embed.go
-│   └── public/
-│       ├── app.css
-│       └── app.js
+│   │   └── index.kiw
+│   └── components/
+├── public/
+│   └── assets/
+│       ├── krewire.css
+│       └── krewire.js
 ├── README.md
 ├── .gitignore
 ├── .env.example

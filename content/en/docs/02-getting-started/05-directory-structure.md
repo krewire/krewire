@@ -1,7 +1,7 @@
 ---
 title: "Directory Structure"
 description: "Anatomy and conventions of Krewire project directory layouts across all workload variants."
-date: "2026-09-29"
+date: "2026-12-22"
 ---
 
 # Directory Structure
@@ -19,19 +19,18 @@ my-project/
 ├── go.mod                # Go module definition
 ├── go.sum                # Dependency checksums
 │
-├── pages/                # File-based routes (.kiw component files)
-│   ├── index.kiw         # Serves "/"
-│   ├── about.kiw         # Serves "/about"
-│   └── 404.kiw           # Custom error page
-│
-├── layouts/              # Shared page wrappers (.kiw)
-│   ├── Base.kiw          # Default HTML document layout
-│   └── Landing.kiw       # Full-bleed landing page layout
-│
-├── components/           # Reusable scoped UI components (.kiw)
-│   ├── Header.kiw        # Navigation bar
-│   ├── Footer.kiw        # Footer section
-│   └── CodeBlock.kiw     # Syntax highlighter component
+├── views/                # UI templates (.kiw) and optional book overrides (*.tmpl)
+│   ├── pages/            # File-based routes (.kiw)
+│   │   ├── index.kiw     # Serves "/"
+│   │   ├── about.kiw     # Serves "/about"
+│   │   └── 404.kiw       # Custom error page
+│   ├── layouts/          # Shared page wrappers (.kiw) or book overrides (*.tmpl)
+│   │   ├── Base.kiw      # Default HTML document layout
+│   │   └── Landing.kiw   # Full-bleed landing page layout
+│   └── components/       # Reusable scoped UI components (.kiw)
+│       ├── Header.kiw    # Navigation bar
+│       ├── Footer.kiw    # Footer section
+│       └── CodeBlock.kiw # Syntax highlighter component
 │
 ├── content/              # Documentation manuscripts & books (book)
 │   ├── 01-overview/      # Chapter 1 directory
@@ -63,18 +62,18 @@ my-project/
 
 ## 2. Directory Roles & Responsibilities
 
-### `pages/` (File-Based Routing)
-Files in `pages/` map directly to public URL routes:
+### `views/pages/` (File-Based Routing)
+Files in `views/pages/` map directly to public URL routes:
 
-- `pages/index.kiw` → `https://example.com/`
-- `pages/pricing.kiw` → `https://example.com/pricing`
-- `pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
+- `views/pages/index.kiw` → `https://example.com/`
+- `views/pages/pricing.kiw` → `https://example.com/pricing`
+- `views/pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
 
 Each `.kiw` page file encapsulates its YAML frontmatter, HTML template markup, and scoped `<style>` block.
 
 ---
 
-### `layouts/` (Document Shells)
+### `views/layouts/` (Document Shells & Book Overrides)
 Layouts provide the outer HTML shell (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) wrapping page content via `{{.Content}}`. Pages declare their desired layout in frontmatter:
 
 ```yaml
@@ -84,9 +83,11 @@ layout: AppLayout
 ---
 ```
 
+For documentation books (`book`), placing `navbar.tmpl` or `sidebar.tmpl` in `views/layouts/` overrides the built-in book chrome automatically.
+
 ---
 
-### `components/` (Reusable Scoped Blocks)
+### `views/components/` (Reusable Scoped Blocks)
 Components are standalone `.kiw` files composed with either the JSX-like `<ComponentName />` syntax or the compatible `{{component "Name" .}}` template helper. Styles inside components are scoped automatically at compile time with zero CSS collisions.
 
 ---
@@ -129,18 +130,22 @@ When scaffolding a new project via `krew new <project> [flags]`, `krew` equips t
 ```text
 my-site/
 ├── go.mod
-├── pages/
-│   └── index.kiw
-├── layouts/
-│   └── Base.kiw
-├── components/
+├── views/
+│   ├── pages/
+│   │   └── index.kiw
+│   ├── layouts/
+│   │   └── Base.kiw
+│   └── components/
 └── public/
+    └── assets/
 ```
 
 ### 2. Documentation Book (`krew new my-docs --book`)
 ```text
 my-docs/
 ├── go.mod
+├── views/
+│   └── layouts/          # Optional navbar.tmpl / sidebar.tmpl overrides
 └── content/
     └── docs/
         ├── 01-introduction.md
@@ -151,28 +156,23 @@ my-docs/
 ```text
 my-app/
 ├── go.mod
-├── main.go
+├── cmd/
+│   └── my-app/
+│       └── main.go
 ├── internal/
 │   ├── app/
-│   │   └── app.go
 │   ├── config/
-│   │   └── config.go
 │   └── http/
-│       └── http.go
-├── web/
+├── views/
 │   ├── layouts/
-│   │   └── shell.go
+│   │   └── Base.kiw
 │   ├── pages/
-│   │   └── pages.go
-│   ├── components/
-│   │   └── components.go
-│   └── theme/
-│       └── theme.go
-├── assets/
-│   ├── embed.go
-│   └── public/
-│       ├── app.css
-│       └── app.js
+│   │   └── index.kiw
+│   └── components/
+├── public/
+│   └── assets/
+│       ├── krewire.css
+│       └── krewire.js
 ├── README.md
 ├── .gitignore
 ├── .env.example

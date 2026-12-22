@@ -1,46 +1,46 @@
 ---
 title: "Konfigurasi"
-description: "Default zero-configuration di krew serta skema override opsional konvensi zero-configuration."
-date: "2026-12-02"
+description: "Default zero-configuration di krew serta skema override opsional `krewire.yaml`."
+date: "2026-12-22"
 ---
 
 # Konfigurasi
 
-Krewire beroperasi secara **zero-configuration secara default**. Proyek standar (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) dapat di-build, dijalankan, dan di-deploy tanpa konvensi proyek `krew`.
+Krewire beroperasi secara **zero-configuration secara default**. Proyek standar (`site`, `book`, hybrid `site` + `/docs`, `app`, `cli`) dapat di-build, dijalankan, dan di-deploy tanpa berkas konfigurasi.
 
-Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute `gateway`), Anda dapat menambahkan berkas opsional **konvensi *zero-configuration***.
+Saat Anda membutuhkan penyesuaian khusus (seperti port non-default, direktori output, atau tabel rute `gateway`), Anda dapat menambahkan berkas opsional **`krewire.yaml`**.
 
 ---
 
 ## 1. Default Zero-Configuration
 
-Ketika konvensi *zero-configuration* tidak ada, `krew` menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:
+Ketika `krewire.yaml` tidak ada, `krew` menyimpulkan konfigurasi secara otomatis dari tata letak repositori Anda:
 
 1. **Nama & Judul Proyek:** Disimpulkan dari nama dasar modul `go.mod` atau nama direktori workspace.
 2. **Output Build & Base URL:** Default ke `.krewire/build` dan `/` (dapat di-override kapan saja lewat `--output` atau `--base`).
-3. **Mounting Hybrid Site + Docs:** Jika `pages/` dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan `book.toc: true`, sementara `pages/` memegang `/`.
+3. **Mounting Hybrid Site + Docs:** Jika `views/pages/` (atau `pages/`) dan `content/` sama-sama ada, `krew` otomatis memasang buku dokumentasi di `/docs` dengan `book.toc: true`, sementara `pages/` memegang `/`.
 4. **Penemuan i18n Multibahasa:** Direktori terlokalisasi di bawah `content/<locale>/docs` (mis. `content/en/docs`, `content/id/docs`) ditemukan otomatis, dengan `en` sebagai lokal default/fallback.
 5. **Kelas CSS Tanpa Prefiks:** KrewireCSS menggunakan kelas tanpa prefiks secara default.
-6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan konvensi *zero-configuration*.
+6. **Toolchain Terpisah (Decoupled):** Workload Go terkompilasi bersih dengan `go build` standar tanpa memerlukan `krewire.yaml`.
 
 ---
 
 ## 2. Referensi Skema Lengkap
 
-Berikut adalah skema kanonikal lengkap dari konvensi proyek beserta nilai default produksinya:
+Berikut adalah skema kanonikal lengkap dari `krewire.yaml` beserta nilai default produksinya:
 
 ```yaml
 # =============================================================================
-# Konfigurasi Devtool Krewire (konvensi zero-configuration)
+# Konfigurasi Devtool Krewire (`krewire.yaml`)
 # =============================================================================
 
 # Identitas Proyek
 project:
   name: "my-service"            # Pengidentifikasi proyek (dibaca oleh site loader)
-  version: "v0.2.0"             # Versi semantik yang diinjeksikan sebagai `.Version` ke dalam halaman
+  version: "v0.4.3"             # Versi semantik yang diinjeksikan sebagai `.Version` ke dalam halaman
   dirs:                         # Opsional: Menimpa lokasi direktori kanonikal
-    web: "web"                  # Handler dan template web
-    public: "public"            # Aset statis mentah
+    web: "views"                # Template, layout, dan komponen
+    public: "public"            # Aset statis mentah yang disajikan di /assets/
     internal: "internal"        # Paket domain privat
     cmd: "cmd"                  # Titik masuk executable
 
@@ -186,7 +186,31 @@ auto_assets:
 
 ---
 
-### 3.6 Task Runner Scripts (`scripts:`)
+### 3.6 Override Layout Buku
+
+Untuk buku dokumentasi (`krew build --target book`), Anda dapat menyesuaikan navbar, sidebar, atau partial lainnya dengan menempatkan berkas override `*.tmpl` di dalam `views/layouts/` (atau `layouts/`):
+
+- `views/layouts/navbar.tmpl` — Menyesuaikan tautan dan tombol navigasi atas.
+- `views/layouts/sidebar.tmpl` — Menyesuaikan bagian sidebar dan tautan navigasi mobile.
+
+`krew` menemukan `views/layouts/` secara otomatis tanpa perlu menambahkan entri tambahan di `krewire.yaml`.
+
+---
+
+### 3.7 Default Runtime Aplikasi
+
+Aplikasi yang dibuat dengan `krewire.New(krewire.Config{...})` mengaktifkan **proteksi CSRF secara otomatis** untuk semua permintaan HTTP yang mengubah state (`POST`, `PUT`, `PATCH`, `DELETE`). Untuk layanan stateless atau read-only yang tidak menggunakan sesi cookie, nonaktifkan secara eksplisit:
+
+```go
+app := krewire.New(krewire.Config{
+    Name:        "my-service",
+    DisableCSRF: true,
+})
+```
+
+---
+
+### 3.8 Task Runner Scripts (`scripts:`)
 
 Krewire menyertakan task runner terintegrasi, menghilangkan kebutuhan akan `Makefile` atau alat eksternal tambahan. Setiap tugas yang dideklarasikan dalam `scripts:` dapat dieksekusi langsung melalui `krew run <task>`:
 
@@ -210,7 +234,7 @@ Tugas dieksekusi menggunakan shell sistem operasi native (`sh -c` di Unix/macOS,
 
 ## 4. Variabel Lingkungan (Environment Variables)
 
-Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu mengubah konvensi *zero-configuration*:
+Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu mengubah `krewire.yaml`:
 
 | Variabel | Nilai | Deskripsi |
 | :--- | :--- | :--- |
