@@ -378,7 +378,7 @@ func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Par
 
 - **Validation:** `validation.Struct` enforces `required,max=120`. Input is trimmed so whitespace-only submissions are rejected.
 - **Post/Redirect/Get:** Every `POST` responds with `303 See Other`, returning validation messages and the draft title in query parameters.
-- **CSRF:** `web.CSRF()` sets an `XSRF-TOKEN` cookie on `GET` requests and requires the matching `csrf_token` field (or `X-CSRF-Token` header) on every `POST`, returning `403 Forbidden` when missing or mismatched.
+- **CSRF:** Enabled by default on `app.New(...)` — sets an `XSRF-TOKEN` cookie on `GET` requests, injects the matching hidden `csrf_token` field automatically via `app.RenderView`, and rejects invalid `POST` requests with `403 Forbidden`. Set `DisableCSRF: true` in `app.Config` for API-only apps.
 
 ### 5.2 Wire the app in `main.go`
 
@@ -561,7 +561,7 @@ For systemd units, TLS reverse proxies, and container images, see [Deployment & 
 | `orm/repository` | Type-safe queries and CRUD bound to a domain model |
 | `.kiw` + Krewire UI | Server-rendered views with ready-made components |
 | `web.BaseController` + `RegisterController` | Route grouping, middleware, and `c.Render` |
-| `validation` + `web.CSRF()` | Input validation and token-based CSRF protection |
+| `validation` + automatic CSRF | Input validation and built-in token-based CSRF protection |
 | `krew dev`, `krew test`, `krew build` | Develop, test, and build for deployment |
 
 ## Next Steps

@@ -22,7 +22,7 @@ Anda akan membangun **todo-app**, aplikasi pengelola tugas dengan SQLite, valida
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, <code>web.CSRF</code>, dan <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, proteksi CSRF otomatis, dan <code>krew build</code>.</p>
   </div>
 
 </div>
@@ -378,7 +378,7 @@ func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Par
 
 - **Validasi:** `validation.Struct` memeriksa aturan `required,max=120`. Input dipangkas dengan `strings.TrimSpace` agar input berisi spasi saja ditolak.
 - **Post/Redirect/Get:** Setiap `POST` merespons dengan `303 See Other`, mengembalikan pesan error dan draf judul melalui parameter query.
-- **CSRF:** `web.CSRF()` mengatur cookie `XSRF-TOKEN` pada request `GET` dan mewajibkan field `csrf_token` (atau header `X-CSRF-Token`) yang cocok pada setiap `POST`, dengan respons `403 Forbidden` jika tidak valid.
+- **CSRF:** Aktif otomatis pada `app.New(...)` — mengatur cookie `XSRF-TOKEN` pada request `GET`, menyuntikkan field tersembunyi `csrf_token` otomatis melalui `app.RenderView`, dan menolak `POST` tidak valid dengan `403 Forbidden`. Set `DisableCSRF: true` di `app.Config` untuk aplikasi khusus API.
 
 ### 5.2 Hubungkan aplikasi di `main.go`
 
@@ -561,7 +561,7 @@ Untuk systemd unit, reverse proxy dengan TLS, dan image container, lanjutkan ke 
 | `orm/repository` | Query dan CRUD type-safe untuk model domain |
 | `.kiw` + Krewire UI | View server-rendered dengan komponen siap pakai |
 | `web.BaseController` + `RegisterController` | Pengelompokan route, middleware, dan `c.Render` |
-| `validation` + `web.CSRF()` | Validasi input dan proteksi CSRF berbasis token |
+| `validation` + CSRF otomatis | Validasi input dan proteksi CSRF berbasis token bawaan |
 | `krew dev`, `krew test`, `krew build` | Pengembangan, pengujian, dan build produksi |
 
 ## Langkah Berikutnya
