@@ -28,7 +28,7 @@ Kelola plugin terpasang dengan `krew plugin list` dan `krew plugin remove hello`
 
 ### Modul Port & Adapter Hub
 
-Driver database pihak ketiga, backend cache, dan bridge frontend mengimplementasikan interface inti (seperti `orm.DB`, `cache.Driver`, atau `storage.Provider`) serta mengikuti kontrak `github.com/krewire/hub/plugin`. Author komunitas dapat mempublikasikan modul Go di repositori mereka sendiri dan mendaftarkannya ke indeks ekosistem.
+Driver database pihak ketiga, backend cache, dan bridge frontend mengimplementasikan interface inti (seperti `orm.DB`, `cache.Driver`, atau `storage.Provider`) serta mengikuti kontrak `pkg.krewire.com/go/core/plugin`. Author komunitas dapat mempublikasikan modul Go di repositori mereka sendiri dan mendaftarkannya ke indeks ekosistem.
 
 ### Paket UI `.kiw` & Template Starter
 
@@ -78,6 +78,8 @@ Lisensi diberikan per repositori melalui berkas `LICENSE` di root masing-masing 
 | [`krewire.com`](https://github.com/krewire/krewire.com/blob/main/LICENSE) | Publik | MIT |
 | [`krewire.github.io`](https://github.com/krewire/krewire.github.io/blob/main/LICENSE) | Publik | MIT |
 | `auth`, `cloud`, `dash`, `internal` | Privat | Proprietary |
+
+> **Pergeseran inventaris repositori (2026-12-22):** repositori `hub`, `tui`, `ui`, dan `internal` pada tabel di atas sudah tidak ada di organisasi Krewire. Kode `hub`, `tui`, dan `ui` kini berada di [`krewire/go`](https://github.com/krewire/go) (MIT); baris `krewire` dibuat sebelum repositori pustaka berganti nama menjadi `krewire/go`. Verifikasi ulang tabel ini dilacak di [krewire/go#831](https://github.com/krewire/go/issues/831).
 
 - **Fondasi MIT**: Lisensi MIT sebuah repositori hanya berlaku untuk kode di repositori tersebut. Lisensi itu bukan pemberian lisensi untuk repositori lain atau untuk produk dan layanan Krewire secara keseluruhan.
 - **Komponen proprietary**: `auth`, `cloud`, dan `dash` adalah platform enterprise privat, dan `internal` adalah hub maintainer privat. Kodenya bersifat proprietary dan tidak tercakup oleh fondasi MIT maupun jaminan open-core.

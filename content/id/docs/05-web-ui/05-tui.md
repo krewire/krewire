@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Toolkit Terminal UI (`tui`)
 
-Jalur impor: `github.com/krewire/tui`
+Jalur impor: `pkg.krewire.com/go/tui`
 
 Paket `tui` mentenagai antarmuka terminal interaktif untuk CLI `krew` dan berbagai devtool menggunakan arsitektur Elm/Bubble Tea.
 
@@ -18,8 +18,8 @@ Paket `tui` mentenagai antarmuka terminal interaktif untuk CLI `krew` dan berbag
 package main
 
 import (
-	"github.com/krewire/tui/term"
-	"github.com/krewire/tui"
+	"pkg.krewire.com/go/tui/term"
+	tui "pkg.krewire.com/go/tui/core"
 )
 
 type appModel struct {

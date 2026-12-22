@@ -168,7 +168,7 @@ Tidak diperlukan tag `<link>` atau `<script>` manual untuk CSS/JS situs: setiap 
 
 ## 4. Komposisi Komponen yang Dapat Digunakan Kembali
 
-Komponen dapat diinstansiasi secara dinamis di dalam halaman, layout, atau komponen lainnya menggunakan tag komponen kustom. Sumbernya mencakup file lokal di `components/`, paket mandiri yang dipasang di `./.krewire/`, dan komponen yang diimpor sebagai modul Go (misalnya `github.com/krewire/ui`, tersedia sebagai `@krewire/ui`):
+Komponen dapat diinstansiasi secara dinamis di dalam halaman, layout, atau komponen lainnya menggunakan tag komponen kustom. Sumbernya mencakup file lokal di `components/`, paket mandiri yang dipasang di `./.krewire/`, dan komponen yang diimpor sebagai modul Go (misalnya `pkg.krewire.com/go/ui`, tersedia sebagai `@krewire/ui`):
 
 ```html
 <!-- Pemanggilan berbasis tag dengan atribut sebagai props -->

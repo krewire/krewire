@@ -10,7 +10,7 @@ date: "2026-11-09"
 
 Komponen dapat digunakan langsung melalui dua authoring surface:
 
-- **Go-Native:** Widget dan node bertipe aman secara programatik (`github.com/krewire/ui/widget`).
+- **Go-Native:** Widget dan node bertipe aman secara programatik (`pkg.krewire.com/go/ui/widget`).
 - **`.kiw` DSL:** Single-File Component deklaratif (`import { Button } from '@krewire/ui'`).
 - **Berbasis Paket:** Dipasang langsung via `krew add @krewire/ui` tanpa mengotori direktori lokal, dengan opsi `krew ui vendor` bila kustomisasi sumber lokal diperlukan.
 

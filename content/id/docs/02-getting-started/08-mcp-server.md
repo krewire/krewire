@@ -117,7 +117,7 @@ Semua tool bersifat hanya-baca. Panggilan yang berhasil mengembalikan `isError: 
 
 ### Asal data
 
-- **Komponen** dikompilasi dari modul komponen `krewire/ui`. Revisi upstream yang dipin tercatat di `mcp/mcp/components.lock.json` pada repositori `krewire.com` dan diperiksa di CI; `list_components` melaporkannya di `catalog.ui_revision` dan `catalog.parity_verified`.
+- **Komponen** dikompilasi dari paket `ui/components` di [`krewire/go`](https://github.com/krewire/go) (sebelumnya repositori `krewire/ui`). Revisi upstream yang dipin tercatat di `mcp/mcp/components.lock.json` pada repositori `krewire.com` dan diperiksa di CI; `list_components` melaporkannya di `catalog.ui_revision` dan `catalog.parity_verified`.
 - **Data ekosistem** berasal dari manifes yang ditinjau, `mcp/mcp/ecosystem.json`, dan dibandingkan dengan inventaris organisasi GitHub. Repositori privat hanya diringkas (nama, layer, peran, status) tanpa daftar modul maupun deskripsi.
 
 ---

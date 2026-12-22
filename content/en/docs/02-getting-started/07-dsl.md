@@ -174,7 +174,7 @@ injection off or exclude specific files.
 
 ## 4. Reusable Component Composition
 
-Components can be instantiated dynamically inside any page, layout, or component using custom component tags. Sources include local files in `components/`, standalone packages installed into `./.krewire/`, and components imported as Go modules (for example `github.com/krewire/ui`, available as `@krewire/ui`):
+Components can be instantiated dynamically inside any page, layout, or component using custom component tags. Sources include local files in `components/`, standalone packages installed into `./.krewire/`, and components imported as Go modules (for example `pkg.krewire.com/go/ui`, available as `@krewire/ui`):
 
 ```html
 <!-- Tag-based invocation with attributes as props -->
