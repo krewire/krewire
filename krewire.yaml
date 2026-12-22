@@ -3,15 +3,6 @@ description: Official bilingual documentation for the Krewire ecosystem.
 base: /
 input: content/en/docs
 output: .krewire/build
-nav:
-  - text: Home
-    url: https://krewire.com
-  - text: Courses
-    url: https://course.krewire.com
-  - text: Packages
-    url: https://pkg.krewire.com
-  - text: GitHub
-    url: https://github.com/krewire
 i18n:
   default_locale: en
   locales:
