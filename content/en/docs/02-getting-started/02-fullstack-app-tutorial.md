@@ -22,7 +22,7 @@ You will build **todo-app**, a task manager backed by SQLite with server-side va
 <div class="overview-grid">
 
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrations, <code>.kiw</code> views, controllers, <code>validation</code>, <code>web.CSRF</code>, and <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Time:</b> about 15 minutes.<br><b>You need:</b> Go 1.27.3+, <code>krew</code> (see the <a href="/getting-started/quickstart">Quickstart</a>), and network access for <code>go get</code>.<br><b>You learn:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrations, <code>.kiw</code> views, controllers, <code>validation</code>, automatic CSRF protection, and <code>krew build</code>.</p>
   </div>
 
 </div>
@@ -213,7 +213,6 @@ Create `views/tasks/index.kiw`:
   {/if}
 
   <form method="post" action="/tasks" class="task-form">
-    <input type="hidden" name="csrf_token" value="{token}">
     <Input name="title" id="title" label="New task" placeholder="Write the release notes" value={draft} />
     <Button type="submit" variant="primary" text="Add task" />
   </form>
@@ -222,13 +221,11 @@ Create `views/tasks/index.kiw`:
     {#each tasks as task}
     <li class="task-row">
       <form method="post" action="/tasks/{task.ID}/toggle">
-        <input type="hidden" name="csrf_token" value="{token}">
         <button type="submit" class="task-check" aria-label="Toggle task">{#if task.Done}✓{:else}○{/if}</button>
       </form>
       <span class="task-title">{task.Title}</span>
       {#if task.Done}<Badge variant="success" size="sm" text="done" />{/if}
       <form method="post" action="/tasks/{task.ID}/delete">
-        <input type="hidden" name="csrf_token" value="{token}">
         <Button type="submit" variant="ghost" size="sm" text="Delete" />
       </form>
     </li>
@@ -294,7 +291,6 @@ func NewController(repo *Repository) *Controller {
 }
 
 func (c *Controller) Register(r *router.Router) {
-	r.Use(web.CSRF())
 	r.Get("/", c.Index)
 	r.Post("/", c.Create)
 	r.Post("/{id}/toggle", c.Toggle)
@@ -305,7 +301,6 @@ type viewData struct {
 	Title   string
 	Tasks   []*Task
 	Summary string
-	Token   string
 	Error   string
 	Draft   string
 }
@@ -330,7 +325,6 @@ func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Para
 		Title:   "Tasks",
 		Tasks:   list,
 		Summary: strconv.Itoa(open) + " open",
-		Token:   web.CSRFFrom(r.Context()),
 		Error:   r.URL.Query().Get("error"),
 		Draft:   r.URL.Query().Get("title"),
 	})

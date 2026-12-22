@@ -213,7 +213,6 @@ Buat `views/tasks/index.kiw`:
   {/if}
 
   <form method="post" action="/tasks" class="task-form">
-    <input type="hidden" name="csrf_token" value="{token}">
     <Input name="title" id="title" label="Tugas baru" placeholder="Tulis catatan rilis" value={draft} />
     <Button type="submit" variant="primary" text="Tambah tugas" />
   </form>
@@ -222,13 +221,11 @@ Buat `views/tasks/index.kiw`:
     {#each tasks as task}
     <li class="task-row">
       <form method="post" action="/tasks/{task.ID}/toggle">
-        <input type="hidden" name="csrf_token" value="{token}">
         <button type="submit" class="task-check" aria-label="Ubah status tugas">{#if task.Done}✓{:else}○{/if}</button>
       </form>
       <span class="task-title">{task.Title}</span>
       {#if task.Done}<Badge variant="success" size="sm" text="selesai" />{/if}
       <form method="post" action="/tasks/{task.ID}/delete">
-        <input type="hidden" name="csrf_token" value="{token}">
         <Button type="submit" variant="ghost" size="sm" text="Hapus" />
       </form>
     </li>
@@ -294,7 +291,6 @@ func NewController(repo *Repository) *Controller {
 }
 
 func (c *Controller) Register(r *router.Router) {
-	r.Use(web.CSRF())
 	r.Get("/", c.Index)
 	r.Post("/", c.Create)
 	r.Post("/{id}/toggle", c.Toggle)
@@ -305,7 +301,6 @@ type viewData struct {
 	Title   string
 	Tasks   []*Task
 	Summary string
-	Token   string
 	Error   string
 	Draft   string
 }
@@ -330,7 +325,6 @@ func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Para
 		Title:   "Tasks",
 		Tasks:   list,
 		Summary: strconv.Itoa(open) + " terbuka",
-		Token:   web.CSRFFrom(r.Context()),
 		Error:   r.URL.Query().Get("error"),
 		Draft:   r.URL.Query().Get("title"),
 	})
