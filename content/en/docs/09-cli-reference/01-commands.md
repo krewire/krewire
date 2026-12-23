@@ -448,7 +448,7 @@ krew release framework --bump minor --apply
 - `--bump <level>`: Version component to increment (`patch`, `minor`, `major`).
 - `--apply`: Write changes to disk (default is dry-run).
 - `--qualify`: Run release qualification checks against compatibility matrix.
-- `--dist`: Cross-compile `krew-<os>-<arch>` distribution binaries and `checksums.txt` into `.krewire/dist/`.
+- `--dist`: Cross-compile `krew-<os>-<arch>` distribution binaries and `SHA256SUMS` into `.krewire/dist/`.
 - `--tag <version>`: Explicit version/tag for `--dist` (defaults to the `krew` module version).
 
 ### `krew guard`
