@@ -448,6 +448,20 @@ krew release framework --bump minor --apply
 - `--bump <level>`: Komponen versi yang dinaikkan (`patch`, `minor`, `major`).
 - `--apply`: Menulis perubahan ke berkas (default adalah simulasi dry-run).
 - `--qualify`: Menjalankan pemeriksaan kualifikasi rilis terhadap matriks kompatibilitas.
+- `--dist`: Mengompilasi silang biner distribusi `krew-<os>-<arch>` dan `checksums.txt` ke `.krewire/dist/`.
+- `--tag <version>`: Versi/tag eksplisit untuk `--dist` (default mengikuti versi modul `krew`).
+
+### `krew guard`
+
+Menjalankan aturan guard statis bawaan dan aturan kustom proyek (`guard/<rule-name>.go`):
+
+```bash
+krew guard [check|list|init]
+```
+
+- `check`: Memindai proyek menggunakan aturan bawaan dan `guard/*.go` (default).
+- `list`: Menampilkan daftar aturan aktif dan nonaktif.
+- `init`: Membuat berkas aturan kustom awal `guard/proj_001.go`.
 
 ---
 

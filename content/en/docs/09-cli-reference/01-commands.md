@@ -448,6 +448,20 @@ krew release framework --bump minor --apply
 - `--bump <level>`: Version component to increment (`patch`, `minor`, `major`).
 - `--apply`: Write changes to disk (default is dry-run).
 - `--qualify`: Run release qualification checks against compatibility matrix.
+- `--dist`: Cross-compile `krew-<os>-<arch>` distribution binaries and `checksums.txt` into `.krewire/dist/`.
+- `--tag <version>`: Explicit version/tag for `--dist` (defaults to the `krew` module version).
+
+### `krew guard`
+
+Run built-in and custom project static guard rules (`guard/<rule-name>.go`):
+
+```bash
+krew guard [check|list|init]
+```
+
+- `check`: Scan the project using built-in and `guard/*.go` rules (default).
+- `list`: List active and disabled rules.
+- `init`: Create a starter `guard/proj_001.go` custom rule.
 
 ---
 
