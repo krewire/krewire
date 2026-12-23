@@ -159,14 +159,12 @@ Issue automated TLS certificates using Certbot:
 sudo certbot --nginx -d example.com --non-interactive --agree-tos --redirect -m admin@example.com
 ```
 
-### CI/CD Deployment with GitHub Actions & Rsync
+### Deploying Static Output with Rsync
 
-```yaml
-- name: Deploy to VPS
-  run: |
-    rsync -az --delete \
-      -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-      .krewire/build/ \
-      user@vps-host:/var/www/example.com/
+```bash
+rsync -az --delete \
+  -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+  .krewire/build/ \
+  user@vps-host:/var/www/example.com/
 ```
 

@@ -159,13 +159,11 @@ Menerbitkan sertifikat TLS otomatis menggunakan Certbot:
 sudo certbot --nginx -d example.com --non-interactive --agree-tos --redirect -m admin@example.com
 ```
 
-### Deployment CI/CD dengan GitHub Actions & Rsync
+### Men-deploy Output Statis dengan Rsync
 
-```yaml
-- name: Deploy ke VPS
-  run: |
-    rsync -az --delete \
-      -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
-      .krewire/build/ \
-      user@vps-host:/var/www/example.com/
+```bash
+rsync -az --delete \
+  -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+  .krewire/build/ \
+  user@vps-host:/var/www/example.com/
 ```
