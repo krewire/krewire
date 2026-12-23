@@ -11,8 +11,8 @@ Composite Layer 3 application framework unifying Krewire Libraries + UI + TUI + 
 - `ts/`: `@krewire/framework` TypeScript package.
 
 ## Verify
-- `go vet ./... && krew-compact go-test .`
-- `krew-compact map .`
+- `go vet ./... && krew compact go-test .`
+- `krew compact map .`
 
 ## Guides
 - Root rules: `../AGENTS.md`
