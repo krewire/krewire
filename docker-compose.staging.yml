@@ -8,6 +8,9 @@ services:
     image: krewire-pkg:staging
     container_name: krewire-staging-pkg
     restart: unless-stopped
+    env_file:
+      - path: .env.staging
+        required: false
     environment:
       APP_ENV: staging
       KREWIRE_PKG_ADDR: ":8096"
