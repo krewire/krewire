@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Bangun Aplikasi Fullstack dalam 15 Menit — krewire</title>
-<link rel="stylesheet" href="/id/assets/krewire.css?v=1af4f78c">
+<link rel="stylesheet" href="/id/assets/krewire.css?v=e1b0b0e5">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -19,10 +19,12 @@
       <span class="brand-icon" aria-hidden="true"><svg viewBox="323 412 614 433" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
       <span class="brand-text">Krewire</span>
       <span class="brand-badge">Docs</span>
-      
     </a>
     <div class="nav-links">
-      
+      <a class="nav-link" href="https://krewire.com">Home</a>
+      <a class="nav-link" href="https://course.krewire.com">Courses</a>
+      <a class="nav-link" href="https://pkg.krewire.com">Packages</a>
+      <a class="nav-link nav-link-github" href="https://github.com/krewire" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="topbar-actions">
       <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">ID</span></button>
@@ -70,7 +72,15 @@
     <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
   </div>
   
-  
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">Navigasi</div>
+    <div class="sidebar-mobile-nav-links">
+      <a class="sidebar-nav-link" href="https://krewire.com"><span>Home</span></a>
+      <a class="sidebar-nav-link" href="https://course.krewire.com"><span>Courses</span></a>
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com"><span>Packages</span></a>
+      <a class="sidebar-nav-link sidebar-nav-github" href="https://github.com/krewire" target="_blank" rel="noopener"><span>GitHub</span><span class="ext-icon">↗</span></a>
+    </div>
+  </div>
   <nav class="toc" id="sidebar-toc">
     
       
@@ -557,7 +567,7 @@
 <p>Anda akan membangun <strong>todo-app</strong>, aplikasi pengelola tugas dengan SQLite, validasi di sisi server, proteksi CSRF di setiap form, view <code>.kiw</code> dengan komponen Krewire UI, dan satu binary siap deploy.</p>
 <div class="overview-grid">
   <div class="chapter-card">
-    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, <code>web.CSRF</code>, dan <code>krew build</code>.</p>
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, proteksi CSRF otomatis, dan <code>krew build</code>.</p>
   </div>
 <p></div></p>
 <hr>
@@ -696,7 +706,6 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
   {/if}
 
   &lt;form method=&#34;post&#34; action=&#34;/tasks&#34; class=&#34;task-form&#34;&gt;
-    &lt;input type=&#34;hidden&#34; name=&#34;csrf_token&#34; value=&#34;{token}&#34;&gt;
     &lt;Input name=&#34;title&#34; id=&#34;title&#34; label=&#34;Tugas baru&#34; placeholder=&#34;Tulis catatan rilis&#34; value={draft} /&gt;
     &lt;Button type=&#34;submit&#34; variant=&#34;primary&#34; text=&#34;Tambah tugas&#34; /&gt;
   &lt;/form&gt;
@@ -705,13 +714,11 @@ func (r *Repository) Toggle(ctx context.Context, id int64) error {
     {#each tasks as task}
     &lt;li class=&#34;task-row&#34;&gt;
       &lt;form method=&#34;post&#34; action=&#34;/tasks/{task.ID}/toggle&#34;&gt;
-        &lt;input type=&#34;hidden&#34; name=&#34;csrf_token&#34; value=&#34;{token}&#34;&gt;
         &lt;button type=&#34;submit&#34; class=&#34;task-check&#34; aria-label=&#34;Ubah status tugas&#34;&gt;{#if task.Done}✓{:else}○{/if}&lt;/button&gt;
       &lt;/form&gt;
       &lt;span class=&#34;task-title&#34;&gt;{task.Title}&lt;/span&gt;
       {#if task.Done}&lt;Badge variant=&#34;success&#34; size=&#34;sm&#34; text=&#34;selesai&#34; /&gt;{/if}
       &lt;form method=&#34;post&#34; action=&#34;/tasks/{task.ID}/delete&#34;&gt;
-        &lt;input type=&#34;hidden&#34; name=&#34;csrf_token&#34; value=&#34;{token}&#34;&gt;
         &lt;Button type=&#34;submit&#34; variant=&#34;ghost&#34; size=&#34;sm&#34; text=&#34;Hapus&#34; /&gt;
       &lt;/form&gt;
     &lt;/li&gt;
@@ -772,7 +779,6 @@ func NewController(repo *Repository) *Controller {
 }
 
 func (c *Controller) Register(r *router.Router) {
-	r.Use(web.CSRF())
 	r.Get(&#34;/&#34;, c.Index)
 	r.Post(&#34;/&#34;, c.Create)
 	r.Post(&#34;/{id}/toggle&#34;, c.Toggle)
@@ -783,7 +789,6 @@ type viewData struct {
 	Title   string
 	Tasks   []*Task
 	Summary string
-	Token   string
 	Error   string
 	Draft   string
 }
@@ -808,7 +813,6 @@ func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Para
 		Title:   &#34;Tasks&#34;,
 		Tasks:   list,
 		Summary: strconv.Itoa(open) + &#34; terbuka&#34;,
-		Token:   web.CSRFFrom(r.Context()),
 		Error:   r.URL.Query().Get(&#34;error&#34;),
 		Draft:   r.URL.Query().Get(&#34;title&#34;),
 	})
@@ -862,7 +866,7 @@ func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Par
 <ul>
 <li><strong>Validasi:</strong> <code>validation.Struct</code> memeriksa aturan <code>required,max=120</code>. Input dipangkas dengan <code>strings.TrimSpace</code> agar input berisi spasi saja ditolak.</li>
 <li><strong>Post/Redirect/Get:</strong> Setiap <code>POST</code> merespons dengan <code>303 See Other</code>, mengembalikan pesan error dan draf judul melalui parameter query.</li>
-<li><strong>CSRF:</strong> <code>web.CSRF()</code> mengatur cookie <code>XSRF-TOKEN</code> pada request <code>GET</code> dan mewajibkan field <code>csrf_token</code> (atau header <code>X-CSRF-Token</code>) yang cocok pada setiap <code>POST</code>, dengan respons <code>403 Forbidden</code> jika tidak valid.</li>
+<li><strong>CSRF:</strong> Aktif otomatis pada <code>app.New(...)</code> — mengatur cookie <code>XSRF-TOKEN</code> pada request <code>GET</code>, menyuntikkan field tersembunyi <code>csrf_token</code> otomatis melalui <code>app.RenderView</code>, dan menolak <code>POST</code> tidak valid dengan <code>403 Forbidden</code>. Set <code>DisableCSRF: true</code> di <code>app.Config</code> untuk aplikasi khusus API.</li>
 </ul>
 <h3 id="52-hubungkan-aplikasi-di-maingo">5.2 Hubungkan aplikasi di <code>main.go</code></h3>
 <p>Ganti isi <code>main.go</code>:</p>
@@ -1031,8 +1035,8 @@ ssh user@server &#39;cd /opt/todo-app &amp;&amp; PORT=8080 DATABASE_URL=sqlite:/
 <td align="left">Pengelompokan route, middleware, dan <code>c.Render</code></td>
 </tr>
 <tr>
-<td align="left"><code>validation</code> + <code>web.CSRF()</code></td>
-<td align="left">Validasi input dan proteksi CSRF berbasis token</td>
+<td align="left"><code>validation</code> + CSRF otomatis</td>
+<td align="left">Validasi input dan proteksi CSRF berbasis token bawaan</td>
 </tr>
 <tr>
 <td align="left"><code>krew dev</code>, <code>krew test</code>, <code>krew build</code></td>

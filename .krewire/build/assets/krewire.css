@@ -2395,7 +2395,7 @@ h1 span.text-primary {
 
 .preloader-ring-mid {
   inset: 0.75rem;
-  border-bottom-color: var(--secondary, #15803D);
+  border-bottom-color: var(--accent, #15803D);
   border-left-color: color-mix(in srgb, var(--primary, #39D353) 40%, transparent);
   animation: preloader-spin-rev 1.6s linear infinite;
 }
@@ -2749,7 +2749,7 @@ h1 span.text-primary {
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .otp-digit:focus {
-  border-color: var(--secondary);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 22%, transparent);
 }
 .password-wrap {
@@ -3105,7 +3105,7 @@ error-code {
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 .theme-toggle:hover {
-  border-color: var(--secondary);
+  border-color: var(--accent);
   box-shadow: var(--kui-glow-secondary, var(--shadow-md));
   transform: translateY(-1px);
 }
@@ -3203,7 +3203,7 @@ error-code {
   cursor: pointer;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
-.topbar .lang-switch:hover { border-color: var(--secondary); box-shadow: var(--kui-glow-secondary); }
+.topbar .lang-switch:hover { border-color: var(--accent); box-shadow: var(--kui-glow-secondary); }
 .sidebar-toggle {
   display: none;
   align-items: center;
@@ -3216,7 +3216,7 @@ error-code {
   color: var(--fg);
   cursor: pointer;
 }
-.sidebar-toggle:hover { border-color: var(--secondary); }
+.sidebar-toggle:hover { border-color: var(--accent); }
 
 /* ── Unified Reader & Docs Layout Grid ─────────────────────────────────────── */
 .layout {
@@ -3298,7 +3298,7 @@ error-code {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .toc-search-input:focus {
-  border-color: var(--secondary);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary) 18%, transparent);
 }
 .toc-search-input::-webkit-search-cancel-button,
