@@ -463,6 +463,17 @@ krew guard [check|list|init]
 - `list`: Menampilkan daftar aturan aktif dan nonaktif.
 - `init`: Membuat berkas aturan kustom awal `guard/proj_001.go`.
 
+### `krew cloud`
+
+Mengelola cron job Krewire Cloud (wajib `krew auth login` terlebih dahulu):
+
+```bash
+krew cloud cron list
+krew cloud cron create --name nightly --schedule "@daily" --command "echo ok"
+```
+
+- `cron list|create|enable|disable|run|runs|delete`: Mengelola cron job terjadwal melalui API Krewire Cloud.
+
 ---
 
 ## 7. Agen Otonom & Headless

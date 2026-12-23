@@ -463,6 +463,17 @@ krew guard [check|list|init]
 - `list`: List active and disabled rules.
 - `init`: Create a starter `guard/proj_001.go` custom rule.
 
+### `krew cloud`
+
+Manage Krewire Cloud cron jobs (requires `krew auth login` first):
+
+```bash
+krew cloud cron list
+krew cloud cron create --name nightly --schedule "@daily" --command "echo ok"
+```
+
+- `cron list|create|enable|disable|run|runs|delete`: Manage scheduled cron jobs via the Krewire Cloud API.
+
 ---
 
 ## 7. Autonomous Agent & Headless

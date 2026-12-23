@@ -8,6 +8,7 @@ boost
 build
 bundle
 chat
+cloud
 compat
 config
 context
