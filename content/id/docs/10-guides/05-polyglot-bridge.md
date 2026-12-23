@@ -15,13 +15,13 @@ Jalankan `krew init --adopt` di dalam repositori yang sudah ada. `krew` mendetek
 krew init --adopt --no-input
 ```
 
-| Ekosistem | Manifest | Jembatan Krewire |
-|---|---|---|
-| Go | `go.mod` | `pkg.krewire.com/go/app` |
-| TypeScript / Node | `package.json` | `@krewire/core` + `@krewire/ui` |
-| Python | `pyproject.toml`, `requirements.txt` | `krewire` |
-| PHP | `composer.json` | `krewire/core` |
-| Rust | `Cargo.toml` | `krewire-core` / `krewire-bridge` |
+| Ekosistem | Manifest | Jembatan Krewire | Adapter HTTP / AI |
+|---|---|---|---|
+| Go | `go.mod` | `pkg.krewire.com/go/app` | `pkg.krewire.com/go/web`, `pkg.krewire.com/go/ai` |
+| TypeScript / Node | `package.json` | `@krewire/core` + `@krewire/ui` | `@krewire/app` (`adaptRequest`) |
+| Python | `pyproject.toml`, `requirements.txt` | `krewire.core` (`py/core/`) | `krewire.web` (`RequestAdapter`, `WSGIBridgeMiddleware`), `krewire.ai` (`AgentBridge`) |
+| PHP | `composer.json` | `Krewire\Core\Bridge` (`php/core/bridge/`) | `Krewire\Web\Adapter` (`php/web/`) |
+| Rust | `Cargo.toml` | `krewire-bridge` (`rs/core/bridge/`) | `krewire-web` (`rs/web/`) |
 
 ## 2. Kontrak Bersama Lintas Bahasa
 

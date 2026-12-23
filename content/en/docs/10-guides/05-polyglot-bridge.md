@@ -15,13 +15,13 @@ Run `krew init --adopt` inside any existing repository. `krew` automatically det
 krew init --adopt --no-input
 ```
 
-| Ecosystem | Manifest | Krewire Bridge |
-|---|---|---|
-| Go | `go.mod` | `pkg.krewire.com/go/app` |
-| TypeScript / Node | `package.json` | `@krewire/core` + `@krewire/ui` |
-| Python | `pyproject.toml`, `requirements.txt` | `krewire` |
-| PHP | `composer.json` | `krewire/core` |
-| Rust | `Cargo.toml` | `krewire-core` / `krewire-bridge` |
+| Ecosystem | Manifest | Krewire Bridge | HTTP / AI Adapter |
+|---|---|---|---|
+| Go | `go.mod` | `pkg.krewire.com/go/app` | `pkg.krewire.com/go/web`, `pkg.krewire.com/go/ai` |
+| TypeScript / Node | `package.json` | `@krewire/core` + `@krewire/ui` | `@krewire/app` (`adaptRequest`) |
+| Python | `pyproject.toml`, `requirements.txt` | `krewire.core` (`py/core/`) | `krewire.web` (`RequestAdapter`, `WSGIBridgeMiddleware`), `krewire.ai` (`AgentBridge`) |
+| PHP | `composer.json` | `Krewire\Core\Bridge` (`php/core/bridge/`) | `Krewire\Web\Adapter` (`php/web/`) |
+| Rust | `Cargo.toml` | `krewire-bridge` (`rs/core/bridge/`) | `krewire-web` (`rs/web/`) |
 
 ## 2. Shared Cross-Language Contract
 
