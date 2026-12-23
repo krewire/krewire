@@ -41,10 +41,8 @@ Pilih metode penginstalan yang paling sesuai dengan platform Anda:
 Metode instalasi yang direkomendasikan untuk sistem Linux dan macOS menggunakan skrip penginstalan otomatis:
 
 ```bash
-curl -fsSL https://krewire.com/install.sh | sh
+curl -fsSL https://krewire.com/scripts/install.sh | sh
 ```
-
-*(Atau: `curl -fsSL https://krewire.com/scripts/install.sh | sh`)*
 
 #### Cara Kerja Penginstal:
 1. **Deteksi Platform:** Memeriksa kernel Anda (`Linux`/`Darwin`) dan arsitektur CPU (`x86_64`/`arm64`).
@@ -56,7 +54,7 @@ curl -fsSL https://krewire.com/install.sh | sh
 Untuk menentukan direktori kustom:
 
 ```bash
-curl -fsSL https://krewire.com/install.sh | INSTALL_DIR="$HOME/bin" sh
+curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR="$HOME/bin" sh
 ```
 
 ---

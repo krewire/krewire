@@ -41,10 +41,8 @@ Choose the installation method best suited to your platform:
 The recommended installation method for Linux and macOS systems uses the automated installation script:
 
 ```bash
-curl -fsSL https://krewire.com/install.sh | sh
+curl -fsSL https://krewire.com/scripts/install.sh | sh
 ```
-
-*(Alternatively: `curl -fsSL https://krewire.com/scripts/install.sh | sh`)*
 
 #### How the Installer Works:
 1. **Platform Detection:** Inspects your kernel (`Linux`/`Darwin`) and CPU architecture (`x86_64`/`arm64`).
@@ -56,7 +54,7 @@ curl -fsSL https://krewire.com/install.sh | sh
 To customize the installation directory:
 
 ```bash
-curl -fsSL https://krewire.com/install.sh | INSTALL_DIR="$HOME/bin" sh
+curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR="$HOME/bin" sh
 ```
 
 ---
