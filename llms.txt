@@ -1,14 +1,12 @@
-# Krewire Framework (`github.com/krewire/krewire`)
+# Krewire Docs & Registry (`github.com/krewire/krewire`)
 
-Composite Layer 3 application framework unifying Krewire Libraries + UI + TUI + Testing without vendor lock-in.
+Bilingual documentation site (`docs.krewire.com`) and unified package registry (`cmd/krewire-pkg`, `pkg-site/`).
+Composite application runtime modules live in `go/app` (`pkg.krewire.com/go/app`) and `ts/app` (`@krewire/app`).
 
 ## Key Paths
-- Go libraries: `pkg.krewire.com/go/*` from [krewire/go](https://github.com/krewire/go) (including `testing`); TypeScript test helpers: `@krewire/test` from [krewire/ts](https://github.com/krewire/ts).
-- `scaffold/`: Project and app scaffolding generators.
-- `http/`: HTTP kernel and middleware composition.
-- `security/`: Security composition wrapping `pkg.krewire.com/go/security/*`.
-- `examples/todo-app/`: Reference monolith application.
-- `ts/`: `@krewire/framework` TypeScript package.
+- `content/`: Bilingual (`en`/`id`) documentation Markdown sources.
+- `views/`: `.kiw` layouts and pages for `docs.krewire.com`.
+- `cmd/krewire-pkg/` & `pkg-site/`: Unified package registry server.
 
 ## Verify
 - `go vet ./... && krew compact go-test .`
