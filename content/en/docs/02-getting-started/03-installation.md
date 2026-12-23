@@ -46,8 +46,8 @@ curl -fsSL https://krewire.com/scripts/install.sh | sh
 
 #### How the Installer Works:
 1. **Platform Detection:** Inspects your kernel (`Linux`/`Darwin`) and CPU architecture (`x86_64`/`arm64`).
-2. **Release Resolution:** Queries GitHub Releases for precompiled binary archives. If pre-built binaries are not available for your platform, it automatically falls back to `go install github.com/krewire/krew/cli@latest`.
-3. **Checksum Verification:** Downloads the official `krew_checksums.txt` manifest and cryptographically validates the SHA256 hash before extraction.
+2. **Release Resolution:** Queries GitHub Releases for the newest stable tag that provides a `krew-<os>-<arch>` binary for your platform.
+3. **Checksum Verification:** Downloads the official `checksums.txt` manifest and cryptographically validates the SHA256 hash before installation; a missing or mismatched checksum aborts the install.
 4. **Atomic Placement:** Places `krew` into `/usr/local/bin` using `install -m 755` (or falls back to `~/.local/bin` if running without root permissions).
 5. **Secure Cleanup:** Traps exit signals to ensure temporary directories are immediately erased.
 
@@ -55,6 +55,12 @@ To customize the installation directory:
 
 ```bash
 curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR="$HOME/bin" sh
+```
+
+To pin a specific stable version:
+
+```bash
+curl -fsSL https://krewire.com/scripts/install.sh | KREW_VERSION=v0.2.2 sh
 ```
 
 ---
@@ -77,23 +83,22 @@ irm https://krewire.com/install.ps1 | iex
 
 ---
 
-### Method C: Install via Go Toolchain (Cross-Platform)
+### Method C: Build from Source (Cross-Platform)
 
-If you already have Go installed and `$GOPATH/bin` in your system `PATH`, install `krew` directly from source:
-
-```bash
-go install github.com/krewire/krew/cli@latest
-```
-
-To pin a specific version (e.g. `v0.4.3`):
+The `krew` CLI is built through a Go workspace alongside the `go` libraries. Clone both repositories next to each other, then compile `./cli`:
 
 ```bash
-go install github.com/krewire/krew/cli@v0.4.3
+git clone https://github.com/krewire/go.git
+git clone https://github.com/krewire/krew.git
+cd krew
+CGO_ENABLED=0 go build -o ../bin/krew ./cli
 ```
+
+To build a specific release, check out its tag in both repositories before building.
 
 #### Configuring Your PATH:
 
-Ensure your Go binary directory is included in your shell profile:
+Ensure the directory containing `krew` is included in your shell profile:
 
 **Bash / Zsh (`~/.bashrc` or `~/.zshrc`):**
 ```bash

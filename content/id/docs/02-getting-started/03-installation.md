@@ -46,8 +46,8 @@ curl -fsSL https://krewire.com/scripts/install.sh | sh
 
 #### Cara Kerja Penginstal:
 1. **Deteksi Platform:** Memeriksa kernel Anda (`Linux`/`Darwin`) dan arsitektur CPU (`x86_64`/`arm64`).
-2. **Resolusi Rilis:** Memeriksa ketersediaan arsip binary pre-built di GitHub Releases. Jika binary siap pakai belum tersedia untuk platform Anda, installer secara otomatis beralih ke `go install github.com/krewire/krew/cli@latest`.
-3. **Verifikasi Checksum:** Mengunduh manifes resmi `krew_checksums.txt` dan memvalidasi hash SHA256 sebelum ekstraksi.
+2. **Resolusi Rilis:** Memilih tag rilis stabil terbaru yang menyediakan binary `krew-<os>-<arch>` untuk platform Anda.
+3. **Verifikasi Checksum:** Mengunduh manifes resmi `checksums.txt` dan memvalidasi hash SHA256 sebelum instalasi; checksum hilang atau tidak cocok membatalkan instalasi.
 4. **Penempatan Atomik:** Menempatkan binary `krew` ke `/usr/local/bin` menggunakan `install -m 755` (atau `~/.local/bin` jika tanpa akses root).
 5. **Pembersihan Aman:** Menangkap sinyal keluar untuk memastikan direktori sementara segera dihapus.
 
@@ -55,6 +55,12 @@ Untuk menentukan direktori kustom:
 
 ```bash
 curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR="$HOME/bin" sh
+```
+
+Untuk mengunci versi stabil tertentu:
+
+```bash
+curl -fsSL https://krewire.com/scripts/install.sh | KREW_VERSION=v0.2.2 sh
 ```
 
 ---
