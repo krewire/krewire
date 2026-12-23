@@ -957,24 +957,31 @@
           "title": "PaaS Hibrida \u0026 Cloud Terkelola (Krewire Cloud)",
           "path": "/id/guides/hybrid-paas-and-cloud",
           "prev": "/id/guides/agentic-development",
-          "next": "/id/guides/ai-native-engineering"
+          "next": "/id/guides/polyglot-bridge"
         },
         {
           "label": "10.5",
-          "title": "Buku Panduan AI-Native Engineering",
-          "path": "/id/guides/ai-native-engineering",
+          "title": "Jembatan Poliglot \u0026 Proyek Eksisting",
+          "path": "/id/guides/polyglot-bridge",
           "prev": "/id/guides/hybrid-paas-and-cloud",
-          "next": "/id/guides/community-ecosystem"
+          "next": "/id/guides/ai-native-engineering"
         },
         {
           "label": "10.6",
+          "title": "Buku Panduan AI-Native Engineering",
+          "path": "/id/guides/ai-native-engineering",
+          "prev": "/id/guides/polyglot-bridge",
+          "next": "/id/guides/community-ecosystem"
+        },
+        {
+          "label": "10.7",
           "title": "Ekosistem Komunitas \u0026 Pembuatan Plugin",
           "path": "/id/guides/community-ecosystem",
           "prev": "/id/guides/ai-native-engineering",
           "next": "/id/guides/build-an-online-store"
         },
         {
-          "label": "10.7",
+          "label": "10.8",
           "title": "Membangun Toko Online",
           "path": "/id/guides/build-an-online-store",
           "prev": "/id/guides/community-ecosystem",

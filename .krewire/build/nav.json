@@ -957,24 +957,31 @@
           "title": "Hybrid PaaS \u0026 Managed Cloud (Krewire Cloud)",
           "path": "/guides/hybrid-paas-and-cloud",
           "prev": "/guides/agentic-development",
-          "next": "/guides/ai-native-engineering"
+          "next": "/guides/polyglot-bridge"
         },
         {
           "label": "10.5",
-          "title": "AI-Native Engineering Handbook",
-          "path": "/guides/ai-native-engineering",
+          "title": "Polyglot Bridge \u0026 Existing Projects",
+          "path": "/guides/polyglot-bridge",
           "prev": "/guides/hybrid-paas-and-cloud",
-          "next": "/guides/community-ecosystem"
+          "next": "/guides/ai-native-engineering"
         },
         {
           "label": "10.6",
+          "title": "AI-Native Engineering Handbook",
+          "path": "/guides/ai-native-engineering",
+          "prev": "/guides/polyglot-bridge",
+          "next": "/guides/community-ecosystem"
+        },
+        {
+          "label": "10.7",
           "title": "Community Ecosystem \u0026 Plugin Authoring",
           "path": "/guides/community-ecosystem",
           "prev": "/guides/ai-native-engineering",
           "next": "/guides/build-an-online-store"
         },
         {
-          "label": "10.7",
+          "label": "10.8",
           "title": "Build an Online Store",
           "path": "/guides/build-an-online-store",
           "prev": "/guides/community-ecosystem",

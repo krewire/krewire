@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Installation — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 13 of 142</span>
+          <span class="lg-pill lg-step">Lesson 13 of 143</span>
           <span class="lg-pill lg-time">~4 min read</span>
           
           
@@ -606,13 +610,16 @@ If you do not have Go installed, download and install the official package from 
 <h4 id="how-the-installer-works">How the Installer Works:</h4>
 <ol>
 <li><strong>Platform Detection:</strong> Inspects your kernel (<code>Linux</code>/<code>Darwin</code>) and CPU architecture (<code>x86_64</code>/<code>arm64</code>).</li>
-<li><strong>Release Resolution:</strong> Queries GitHub Releases for precompiled binary archives. If pre-built binaries are not available for your platform, it automatically falls back to <code>go install github.com/krewire/krew/cli@latest</code>.</li>
-<li><strong>Checksum Verification:</strong> Downloads the official <code>krew_checksums.txt</code> manifest and cryptographically validates the SHA256 hash before extraction.</li>
+<li><strong>Release Resolution:</strong> Queries GitHub Releases for the newest stable tag that provides a <code>krew-&lt;os&gt;-&lt;arch&gt;</code> binary for your platform.</li>
+<li><strong>Checksum Verification:</strong> Downloads the official <code>checksums.txt</code> manifest and cryptographically validates the SHA256 hash before installation; a missing or mismatched checksum aborts the install.</li>
 <li><strong>Atomic Placement:</strong> Places <code>krew</code> into <code>/usr/local/bin</code> using <code>install -m 755</code> (or falls back to <code>~/.local/bin</code> if running without root permissions).</li>
 <li><strong>Secure Cleanup:</strong> Traps exit signals to ensure temporary directories are immediately erased.</li>
 </ol>
 <p>To customize the installation directory:</p>
 <pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR=&#34;$HOME/bin&#34; sh
+</code></pre>
+<p>To pin a specific stable version:</p>
+<pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | KREW_VERSION=v0.2.2 sh
 </code></pre>
 <hr>
 <h3 id="method-b-automated-powershell-installer-windows">Method B: Automated PowerShell Installer (Windows)</h3>
@@ -628,15 +635,16 @@ If you do not have Go installed, download and install the official package from 
 <li>Adds the installation directory to your User <code>PATH</code> environment variable automatically.</li>
 </ol>
 <hr>
-<h3 id="method-c-install-via-go-toolchain-cross-platform">Method C: Install via Go Toolchain (Cross-Platform)</h3>
-<p>If you already have Go installed and <code>$GOPATH/bin</code> in your system <code>PATH</code>, install <code>krew</code> directly from source:</p>
-<pre><code class="language-bash">go install github.com/krewire/krew/cli@latest
+<h3 id="method-c-build-from-source-cross-platform">Method C: Build from Source (Cross-Platform)</h3>
+<p>The <code>krew</code> CLI is built through a Go workspace alongside the <code>go</code> libraries. Clone both repositories next to each other, then compile <code>./cli</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/krewire/go.git
+git clone https://github.com/krewire/krew.git
+cd krew
+CGO_ENABLED=0 go build -o ../bin/krew ./cli
 </code></pre>
-<p>To pin a specific version (e.g. <code>v0.4.3</code>):</p>
-<pre><code class="language-bash">go install github.com/krewire/krew/cli@v0.4.3
-</code></pre>
+<p>To build a specific release, check out its tag in both repositories before building.</p>
 <h4 id="configuring-your-path">Configuring Your PATH:</h4>
-<p>Ensure your Go binary directory is included in your shell profile:</p>
+<p>Ensure the directory containing <code>krew</code> is included in your shell profile:</p>
 <p><strong>Bash / Zsh (<code>~/.bashrc</code> or <code>~/.zshrc</code>):</strong></p>
 <pre><code class="language-bash">export PATH=&#34;$PATH:$(go env GOPATH)/bin&#34;
 </code></pre>
@@ -708,6 +716,6 @@ krew build
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>DSL (.kiw) — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 17 of 142</span>
+          <span class="lg-pill lg-step">Lesson 17 of 143</span>
           <span class="lg-pill lg-time">~10 min read</span>
           
           
@@ -832,7 +836,7 @@ krew pkg list                       # Lists installed packages and exported comp
 </code></pre>
 <p><strong>How It Works:</strong></p>
 <ol>
-<li><strong>Server Rendering (SSR/SSG)</strong>: During build, Krewire renders the component to HTML and wraps it in a lightweight marker container (<code>data-kiw-mount=&#34;Counter&#34; data-kiw-hydrate=&#34;load&#34; data-kiw-props=&#39;{&#34;initial&#34;:0}&#39;</code>).</li>
+<li><strong>Server Rendering (SSR/SSG)</strong>: During build, Krewire renders the component to HTML and wraps it in a lightweight marker container (<code>data-kui-mount=&#34;Counter&#34; data-kui-hydrate=&#34;load&#34; data-kui-props=&#39;{&#34;initial&#34;:0}&#39;</code>).</li>
 <li><strong>Instant Preview</strong>: The browser paints the full content immediately with zero layout shift (CLS: 0).</li>
 <li><strong>Progressive Hydration</strong>: The Krewire WebAssembly runtime (<code>runtime</code>) scans for mount markers, seeds the VDOM fiber with the existing DOM, and attaches reactive events without re-rendering server text.</li>
 </ol>
@@ -843,7 +847,7 @@ krew pkg list                       # Lists installed packages and exported comp
 <ol>
 <li>When parsing a component (e.g. <code>components/Card.kiw</code>), Krewire injects a unique attribute into the component's root elements:</li>
 </ol>
-<pre><code class="language-html">   &lt;div class=&#34;card&#34; data-kiw-component=&#34;Card&#34;&gt;...&lt;/div&gt;
+<pre><code class="language-html">   &lt;div class=&#34;card&#34; data-kui-component=&#34;Card&#34;&gt;...&lt;/div&gt;
 </code></pre>
 <ol>
 <li>The CSS compiler (<code>web/ssg</code>) rewrites your selectors to bind strictly to that component's scope:</li>
@@ -853,8 +857,8 @@ krew pkg list                       # Lists installed packages and exported comp
    h3 { font-size: 1.25rem; }
 
    /* Compiled CSS output in assets/style.css */
-   [data-kiw-component=&#34;Card&#34;] .card, [data-kiw-component=&#34;Card&#34;].card { padding: 20px; }
-   [data-kiw-component=&#34;Card&#34;] h3, [data-kiw-component=&#34;Card&#34;]h3 { font-size: 1.25rem; }
+   [data-kui-component=&#34;Card&#34;] .card, [data-kui-component=&#34;Card&#34;].card { padding: 20px; }
+   [data-kui-component=&#34;Card&#34;] h3, [data-kui-component=&#34;Card&#34;]h3 { font-size: 1.25rem; }
 </code></pre>
 <ol>
 <li>All component styles are bundled and minified into a single <code>assets/style.css</code> file, eliminating render-blocking CSS requests.</li>
@@ -988,6 +992,6 @@ krew pkg list                       # Lists installed packages and exported comp
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Layered Pyramid &amp; Invariants — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 139 of 142</span>
+          <span class="lg-pill lg-step">Lesson 140 of 143</span>
           <span class="lg-pill lg-time">~7 min read</span>
           
           
@@ -543,7 +547,7 @@
             <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/6</span>
           </div>
           <ol class="lg-sections">
-            <li><a href="#1-the-ecosystem-architectural-battery" class="lg-section-link" data-section-id="1-the-ecosystem-architectural-battery">1. The Ecosystem Architectural Battery</a></li><li><a href="#2-the-ecosystem-pyramid-no-upward-dependencies" class="lg-section-link" data-section-id="2-the-ecosystem-pyramid-no-upward-dependencies">2. The Ecosystem Pyramid (No Upward Dependencies)</a></li><li><a href="#3-inside-the-go-libraries-krewirego" class="lg-section-link" data-section-id="3-inside-the-go-libraries-krewirego">3. Inside the Go Libraries (krewire/go)</a></li><li><a href="#4-peer-decoupling-the-bridgegateway-pattern" class="lg-section-link" data-section-id="4-peer-decoupling-the-bridgegateway-pattern">4. Peer Decoupling &amp; the Bridge/Gateway Pattern</a></li><li><a href="#5-single-source-of-truth-ssot" class="lg-section-link" data-section-id="5-single-source-of-truth-ssot">5. Single Source of Truth (SSOT)</a></li><li><a href="#6-pure-go-cgoenabled0" class="lg-section-link" data-section-id="6-pure-go-cgoenabled0">6. Pure Go (CGO_ENABLED=0)</a></li>
+            <li><a href="#1-the-ecosystem-architectural-battery" class="lg-section-link" data-section-id="1-the-ecosystem-architectural-battery">1. The Ecosystem Architectural Battery</a></li><li><a href="#2-the-ecosystem-pyramid-no-upward-dependencies" class="lg-section-link" data-section-id="2-the-ecosystem-pyramid-no-upward-dependencies">2. The Ecosystem Pyramid (No Upward Dependencies)</a></li><li><a href="#3-inside-the-go-libraries-krewirego" class="lg-section-link" data-section-id="3-inside-the-go-libraries-krewirego">3. Inside the Go Libraries (krewire/go)</a></li><li><a href="#4-peer-decoupling-the-bridgegateway-pattern" class="lg-section-link" data-section-id="4-peer-decoupling-the-bridgegateway-pattern">4. Peer Decoupling &amp; the Bridge/Gateway Pattern</a></li><li><a href="#5-single-source-of-truth-ssot" class="lg-section-link" data-section-id="5-single-source-of-truth-ssot">5. Single Source of Truth (SSOT)</a></li><li><a href="#6-go-first-cgoenabled0" class="lg-section-link" data-section-id="6-go-first-cgoenabled0">6. Go-First (CGO_ENABLED=0)</a></li>
           </ol>
         </div>
         
@@ -766,8 +770,8 @@ violation. Two older floors still hold: <code>core/errors</code> imports only th
 <li><strong>Banned:</strong> duplicating version strings in Markdown when they are declared in code.</li>
 <li><strong>Required:</strong> one owner per fact; export the resolver instead of re-implementing it in consumers.</li>
 </ul>
-<h2 id="6-pure-go-cgoenabled0">6. Pure Go (<code>CGO_ENABLED=0</code>)</h2>
-<p>Every library and workload binary must cross-compile to Linux, macOS (<code>darwin/arm64</code>), and Windows (<code>windows/amd64</code>) without a C toolchain. CI checks this with <code>CGO_ENABLED=0 go build ./...</code>. When an application needs a database driver, choose a pure-Go one — the <a href="/getting-started/fullstack-app-tutorial">fullstack tutorial</a> uses <code>modernc.org/sqlite</code> for exactly this reason. That choice belongs to your application; inside the Krewire Go Libraries a third-party driver is allowed only under the official-driver exception (section 3).</p>
+<h2 id="6-go-first-cgoenabled0">6. Go-First (<code>CGO_ENABLED=0</code>)</h2>
+<p>Every library and workload binary must cross-compile to Linux, macOS (<code>darwin/arm64</code>), and Windows (<code>windows/amd64</code>) without a C toolchain. CI checks this with <code>CGO_ENABLED=0 go build ./...</code>. When an application needs a database driver, choose a Go-first one — the <a href="/getting-started/fullstack-app-tutorial">fullstack tutorial</a> uses <code>modernc.org/sqlite</code> for exactly this reason. That choice belongs to your application; inside the Krewire Go Libraries a third-party driver is allowed only under the official-driver exception (section 3).</p>
 <hr>
 <p><strong>Next:</strong> <a href="/architecture/ecosystem-dag"><strong>11.2 Ecosystem DAG →</strong></a></p>
 </article>
@@ -789,7 +793,7 @@ violation. Two older floors still hold: <code>core/errors</code> imports only th
   <aside class="right-rail" aria-label="On this page">
     <div class="right-rail-title">On this page</div>
     <nav class="right-rail-toc">
-      <a href="#1-the-ecosystem-architectural-battery">1. The Ecosystem Architectural Battery</a><a href="#2-the-ecosystem-pyramid-no-upward-dependencies">2. The Ecosystem Pyramid (No Upward Dependencies)</a><a href="#3-inside-the-go-libraries-krewirego">3. Inside the Go Libraries (krewire/go)</a><a href="#4-peer-decoupling-the-bridgegateway-pattern">4. Peer Decoupling &amp; the Bridge/Gateway Pattern</a><a href="#5-single-source-of-truth-ssot">5. Single Source of Truth (SSOT)</a><a href="#6-pure-go-cgoenabled0">6. Pure Go (CGO_ENABLED=0)</a>
+      <a href="#1-the-ecosystem-architectural-battery">1. The Ecosystem Architectural Battery</a><a href="#2-the-ecosystem-pyramid-no-upward-dependencies">2. The Ecosystem Pyramid (No Upward Dependencies)</a><a href="#3-inside-the-go-libraries-krewirego">3. Inside the Go Libraries (krewire/go)</a><a href="#4-peer-decoupling-the-bridgegateway-pattern">4. Peer Decoupling &amp; the Bridge/Gateway Pattern</a><a href="#5-single-source-of-truth-ssot">5. Single Source of Truth (SSOT)</a><a href="#6-go-first-cgoenabled0">6. Go-First (CGO_ENABLED=0)</a>
     </nav>
   </aside>
   
@@ -802,6 +806,6 @@ violation. Two older floors still hold: <code>core/errors</code> imports only th
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

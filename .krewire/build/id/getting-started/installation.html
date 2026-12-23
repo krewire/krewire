@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Instalasi — krewire</title>
-<link rel="stylesheet" href="/id/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/id/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Progres Belajar</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            <a href="/id/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Jembatan Poliglot &amp; Proyek Eksisting</span></a>
             
           
             
-            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
             
           
             
-            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Membangun Toko Online</span></a>
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Membangun Toko Online</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
-          <span class="lg-pill lg-step">Pelajaran 13 dari 142</span>
+          <span class="lg-pill lg-step">Pelajaran 13 dari 143</span>
           <span class="lg-pill lg-time">~3 menit baca</span>
           
           
@@ -606,13 +610,16 @@ Jika Anda belum menginstal Go, unduh dan pasang paket resmi dari <a href="https:
 <h4 id="cara-kerja-penginstal">Cara Kerja Penginstal:</h4>
 <ol>
 <li><strong>Deteksi Platform:</strong> Memeriksa kernel Anda (<code>Linux</code>/<code>Darwin</code>) dan arsitektur CPU (<code>x86_64</code>/<code>arm64</code>).</li>
-<li><strong>Resolusi Rilis:</strong> Memeriksa ketersediaan arsip binary pre-built di GitHub Releases. Jika binary siap pakai belum tersedia untuk platform Anda, installer secara otomatis beralih ke <code>go install github.com/krewire/krew/cli@latest</code>.</li>
-<li><strong>Verifikasi Checksum:</strong> Mengunduh manifes resmi <code>krew_checksums.txt</code> dan memvalidasi hash SHA256 sebelum ekstraksi.</li>
+<li><strong>Resolusi Rilis:</strong> Memilih tag rilis stabil terbaru yang menyediakan binary <code>krew-&lt;os&gt;-&lt;arch&gt;</code> untuk platform Anda.</li>
+<li><strong>Verifikasi Checksum:</strong> Mengunduh manifes resmi <code>checksums.txt</code> dan memvalidasi hash SHA256 sebelum instalasi; checksum hilang atau tidak cocok membatalkan instalasi.</li>
 <li><strong>Penempatan Atomik:</strong> Menempatkan binary <code>krew</code> ke <code>/usr/local/bin</code> menggunakan <code>install -m 755</code> (atau <code>~/.local/bin</code> jika tanpa akses root).</li>
 <li><strong>Pembersihan Aman:</strong> Menangkap sinyal keluar untuk memastikan direktori sementara segera dihapus.</li>
 </ol>
 <p>Untuk menentukan direktori kustom:</p>
 <pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | INSTALL_DIR=&#34;$HOME/bin&#34; sh
+</code></pre>
+<p>Untuk mengunci versi stabil tertentu:</p>
+<pre><code class="language-bash">curl -fsSL https://krewire.com/scripts/install.sh | KREW_VERSION=v0.2.2 sh
 </code></pre>
 <hr>
 <h3 id="metode-b-skrip-powershell-otomatis-windows">Metode B: Skrip PowerShell Otomatis (Windows)</h3>
@@ -708,6 +715,6 @@ krew build
   </div>
 </footer>
 
-<script src="/id/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/id/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

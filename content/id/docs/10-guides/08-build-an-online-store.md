@@ -15,7 +15,7 @@ Dalam panduan ini Anda membuat toko, menjual produk dengan penyedia pembayaran t
 
 > **Belum dirilis.** Panduan ini membutuhkan Krewire core dan `krew` versi **setelah rilis commerce**. Pada `krew` versi sebelumnya, opsi `--store` belum ada. Perkembangannya: [krewire/krewire#833](https://github.com/krewire/krewire/issues/833) (commerce) dan [krewire/krewire#853](https://github.com/krewire/krewire/issues/853) (starter toko).
 
-Anda memerlukan Go 1.27.3 atau lebih baru, git, [krew](/id/docs/getting-started/installation), dan `curl`. Anda tidak memerlukan database, server email, atau akun pembayaran.
+Anda memerlukan Go 1.27.3 atau lebih baru, git, [krew](/id/getting-started/installation), dan `curl`. Anda tidak memerlukan database, server email, atau akun pembayaran.
 
 ---
 
@@ -302,7 +302,7 @@ UPLOAD_DIR=/var/lib/my-shop/uploads
 
 `openssl rand -hex 32` menghasilkan secret yang memenuhi syarat. Dengan `APP_ENV=production`, program menolak berjalan jika memakai penyedia tiruan, URL publik tanpa HTTPS, atau secret yang terlalu pendek. Rute `/dev/` dan toko contoh tidak ada, dan token staf harus berasal dari layanan login Anda sendiri, ditandatangani dengan secret yang sama (klaimnya ada di `README.md` proyek Anda). Pengguna service memerlukan izin tulis ke `UPLOAD_DIR`.
 
-Jalankan binary sebagai service seperti dijelaskan di [Deployment & Operasional](/id/docs/guides/deployment-and-operations), dengan `EnvironmentFile=/etc/my-shop.env` sebagai pengganti baris `Environment=`.
+Jalankan binary sebagai service seperti dijelaskan di [Deployment & Operasional](/id/guides/deployment-and-operations), dengan `EnvironmentFile=/etc/my-shop.env` sebagai pengganti baris `Environment=`.
 
 ### Wildcard DNS dan TLS
 

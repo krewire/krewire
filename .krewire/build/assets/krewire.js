@@ -1,7 +1,7 @@
 /* KrewireTS Scoped Reactive & FX Runtime (powered by @krewire/ui/runtime) */
 (function (root) {
   'use strict';
-  var P = "kui-";
+  var P = "";
   var behaviors = {};
   var directives = [];
   var api = { prefix: P, version: '1.1.0' };
@@ -52,12 +52,12 @@
 
   function reactive(obj, onMutate) {
     if (!obj || typeof obj !== 'object') return obj;
-    if (obj.__kuiProxy) return obj;
+    if (obj.__krwProxy) return obj;
     var deps = new Map();
     var proxy = new Proxy(obj, {
       get: function (target, key, receiver) {
-        if (key === '__kuiProxy') return true;
-        if (key === '__kuiRaw') return target;
+        if (key === '__krwProxy') return true;
+        if (key === '__krwRaw') return target;
         if (activeEffect) {
           var set = deps.get(key);
           if (!set) { set = new Set(); deps.set(key, set); }
@@ -123,7 +123,7 @@
 
   function walkScope(el, scope) {
     if (!el || el.nodeType !== 1) return;
-    if (el !== scope.__kuiRoot && hasAttr(el, 'data')) return; // nested scope handled separately
+    if (el !== scope.__krwRoot && hasAttr(el, 'data')) return; // nested scope handled separately
     if (hasAttr(el, 'cloak')) {
       el.removeAttribute(P + 'cloak');
       el.removeAttribute('data-' + P + 'cloak');
@@ -150,7 +150,7 @@
     var scope = reactive(baseObj, function (k, nv, ov) {
       if (watchers[k]) watchers[k].forEach(function (cb) { cb(nv, ov); });
     });
-    scope.__kuiRoot = el;
+    scope.__krwRoot = el;
     scope.$el = el;
     scope.$store = stores;
     scope.$refs = collectRefs(el);
@@ -162,7 +162,7 @@
       if (!watchers[prop]) watchers[prop] = [];
       watchers[prop].push(cb);
     };
-    el.__kuiScope = scope;
+    el.__krwScope = scope;
 
     var initExpr = getAttr(el, 'init');
     if (initExpr) evalExpr(initExpr, scope);
@@ -305,7 +305,7 @@
         var v = isCheckbox ? el.checked : el.value;
         if (mods.indexOf('trim') !== -1 && typeof v === 'string') v = v.trim();
         if (mods.indexOf('number') !== -1 && v !== '') v = Number(v);
-        evalExpr(prop + ' = __kuiV', scope, { __kuiV: v });
+        evalExpr(prop + ' = __krwV', scope, { __krwV: v });
       });
     });
   });
@@ -315,7 +315,7 @@
     var expr = getAttr(el, 'if');
     if (expr === null || el.tagName !== 'TEMPLATE') return;
     var mounted = null;
-    var anchor = root.document.createComment('kui-if');
+    var anchor = root.document.createComment('if');
     el.parentNode.insertBefore(anchor, el.nextSibling);
     createEffect(function () {
       var show = Boolean(evalExpr(expr, scope));
@@ -340,7 +340,7 @@
     var itemVar = (m[1] || m[3]).trim();
     var idxVar = m[2] ? m[2].trim() : '$index';
     var listExpr = m[4].trim();
-    var anchor = root.document.createComment('kui-for');
+    var anchor = root.document.createComment('for');
     el.parentNode.insertBefore(anchor, el.nextSibling);
     var nodes = [];
     createEffect(function () {
@@ -416,42 +416,70 @@
   };
 
   /* --- behavior: copy --- */
+  function copyFallback(text, done) {
+    try {
+      var ta = root.document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      root.document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if (root.document.execCommand('copy')) done();
+      root.document.body.removeChild(ta);
+    } catch (e) {}
+  }
   function copyText(text, btn) {
+    if (!text) return;
     var done = function () {
       if (!btn) return;
       var orig = btn.getAttribute('data-' + P + 'copy-label') || btn.textContent;
       btn.setAttribute('data-' + P + 'copy-label', orig);
       btn.setAttribute('data-copied', 'true');
+      btn.classList.add('copied');
       btn.textContent = btn.getAttribute('data-' + P + 'copied-text') || 'Copied';
       root.setTimeout(function () {
         btn.removeAttribute('data-copied');
+        btn.classList.remove('copied');
         btn.textContent = orig;
-      }, 1600);
+      }, 1800);
     };
-    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-      root.navigator.clipboard.writeText(text).then(done).catch(function () {});
+    if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText && root.isSecureContext !== false) {
+      root.navigator.clipboard.writeText(text).then(done).catch(function () {
+        copyFallback(text, done);
+      });
     } else {
-      var ta = root.document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      root.document.body.appendChild(ta);
-      ta.select();
-      try { root.document.execCommand('copy'); done(); } catch (e) {}
-      root.document.body.removeChild(ta);
+      copyFallback(text, done);
     }
   }
+  function resolveCopyValue(btn) {
+    var scopedSel = btn.getAttribute('data-' + P + 'copy-target') || btn.getAttribute(P + 'copy-target');
+    if (scopedSel) {
+      var host = btn.closest('.code-window, .terminal, [data-' + P + 'component]') || btn.parentElement;
+      var scopedEl = host ? host.querySelector(scopedSel) : null;
+      if (scopedEl) {
+        return (scopedEl.innerText || scopedEl.textContent || '').replace(/\n$/, '').trim();
+      }
+    }
+    var val = btn.getAttribute('data-' + P + 'copy') || btn.getAttribute(P + 'copy');
+    if (!val) return '';
+    if (val.charAt(0) === '#' || val.charAt(0) === '.') {
+      var target = root.document.querySelector(val);
+      return target ? (target.innerText || target.textContent || '').replace(/\n$/, '').trim() : '';
+    }
+    return val;
+  }
   behaviors.copy = function (scope) {
-    qsa(scope, '[data-' + P + 'copy], [' + P + 'copy]').forEach(function (btn) {
+    qsa(scope, '[data-' + P + 'copy], [' + P + 'copy], [data-' + P + 'copy-target], [' + P + 'copy-target]').forEach(function (btn) {
       if (bound(btn, 'copy')) return;
       btn.addEventListener('click', function () {
-        var val = btn.getAttribute('data-' + P + 'copy') || btn.getAttribute(P + 'copy');
-        var target = val && (val.charAt(0) === '#' || val.charAt(0) === '.') ? root.document.querySelector(val) : null;
-        copyText(target ? target.textContent.trim() : val, btn);
+        copyText(resolveCopyValue(btn), btn);
       });
     });
   };
   api.copy = function (text) { copyText(text, null); };
+
 
   /* --- behavior: tabs --- */
   behaviors.tabs = function (scope) {
@@ -511,8 +539,8 @@
       if (bound(m, 'modal')) return;
       m.addEventListener('click', function (e) { if (e.target === m) setModal(m, false); });
     });
-    if (!root.__kuiEscModal) {
-      root.__kuiEscModal = true;
+    if (!root.__krwEscModal) {
+      root.__krwEscModal = true;
       root.document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           qsa(root.document, '[data-' + P + 'modal][data-state="open"], [' + P + 'modal][data-state="open"]').forEach(function (m) { setModal(m, false); });
@@ -568,8 +596,8 @@
         if (d) setDrawer(d, false);
       });
     });
-    if (!root.__kuiEscDrawer) {
-      root.__kuiEscDrawer = true;
+    if (!root.__krwEscDrawer) {
+      root.__krwEscDrawer = true;
       root.document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           qsa(root.document, '[data-' + P + 'drawer].drawer-open, .drawer.drawer-open').forEach(function (d) { setDrawer(d, false); });
@@ -612,12 +640,17 @@
         }
       });
     });
-    if (!root.__kuiDropdownDoc) {
-      root.__kuiDropdownDoc = true;
-      root.document.addEventListener('click', function () {
+    if (!root.__krwDropdownDoc) {
+      root.__krwDropdownDoc = true;
+      root.document.addEventListener('click', function (e) {
         qsa(root.document, '[data-' + P + 'dropdown-menu][data-state="open"], [' + P + 'dropdown-menu][data-state="open"]').forEach(function (m) {
           m.setAttribute('data-state', 'closed');
           m.classList.add(P + 'hidden');
+        });
+        qsa(root.document, 'details.dropdown[open], details[data-' + P + 'component="Dropdown"][open]').forEach(function (d) {
+          if (!e || !e.target || !d.contains(e.target)) {
+            d.removeAttribute('open');
+          }
         });
       });
       root.document.addEventListener('keydown', function (e) {
@@ -626,6 +659,9 @@
             m.setAttribute('data-state', 'closed');
             m.classList.add(P + 'hidden');
           });
+          qsa(root.document, 'details.dropdown[open], details[data-' + P + 'component="Dropdown"][open]').forEach(function (d) {
+            d.removeAttribute('open');
+          });
         }
       });
     }
@@ -633,10 +669,10 @@
 
   /* --- behavior: toast --- */
   function ensureToaster() {
-    var box = root.document.querySelector('[data-' + P + 'toaster], .kui-toaster');
+    var box = root.document.querySelector('[data-' + P + 'toaster], .' + P + 'toaster');
     if (!box) {
       box = root.document.createElement('div');
-      box.className = 'kui-toaster';
+      box.className = P + 'toaster';
       box.setAttribute('role', 'status');
       box.setAttribute('aria-live', 'polite');
       root.document.body.appendChild(box);
@@ -649,14 +685,14 @@
     var duration = typeof opts.duration === 'number' ? opts.duration : 3600;
     var box = ensureToaster();
     var item = root.document.createElement('div');
-    item.className = 'kui-toast-item kui-toast-item-' + variant;
+    item.className = P + 'toast-item ' + P + 'toast-item-' + variant;
     var text = root.document.createElement('span');
     text.textContent = String(message);
     item.appendChild(text);
     var closeBtn = root.document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Dismiss notification');
-    closeBtn.className = 'kui-copy-btn';
+    closeBtn.className = P + 'copy-btn';
     closeBtn.textContent = '×';
     closeBtn.addEventListener('click', function () { item.remove(); });
     item.appendChild(closeBtn);
@@ -680,7 +716,7 @@
   /* --- behavior: command-palette --- */
   behaviors['command-palette'] = function (scope) {
     var doc = root.document;
-    var palette = doc.querySelector('[data-' + P + 'command-palette], .kui-command-backdrop');
+    var palette = doc.querySelector('[data-' + P + 'command-palette], .' + P + 'command-backdrop');
     if (!palette) return;
     function setPalette(open) {
       palette.hidden = !open;
@@ -703,15 +739,15 @@
       if (inp) {
         inp.addEventListener('input', function () {
           var q = inp.value.trim().toLowerCase();
-          qsa(palette, '.kui-command-item').forEach(function (item) {
+          qsa(palette, '.' + P + 'command-item').forEach(function (item) {
             var match = !q || (item.textContent || '').toLowerCase().indexOf(q) !== -1;
             item.style.display = match ? '' : 'none';
           });
         });
       }
     }
-    if (!doc.__kuiCmdKBound) {
-      doc.__kuiCmdKBound = true;
+    if (!doc.__krwCmdKBound) {
+      doc.__krwCmdKBound = true;
       doc.addEventListener('keydown', function (e) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
@@ -863,14 +899,14 @@
       items.forEach(showEl);
       return;
     }
-    if (!root.__kuiRevealObs) {
-      root.__kuiRevealObs = new root.IntersectionObserver(function (entries) {
+    if (!root.__krwRevealObs) {
+      root.__krwRevealObs = new root.IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var el = entry.target;
           var once = (el.getAttribute('data-' + P + 'once') || el.getAttribute(P + 'once') || 'true') !== 'false';
           if (entry.isIntersecting) {
             showEl(el);
-            if (once) root.__kuiRevealObs.unobserve(el);
+            if (once) root.__krwRevealObs.unobserve(el);
           } else if (!once && el.getAttribute('data-state') === 'entered') {
             hideEl(el);
           }
@@ -883,9 +919,9 @@
       if (rect.top < (root.innerHeight || 800) * 0.96 && rect.bottom > 0) {
         showEl(el);
         var once = (el.getAttribute('data-' + P + 'once') || el.getAttribute(P + 'once') || 'true') !== 'false';
-        if (!once) root.__kuiRevealObs.observe(el);
+        if (!once) root.__krwRevealObs.observe(el);
       } else {
-        root.__kuiRevealObs.observe(el);
+        root.__krwRevealObs.observe(el);
       }
     });
   };
@@ -1071,8 +1107,8 @@
     }
 
     var sectionLinks = qsa(doc, '.lg-section-link[data-section-id]');
-    if (sectionLinks.length > 0 && !doc._kuiSectionsBound) {
-      doc._kuiSectionsBound = true;
+    if (sectionLinks.length > 0 && !doc._krwSectionsBound) {
+      doc._krwSectionsBound = true;
       var readMap = {};
       var secCounter = doc.querySelector('[data-' + P + 'section-counter], #lg-section-counter');
       function updateActiveSection() {
@@ -1119,7 +1155,7 @@
     qsa(scope, '[data-' + P + 'toggle-password]').forEach(function (btn) {
       if (bound(btn, 'password-toggle')) return;
       btn.addEventListener('click', function () {
-        var wrap = btn.closest('.kui-password-wrap');
+        var wrap = btn.closest('.' + P + 'password-wrap');
         var inp = wrap ? wrap.querySelector('input') : null;
         if (!inp) return;
         var show = inp.type === 'password';
@@ -1132,8 +1168,8 @@
   /* --- behavior: fx --- */
   behaviors.fx = function (scope) {
     var doc = root.document;
-    if (!doc || root.__kuiFxBound) return;
-    root.__kuiFxBound = true;
+    if (!doc || root.__krwFxBound) return;
+    root.__krwFxBound = true;
     ` + tsEffectsInline() + `
     if (typeof initVisualEffects === 'function') {
       api.disposeFx = initVisualEffects(doc, { prefix: P });
@@ -1166,8 +1202,8 @@
     if (overlay && !bound(overlay, 'reader-overlay')) {
       overlay.addEventListener('click', function (e) { e.preventDefault(); setSidebarOpen(false); });
     }
-    if (!doc._kuiReaderEscBound) {
-      doc._kuiReaderEscBound = true;
+    if (!doc._krwReaderEscBound) {
+      doc._krwReaderEscBound = true;
       doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') setSidebarOpen(false); });
     }
 
@@ -1227,8 +1263,8 @@
       });
     });
 
-    if (!doc._kuiTocRestored) {
-      doc._kuiTocRestored = true;
+    if (!doc._krwTocRestored) {
+      doc._krwTocRestored = true;
       try {
         qsa(doc, '[data-group], [data-subgroup]').forEach(function (g) {
           if (g.querySelector('.active')) {
@@ -1319,8 +1355,8 @@
           searchInput.focus();
         });
       }
-      if (!doc._kuiSearchHotkeyBound) {
-        doc._kuiSearchHotkeyBound = true;
+      if (!doc._krwSearchHotkeyBound) {
+        doc._krwSearchHotkeyBound = true;
         doc.addEventListener('keydown', function (e) {
           var tag = (e.target && e.target.tagName) || '';
           if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target && e.target.isContentEditable)) return;
@@ -1408,6 +1444,422 @@
     }
   };
 
+  /* --- visual effects (@krewire/ui/runtime) --- */
+/**
+ * Computes pointer spotlight coordinates and subtle 3D tilt angles
+ * relative to a card bounding rect.
+ */
+function computeCardPointerMetrics(
+  clientX,
+  clientY,
+  rect,
+  maxTiltDeg = 2.5,
+) {
+  const width = rect.width || 1;
+  const height = rect.height || 1;
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const nx = (x / width) * 2 - 1;
+  const ny = (y / height) * 2 - 1;
+  const rx = Math.max(-maxTiltDeg, Math.min(maxTiltDeg, -ny * maxTiltDeg));
+  const ry = Math.max(-maxTiltDeg, Math.min(maxTiltDeg, nx * maxTiltDeg));
+  return {
+    x: Math.round(x * 10) / 10 || 0,
+    y: Math.round(y * 10) / 10 || 0,
+    rx: Math.round(rx * 100) / 100 || 0,
+    ry: Math.round(ry * 100) / 100 || 0,
+  };
+}
+
+/** Smooth cubic ease-out for telemetry counters. */
+function easeOutCubic(progress) {
+  const t = Math.max(0, Math.min(1, progress));
+  return 1 - Math.pow(1 - t, 3);
+}
+/**
+ * Initializes card spotlight/3D tilt tracking, magnetic button hover,
+ * and button press pulse feedback.
+ */
+function initPointerEffects(
+  doc,
+  opts,
+) {
+  const { prefix, maxTilt, reduced } = opts;
+  const win = doc.defaultView ?? globalThis;
+
+  const cardSelector = `.${prefix}card, .${prefix}metric-card, .${prefix}stat, .${prefix}stat-card, .${prefix}chapter-card, .${prefix}learning-guide, .${prefix}glow-card, [data-${prefix}fx="spotlight"]`;
+  const magneticSelector = `.${prefix}btn-primary, .${prefix}btn-secondary, .${prefix}btn-sso, .${prefix}btn-cyber, [data-${prefix}fx="magnetic"]`;
+
+  let rafId = 0;
+  let lastCard = null;
+
+  const onPointerMove = (e) => {
+    const target = e.target ;
+    if (!target || typeof target.closest !== "function") return;
+
+    const card = target.closest(cardSelector) ;
+    if (card) {
+      if (lastCard && lastCard !== card) {
+        lastCard.style.removeProperty("--rx");
+        lastCard.style.removeProperty("--ry");
+      }
+      lastCard = card;
+      if (rafId) win.cancelAnimationFrame?.(rafId);
+      const cx = e.clientX;
+      const cy = e.clientY;
+      const apply = () => {
+        const metrics = computeCardPointerMetrics(
+          cx,
+          cy,
+          card.getBoundingClientRect(),
+          reduced ? 0 : maxTilt,
+        );
+        card.style.setProperty("--mx", `${metrics.x}px`);
+        card.style.setProperty("--my", `${metrics.y}px`);
+        if (!reduced) {
+          card.style.setProperty("--rx", `${metrics.rx}deg`);
+          card.style.setProperty("--ry", `${metrics.ry}deg`);
+        }
+      };
+      if (typeof win.requestAnimationFrame === "function") {
+        rafId = win.requestAnimationFrame(apply);
+      } else {
+        apply();
+      }
+    } else if (lastCard) {
+      lastCard.style.removeProperty("--rx");
+      lastCard.style.removeProperty("--ry");
+      lastCard = null;
+    }
+
+    const mag = target.closest(magneticSelector) ;
+    if (mag) {
+      const r = mag.getBoundingClientRect();
+      mag.style.setProperty("--btn-mx", `${Math.round((e.clientX - r.left) * 10) / 10}px`);
+      mag.style.setProperty("--btn-my", `${Math.round((e.clientY - r.top) * 10) / 10}px`);
+      if (!reduced) {
+        const dx = Math.round((e.clientX - r.left - r.width / 2) * 0.1 * 10) / 10;
+        const dy = Math.round((e.clientY - r.top - r.height / 2) * 0.1 * 10) / 10;
+        mag.style.setProperty("--mag-x", `${dx}px`);
+        mag.style.setProperty("--mag-y", `${dy}px`);
+      }
+    }
+  };
+
+  const onPointerOut = (e) => {
+    const target = e.target ;
+    if (!target || typeof target.closest !== "function") return;
+    const card = target.closest(cardSelector) ;
+    if (card && !card.contains(e.relatedTarget )) {
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    }
+    const mag = target.closest(magneticSelector) ;
+    if (mag && !mag.contains(e.relatedTarget )) {
+      mag.style.removeProperty("--mag-x");
+      mag.style.removeProperty("--mag-y");
+    }
+  };
+
+  const onPointerDown = (e) => {
+    if (reduced) return;
+    const target = e.target ;
+    if (!target || typeof target.closest !== "function") return;
+    const btn = target.closest(`.${prefix}btn, .${prefix}btn-cyber`) ;
+    if (!btn) return;
+    btn.setAttribute(`data-${prefix}pulse`, "1");
+    win.setTimeout?.(() => btn.removeAttribute(`data-${prefix}pulse`), 320);
+  };
+
+  doc.addEventListener("pointermove", onPointerMove, { passive: true });
+  doc.addEventListener("pointerout", onPointerOut, { passive: true });
+  doc.addEventListener("pointerdown", onPointerDown, { passive: true });
+
+  return () => {
+    if (rafId) win.cancelAnimationFrame?.(rafId);
+    doc.removeEventListener("pointermove", onPointerMove);
+    doc.removeEventListener("pointerout", onPointerOut);
+    doc.removeEventListener("pointerdown", onPointerDown);
+  };
+}
+/**
+ * Tracks scroll offset to toggle [data-<prefix>scrolled="true"] on headers.
+ */
+function initNavbarScroll(
+  doc,
+  opts,
+) {
+  const { prefix } = opts;
+  const win = doc.defaultView ?? globalThis;
+
+  const onScroll = () => {
+    const scrolled = (win.scrollY ?? doc.documentElement?.scrollTop ?? 0) > 12;
+    doc.querySelectorAll(`header.${prefix}navbar, header.${prefix}topbar, header.${prefix}top-bar, header.navbar, header.top-bar`).forEach((el) => {
+      if (scrolled) {
+        el.setAttribute(`data-${prefix}scrolled`, "true");
+      } else {
+        el.removeAttribute(`data-${prefix}scrolled`);
+      }
+    });
+  };
+
+  win.addEventListener?.("scroll", onScroll, { passive: true });
+  onScroll();
+
+  return () => {
+    win.removeEventListener?.("scroll", onScroll);
+  };
+}
+/**
+ * Animates numeric counters matching [data-<prefix>count] when scrolled into view.
+ */
+function initTelemetryCounters(
+  doc,
+  opts,
+) {
+  const { prefix, reduced } = opts;
+  const win = doc.defaultView ?? globalThis;
+
+  if (reduced || typeof win.IntersectionObserver !== "function") {
+    return () => {};
+  }
+
+  const counters = doc.querySelectorAll(`[data-${prefix}count]`);
+  if (counters.length === 0) {
+    return () => {};
+  }
+
+  const obs = new win.IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target ;
+      const targetVal = Number(el.getAttribute(`data-${prefix}count`) || 0);
+      if (!Number.isFinite(targetVal) || targetVal <= 0) return;
+      obs.unobserve(el);
+      const suffix = el.getAttribute(`data-${prefix}count-suffix`) || "";
+      const start = win.performance?.now?.() ?? Date.now();
+      const duration = 680;
+      const step = (now) => {
+        const elapsed = (now || Date.now()) - start;
+        const eased = easeOutCubic(elapsed / duration);
+        el.textContent = `${Math.round(targetVal * eased)}${suffix}`;
+        if (elapsed < duration) win.requestAnimationFrame?.(step);
+      };
+      win.requestAnimationFrame?.(step);
+    });
+  }, { threshold: 0.2 });
+
+  counters.forEach((c) => obs.observe(c));
+
+  return () => {
+    obs.disconnect();
+  };
+}
+/**
+ * Initializes futuristic HUD preloaders matching [data-<prefix>preloader],
+ * [data-preloader], .<prefix>preloader, or .preloader.
+ */
+function initPreloader(
+  doc = globalThis.document,
+  opts = {},
+) {
+  if (!doc || typeof doc.querySelector !== "function") {
+    return () => {};
+  }
+
+  const prefix = opts.prefix ?? "";
+  const win = doc.defaultView ?? globalThis;
+  const reduced =
+    opts.reduced ??
+    (typeof win?.matchMedia === "function" &&
+      win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  const el = doc.querySelector(
+    `[data-${prefix}preloader], [data-preloader], .${prefix}preloader, .preloader`,
+  ) ;
+  if (!el) return () => {};
+
+  const onceMode =
+    el.getAttribute(`data-${prefix}preloader-once`) ??
+    el.getAttribute("data-preloader-once") ??
+    "";
+  const storageKey = `${prefix}preloader_seen`;
+
+  const hideNow = () => {
+    el.classList.add("is-hidden");
+    el.setAttribute("aria-hidden", "true");
+  };
+
+  if (onceMode === "session") {
+    try {
+      if (win.sessionStorage?.getItem(storageKey) === "1") {
+        hideNow();
+        return () => {};
+      }
+      win.sessionStorage?.setItem(storageKey, "1");
+    } catch {
+      // Ignore storage access errors in private contexts.
+    }
+  }
+
+  const fillEl = el.querySelector(
+    `.${prefix}preloader-bar-fill, .preloader-bar-fill`,
+  ) ;
+  const pctEl = el.querySelector(
+    `[data-${prefix}preloader-pct], [data-preloader-pct], .${prefix}preloader-pct, .preloader-pct`,
+  ) ;
+  const statusEl = el.querySelector(
+    `[data-${prefix}preloader-status], [data-preloader-status], .${prefix}preloader-status, .preloader-status`,
+  ) ;
+
+  const delayAttr = Number(
+    el.getAttribute(`data-${prefix}preloader-delay`) ??
+      el.getAttribute("data-preloader-delay") ??
+      opts.delayMs ??
+      250,
+  );
+  const delayMs = Number.isFinite(delayAttr) && delayAttr >= 0 ? delayAttr : 250;
+  const minMsAttr = Number(
+    el.getAttribute(`data-${prefix}preloader-min-ms`) ??
+      el.getAttribute("data-preloader-min-ms") ??
+      0,
+  );
+  const timeoutAttr = Number(
+    el.getAttribute(`data-${prefix}preloader-timeout`) ??
+      el.getAttribute("data-preloader-timeout") ??
+      3500,
+  );
+  const minMs = reduced ? 0 : Number.isFinite(minMsAttr) && minMsAttr >= 0 ? minMsAttr : 0;
+  const maxWait = Number.isFinite(timeoutAttr) && timeoutAttr > 0 ? timeoutAttr : 3500;
+  const startedAt = Date.now();
+
+  let pct = 18;
+  let shown = false;
+  let finished = false;
+  let tick;
+  let timers = [];
+
+  if (doc.readyState === "complete") {
+    hideNow();
+    return () => {};
+  }
+
+  const render = (nextPct, label) => {
+    pct = Math.max(0, Math.min(100, Math.round(nextPct)));
+    fillEl?.style?.setProperty("--preloader-progress", `${pct}%`);
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (statusEl && label) statusEl.textContent = label;
+  };
+
+  const reveal = () => {
+    if (finished || shown) return;
+    shown = true;
+    el.classList.remove("is-hidden");
+    el.setAttribute("aria-hidden", "false");
+    render(18, statusEl?.textContent || "INITIALIZING");
+    tick = win.setInterval?.(() => {
+      if (finished) return;
+      if (pct < 84) {
+        const next = pct + Math.max(2, (88 - pct) * 0.18);
+        render(next, next >= 55 ? "SYNCING MODULES" : "INITIALIZING");
+      }
+    }, 110);
+  };
+
+  if (delayMs > 0) {
+    hideNow();
+    const showTimer = win.setTimeout?.(reveal, delayMs);
+    if (typeof showTimer === "number") timers.push(showTimer);
+  } else {
+    reveal();
+  }
+
+  const dismiss = () => {
+    if (finished) return;
+    finished = true;
+    if (tick !== undefined) win.clearInterval?.(tick);
+    if (!shown) {
+      hideNow();
+      return;
+    }
+    render(100, "SYSTEM READY");
+    el.classList.add("is-leaving");
+    const exitDelay = reduced ? 60 : 380;
+    const hideTimer = win.setTimeout?.(() => {
+      hideNow();
+    }, exitDelay);
+    if (typeof hideTimer === "number") timers.push(hideTimer);
+  };
+
+  const scheduleDismiss = () => {
+    if (finished) return;
+    const elapsed = Date.now() - startedAt;
+    const wait = Math.max(0, minMs - elapsed);
+    if (wait === 0) {
+      dismiss();
+      return;
+    }
+    const t = win.setTimeout?.(dismiss, wait);
+    if (typeof t === "number") timers.push(t);
+  };
+
+  const failsafe = win.setTimeout?.(dismiss, maxWait);
+  if (typeof failsafe === "number") timers.push(failsafe);
+
+  const onLoad = () => scheduleDismiss();
+  if (doc.readyState === "complete") {
+    scheduleDismiss();
+  } else {
+    win.addEventListener?.("load", onLoad, { once: true });
+  }
+
+  return () => {
+    finished = true;
+    if (tick !== undefined) win.clearInterval?.(tick);
+    timers.forEach((t) => win.clearTimeout?.(t));
+    timers = [];
+    win.removeEventListener?.("load", onLoad);
+  };
+}
+/**
+ * Initializes futuristic Krewire UI interactive visual effects:
+ * - Cursor spotlight & 3D tilt on cards
+ * - Magnetic pull & glow tracking on primary/secondary buttons
+ * - Button press pulse feedback
+ * - Navbar scroll state ([data-<prefix>scrolled="true"])
+ * - Telemetry counter animation for [data-<prefix>count]
+ * - Futuristic HUD preloader ([data-<prefix>preloader] / .preloader)
+ */
+function initVisualEffects(
+  doc = globalThis.document,
+  opts = {},
+) {
+  if (!doc || typeof doc.addEventListener !== "function") {
+    return () => {};
+  }
+
+  const prefix = opts.prefix ?? "";
+  const maxTilt = opts.maxTiltDeg ?? 2.5;
+  const respectReduced = opts.respectReducedMotion !== false;
+  const win = doc.defaultView ?? globalThis;
+  const reduced =
+    respectReduced &&
+    typeof win?.matchMedia === "function" &&
+    win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const disposePointer = initPointerEffects(doc, { prefix, maxTilt, reduced });
+  const disposeNavbar = initNavbarScroll(doc, { prefix });
+  const disposeCounters = initTelemetryCounters(doc, { prefix, reduced });
+  const disposePreloader = initPreloader(doc, { prefix, reduced });
+
+  return () => {
+    disposePreloader();
+    disposeCounters();
+    disposeNavbar();
+    disposePointer();
+  };
+}
+
   api.init = function (scope) {
     var target = scope || root.document;
     qsa(target, '[' + P + 'data], [data-' + P + 'data]').forEach(initReactiveScope);
@@ -1434,8 +1886,8 @@
 
   function boot() {
     api.init(root.document);
-    if (root.MutationObserver && root.document.body && !root.__kuiObserver) {
-      root.__kuiObserver = true;
+    if (root.MutationObserver && root.document.body && !root.__krwObserver) {
+      root.__krwObserver = true;
       new root.MutationObserver(function (muts) {
         muts.forEach(function (m) {
           m.addedNodes.forEach(function (n) {
@@ -1447,7 +1899,6 @@
   }
 
   root.KrewireUI = Object.assign(root.KrewireUI || {}, api);
-  root.kui = root.KrewireUI;
   if (root.document.readyState === 'loading') {
     root.document.addEventListener('DOMContentLoaded', boot);
   } else {

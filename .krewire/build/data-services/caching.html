@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Multi-Driver Cache (`cache`) — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 114 of 142</span>
+          <span class="lg-pill lg-step">Lesson 114 of 143</span>
           <span class="lg-pill lg-time">~2 min read</span>
           
           
@@ -591,7 +595,7 @@ type Driver = Cache
 <ol>
 <li><strong>Redis / Valkey / Dragonfly (<code>cache.NewRedisCache</code>)</strong>:</li>
 </ol>
-<p>   Pure-Go RESP protocol client with automatic connection pooling and reconnect logic:</p>
+<p>   Go-First RESP protocol client with automatic connection pooling and reconnect logic:</p>
 <pre><code class="language-go">   redisCache, err := cache.NewRedisCache(cache.RedisConfig{
        Address:  &#34;127.0.0.1:6379&#34;,
        Password: os.Getenv(&#34;REDIS_PASSWORD&#34;),
@@ -607,7 +611,7 @@ type Driver = Cache
 <ol>
 <li><strong>Memcached (<code>cache.NewMemcachedCache</code>)</strong>:</li>
 </ol>
-<p>   Pure-Go Memcached driver supporting multi-server clusters.</p>
+<p>   Go-First Memcached driver supporting multi-server clusters.</p>
 <hr>
 <h2 id="3-usage-example-remember-pattern">3. Usage Example &amp; Remember Pattern</h2>
 <p>The <code>Remember</code> pattern transparently retrieves cached items or executes a fallback resolver on cache miss:</p>
@@ -634,7 +638,7 @@ func GetUserProfile(ctx context.Context, c cache.Cache, userID string) ([]byte, 
 <h2 id="4-alignment-with-the-three-pillars-3s">4. Alignment with the Three Pillars (3S)</h2>
 <ul>
 <li><strong>Secure (S1)</strong>: <code>FileCache</code> enforces restricted file permissions (<code>0600</code>) and rejects path traversal attempts.</li>
-<li><strong>Sustainable (S2)</strong>: Pure Go without CGO or heavy external Redis client dependencies.</li>
+<li><strong>Sustainable (S2)</strong>: Go-First without CGO or heavy external Redis client dependencies.</li>
 <li><strong>Scalable (S3)</strong>: Seamlessly transition from <code>MemoryCache</code> on a single VPS to <code>RedisCache</code> or <code>Memcached</code> in distributed clusters without rewriting business logic.</li>
 </ul>
 </article>
@@ -669,6 +673,6 @@ func GetUserProfile(ctx context.Context, c cache.Cache, userID string) ([]byte, 
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

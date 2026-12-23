@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Web Runtime &amp; WASM (`runtime`) — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 39 of 142</span>
+          <span class="lg-pill lg-step">Lesson 39 of 143</span>
           <span class="lg-pill lg-time">~4 min read</span>
           
           
@@ -556,26 +560,26 @@
     <article class="chapter"><h1 id="web-runtime-wasm-runtime">Web Runtime &amp; WASM (<code>runtime</code>)</h1>
 <p>Import path: <code>github.com/krewire/krewire/runtime</code></p>
 <p>The <code>runtime</code> library delivers a client-side WebAssembly (WASM) execution engine, Virtual DOM (VDOM) diffing and reconciliation algorithm, Fiber component lifecycle scheduler, and progressive multi-framework island hydration contracts.</p>
-<p>It allows developers to write interactive, reactive client-side widgets in 100% pure Go compiled to WebAssembly (<code>GOOS=js GOARCH=wasm</code>), or seamlessly embed lightweight modular frontend framework islands (Svelte 5, Vue 3) while keeping initial page loads static and pure Go by default.</p>
+<p>It allows developers to write interactive, reactive client-side widgets in 100% Go-first compiled to WebAssembly (<code>GOOS=js GOARCH=wasm</code>), or seamlessly embed lightweight modular frontend framework islands (Svelte 5, Vue 3) while keeping initial page loads static and Go-first by default.</p>
 <hr>
 <h2 id="1-subpackage-layout">1. Subpackage Layout</h2>
 <pre><code class="language-text">runtime/
 ├── vdom/         # Immutable virtual DOM: VNode, El, Text, Component, Diff, RenderHTML
 ├── component/    # Component model, Fiber scheduler, state hooks, event registry
-├── mount/        # Progressive hydration contract (data-kiw-mount, load, idle, visible)
-├── boot/         # Scans data-kiw-mount markers and hydrates registered components
+├── mount/        # Progressive hydration contract (data-kui-mount, load, idle, visible)
+├── boot/         # Scans data-kui-mount markers and hydrates registered components
 ├── schedule/     # Per-frame render batching (requestAnimationFrame on js/wasm)
-└── build/        # BuildWASM: pure-Go wasm compiler wrapper with content hashing
+└── build/        # BuildWASM: Go-first wasm compiler wrapper with content hashing
 </code></pre>
 <hr>
 <h2 id="2-progressive-island-hydration-runtimemount">2. Progressive Island Hydration (<code>runtime/mount</code>)</h2>
 <p>Krewire implements the <strong>Islands Architecture</strong>: pages are rendered statically on the server (SSG/SSR) with zero JavaScript bloat. Interactive islands are hydrated selectively on the client based on user visibility or browser idle cycles.</p>
 <h3 id="hydration-html-contract">Hydration HTML Contract</h3>
 <p>Mount points emit standard HTML markers:</p>
-<pre><code class="language-html">&lt;div data-kiw-mount=&#34;Counter&#34;
-     data-kiw-framework=&#34;wasm&#34;
-     data-kiw-hydrate=&#34;visible&#34;
-     data-kiw-props=&#39;{&#34;initial&#34;:10}&#39;&gt;
+<pre><code class="language-html">&lt;div data-kui-mount=&#34;Counter&#34;
+     data-kui-framework=&#34;wasm&#34;
+     data-kui-hydrate=&#34;visible&#34;
+     data-kui-props=&#39;{&#34;initial&#34;:10}&#39;&gt;
   &lt;!-- Server-rendered fallback HTML --&gt;
   &lt;button class=&#34;btn&#34;&gt;Count: 10&lt;/button&gt;
 &lt;/div&gt;
@@ -588,7 +592,7 @@
 </ul>
 <h3 id="multi-framework-island-support">Multi-Framework Island Support</h3>
 <p>Through <code>runtime/mount</code> and the Krewire plugin ecosystem, mount points support:
-- <strong><code>wasm</code></strong> (Default): Pure-Go compiled WebAssembly island with zero node/npm dependencies.
+- <strong><code>wasm</code></strong> (Default): Go-First compiled WebAssembly island with zero node/npm dependencies.
 - <strong><code>svelte</code></strong>: Svelte 5 reactive component island installed via <code>krew add svelte</code>.
 - <strong><code>vue</code></strong>: Vue 3 reactive component island installed via <code>krew add vue</code>.</p>
 <hr>
@@ -633,7 +637,7 @@ func (c *Counter) Render() *vdom.VNode {
 
 	return vdom.El(&#34;div&#34;, map[string]string{&#34;class&#34;: &#34;counter&#34;},
 		vdom.El(&#34;h2&#34;, nil, vdom.Text(fmt.Sprintf(&#34;Count: %d&#34;, count))),
-		vdom.El(&#34;button&#34;, map[string]string{&#34;data-kiw-on&#34;: &#34;click:inc&#34;}, vdom.Text(&#34;Increment&#34;)),
+		vdom.El(&#34;button&#34;, map[string]string{&#34;data-kui-on&#34;: &#34;click:inc&#34;}, vdom.Text(&#34;Increment&#34;)),
 	)
 }
 
@@ -660,7 +664,7 @@ func main() {
 		return &amp;Counter{}
 	})
 
-	// 2. Scan DOM for [data-kiw-mount] markers and mount islands
+	// 2. Scan DOM for [data-kui-mount] markers and mount islands
 	boot.Run()
 }
 </code></pre>
@@ -686,8 +690,8 @@ fmt.Println(artifacts.WASM, artifacts.JS, artifacts.Digest)
 <h2 id="7-alignment-with-the-three-pillars-3s">7. Alignment with the Three Pillars (3S)</h2>
 <ul>
 <li><strong>Secure (S1)</strong>: WASM executes inside the browser's hermetic WebAssembly sandbox with no direct unsafe memory access. VDOM auto-escapes all text nodes and attribute values to eliminate Cross-Site Scripting (XSS).</li>
-<li><strong>Sustainable (S2)</strong>: Zero JavaScript runtime dependencies for pure Go WASM workloads. Progressive island hydration guarantees users download interactive scripts only for sections requiring dynamic behavior.</li>
-<li><strong>Scalable (S3)</strong>: Unifies Go WASM, Svelte 5, and Vue 3 under a single declarative island hydration contract (<code>data-kiw-hydrate</code>).</li>
+<li><strong>Sustainable (S2)</strong>: Zero JavaScript runtime dependencies for Go-first WASM workloads. Progressive island hydration guarantees users download interactive scripts only for sections requiring dynamic behavior.</li>
+<li><strong>Scalable (S3)</strong>: Unifies Go WASM, Svelte 5, and Vue 3 under a single declarative island hydration contract (<code>data-kui-hydrate</code>).</li>
 </ul>
 </article>
     
@@ -721,6 +725,6 @@ fmt.Println(artifacts.WASM, artifacts.JS, artifacts.Digest)
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

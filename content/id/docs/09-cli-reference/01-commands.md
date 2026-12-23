@@ -58,7 +58,7 @@ krew new my-app [--site | --app | --cli | --book | --worker | --service | --infr
 - `--worker`: Daemon pemroses pekerjaan latar belakang (background job worker) asinkron.
 - `--service`: Layanan mikro (microservice) cloud-native.
 - `--infra`: Infrastructure as Code dalam bahasa Go.
-- `--store`: Toko online multi-tenant dengan checkout dan pembayaran. Membutuhkan `krew` versi setelah rilis commerce; lihat [Membangun Toko Online](/id/docs/guides/build-an-online-store).
+- `--store`: Toko online multi-tenant dengan checkout dan pembayaran. Membutuhkan `krew` versi setelah rilis commerce; lihat [Membangun Toko Online](/id/guides/build-an-online-store).
 
 ### `krew dev`
 

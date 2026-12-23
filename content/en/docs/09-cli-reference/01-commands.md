@@ -58,7 +58,7 @@ krew new my-app [--site | --app | --cli | --book | --worker | --service | --infr
 - `--worker`: Asynchronous background job worker daemon.
 - `--service`: Cloud-native microservice.
 - `--infra`: Infrastructure as Code in Go.
-- `--store`: Multi-store online shop with checkout and payments. Requires a `krew` version after the commerce release; see [Build an Online Store](/docs/guides/build-an-online-store).
+- `--store`: Multi-store online shop with checkout and payments. Requires a `krew` version after the commerce release; see [Build an Online Store](/guides/build-an-online-store).
 
 ### `krew dev`
 

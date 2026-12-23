@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Web Runtime &amp; WASM (`runtime`) — krewire</title>
-<link rel="stylesheet" href="/id/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/id/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Progres Belajar</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            <a href="/id/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Jembatan Poliglot &amp; Proyek Eksisting</span></a>
             
           
             
-            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
             
           
             
-            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Membangun Toko Online</span></a>
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Membangun Toko Online</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
-          <span class="lg-pill lg-step">Pelajaran 39 dari 142</span>
+          <span class="lg-pill lg-step">Pelajaran 39 dari 143</span>
           <span class="lg-pill lg-time">~4 menit baca</span>
           
           
@@ -562,20 +566,20 @@
 <pre><code class="language-text">runtime/
 ├── vdom/         # Virtual DOM immutable: VNode, El, Text, Component, Diff, RenderHTML
 ├── component/    # Model komponen, penjadwal Fiber, hooks state, registri event
-├── mount/        # Kontrak hidrasi progresif (data-kiw-mount, load, idle, visible)
-├── boot/         # Memindai penanda data-kiw-mount dan menghidrasi komponen terdaftar
+├── mount/        # Kontrak hidrasi progresif (data-kui-mount, load, idle, visible)
+├── boot/         # Memindai penanda data-kui-mount dan menghidrasi komponen terdaftar
 ├── schedule/     # Pengelompokan render per-frame (requestAnimationFrame pada js/wasm)
-└── build/        # BuildWASM: pembungkus kompilator pure-Go wasm dengan hashing konten
+└── build/        # BuildWASM: pembungkus kompilator Go-first wasm dengan hashing konten
 </code></pre>
 <hr>
 <h2 id="2-hidrasi-pulau-progresif-runtimemount">2. Hidrasi Pulau Progresif (<code>runtime/mount</code>)</h2>
 <p>Krewire menerapkan <strong>Arsitektur Kepulauan (Islands Architecture)</strong>: halaman dirender secara statis di server (SSG/SSR) tanpa beban JavaScript berlebih. Pulau-pulau interaktif dihidrasi secara selektif di peramban klien berdasarkan visibilitas layar atau periode senggang peramban.</p>
 <h3 id="kontrak-atribut-html-hidrasi">Kontrak Atribut HTML Hidrasi</h3>
 <p>Titik pemasangan (mount point) memancarkan penanda HTML standar:</p>
-<pre><code class="language-html">&lt;div data-kiw-mount=&#34;Counter&#34;
-     data-kiw-framework=&#34;wasm&#34;
-     data-kiw-hydrate=&#34;visible&#34;
-     data-kiw-props=&#39;{&#34;initial&#34;:10}&#39;&gt;
+<pre><code class="language-html">&lt;div data-kui-mount=&#34;Counter&#34;
+     data-kui-framework=&#34;wasm&#34;
+     data-kui-hydrate=&#34;visible&#34;
+     data-kui-props=&#39;{&#34;initial&#34;:10}&#39;&gt;
   &lt;!-- HTML cadangan hasil render server --&gt;
   &lt;button class=&#34;btn&#34;&gt;Hitungan: 10&lt;/button&gt;
 &lt;/div&gt;
@@ -633,7 +637,7 @@ func (c *Counter) Render() *vdom.VNode {
 
 	return vdom.El(&#34;div&#34;, map[string]string{&#34;class&#34;: &#34;counter&#34;},
 		vdom.El(&#34;h2&#34;, nil, vdom.Text(fmt.Sprintf(&#34;Hitungan: %d&#34;, count))),
-		vdom.El(&#34;button&#34;, map[string]string{&#34;data-kiw-on&#34;: &#34;click:inc&#34;}, vdom.Text(&#34;Tambah&#34;)),
+		vdom.El(&#34;button&#34;, map[string]string{&#34;data-kui-on&#34;: &#34;click:inc&#34;}, vdom.Text(&#34;Tambah&#34;)),
 	)
 }
 
@@ -660,7 +664,7 @@ func main() {
 		return &amp;Counter{}
 	})
 
-	// 2. Memindai DOM untuk penanda [data-kiw-mount] dan menghidrasi pulau
+	// 2. Memindai DOM untuk penanda [data-kui-mount] dan menghidrasi pulau
 	boot.Run()
 }
 </code></pre>
@@ -687,7 +691,7 @@ fmt.Println(artifacts.WASM, artifacts.JS, artifacts.Digest)
 <ul>
 <li><strong>Aman (S1 - Secure)</strong>: WASM dieksekusi di dalam sandbox hermetik peramban WebAssembly tanpa akses memori langsung yang tidak aman. VDOM meng-escape otomatis semua simpul teks dan nilai atribut untuk mencegah XSS.</li>
 <li><strong>Berkelanjutan (S2 - Sustainable)</strong>: Nol dependensi runtime JavaScript untuk beban kerja Go WASM murni. Hidrasi pulau progresif menjamin pengguna hanya mengunduh skrip interaktif untuk bagian halaman yang benar-benar membutuhkan dinamisme.</li>
-<li><strong>Skalabel (S3 - Scalable)</strong>: Menyatukan Go WASM, Svelte 5, dan Vue 3 di bawah satu kontrak hidrasi deklaratif yang seragam (<code>data-kiw-hydrate</code>).</li>
+<li><strong>Skalabel (S3 - Scalable)</strong>: Menyatukan Go WASM, Svelte 5, dan Vue 3 di bawah satu kontrak hidrasi deklaratif yang seragam (<code>data-kui-hydrate</code>).</li>
 </ul>
 </article>
     
@@ -721,6 +725,6 @@ fmt.Println(artifacts.WASM, artifacts.JS, artifacts.Digest)
   </div>
 </footer>
 
-<script src="/id/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/id/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

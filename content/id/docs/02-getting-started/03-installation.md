@@ -83,19 +83,18 @@ irm https://krewire.com/install.ps1 | iex
 
 ---
 
-### Metode C: Instal via Go Toolchain (Lintas Platform)
+### Metode C: Kompilasi dari Source (Lintas Platform)
 
-Jika Anda sudah menginstal Go dan mengonfigurasi `$GOPATH/bin` dalam `PATH` sistem Anda, instal `krew` langsung dari source code:
-
-```bash
-go install github.com/krewire/krew/cli@latest
-```
-
-Untuk mengunci versi tertentu (misalnya `v0.4.3`):
+CLI `krew` dibangun melalui Go workspace bersama pustaka `go`. Clone kedua repositori secara berdampingan, lalu kompilasi `./cli`:
 
 ```bash
-go install github.com/krewire/krew/cli@v0.4.3
+git clone https://github.com/krewire/go.git
+git clone https://github.com/krewire/krew.git
+cd krew
+CGO_ENABLED=0 go build -o ../bin/krew ./cli
 ```
+
+Untuk membangun rilis tertentu, checkout tag-nya di kedua repositori sebelum melakukan kompilasi.
 
 #### Mengonfigurasi PATH Anda:
 

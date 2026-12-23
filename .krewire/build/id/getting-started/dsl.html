@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>DSL (.kiw) — krewire</title>
-<link rel="stylesheet" href="/id/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/id/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Progres Belajar</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            <a href="/id/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Jembatan Poliglot &amp; Proyek Eksisting</span></a>
             
           
             
-            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
             
           
             
-            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Membangun Toko Online</span></a>
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Membangun Toko Online</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
-          <span class="lg-pill lg-step">Pelajaran 17 dari 142</span>
+          <span class="lg-pill lg-step">Pelajaran 17 dari 143</span>
           <span class="lg-pill lg-time">~10 menit baca</span>
           
           
@@ -826,7 +830,7 @@ krew pkg list                       # Menampilkan daftar paket dan komponen yang
 </code></pre>
 <p><strong>Cara Kerjanya:</strong></p>
 <ol>
-<li><strong>Server Rendering (SSR/SSG)</strong>: Selama proses build, Krewire me-render komponen menjadi HTML dan membungkusnya dalam wadah penanda ringan (<code>data-kiw-mount=&#34;Counter&#34; data-kiw-hydrate=&#34;load&#34; data-kiw-props=&#39;{&#34;initial&#34;:0}&#39;</code>).</li>
+<li><strong>Server Rendering (SSR/SSG)</strong>: Selama proses build, Krewire me-render komponen menjadi HTML dan membungkusnya dalam wadah penanda ringan (<code>data-kui-mount=&#34;Counter&#34; data-kui-hydrate=&#34;load&#34; data-kui-props=&#39;{&#34;initial&#34;:0}&#39;</code>).</li>
 <li><strong>Pratinjau Instan</strong>: Browser menampilkan konten lengkap dengan segera tanpa adanya pergeseran tata letak (CLS: 0).</li>
 <li><strong>Hidrasi Progresif</strong>: Runtime WebAssembly Krewire (<code>runtime</code>) memindai penanda mount, menginisialisasi fiber VDOM dengan DOM yang sudah ada, dan memasang event reaktif tanpa me-render ulang teks server.</li>
 </ol>
@@ -837,7 +841,7 @@ krew pkg list                       # Menampilkan daftar paket dan komponen yang
 <ol>
 <li>Saat mem-parsing komponen (misalnya <code>components/Card.kiw</code>), Krewire menyisipkan atribut unik ke elemen root komponen:</li>
 </ol>
-<pre><code class="language-html">   &lt;div class=&#34;card&#34; data-kiw-component=&#34;Card&#34;&gt;...&lt;/div&gt;
+<pre><code class="language-html">   &lt;div class=&#34;card&#34; data-kui-component=&#34;Card&#34;&gt;...&lt;/div&gt;
 </code></pre>
 <ol>
 <li>Kompiler CSS (<code>web/ssg</code>) menulis ulang selektor Anda agar terikat ketat pada scope komponen tersebut:</li>
@@ -847,8 +851,8 @@ krew pkg list                       # Menampilkan daftar paket dan komponen yang
    h3 { font-size: 1.25rem; }
 
    /* Output CSS yang dikompilasi di assets/style.css */
-   [data-kiw-component=&#34;Card&#34;] .card, [data-kiw-component=&#34;Card&#34;].card { padding: 20px; }
-   [data-kiw-component=&#34;Card&#34;] h3, [data-kiw-component=&#34;Card&#34;]h3 { font-size: 1.25rem; }
+   [data-kui-component=&#34;Card&#34;] .card, [data-kui-component=&#34;Card&#34;].card { padding: 20px; }
+   [data-kui-component=&#34;Card&#34;] h3, [data-kui-component=&#34;Card&#34;]h3 { font-size: 1.25rem; }
 </code></pre>
 <ol>
 <li>Semua style komponen digabungkan dan diminifikasi menjadi satu berkas <code>assets/style.css</code>, menghilangkan permintaan CSS yang memblokir rendering halaman.</li>
@@ -982,6 +986,6 @@ krew pkg list                       # Menampilkan daftar paket dan komponen yang
   </div>
 </footer>
 
-<script src="/id/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/id/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

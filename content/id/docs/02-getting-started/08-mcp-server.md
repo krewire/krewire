@@ -20,7 +20,7 @@ Krewire menyediakan dua server Model Context Protocol yang terpisah. Keduanya me
 | Nama tool | `search_docs`, `get_doc`, … (tercantum di bawah) | Tool `krew_*` (misalnya `krew_inspect_project`, `krew_verify`) |
 | Batasan | Hanya-baca; tidak dapat melihat kode Anda; pencarian bersifat leksikal | Hanya melihat workspace tempat ia dijalankan; memerlukan `krew` terpasang |
 
-Halaman ini mendokumentasikan server **remote**. Server lokal dijelaskan oleh `krew mcp --help` dan [referensi CLI](/id/docs/cli-reference/commands).
+Halaman ini mendokumentasikan server **remote**. Server lokal dijelaskan oleh `krew mcp --help` dan [referensi CLI](/id/cli-reference/commands).
 
 ---
 

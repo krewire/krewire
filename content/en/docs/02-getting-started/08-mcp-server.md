@@ -20,7 +20,7 @@ Krewire ships two separate Model Context Protocol servers. They answer different
 | Tool names | `search_docs`, `get_doc`, … (listed below) | `krew_*` tools (for example `krew_inspect_project`, `krew_verify`) |
 | Limitations | Read-only; cannot see your code; search is lexical | Only sees the workspace it is started in; requires `krew` installed |
 
-This page documents the **remote** server. The local server is described by `krew mcp --help` and the [CLI reference](/docs/cli-reference/commands).
+This page documents the **remote** server. The local server is described by `krew mcp --help` and the [CLI reference](/cli-reference/commands).
 
 ---
 

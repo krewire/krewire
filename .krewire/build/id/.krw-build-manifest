@@ -1,3 +1,4 @@
+404.html
 architecture.html
 architecture/data-flow.html
 architecture/ecosystem-dag.html
@@ -47,6 +48,7 @@ guides/deployment-and-operations.html
 guides/hybrid-paas-and-cloud.html
 guides/index.html
 guides/open-core-and-licensing.html
+guides/polyglot-bridge.html
 index.html
 nav.json
 overview.html

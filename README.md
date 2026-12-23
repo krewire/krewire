@@ -9,3 +9,11 @@ The Go application runtime module previously hosted here has moved to `go/app` (
 ```bash
 docker compose -f docker-compose.docs.yml up -d --build
 ```
+
+## Verification
+
+```bash
+python3 scripts/py/check-i18n-parity.py
+python3 -m unittest discover -s scripts/py -p 'test_*.py'
+python3 scripts/py/site_smoke.py
+```

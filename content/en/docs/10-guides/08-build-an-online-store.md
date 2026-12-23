@@ -15,7 +15,7 @@ In this guide you generate a store, sell a product with a fake payment provider,
 
 > **Not released yet.** This guide requires Krewire core and `krew` versions **after the commerce release**. With an earlier `krew`, the `--store` option does not exist. Progress: [krewire/krewire#833](https://github.com/krewire/krewire/issues/833) (commerce) and [krewire/krewire#853](https://github.com/krewire/krewire/issues/853) (store starter).
 
-You need Go 1.27.3 or newer, git, [krew](/docs/getting-started/installation) and `curl`. You do not need a database, a mail server or a payment account.
+You need Go 1.27.3 or newer, git, [krew](/getting-started/installation) and `curl`. You do not need a database, a mail server or a payment account.
 
 ---
 
@@ -302,7 +302,7 @@ UPLOAD_DIR=/var/lib/my-shop/uploads
 
 `openssl rand -hex 32` creates a suitable secret. With `APP_ENV=production` the program refuses to start with the fake provider, a public URL without HTTPS or a short secret. The `/dev/` routes and the sample stores do not exist, and your staff tokens must come from your own login service, signed with the same secret (the claims are in the `README.md` of your project). The service user needs write access to `UPLOAD_DIR`.
 
-Run the binary as a service as described in [Deployment & Operations](/docs/guides/deployment-and-operations), with `EnvironmentFile=/etc/my-shop.env` instead of the `Environment=` lines.
+Run the binary as a service as described in [Deployment & Operations](/guides/deployment-and-operations), with `EnvironmentFile=/etc/my-shop.env` instead of the `Environment=` lines.
 
 ### Wildcard DNS and TLS
 

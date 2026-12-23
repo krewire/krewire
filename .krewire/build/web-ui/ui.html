@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Web UI Components &amp; Design System — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 40 of 142</span>
+          <span class="lg-pill lg-step">Lesson 40 of 143</span>
           <span class="lg-pill lg-time">~12 min read</span>
           
           
@@ -555,7 +559,7 @@
     
     <article class="chapter"><h1 id="web-ui-components-design-system">Web UI Components &amp; Design System</h1>
 <p><strong>Krewire UI (<code>kui</code>)</strong> is a zero-dependency, Code Garden / Modern design system and Single-File Component library built natively for the Krewire Go ecosystem.</p>
-<p>It combines clean, modern visual styling (subtle 1px borders, layered multi-stop ambient elevation shadows, modern glassmorphic card surfaces, and botanical emerald and cyan accents) with standard semantic HTML primitives and pure Go compilation.</p>
+<p>It combines clean, modern visual styling (subtle 1px borders, layered multi-stop ambient elevation shadows, modern glassmorphic card surfaces, and botanical emerald and cyan accents) with standard semantic HTML primitives and Go-first compilation.</p>
 <blockquote>
 <p><strong>Component-by-Component Documentation</strong>: For dedicated pages, prop specifications, and live <code>.kiw</code> code examples for each of the 66 components, explore the <a href="/docs/ui/components/"><strong>Krewire UI Components Catalog</strong></a>.</p>
 </blockquote>
@@ -575,7 +579,7 @@
 </ol>
 <ul>
 <li>Declarative Single-File Components (<code>.kiw</code>) compile directly into standard Go <code>html/template</code> renderers with sub-millisecond build speeds.</li>
-<li>Programmatic, type-safe Go widgets (<code>ui</code>) allow backend services and microservices to compose layouts in pure Go.</li>
+<li>Programmatic, type-safe Go widgets (<code>ui</code>) allow backend services and microservices to compose layouts in Go-first.</li>
 </ul>
 <ol>
 <li><strong>Model C Package-Based Distribution</strong>:</li>
@@ -917,7 +921,7 @@ func main() {
 </code></pre>
 <hr>
 <h2 id="7-programmatic-go-api">7. Programmatic Go API</h2>
-<p>For backend services that generate UI dynamically or build server-rendered dashboards in pure Go code, use the Layer 2 <code>ui</code> library:</p>
+<p>For backend services that generate UI dynamically or build server-rendered dashboards in Go-first code, use the Layer 2 <code>ui</code> library:</p>
 <pre><code class="language-go">package main
 
 import (
@@ -965,7 +969,7 @@ pageHTML := builder.Build()
 <li><strong>Accessible Dropdowns</strong>: Dropdown menus use native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements, remaining functional even when JavaScript is disabled.</li>
 <li><strong>Focus Rings</strong>: All interactive elements feature a high-contrast focus outline (<code>outline: 3px solid var(--primary); outline-offset: 2px</code>).</li>
 <li><strong>Reduced Motion</strong>: All pop animations honor <code>prefers-reduced-motion: reduce</code>, ensuring smooth experiences for sensitive users.</li>
-<li><strong>Pure-Go Compilation</strong>: Applications embedding Krewire UI compile with <code>CGO_ENABLED=0</code> to standalone static binaries.</li>
+<li><strong>Go-First Compilation</strong>: Applications embedding Krewire UI compile with <code>CGO_ENABLED=0</code> to standalone static binaries.</li>
 </ul>
 </article>
     
@@ -999,6 +1003,6 @@ pageHTML := builder.Build()
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

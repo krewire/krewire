@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Community Ecosystem &amp; Plugin Authoring — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub active"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub active"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 136 of 142</span>
+          <span class="lg-pill lg-step">Lesson 137 of 143</span>
           <span class="lg-pill lg-time">~5 min read</span>
           
           
@@ -554,7 +558,7 @@
     </section>
     
     <article class="chapter"><h1 id="community-ecosystem-plugin-authoring">Community Ecosystem &amp; Plugin Authoring</h1>
-<p>Krewire separates a small, Pure-Go standard-library core (<code>krewire</code>) from a community extension ecosystem of adapters, CLI plugins, UI component packages, and starter templates. Anyone can build and distribute features for Krewire without forking the core toolchain.</p>
+<p>Krewire separates a small, Go-First standard-library core (<code>krewire</code>) from a community extension ecosystem of adapters, CLI plugins, UI component packages, and starter templates. Anyone can build and distribute features for Krewire without forking the core toolchain.</p>
 <p>Krewire as a whole is a mixed-license ecosystem, not a single open-source project: each repository is licensed by its own <code>LICENSE</code> file. See §5 (Licensing Boundaries) below before you build on, contribute to, or redistribute Krewire code.</p>
 <h2 id="1-extension-surfaces">1. Extension Surfaces</h2>
 <h3 id="external-cli-plugins-krew">External CLI Plugins (<code>krew-&lt;name&gt;</code>)</h3>
@@ -583,7 +587,7 @@ krew plugin search --json
 <h2 id="3-conformance-security-checklist">3. Conformance &amp; Security Checklist</h2>
 <p>Community packages aiming for the <code>verified-community</code> badge should satisfy:</p>
 <ul>
-<li><strong>Pure-Go Build</strong>: Compiles cleanly with <code>CGO_ENABLED=0 go build ./...</code>.</li>
+<li><strong>Go-First Build</strong>: Compiles cleanly with <code>CGO_ENABLED=0 go build ./...</code>.</li>
 <li><strong>Static Hygiene</strong>: Passes <code>gofmt -l .</code>, <code>go vet ./...</code>, and <code>go test ./...</code>.</li>
 <li><strong>Zero Hardcoded Secrets</strong>: Reads credentials dynamically from environment variables or <code>.env</code>.</li>
 <li><strong>Downward Layering</strong>: Never imports higher-layer platform internals (<code>auth</code>, <code>cloud</code>, <code>dash</code>).</li>
@@ -690,6 +694,6 @@ krew plugin search --json
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

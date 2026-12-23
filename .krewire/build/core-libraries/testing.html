@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Testing Utilities &amp; Assertions (`testing`) — krewire</title>
-<link rel="stylesheet" href="/assets/krewire.css?v=e1b0b0e5">
+<link rel="stylesheet" href="/assets/krewire.css?v=3f0b27b6">
 </head>
 <body>
 <div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
@@ -61,10 +61,10 @@
     <span>◈ No matching chapters</span>
   </div>
   
-  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="142">
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/" data-total-steps="143">
     <div class="learning-progress-head">
       <span class="learning-progress-title">Learning Progress</span>
-      <span class="learning-progress-stats"><span id="learning-progress-count">0/142</span> · <span id="learning-progress-pct">0%</span></span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
     </div>
     <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
       <div class="learning-progress-fill" id="learning-progress-fill"></div>
@@ -462,15 +462,19 @@
             
           
             
-            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
+            <a href="/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Polyglot Bridge &amp; Existing Projects</span></a>
             
           
             
-            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            <a href="/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">AI-Native Engineering Handbook</span></a>
             
           
             
-            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Build an Online Store</span></a>
+            <a href="/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Community Ecosystem &amp; Plugin Authoring</span></a>
+            
+          
+            
+            <a href="/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Build an Online Store</span></a>
             
           
         </div>
@@ -522,7 +526,7 @@
       <div class="learning-guide-head">
         <div class="learning-guide-meta">
           <span class="lg-pill lg-brand">◈ Learning Guide</span>
-          <span class="lg-pill lg-step">Lesson 35 of 142</span>
+          <span class="lg-pill lg-step">Lesson 35 of 143</span>
           <span class="lg-pill lg-time">~2 min read</span>
           
           
@@ -555,7 +559,7 @@
     
     <article class="chapter"><h1 id="testing-utilities-assertions-testing">Testing Utilities &amp; Assertions (<code>testing</code>)</h1>
 <p>Import path: <code>github.com/krewire/krewire/testing</code></p>
-<p><code>testing</code> delivers an idiomatic, pure-Go testing toolkit for the Krewire ecosystem. It includes fluent HTTP request builders, chainable response assertion matchers, temporary fixture management, golden file diffing, UI component inspection, and headless browser automation.</p>
+<p><code>testing</code> delivers an idiomatic, Go-first testing toolkit for the Krewire ecosystem. It includes fluent HTTP request builders, chainable response assertion matchers, temporary fixture management, golden file diffing, UI component inspection, and headless browser automation.</p>
 <hr>
 <h2 id="1-fluent-http-testing-chain">1. Fluent HTTP Testing Chain</h2>
 <p>The fluent HTTP client simplifies testing web handlers and REST APIs without boilerplate error handling:</p>
@@ -649,7 +653,7 @@ func TestWebUI_E2E(t *testing.T) {
 <h2 id="5-alignment-with-the-three-pillars-3s">5. Alignment with the Three Pillars (3S)</h2>
 <ul>
 <li><strong>Secure (S1)</strong>: Hermetic in-process execution prevents opening live network ports during automated testing runs.</li>
-<li><strong>Sustainable (S2)</strong>: Pure Go without requiring Node.js, Jest, Cypress, or complex testing daemons.</li>
+<li><strong>Sustainable (S2)</strong>: Go-First without requiring Node.js, Jest, Cypress, or complex testing daemons.</li>
 <li><strong>Scalable (S3)</strong>: Unified testing contracts shared across HTTP APIs, WebAssembly islands, and CLI tools.</li>
 </ul>
 </article>
@@ -684,6 +688,6 @@ func TestWebUI_E2E(t *testing.T) {
   </div>
 </footer>
 
-<script src="/assets/krewire.js?v=39df1f1c" defer></script>
+<script src="/assets/krewire.js?v=6ac11422" defer></script>
 </body>
 </html>

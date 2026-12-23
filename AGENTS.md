@@ -8,6 +8,7 @@ Agent guide for `github.com/krewire/krewire` ([https://github.com/krewire/krewir
 - The Go Libraries dependency rules are defined once, in [`krewire/go` → `docs/foundation/dependency-policy.md`](https://github.com/krewire/go/blob/main/docs/foundation/dependency-policy.md), and summarized in `content/*/docs/11-architecture/01-layered-pyramid.md` (EN and ID must agree).
 
 ## Quality Gates
+- Docs: `python3 scripts/py/check-i18n-parity.py`, `python3 -m unittest discover -s scripts/py -p 'test_*.py'`, `python3 scripts/py/site_smoke.py`
 - Go: `gofmt -l .`, `go vet ./...`, `go test ./...`, `CGO_ENABLED=0 go build ./...`
 - TypeScript: `cd ts && npm run build && npm test`
 
