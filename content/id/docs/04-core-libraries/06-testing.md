@@ -8,7 +8,7 @@ date: "2026-10-25"
 
 Jalur impor: `github.com/krewire/krewire/testing`
 
-`testing` menghadirkan perangkat pengujian murni Go (pure-Go) yang idiomatik untuk ekosistem Krewire. Paket ini mencakup pembangun permintaan HTTP yang fasih (fluent), matcher asersi respons yang dapat dirangkai berantai (chainable), manajemen fixture sementara, perbandingan berkas snapshot golden, inspeksi komponen UI, serta otomasi peramban tanpa kepala (headless browser automation).
+`testing` menghadirkan perangkat pengujian murni Go (Go-first) yang idiomatik untuk ekosistem Krewire. Paket ini mencakup pembangun permintaan HTTP yang fasih (fluent), matcher asersi respons yang dapat dirangkai berantai (chainable), manajemen fixture sementara, perbandingan berkas snapshot golden, inspeksi komponen UI, serta otomasi peramban tanpa kepala (headless browser automation).
 
 ---
 

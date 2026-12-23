@@ -48,7 +48,7 @@ type Driver = Cache
    defer memCache.Close()
    ```
 2. **Redis / Valkey / Dragonfly (`cache.NewRedisCache`)**:
-   Pure-Go RESP protocol client with automatic connection pooling and reconnect logic:
+   Go-First RESP protocol client with automatic connection pooling and reconnect logic:
    ```go
    redisCache, err := cache.NewRedisCache(cache.RedisConfig{
        Address:  "127.0.0.1:6379",
@@ -62,7 +62,7 @@ type Driver = Cache
    fileCache, err := cache.NewFileCache("/tmp/krewire-cache", 10*time.Minute)
    ```
 4. **Memcached (`cache.NewMemcachedCache`)**:
-   Pure-Go Memcached driver supporting multi-server clusters.
+   Go-First Memcached driver supporting multi-server clusters.
 
 ---
 
@@ -96,5 +96,5 @@ func GetUserProfile(ctx context.Context, c cache.Cache, userID string) ([]byte, 
 ## 4. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: `FileCache` enforces restricted file permissions (`0600`) and rejects path traversal attempts.
-- **Sustainable (S2)**: Pure Go without CGO or heavy external Redis client dependencies.
+- **Sustainable (S2)**: Go-First without CGO or heavy external Redis client dependencies.
 - **Scalable (S3)**: Seamlessly transition from `MemoryCache` on a single VPS to `RedisCache` or `Memcached` in distributed clusters without rewriting business logic.

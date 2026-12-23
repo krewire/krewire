@@ -243,5 +243,5 @@ Boost provides user-facing shortcuts mapped directly to autonomous workflows:
 ## 8. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Inbound MCP enforces read-only inspection by default; dangerous mutations require explicit tool invocation. Subagent permissions adhere to the principle of least privilege.
-- **Sustainable (S2)**: Pure Go MCP server without requiring Node.js runtime daemons or heavy Python orchestrator dependencies.
+- **Sustainable (S2)**: Go-First MCP server without requiring Node.js runtime daemons or heavy Python orchestrator dependencies.
 - **Scalable (S3)**: Swappable subagents and dual-channel (stdio / SSE) transports scale from single-developer laptops to multi-tenant cloud agent pipelines.

@@ -5,7 +5,7 @@ description: How to build, verify, and publish community adapters, CLI plugins, 
 
 # Community Ecosystem & Plugin Authoring
 
-Krewire separates a small, Pure-Go standard-library core (`krewire`) from a community extension ecosystem of adapters, CLI plugins, UI component packages, and starter templates. Anyone can build and distribute features for Krewire without forking the core toolchain.
+Krewire separates a small, Go-First standard-library core (`krewire`) from a community extension ecosystem of adapters, CLI plugins, UI component packages, and starter templates. Anyone can build and distribute features for Krewire without forking the core toolchain.
 
 Krewire as a whole is a mixed-license ecosystem, not a single open-source project: each repository is licensed by its own `LICENSE` file. See §5 (Licensing Boundaries) below before you build on, contribute to, or redistribute Krewire code.
 
@@ -52,7 +52,7 @@ To list a community package in the registry, open a Pull Request to `krewire/kre
 
 Community packages aiming for the `verified-community` badge should satisfy:
 
-- **Pure-Go Build**: Compiles cleanly with `CGO_ENABLED=0 go build ./...`.
+- **Go-First Build**: Compiles cleanly with `CGO_ENABLED=0 go build ./...`.
 - **Static Hygiene**: Passes `gofmt -l .`, `go vet ./...`, and `go test ./...`.
 - **Zero Hardcoded Secrets**: Reads credentials dynamically from environment variables or `.env`.
 - **Downward Layering**: Never imports higher-layer platform internals (`auth`, `cloud`, `dash`).

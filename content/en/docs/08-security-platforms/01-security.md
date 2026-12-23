@@ -84,7 +84,7 @@ func DeliverWebhook(ctx context.Context, webhookURL string) error {
 
 ## 3. Cryptographic Password Hashing & Constant-Time Checks
 
-Implements pure-Go PBKDF2-HMAC-SHA256 password hashing with zero CGO dependencies:
+Implements Go-first PBKDF2-HMAC-SHA256 password hashing with zero CGO dependencies:
 
 ```go
 package main
@@ -163,5 +163,5 @@ safeLog := sec.MaskPII(rawUserData)
 ## 7. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Active prevention against OWASP Top 10 risks: Path Traversal (CWE-22), SSRF (CWE-918), XSS, and Clickjacking.
-- **Sustainable (S2)**: 100% pure Go using standard library primitives (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) with zero native linkages.
+- **Sustainable (S2)**: 100% Go-first using standard library primitives (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) with zero native linkages.
 - **Scalable (S3)**: Stateless and reusable across edge gateways, API handlers, background workers, and CLI devtools.

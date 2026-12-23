@@ -37,7 +37,7 @@ Use Conventional Commits (`<type>(<scope>): <description>`) and verify every tou
 gofmt -l .                     # Must output 0 lines
 go vet ./...                   # Must exit 0
 go test ./...                  # All tests must pass
-CGO_ENABLED=0 go build ./...   # Pure-Go build must succeed
+CGO_ENABLED=0 go build ./...   # Go-First build must succeed
 ```
 
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Layered Pyramid & Invariants"
-description: "Core architectural invariants: the Layer 0–5 pyramid, no upward dependencies and no cycles, same-layer imports while acyclic, the official-driver exception, peer decoupling via Bridge/Gateway, Single Source of Truth (SSOT), and the pure-Go rule."
+description: "Core architectural invariants: the Layer 0–5 pyramid, no upward dependencies and no cycles, same-layer imports while acyclic, the official-driver exception, peer decoupling via Bridge/Gateway, Single Source of Truth (SSOT), and the Go-first rule."
 date: "2026-11-09"
 ---
 
@@ -134,9 +134,9 @@ A value the ecosystem must agree on is declared **once**, in the package that ow
 - **Banned:** duplicating version strings in Markdown when they are declared in code.
 - **Required:** one owner per fact; export the resolver instead of re-implementing it in consumers.
 
-## 6. Pure Go (`CGO_ENABLED=0`)
+## 6. Go-First (`CGO_ENABLED=0`)
 
-Every library and workload binary must cross-compile to Linux, macOS (`darwin/arm64`), and Windows (`windows/amd64`) without a C toolchain. CI checks this with `CGO_ENABLED=0 go build ./...`. When an application needs a database driver, choose a pure-Go one — the [fullstack tutorial](/getting-started/fullstack-app-tutorial) uses `modernc.org/sqlite` for exactly this reason. That choice belongs to your application; inside the Krewire Go Libraries a third-party driver is allowed only under the official-driver exception (section 3).
+Every library and workload binary must cross-compile to Linux, macOS (`darwin/arm64`), and Windows (`windows/amd64`) without a C toolchain. CI checks this with `CGO_ENABLED=0 go build ./...`. When an application needs a database driver, choose a Go-first one — the [fullstack tutorial](/getting-started/fullstack-app-tutorial) uses `modernc.org/sqlite` for exactly this reason. That choice belongs to your application; inside the Krewire Go Libraries a third-party driver is allowed only under the official-driver exception (section 3).
 
 ---
 

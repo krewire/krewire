@@ -163,5 +163,5 @@ safeLog := sec.MaskPII(rawUserData)
 ## 7. Keselarasan dengan Tiga Pilar (3S)
 
 - **Aman (S1 - Secure)**: Pencegahan aktif terhadap risiko OWASP Top 10: Path Traversal (CWE-22), SSRF (CWE-918), XSS, dan Clickjacking.
-- **Berkelanjutan (S2 - Sustainable)**: 100% pure Go menggunakan primitif pustaka standar (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) tanpa tautan binary native eksternal.
+- **Berkelanjutan (S2 - Sustainable)**: 100% Go-first menggunakan primitif pustaka standar (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) tanpa tautan binary native eksternal.
 - **Skalabel (S3 - Scalable)**: Bersifat stateless dan dapat digunakan ulang di edge gateway, handler API, background worker, maupun perkakas CLI.

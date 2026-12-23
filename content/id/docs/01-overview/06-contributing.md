@@ -37,7 +37,7 @@ Gunakan Conventional Commits (`<type>(<scope>): <description>`) dan verifikasi s
 gofmt -l .                     # Harus menghasilkan 0 baris
 go vet ./...                   # Harus exit 0
 go test ./...                  # Semua pengujian harus lolos
-CGO_ENABLED=0 go build ./...   # Build pure-Go harus berhasil
+CGO_ENABLED=0 go build ./...   # Build Go-first harus berhasil
 ```
 
 ---

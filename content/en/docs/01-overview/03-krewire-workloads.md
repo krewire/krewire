@@ -61,7 +61,7 @@ Renders `.kiw` pages and components into static HTML, CSS, and JS under `.krewir
 
 - **Single bundled output:** `assets/krewire.css` and `assets/krewire.js` generated via `krew bundle` / `krew build`.
 - **Automatic cache busting:** `krew build` appends 8-char SHA-256 `?v=<hash>` query strings to stylesheet and script links.
-- **No Node.js required for consumers:** Pure Go builds and embeds assets directly.
+- **No Node.js required for consumers:** Go-First builds and embeds assets directly.
 
 ```bash
 krew new my-site --site

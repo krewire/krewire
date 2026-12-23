@@ -8,13 +8,13 @@ date: "2026-12-22"
 
 The **`book`** workload compiles folders of Markdown manuscripts into structured, responsive, book-shaped documentation portals.
 
-Powered by Krewire's built-in **`book`** engine, it operates with zero external dependencies and compiles hundreds of documentation pages into static HTML in less than **15 milliseconds**.
+Powered by Krewire's built-in **`book`** engine, it operates with minimal dependencies and compiles hundreds of documentation pages into static HTML in less than **15 milliseconds**.
 
 ---
 
 ## Architectural Characteristics
 
-1. **Pure Go Standard Library:** pure Go standard library without external runtime dependencies.
+1. **Go-First Standard Library:** Go-first standard library without external runtime dependencies.
 2. **Automated Chapter Ordering:** Files and directories with numeric prefixes (`01-overview`, `02-guide`) are automatically converted into numbered chapters and subchapters with clean URL slugs.
 3. **Responsive Navigation & Search:** Built-in collapsible sidebar, quick chapter search filter, keyboard shortcut navigation (`/` to search), and breadcrumbs.
 4. **Instant Live Authoring:** `krew dev` or `krew serve` provides a local HTTP server that re-renders Markdown files dynamically on browser refresh.

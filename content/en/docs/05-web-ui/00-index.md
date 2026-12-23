@@ -6,13 +6,13 @@ date: "2026-10-25"
 
 # Web & UI Libraries
 
-Krewire provides a complete, cohesive web and presentation layer designed for sub-millisecond latency, minimal memory footprints (~15MB RAM), and pure Go execution.
+Krewire provides a complete, cohesive web and presentation layer designed for sub-millisecond latency, minimal memory footprints (~15MB RAM), and Go-first execution.
 
 These libraries support both server-rendered and interactive experiences:
 
 - **Radix Tree Routing:** Zero-allocation routing engine with parameter extraction and middleware pipelines.
 - **Unified Monolith Architecture:** Application container with automatic dependency injection and lifecycle supervision.
-- **Client-Side Go WASM:** Run pure Go in the browser with virtual DOM diffing and SSR hydration.
+- **Client-Side Go WASM:** Run Go-first in the browser with virtual DOM diffing and SSR hydration.
 - **Component & Terminal Toolkits:** Reusable `.kiw` design tokens and Elm-architecture terminal applications.
 
 ---

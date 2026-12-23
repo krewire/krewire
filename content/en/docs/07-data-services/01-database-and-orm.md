@@ -76,7 +76,7 @@ _, err = db.Model(&models.User{}).ForceDelete(&user)
 
 ## Fluent Query Builder
 
-The fluent query builder provides Eloquent-like ergonomics with pure Go type safety:
+The fluent query builder provides Eloquent-like ergonomics with Go-first type safety:
 
 ```go
 // Pluck specific column values
@@ -148,7 +148,7 @@ krew migrate status   # Inspect migration states
 
 ## Faker Engine (`orm/faker`)
 
-A pure-Go, deterministic, thread-safe fake data generator for testing and seeding:
+A Go-first, deterministic, thread-safe fake data generator for testing and seeding:
 
 ```go
 import "github.com/krewire/krewire/orm/faker"

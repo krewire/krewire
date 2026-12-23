@@ -8,7 +8,7 @@ date: "2026-10-08"
 
 The **`krew`** CLI is the unified entry point for the entire Krewire ecosystem. It drives all eight project kinds (`app`, `cli`, `site`, `book`, `worker`, `service`, `gateway`, `infra`) behind one binary and one configuration file (**zero-configuration conventions**).
 
-`krew` dogfoods Krewire's own `tui` and `tui/term` libraries, ensuring zero external dependencies, near-instant startup times (<2ms), and consistent POSIX exit code discipline.
+`krew` dogfoods Krewire's own `tui` and `tui/term` libraries, ensuring minimal dependencies, near-instant startup times (<2ms), and consistent POSIX exit code discipline.
 
 ---
 

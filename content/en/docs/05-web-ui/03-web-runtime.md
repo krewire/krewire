@@ -10,7 +10,7 @@ Import path: `github.com/krewire/krewire/runtime`
 
 The `runtime` library delivers a client-side WebAssembly (WASM) execution engine, Virtual DOM (VDOM) diffing and reconciliation algorithm, Fiber component lifecycle scheduler, and progressive multi-framework island hydration contracts.
 
-It allows developers to write interactive, reactive client-side widgets in 100% pure Go compiled to WebAssembly (`GOOS=js GOARCH=wasm`), or seamlessly embed lightweight modular frontend framework islands (Svelte 5, Vue 3) while keeping initial page loads static and pure Go by default.
+It allows developers to write interactive, reactive client-side widgets in 100% Go-first compiled to WebAssembly (`GOOS=js GOARCH=wasm`), or seamlessly embed lightweight modular frontend framework islands (Svelte 5, Vue 3) while keeping initial page loads static and Go-first by default.
 
 ---
 
@@ -23,7 +23,7 @@ runtime/
 ├── mount/        # Progressive hydration contract (data-kui-mount, load, idle, visible)
 ├── boot/         # Scans data-kui-mount markers and hydrates registered components
 ├── schedule/     # Per-frame render batching (requestAnimationFrame on js/wasm)
-└── build/        # BuildWASM: pure-Go wasm compiler wrapper with content hashing
+└── build/        # BuildWASM: Go-first wasm compiler wrapper with content hashing
 ```
 
 ---
@@ -55,7 +55,7 @@ Mount points emit standard HTML markers:
 ### Multi-Framework Island Support
 
 Through `runtime/mount` and the Krewire plugin ecosystem, mount points support:
-- **`wasm`** (Default): Pure-Go compiled WebAssembly island with zero node/npm dependencies.
+- **`wasm`** (Default): Go-First compiled WebAssembly island with zero node/npm dependencies.
 - **`svelte`**: Svelte 5 reactive component island installed via `krew add svelte`.
 - **`vue`**: Vue 3 reactive component island installed via `krew add vue`.
 
@@ -181,5 +181,5 @@ krew build --target wasm
 ## 7. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: WASM executes inside the browser's hermetic WebAssembly sandbox with no direct unsafe memory access. VDOM auto-escapes all text nodes and attribute values to eliminate Cross-Site Scripting (XSS).
-- **Sustainable (S2)**: Zero JavaScript runtime dependencies for pure Go WASM workloads. Progressive island hydration guarantees users download interactive scripts only for sections requiring dynamic behavior.
+- **Sustainable (S2)**: Zero JavaScript runtime dependencies for Go-first WASM workloads. Progressive island hydration guarantees users download interactive scripts only for sections requiring dynamic behavior.
 - **Scalable (S3)**: Unifies Go WASM, Svelte 5, and Vue 3 under a single declarative island hydration contract (`data-kui-hydrate`).

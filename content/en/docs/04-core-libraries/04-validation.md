@@ -1,6 +1,6 @@
 ---
 title: "Declarative Struct Validation"
-description: "Reflection-based struct and scalar validation using validate tags in pure Go in validation."
+description: "Reflection-based struct and scalar validation using validate tags in Go-first in validation."
 date: "2026-10-25"
 ---
 
@@ -76,5 +76,5 @@ func main() {
 ## 4. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Invariants are validated at the perimeter before untrusted client payloads reach databases, command executors, or file storage.
-- **Sustainable (S2)**: Pure Go standard library reflection; zero third-party dependencies, zero CGO.
+- **Sustainable (S2)**: Go-First standard library reflection; curated minimal dependencies, zero CGO.
 - **Scalable (S3)**: Single validation schema shared identically across web handlers, CLI arguments, and background jobs.

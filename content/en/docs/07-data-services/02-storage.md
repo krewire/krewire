@@ -123,5 +123,5 @@ func main() {
 ## 4. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: `storage.NewLocal` enforces strict path traversal guards, ensuring keys cannot break out of the designated root directory.
-- **Sustainable (S2)**: Pure Go implementation with zero external runtime daemons required for local or in-memory operations.
+- **Sustainable (S2)**: Go-First implementation with zero external runtime daemons required for local or in-memory operations.
 - **Scalable (S3)**: Swapping storage backends (Local $\to$ S3 $\to$ Redis) requires zero modifications to business domain code.

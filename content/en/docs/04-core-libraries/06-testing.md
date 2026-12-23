@@ -8,7 +8,7 @@ date: "2026-10-25"
 
 Import path: `github.com/krewire/krewire/testing`
 
-`testing` delivers an idiomatic, pure-Go testing toolkit for the Krewire ecosystem. It includes fluent HTTP request builders, chainable response assertion matchers, temporary fixture management, golden file diffing, UI component inspection, and headless browser automation.
+`testing` delivers an idiomatic, Go-first testing toolkit for the Krewire ecosystem. It includes fluent HTTP request builders, chainable response assertion matchers, temporary fixture management, golden file diffing, UI component inspection, and headless browser automation.
 
 ---
 
@@ -120,5 +120,5 @@ func TestWebUI_E2E(t *testing.T) {
 ## 5. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Hermetic in-process execution prevents opening live network ports during automated testing runs.
-- **Sustainable (S2)**: Pure Go without requiring Node.js, Jest, Cypress, or complex testing daemons.
+- **Sustainable (S2)**: Go-First without requiring Node.js, Jest, Cypress, or complex testing daemons.
 - **Scalable (S3)**: Unified testing contracts shared across HTTP APIs, WebAssembly islands, and CLI tools.

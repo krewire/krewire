@@ -23,7 +23,7 @@ runtime/
 ├── mount/        # Kontrak hidrasi progresif (data-kui-mount, load, idle, visible)
 ├── boot/         # Memindai penanda data-kui-mount dan menghidrasi komponen terdaftar
 ├── schedule/     # Pengelompokan render per-frame (requestAnimationFrame pada js/wasm)
-└── build/        # BuildWASM: pembungkus kompilator pure-Go wasm dengan hashing konten
+└── build/        # BuildWASM: pembungkus kompilator Go-first wasm dengan hashing konten
 ```
 
 ---

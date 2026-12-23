@@ -85,5 +85,5 @@ func SaveConfiguration(configJSON []byte) error {
 ## 3. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Prevents symlink hijacking (CWE-59) and temp-file collision attacks (CWE-377) by default.
-- **Sustainable (S2)**: Pure Go using stdlib `io/fs`, `os`, and `crypto/rand` with zero CGO or external libraries.
+- **Sustainable (S2)**: Go-First using stdlib `io/fs`, `os`, and `crypto/rand` with zero CGO or external libraries.
 - **Scalable (S3)**: Decoupled virtual filesystem boundary allows isolated memory-backed testing that runs in milliseconds.

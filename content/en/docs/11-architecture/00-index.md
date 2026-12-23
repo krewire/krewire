@@ -35,7 +35,7 @@ This chapter is for **platform engineers, architects, and contributors** to the 
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Layers 0–5, no upward imports and no cycles, same-layer imports while acyclic, the official-driver exception, peer decoupling through bridges and gateways, Single Source of Truth, and the pure-Go rule.
+      Layers 0–5, no upward imports and no cycles, same-layer imports while acyclic, the official-driver exception, peer decoupling through bridges and gateways, Single Source of Truth, and the Go-first rule.
     </p>
   </div>
 

@@ -6,7 +6,7 @@ date: "2026-11-24"
 
 # Autonomous AI Agent Engine
 
-Krewire delivers a full-spectrum, production-grade autonomous AI agent engine built natively in pure Go within the foundational monorepo at `krewire/ai`. It is driven directly in developer workflows by the unified `krew` CLI toolchain (`cmd/krew`).
+Krewire delivers a full-spectrum, production-grade autonomous AI agent engine built natively in Go-first within the foundational monorepo at `krewire/ai`. It is driven directly in developer workflows by the unified `krew` CLI toolchain (`cmd/krew`).
 
 The engine features multi-turn ReAct reasoning, sandboxed workspace operations, sliding-window memory compaction, native Model Context Protocol (MCP) support, and a high-ergonomics embedding API.
 

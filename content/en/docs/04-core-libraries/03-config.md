@@ -90,5 +90,5 @@ func main() {
 ## 4. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Sensitive database URLs, tokens, and certificates are injected dynamically via environment variables (`${env:DATABASE_URL}`), preventing hardcoded secrets in repositories.
-- **Sustainable (S2)**: Pure Go standard library reflection and lightweight YAML parsing; no heavy external configuration frameworks.
+- **Sustainable (S2)**: Go-First standard library reflection and lightweight YAML parsing; no heavy external configuration frameworks.
 - **Scalable (S3)**: Single unified configuration model shared across HTTP servers, CLI tools, workers, and background daemons.

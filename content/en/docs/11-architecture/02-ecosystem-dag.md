@@ -94,7 +94,7 @@ Neither depends on the other at compile time or deployment time, so each can be 
 | :--- | :--- |
 | No upward imports, no cycles (tests included), no unapproved third-party imports inside the Go Libraries | `archcheck` in `krewire/go` (CI job `architecture`) |
 | kui has no module dependencies | `ui/components/contract_test.go` |
-| Pure-Go portability | `CGO_ENABLED=0 go build ./...` in CI |
+| Go-First portability | `CGO_ENABLED=0 go build ./...` in CI |
 | Formatting and vet | `gofmt -l .`, `go vet ./...` |
 
 When you add a repository or a new import between repositories, place it on a layer first, then make sure the new edge points to the same or a lower layer without closing a cycle. If two products or platforms need to cooperate, add a protocol (an API, a token, an event) — not an import.

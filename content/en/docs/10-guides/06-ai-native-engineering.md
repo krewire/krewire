@@ -33,7 +33,7 @@ Modern software engineering is transitioning beyond simple **AI-assisted coding*
 
 In Krewire, AI agents are first-class engineering participants governed by the **Three Pillars (3S)**:
 - **Secure (S1)**: Hard filesystem boundaries (`SafePath`), least-privilege tool execution, zero hardcoded credentials, and prompt-injection mitigations.
-- **Sustainable (S2)**: Pure Go toolchains (`CGO_ENABLED=0`), zero Node.js/npm dependencies, and single static binaries runnable on a minimal $5/month VPS.
+- **Sustainable (S2)**: Go-First toolchains (`CGO_ENABLED=0`), zero Node.js/npm dependencies, and single static binaries runnable on a minimal $5/month VPS.
 - **Scalable (S3)**: Reversible provider swapping, strict downward-only layering, and additive architecture evolution without destructive rewrites.
 
 ---
@@ -145,7 +145,7 @@ go vet ./...
 # 3. Unit and integration tests
 go test -v ./...
 
-# 4. Pure-Go compilation
+# 4. Go-First compilation
 CGO_ENABLED=0 go build ./...
 ```
 
@@ -207,7 +207,7 @@ AI-Native workflows introduce specific security considerations that every develo
 - [ ] Requirement 1: [Specific verifiable behavior]
 - [ ] Requirement 2: [Specific edge case handling]
 - [ ] Unit tests pass: go test -v ./...
-- [ ] Pure-Go compile: CGO_ENABLED=0 go build ./...
+- [ ] Go-First compile: CGO_ENABLED=0 go build ./...
 
 ## Out of Scope
 - [Explicit non-goals to prevent scope creep]
