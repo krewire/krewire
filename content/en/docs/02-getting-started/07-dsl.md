@@ -336,7 +336,7 @@ You declare hydration behavior using `client:*` directives directly on component
 
 **How It Works:**
 
-1. **Server Rendering (SSR/SSG)**: During build, Krewire renders the component to HTML and wraps it in a lightweight marker container (`data-kiw-mount="Counter" data-kiw-hydrate="load" data-kiw-props='{"initial":0}'`).
+1. **Server Rendering (SSR/SSG)**: During build, Krewire renders the component to HTML and wraps it in a lightweight marker container (`data-kui-mount="Counter" data-kui-hydrate="load" data-kui-props='{"initial":0}'`).
 2. **Instant Preview**: The browser paints the full content immediately with zero layout shift (CLS: 0).
 3. **Progressive Hydration**: The Krewire WebAssembly runtime (`runtime`) scans for mount markers, seeds the VDOM fiber with the existing DOM, and attaches reactive events without re-rendering server text.
 
@@ -351,7 +351,7 @@ Styles defined inside `<style>` blocks are **scoped to the component automatical
 1. When parsing a component (e.g. `components/Card.kiw`), Krewire injects a unique attribute into the component's root elements:
 
    ```html
-   <div class="card" data-kiw-component="Card">...</div>
+   <div class="card" data-kui-component="Card">...</div>
    ```
 
 2. The CSS compiler (`web/ssg`) rewrites your selectors to bind strictly to that component's scope:
@@ -362,8 +362,8 @@ Styles defined inside `<style>` blocks are **scoped to the component automatical
    h3 { font-size: 1.25rem; }
 
    /* Compiled CSS output in assets/style.css */
-   [data-kiw-component="Card"] .card, [data-kiw-component="Card"].card { padding: 20px; }
-   [data-kiw-component="Card"] h3, [data-kiw-component="Card"]h3 { font-size: 1.25rem; }
+   [data-kui-component="Card"] .card, [data-kui-component="Card"].card { padding: 20px; }
+   [data-kui-component="Card"] h3, [data-kui-component="Card"]h3 { font-size: 1.25rem; }
    ```
 
 3. All component styles are bundled and minified into a single `assets/style.css` file, eliminating render-blocking CSS requests.

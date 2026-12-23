@@ -330,7 +330,7 @@ Anda mendeklarasikan perilaku hidrasi menggunakan direktif `client:*` langsung p
 
 **Cara Kerjanya:**
 
-1. **Server Rendering (SSR/SSG)**: Selama proses build, Krewire me-render komponen menjadi HTML dan membungkusnya dalam wadah penanda ringan (`data-kiw-mount="Counter" data-kiw-hydrate="load" data-kiw-props='{"initial":0}'`).
+1. **Server Rendering (SSR/SSG)**: Selama proses build, Krewire me-render komponen menjadi HTML dan membungkusnya dalam wadah penanda ringan (`data-kui-mount="Counter" data-kui-hydrate="load" data-kui-props='{"initial":0}'`).
 2. **Pratinjau Instan**: Browser menampilkan konten lengkap dengan segera tanpa adanya pergeseran tata letak (CLS: 0).
 3. **Hidrasi Progresif**: Runtime WebAssembly Krewire (`runtime`) memindai penanda mount, menginisialisasi fiber VDOM dengan DOM yang sudah ada, dan memasang event reaktif tanpa me-render ulang teks server.
 
@@ -345,7 +345,7 @@ Style yang didefinisikan di dalam blok `<style>` secara **otomatis diisolasi ke 
 1. Saat mem-parsing komponen (misalnya `components/Card.kiw`), Krewire menyisipkan atribut unik ke elemen root komponen:
 
    ```html
-   <div class="card" data-kiw-component="Card">...</div>
+   <div class="card" data-kui-component="Card">...</div>
    ```
 
 2. Kompiler CSS (`web/ssg`) menulis ulang selektor Anda agar terikat ketat pada scope komponen tersebut:
@@ -356,8 +356,8 @@ Style yang didefinisikan di dalam blok `<style>` secara **otomatis diisolasi ke 
    h3 { font-size: 1.25rem; }
 
    /* Output CSS yang dikompilasi di assets/style.css */
-   [data-kiw-component="Card"] .card, [data-kiw-component="Card"].card { padding: 20px; }
-   [data-kiw-component="Card"] h3, [data-kiw-component="Card"]h3 { font-size: 1.25rem; }
+   [data-kui-component="Card"] .card, [data-kui-component="Card"].card { padding: 20px; }
+   [data-kui-component="Card"] h3, [data-kui-component="Card"]h3 { font-size: 1.25rem; }
    ```
 
 3. Semua style komponen digabungkan dan diminifikasi menjadi satu berkas `assets/style.css`, menghilangkan permintaan CSS yang memblokir rendering halaman.

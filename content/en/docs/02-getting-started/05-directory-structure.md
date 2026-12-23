@@ -55,7 +55,7 @@ my-project/
 │
 └── .krewire/             # Toolchain state & build artifacts (git-ignored)
     ├── build/            # Default compilation output
-    └── .kiw-build-manifest
+    └── .krw-build-manifest
 ```
 
 ---

@@ -118,11 +118,11 @@ Saat agen terhubung ke `krewire-mcp`, agen memperoleh akses ke resource terstand
 
 | Nama Tool | Parameter | Deskripsi |
 |---|---|---|
-| `kiw_inspect_project` | `{}` | Mengambil konfigurasi lengkap proyek, jenis workload, dan topologi ekosistem. |
-| `kiw_list_routes` | `{}` | Mengekstrak seluruh katalog perutean. |
-| `kiw_make_scaffold` | `kind`, `name` | Membuat perancah `component`, `page`, `handler`, `migration`, `model`, `middleware`, atau `service` secara aman menggunakan generator terverifikasi. |
-| `kiw_get_metrics` | `{}` | Meminta telemetri jumlah goroutine dan konsumsi memori saat itu juga. |
-| `kiw_run_tests` | `pkg` (opsional) | Menjalankan `go test ./...` dan mengembalikan hasil pengujian serta output secara terstruktur. |
+| `krew_inspect_project` | `{}` | Mengambil konfigurasi lengkap proyek, jenis workload, dan topologi ekosistem. |
+| `krew_list_routes` | `{}` | Mengekstrak seluruh katalog perutean. |
+| `krew_make_scaffold` | `kind`, `name` | Membuat perancah `component`, `page`, `handler`, `migration`, `model`, `middleware`, atau `service` secara aman menggunakan generator terverifikasi. |
+| `krew_get_metrics` | `{}` | Meminta telemetri jumlah goroutine dan konsumsi memori saat itu juga. |
+| `krew_run_tests` | `pkg` (opsional) | Menjalankan `go test ./...` dan mengembalikan hasil pengujian serta output secara terstruktur. |
 
 ---
 

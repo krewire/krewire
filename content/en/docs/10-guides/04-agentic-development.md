@@ -118,11 +118,11 @@ When an agent connects to `krewire-mcp`, it gains access to standardized resourc
 
 | Tool Name | Parameters | Description |
 |---|---|---|
-| `kiw_inspect_project` | `{}` | Retrieve full project configuration, workload kind, and ecosystem topology. |
-| `kiw_list_routes` | `{}` | Extract the entire routing catalog. |
-| `kiw_make_scaffold` | `kind`, `name` | Safely scaffold a `component`, `page`, `handler`, `migration`, `model`, `middleware`, or `service` using verified generators. |
-| `kiw_get_metrics` | `{}` | Query live goroutines and memory consumption. |
-| `kiw_run_tests` | `pkg` (optional) | Execute `go test ./...` and return structured test outcome and output. |
+| `krew_inspect_project` | `{}` | Retrieve full project configuration, workload kind, and ecosystem topology. |
+| `krew_list_routes` | `{}` | Extract the entire routing catalog. |
+| `krew_make_scaffold` | `kind`, `name` | Safely scaffold a `component`, `page`, `handler`, `migration`, `model`, `middleware`, or `service` using verified generators. |
+| `krew_get_metrics` | `{}` | Query live goroutines and memory consumption. |
+| `krew_run_tests` | `pkg` (optional) | Execute `go test ./...` and return structured test outcome and output. |
 
 ---
 

@@ -92,7 +92,7 @@ WorkingDirectory=/var/www/app
 ExecStart=/var/www/app/bin/server
 Restart=always
 RestartSec=5
-Environment=KIW_ENV=production
+Environment=KRW_ENV=production
 Environment=APP_ADDR=:8080
 
 # Hardening

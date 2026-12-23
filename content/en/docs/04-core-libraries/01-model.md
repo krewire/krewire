@@ -71,7 +71,7 @@ fmt.Println(errs.FormatTree(err))
 
 ## Environment Resolution (`env`)
 
-`env` owns the environment vocabulary; resolution itself comes from configuration (`env:` via directory conventions or CLI flags, `KIW_ENV`, or `--env`).
+`env` owns the environment vocabulary; resolution itself comes from configuration (`env:` via directory conventions or CLI flags, `KRW_ENV`, or `--env`).
 
 ```go
 import "github.com/krewire/krewire/env"

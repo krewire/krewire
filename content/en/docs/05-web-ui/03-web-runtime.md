@@ -20,8 +20,8 @@ It allows developers to write interactive, reactive client-side widgets in 100% 
 runtime/
 ├── vdom/         # Immutable virtual DOM: VNode, El, Text, Component, Diff, RenderHTML
 ├── component/    # Component model, Fiber scheduler, state hooks, event registry
-├── mount/        # Progressive hydration contract (data-kiw-mount, load, idle, visible)
-├── boot/         # Scans data-kiw-mount markers and hydrates registered components
+├── mount/        # Progressive hydration contract (data-kui-mount, load, idle, visible)
+├── boot/         # Scans data-kui-mount markers and hydrates registered components
 ├── schedule/     # Per-frame render batching (requestAnimationFrame on js/wasm)
 └── build/        # BuildWASM: pure-Go wasm compiler wrapper with content hashing
 ```
@@ -37,10 +37,10 @@ Krewire implements the **Islands Architecture**: pages are rendered statically o
 Mount points emit standard HTML markers:
 
 ```html
-<div data-kiw-mount="Counter"
-     data-kiw-framework="wasm"
-     data-kiw-hydrate="visible"
-     data-kiw-props='{"initial":10}'>
+<div data-kui-mount="Counter"
+     data-kui-framework="wasm"
+     data-kui-hydrate="visible"
+     data-kui-props='{"initial":10}'>
   <!-- Server-rendered fallback HTML -->
   <button class="btn">Count: 10</button>
 </div>
@@ -113,7 +113,7 @@ func (c *Counter) Render() *vdom.VNode {
 
 	return vdom.El("div", map[string]string{"class": "counter"},
 		vdom.El("h2", nil, vdom.Text(fmt.Sprintf("Count: %d", count))),
-		vdom.El("button", map[string]string{"data-kiw-on": "click:inc"}, vdom.Text("Increment")),
+		vdom.El("button", map[string]string{"data-kui-on": "click:inc"}, vdom.Text("Increment")),
 	)
 }
 
@@ -146,7 +146,7 @@ func main() {
 		return &Counter{}
 	})
 
-	// 2. Scan DOM for [data-kiw-mount] markers and mount islands
+	// 2. Scan DOM for [data-kui-mount] markers and mount islands
 	boot.Run()
 }
 ```
@@ -182,4 +182,4 @@ krew build --target wasm
 
 - **Secure (S1)**: WASM executes inside the browser's hermetic WebAssembly sandbox with no direct unsafe memory access. VDOM auto-escapes all text nodes and attribute values to eliminate Cross-Site Scripting (XSS).
 - **Sustainable (S2)**: Zero JavaScript runtime dependencies for pure Go WASM workloads. Progressive island hydration guarantees users download interactive scripts only for sections requiring dynamic behavior.
-- **Scalable (S3)**: Unifies Go WASM, Svelte 5, and Vue 3 under a single declarative island hydration contract (`data-kiw-hydrate`).
+- **Scalable (S3)**: Unifies Go WASM, Svelte 5, and Vue 3 under a single declarative island hydration contract (`data-kui-hydrate`).

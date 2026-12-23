@@ -17,7 +17,7 @@ Krewire ships two separate Model Context Protocol servers. They answer different
 | Where it runs | Hosted at `https://krewire.com/mcp` | On your machine: `krew mcp` |
 | What it knows | Official documentation (EN/ID), the `.kiw` UI component catalog, the ecosystem manifest, architecture rules, scaffolding templates | Your current workspace: project shape, routes, metrics, tests, quality gates |
 | Transports | HTTP+SSE (`GET /mcp` with `Accept: text/event-stream`, legacy `/mcp/sse`), stateless JSON-RPC over HTTP (`POST /mcp`) | stdio (`krew mcp --stdio`) or local HTTP |
-| Tool names | `search_docs`, `get_doc`, … (listed below) | `kiw_*` tools (for example `kiw_inspect_project`, `kiw_verify`) |
+| Tool names | `search_docs`, `get_doc`, … (listed below) | `krew_*` tools (for example `krew_inspect_project`, `krew_verify`) |
 | Limitations | Read-only; cannot see your code; search is lexical | Only sees the workspace it is started in; requires `krew` installed |
 
 This page documents the **remote** server. The local server is described by `krew mcp --help` and the [CLI reference](/docs/cli-reference/commands).
@@ -112,7 +112,7 @@ Every tool is read-only. A successful call returns `isError: false`, a typed obj
 | Prompt | Purpose |
 |---|---|
 | `krewire-architect` | Guidance for building projects with Krewire's zero-config workflow and modular Go packages |
-| `kiw-component-builder` | Guidance for writing accessible `.kiw` components with KrewireCSS and KrewireTS |
+| `kui-component-builder` | Guidance for writing accessible `.kiw` components with KrewireCSS and KrewireTS |
 | `krewire-migrator` | Guidance for code-first Go migrations with `orm/migrate` |
 
 ### Where the data comes from

@@ -67,7 +67,7 @@ function renderSections(packages: RegistryPackage[], activeLang: string): void {
     html += '<div class="flex items-center justify-between gap-4 flex-wrap border-b pb-3">';
     html += '<div class="flex items-center gap-3">';
     html += '<h2 class="text-2xl font-bold">' + esc(meta.label) + "</h2>";
-    html += '<span class="badge badge-primary badge-md" data-kiw-component="Badge"><span class="badge-text">' + list.length + "</span></span>";
+    html += '<span class="badge badge-primary badge-md" data-kui-component="Badge"><span class="badge-text">' + list.length + "</span></span>";
     html += "</div>";
     html += '<code class="text-xs text-muted break-all">' + esc(meta.hint) + "</code>";
     html += "</div>";
@@ -76,9 +76,9 @@ function renderSections(packages: RegistryPackage[], activeLang: string): void {
       const srcLink = pkg.repo_url
         ? '<a href="' + esc(pkg.repo_url) + '" target="_blank" rel="noopener" class="text-xs font-semibold hover:underline shrink-0">Source ↗</a>'
         : "";
-      html += '<article class="card p-5 grid gap-3 min-w-0 overflow-hidden" data-kiw-component="Card">';
+      html += '<article class="card p-5 grid gap-3 min-w-0 overflow-hidden" data-kui-component="Card">';
       html += '<div class="flex items-center justify-between gap-2 min-w-0">';
-      html += '<span class="badge badge-neutral badge-sm" data-kiw-component="Badge"><span class="badge-text">' + esc(pkg.version) + "</span></span>";
+      html += '<span class="badge badge-neutral badge-sm" data-kui-component="Badge"><span class="badge-text">' + esc(pkg.version) + "</span></span>";
       html += srcLink + "</div>";
       html += '<h3 class="font-bold text-base break-all">' + esc(pkg.name) + "</h3>";
       html += '<p class="text-sm text-muted">' + esc(pkg.description || "") + "</p>";

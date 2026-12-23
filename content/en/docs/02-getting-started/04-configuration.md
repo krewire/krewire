@@ -245,13 +245,13 @@ Runtime configuration can be overridden using environment variables without modi
 
 | Variable | Values | Description |
 | :--- | :--- | :--- |
-| `KIW_ENV` | `local`, `production`, `testing` | Sets active environment profile. |
-| `KIW_DEBUG` | `true`, `false`, `1`, `0` | Enables verbose debug logging and diagnostics. |
+| `KRW_ENV` | `local`, `production`, `testing` | Sets active environment profile. |
+| `KRW_DEBUG` | `true`, `false`, `1`, `0` | Enables verbose debug logging and diagnostics. |
 
 Example:
 
 ```bash
-KIW_ENV=production KIW_DEBUG=false krew run
+KRW_ENV=production KRW_DEBUG=false krew run
 ```
 
 ---

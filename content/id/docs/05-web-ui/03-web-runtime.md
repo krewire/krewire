@@ -20,8 +20,8 @@ Pustaka ini memungkinkan pengembang menulis widget sisi klien yang interaktif da
 runtime/
 ├── vdom/         # Virtual DOM immutable: VNode, El, Text, Component, Diff, RenderHTML
 ├── component/    # Model komponen, penjadwal Fiber, hooks state, registri event
-├── mount/        # Kontrak hidrasi progresif (data-kiw-mount, load, idle, visible)
-├── boot/         # Memindai penanda data-kiw-mount dan menghidrasi komponen terdaftar
+├── mount/        # Kontrak hidrasi progresif (data-kui-mount, load, idle, visible)
+├── boot/         # Memindai penanda data-kui-mount dan menghidrasi komponen terdaftar
 ├── schedule/     # Pengelompokan render per-frame (requestAnimationFrame pada js/wasm)
 └── build/        # BuildWASM: pembungkus kompilator pure-Go wasm dengan hashing konten
 ```
@@ -37,10 +37,10 @@ Krewire menerapkan **Arsitektur Kepulauan (Islands Architecture)**: halaman dire
 Titik pemasangan (mount point) memancarkan penanda HTML standar:
 
 ```html
-<div data-kiw-mount="Counter"
-     data-kiw-framework="wasm"
-     data-kiw-hydrate="visible"
-     data-kiw-props='{"initial":10}'>
+<div data-kui-mount="Counter"
+     data-kui-framework="wasm"
+     data-kui-hydrate="visible"
+     data-kui-props='{"initial":10}'>
   <!-- HTML cadangan hasil render server -->
   <button class="btn">Hitungan: 10</button>
 </div>
@@ -113,7 +113,7 @@ func (c *Counter) Render() *vdom.VNode {
 
 	return vdom.El("div", map[string]string{"class": "counter"},
 		vdom.El("h2", nil, vdom.Text(fmt.Sprintf("Hitungan: %d", count))),
-		vdom.El("button", map[string]string{"data-kiw-on": "click:inc"}, vdom.Text("Tambah")),
+		vdom.El("button", map[string]string{"data-kui-on": "click:inc"}, vdom.Text("Tambah")),
 	)
 }
 
@@ -146,7 +146,7 @@ func main() {
 		return &Counter{}
 	})
 
-	// 2. Memindai DOM untuk penanda [data-kiw-mount] dan menghidrasi pulau
+	// 2. Memindai DOM untuk penanda [data-kui-mount] dan menghidrasi pulau
 	boot.Run()
 }
 ```
@@ -182,4 +182,4 @@ krew build --target wasm
 
 - **Aman (S1 - Secure)**: WASM dieksekusi di dalam sandbox hermetik peramban WebAssembly tanpa akses memori langsung yang tidak aman. VDOM meng-escape otomatis semua simpul teks dan nilai atribut untuk mencegah XSS.
 - **Berkelanjutan (S2 - Sustainable)**: Nol dependensi runtime JavaScript untuk beban kerja Go WASM murni. Hidrasi pulau progresif menjamin pengguna hanya mengunduh skrip interaktif untuk bagian halaman yang benar-benar membutuhkan dinamisme.
-- **Skalabel (S3 - Scalable)**: Menyatukan Go WASM, Svelte 5, dan Vue 3 di bawah satu kontrak hidrasi deklaratif yang seragam (`data-kiw-hydrate`).
+- **Skalabel (S3 - Scalable)**: Menyatukan Go WASM, Svelte 5, dan Vue 3 di bawah satu kontrak hidrasi deklaratif yang seragam (`data-kui-hydrate`).

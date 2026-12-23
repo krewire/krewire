@@ -55,7 +55,7 @@ my-project/
 │
 └── .krewire/             # Status toolchain & artefak build (diabaikan oleh git)
     ├── build/            # Output kompilasi default
-    └── .kiw-build-manifest
+    └── .krw-build-manifest
 ```
 
 ---

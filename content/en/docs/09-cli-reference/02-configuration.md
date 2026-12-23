@@ -22,7 +22,7 @@ project:
 
 title: "My Service"             # Site/book title
 author: "Krewire Team"          # Site/book author
-env: "local"                    # local, production, testing (KIW_ENV overrides)
+env: "local"                    # local, production, testing (KRW_ENV overrides)
 
 # 2. Content Input
 input: "content"                # Content directory for site and book workloads
@@ -94,7 +94,7 @@ A pre-scaffold bootstrap project is in a `pre-init` state until `krew init` equi
 | `author` | String | — | Author shown in book pages and metadata. |
 | `version` | String | `project.version` | Product version injected as `.Version`. |
 | `env` | String | `local` | Target environment (`local`, `production`, `testing`). |
-| `debug` | Bool | `false` | Enable debug mode (`KIW_DEBUG` overrides). |
+| `debug` | Bool | `false` | Enable debug mode (`KRW_DEBUG` overrides). |
 | `input` | String | `content` | Content directory for site and book workloads. |
 | `nav` | Array | `[]` | Navbar links (`text` + `url`). |
 | `footer` | String | — | Footer text. |
@@ -232,7 +232,7 @@ DATABASE_URL=postgres://user:pass@localhost:5432/db
 LOG_LEVEL=debug
 ```
 
-`KIW_ENV` and `KIW_DEBUG` are read directly from the environment and take
+`KRW_ENV` and `KRW_DEBUG` are read directly from the environment and take
 precedence over the `env:` and `debug:` keys via directory conventions or CLI flags.
 
 The dev server port is **not** an environment variable. The listen address

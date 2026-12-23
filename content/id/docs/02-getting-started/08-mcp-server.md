@@ -17,7 +17,7 @@ Krewire menyediakan dua server Model Context Protocol yang terpisah. Keduanya me
 | Lokasi | Di-host di `https://krewire.com/mcp` | Di mesin Anda: `krew mcp` |
 | Yang diketahui | Dokumentasi resmi (EN/ID), katalog komponen UI `.kiw`, manifes ekosistem, aturan arsitektur, templat scaffolding | Workspace Anda saat ini: bentuk proyek, rute, metrik, tes, quality gate |
 | Transport | HTTP+SSE (`GET /mcp` with `Accept: text/event-stream`, legacy `/mcp/sse`), JSON-RPC stateless lewat HTTP (`POST /mcp`) | stdio (`krew mcp --stdio`) atau HTTP lokal |
-| Nama tool | `search_docs`, `get_doc`, … (tercantum di bawah) | Tool `kiw_*` (misalnya `kiw_inspect_project`, `kiw_verify`) |
+| Nama tool | `search_docs`, `get_doc`, … (tercantum di bawah) | Tool `krew_*` (misalnya `krew_inspect_project`, `krew_verify`) |
 | Batasan | Hanya-baca; tidak dapat melihat kode Anda; pencarian bersifat leksikal | Hanya melihat workspace tempat ia dijalankan; memerlukan `krew` terpasang |
 
 Halaman ini mendokumentasikan server **remote**. Server lokal dijelaskan oleh `krew mcp --help` dan [referensi CLI](/id/docs/cli-reference/commands).
@@ -112,7 +112,7 @@ Semua tool bersifat hanya-baca. Panggilan yang berhasil mengembalikan `isError: 
 | Prompt | Fungsi |
 |---|---|
 | `krewire-architect` | Panduan membangun proyek dengan alur kerja zero-config dan paket Go modular Krewire |
-| `kiw-component-builder` | Panduan menulis komponen `.kiw` yang aksesibel dengan KrewireCSS dan KrewireTS |
+| `kui-component-builder` | Panduan menulis komponen `.kiw` yang aksesibel dengan KrewireCSS dan KrewireTS |
 | `krewire-migrator` | Panduan migrasi Go code-first dengan `orm/migrate` |
 
 ### Asal data
