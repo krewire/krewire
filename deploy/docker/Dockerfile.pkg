@@ -1,5 +1,5 @@
 FROM alpine:3.21
-COPY .krewire/build/bin/krewire-pkg /usr/local/bin/krewire-pkg
-COPY pkg-site/.krewire/build /srv/pkg-site
+COPY apps/pkg/.krewire/build/bin/krewire-pkg /usr/local/bin/krewire-pkg
+COPY apps/pkg/.krewire/build /srv/pkg-site
 EXPOSE 8096
 ENTRYPOINT ["/usr/local/bin/krewire-pkg"]

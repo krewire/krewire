@@ -10,7 +10,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CORE = os.environ.get("KREWIRE_DIR") or os.path.join(os.path.dirname(ROOT), "krewire")
 STARTER = os.path.join(CORE, "templates", "new", "store")
-GUIDE = {loc: os.path.join(ROOT, "content", loc, "docs", "10-guides", "08-build-an-online-store.md") for loc in ("en", "id")}
+GUIDE = {loc: os.path.join(ROOT, "apps", "docs", "content", loc, "docs", "10-guides", "08-build-an-online-store.md") for loc in ("en", "id")}
 
 
 def read(path):

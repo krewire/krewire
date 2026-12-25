@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Bangun Aplikasi Fullstack dalam 15 Menit — krewire</title>
+<link rel="stylesheet" href="/id/assets/krewire.css?v=3f0b27b6">
+</head>
+<body>
+<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav class="container">
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/id/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="323 412 614 433" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="https://krewire.com">Home</a>
+      <a class="nav-link" href="https://course.krewire.com">Courses</a>
+      <a class="nav-link" href="https://pkg.krewire.com">Packages</a>
+      <a class="nav-link nav-link-github" href="https://github.com/krewire" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">ID</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="container layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+    <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all" style="flex-shrink:0;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+    </button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="143">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Progres Belajar</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">Navigasi</div>
+    <div class="sidebar-mobile-nav-links">
+      <a class="sidebar-nav-link" href="https://krewire.com"><span>Home</span></a>
+      <a class="sidebar-nav-link" href="https://course.krewire.com"><span>Courses</span></a>
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com"><span>Packages</span></a>
+      <a class="sidebar-nav-link sidebar-nav-github" href="https://github.com/krewire" target="_blank" rel="noopener"><span>GitHub</span><span class="ext-icon">↗</span></a>
+    </div>
+  </div>
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Ikhtisar</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Ikhtisar">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Mengapa Krewire?</span></a>
+            
+          
+            
+            <a href="/id/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Filosofi</span></a>
+            
+          
+            
+            <a href="/id/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Krewire Workloads</span></a>
+            
+          
+            
+            <a href="/id/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Upgrade</span></a>
+            
+          
+            
+            <a href="/id/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Lisensi</span></a>
+            
+          
+            
+            <a href="/id/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Berkontribusi</span></a>
+            
+          
+            
+            <a href="/id/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+            
+            <a href="/id/overview/release-notes" class="toc-sub"><span class="num">1.8</span> <span class="toc-text">Catatan Rilis</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Memulai (Getting Started)</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Memulai (Getting Started)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/id/getting-started/fullstack-app-tutorial" class="toc-sub active"><span class="num">2.2</span> <span class="toc-text">Bangun Aplikasi Fullstack dalam 15 Menit</span></a>
+            
+          
+            
+            <a href="/id/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Instalasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/configuration" class="toc-sub"><span class="num">2.4</span> <span class="toc-text">Konfigurasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Struktur Direktori</span></a>
+            
+          
+            
+            <a href="/id/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Pengembangan Agentik</span></a>
+            
+          
+            
+            <a href="/id/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Server Model Context Protocol (MCP)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/krewire-libraries" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Membangun Aplikasi dengan Krewire Libraries</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workload Mendalam</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workload Mendalam">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Monolit Fullstack (`app`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Generator Situs Statis (`site`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Buku Dokumentasi (`book`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Worker Latar Belakang (`worker`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Infrastruktur Cloud sebagai Kode (`infra`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Pustaka Inti &amp; Fondasi</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Inti &amp; Fondasi">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Model Workload &amp; Primitif Domain (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Supervisi Siklus Hidup &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Konfigurasi Deklaratif (`config`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Validasi Struct Deklaratif (`validation`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Pola Resiliensi &amp; Circuit Breaker (`resilience`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Utilitas Pengujian &amp; Asersi (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Pustaka Web &amp; UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Web &amp; UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; Perutean HTTP (`web`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Wadah Aplikasi &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/ui" class="toc-sub"><span class="num">5.4</span> <span class="toc-text">Komponen Web UI &amp; Design System</span></a>
+            
+          
+            
+            <a href="/id/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Toolkit Terminal UI (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/id/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Katalog Komponen Krewire UI</span></a>
+                <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Katalog Komponen Krewire UI">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/id/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/id/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/id/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/id/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/id/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/id/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/id/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/id/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/id/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/id/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/id/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/id/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/id/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/id/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/id/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/id/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/id/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/id/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/id/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/id/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/id/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/id/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/id/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/id/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/id/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/id/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/id/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/id/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/id/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/id/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/id/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/id/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/id/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/id/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/id/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/id/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/id/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/id/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/id/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/id/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/id/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/id/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/id/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/id/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/id/ui/components/ecosystem" class="toc-sub nested"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/id/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/id/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/id/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/id/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/id/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/id/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/id/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/id/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/id/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/id/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/id/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/id/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/id/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/id/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/id/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/id/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/id/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/id/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/id/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/id/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/id/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Penyimpanan &amp; Layanan</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Penyimpanan &amp; Layanan">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Penyimpanan Objek Multi-Driver (`storage`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Sistem Berkas Virtual &amp; I/O Atomik (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Cache Multi-Driver (`cache`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Mailer Transaksional (`mail`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Gateway Pembayaran Indonesia (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Keamanan &amp; Platform Ekosistem</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Keamanan &amp; Platform Ekosistem">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Kontrol Keamanan &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Primitif Autentikasi (`auth`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Platform Identitas &amp; Autentikasi Enterprise (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Sistem Terdistribusi (`cloud`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Platform Hybrid PaaS (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agen Otonom (`ai`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Mesin Agen AI Otonom</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">Workspace Virtual Native AI (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">Referensi CLI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Referensi CLI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Katalog Perintah</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Skema Konfigurasi (konvensi *zero-configuration*)</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Otomasi Tugas &amp; Skrip</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Panduan &amp; Praktik Terbaik</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Panduan &amp; Praktik Terbaik">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Lisensi</span></a>
+            
+          
+            
+            <a href="/id/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operasional</span></a>
+            
+          
+            
+            <a href="/id/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Pengembangan Berbasis Agen Otonom</span></a>
+            
+          
+            
+            <a href="/id/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">PaaS Hibrida &amp; Cloud Terkelola (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Jembatan Poliglot &amp; Proyek Eksisting</span></a>
+            
+          
+            
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            
+          
+            
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Membangun Toko Online</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Pendalaman Arsitektur (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pendalaman Arsitektur (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Piramida Berlapis &amp; Invarian</span></a>
+            
+          
+            
+            <a href="/id/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">DAG Ekosistem</span></a>
+            
+          
+            
+            <a href="/id/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Level Cakupan</span></a>
+            
+          
+            
+            <a href="/id/architecture/data-flow" class="toc-sub"><span class="num">11.4</span> <span class="toc-text">Alur Data: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/id/">Home</a><span class="sep">/</span><a href="/id/getting-started">Memulai (Getting Started)</a><span class="sep">/</span><span class="current">Bangun Aplikasi Fullstack dalam 15 Menit</span>
+    </nav>
+    
+    
+    <section class="learning-guide" aria-label="Panduan Belajar">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
+          <span class="lg-pill lg-step">Pelajaran 12 dari 143</span>
+          <span class="lg-pill lg-time">~10 menit baca</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/getting-started/fullstack-app-tutorial" data-progress-toggle="/id/getting-started/fullstack-app-tutorial" data-progress-title="Bangun Aplikasi Fullstack dalam 15 Menit" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Tandai selesai</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Peta bagian pelajaran ini</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/9</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#langkah-1-scaffold-aplikasi" class="lg-section-link" data-section-id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a></li><li><a href="#langkah-2-model-repository-dan-migrasi" class="lg-section-link" data-section-id="langkah-2-model-repository-dan-migrasi">Langkah 2: Model, Repository, dan Migrasi</a></li><li><a href="#langkah-3-tambahkan-query-domain" class="lg-section-link" data-section-id="langkah-3-tambahkan-query-domain">Langkah 3: Tambahkan Query Domain</a></li><li><a href="#langkah-4-buat-view-kiw" class="lg-section-link" data-section-id="langkah-4-buat-view-kiw">Langkah 4: Buat View .kiw</a></li><li><a href="#langkah-5-controller-validasi-csrf-dan-wiring-aplikasi" class="lg-section-link" data-section-id="langkah-5-controller-validasi-csrf-dan-wiring-aplikasi">Langkah 5: Controller, Validasi, CSRF, dan Wiring Aplikasi</a></li><li><a href="#langkah-6-jalankan-dan-uji" class="lg-section-link" data-section-id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a></li><li><a href="#langkah-7-build-dan-deploy" class="lg-section-link" data-section-id="langkah-7-build-dan-deploy">Langkah 7: Build dan Deploy</a></li><li><a href="#ringkasan" class="lg-section-link" data-section-id="ringkasan">Ringkasan</a></li><li><a href="#langkah-berikutnya" class="lg-section-link" data-section-id="langkah-berikutnya">Langkah Berikutnya</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="chapter"><h1 id="bangun-aplikasi-fullstack-dalam-15-menit">Bangun Aplikasi Fullstack dalam 15 Menit</h1>
+<nav class="track-crumbs" aria-label="Jalur pemula">
+<span class="track-crumbs-label">Jalur pemula</span>
+<ol>
+<li><a href="/id/">Pilih jalur</a></li>
+<li><a href="/id/getting-started">Memulai</a></li>
+<li><a href="/id/getting-started/quickstart">1 · Quickstart</a></li>
+<li aria-current="step"><span>2 · Aplikasi fullstack</span></li>
+<li><a href="/id/getting-started/dsl">3 · DSL .kiw</a></li>
+</ol>
+</nav>
+<p>Anda akan membangun <strong>todo-app</strong>, aplikasi pengelola tugas dengan SQLite, validasi di sisi server, proteksi CSRF di setiap form, view <code>.kiw</code> dengan komponen Krewire UI, dan satu binary siap deploy.</p>
+<div class="overview-grid">
+  <div class="chapter-card">
+    <p class="chapter-card-desc"><b>Waktu:</b> sekitar 15 menit.<br><b>Kebutuhan:</b> Go 1.27.3+, <code>krew</code> (lihat <a href="/id/getting-started/quickstart">Quickstart</a>), dan koneksi jaringan untuk <code>go get</code>.<br><b>Yang dipelajari:</b> <code>krew new --app</code>, <code>krew make</code>, <code>orm/repository</code>, migrasi, view <code>.kiw</code>, controller, <code>validation</code>, proteksi CSRF otomatis, dan <code>krew build</code>.</p>
+  </div>
+<p></div></p>
+<hr>
+<h2 id="langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</h2>
+<pre><code class="language-bash">krew new todo-app --app
+cd todo-app
+</code></pre>
+<p>Berikut struktur akhir proyek yang akan Anda bangun pada langkah-langkah berikutnya:</p>
+<pre><code class="language-text">todo-app/
+├── main.go                           # bootstrap aplikasi, route, dan startup server
+├── krewire.yaml                      # konfigurasi proyek
+├── .env                              # variabel lingkungan (DATABASE_URL, PORT)
+├── migrations/                       # migrasi SQL bertimestamp
+│   └── embed.go
+├── views/
+│   └── tasks/
+│       └── index.kiw                 # template papan tugas
+└── app/
+    └── modules/
+        └── tasks/
+            ├── model.go              # struct domain Task
+            ├── repository.go         # query database melalui Krewire ORM
+            └── controller.go         # handler HTTP dan render view
+</code></pre>
+<p>Jalankan scaffold sekali untuk memastikan lingkungan siap:</p>
+<pre><code class="language-bash">krew dev
+</code></pre>
+<p>Buka <a href="http://localhost:8080">http://localhost:8080</a>, lalu hentikan server dengan <code>Ctrl+C</code>.</p>
+<hr>
+<h2 id="langkah-2-model-repository-dan-migrasi">Langkah 2: Model, Repository, dan Migrasi</h2>
+<h3 id="21-tambahkan-driver-sqlite">2.1 Tambahkan driver SQLite</h3>
+<pre><code class="language-bash">go get modernc.org/sqlite@latest
+</code></pre>
+<h3 id="22-scaffold-modul-domain">2.2 Scaffold modul domain</h3>
+<p>Buat model, repository, dan migrasi SQL dalam satu perintah:</p>
+<pre><code class="language-bash">krew make resource Task
+</code></pre>
+<p>Perintah ini membuat <code>app/modules/tasks/model.go</code>, <code>app/modules/tasks/repository.go</code>, dan file migrasi bertimestamp.</p>
+<p>Perbarui <code>app/modules/tasks/model.go</code>:</p>
+<pre><code class="language-go">package tasks
+
+import &#34;time&#34;
+
+type Task struct {
+	ID        int64     `json:&#34;id&#34;`
+	Title     string    `json:&#34;title&#34;`
+	Done      bool      `json:&#34;done&#34;`
+	CreatedAt time.Time `json:&#34;created_at&#34;`
+}
+</code></pre>
+<p>Perbarui <code>app/modules/tasks/repository.go</code>:</p>
+<pre><code class="language-go">package tasks
+
+import (
+	&#34;pkg.krewire.com/go/data/orm&#34;
+	&#34;pkg.krewire.com/go/data/orm/repository&#34;
+)
+
+const tasksTable = &#34;tasks&#34;
+
+type Repository struct {
+	*repository.BaseRepository[Task]
+}
+
+func NewRepository(db *orm.DB) *Repository {
+	return &amp;Repository{
+		BaseRepository: repository.New[Task](db, tasksTable),
+	}
+}
+</code></pre>
+<h3 id="23-tulis-migrasi">2.3 Tulis migrasi</h3>
+<p>Lengkapi file <code>migrations/&lt;timestamp&gt;_create_tasks.sql</code> yang dihasilkan:</p>
+<pre><code class="language-sql">-- +up
+CREATE TABLE IF NOT EXISTS tasks (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  title      TEXT     NOT NULL,
+  done       INTEGER  NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL
+);
+
+-- +down
+DROP TABLE IF EXISTS tasks;
+</code></pre>
+<p>Sematkan direktori migrasi dengan <code>migrations/embed.go</code>:</p>
+<pre><code class="language-go">package migrations
+
+import &#34;embed&#34;
+
+//go:embed *.sql
+var Files embed.FS
+</code></pre>
+<h3 id="24-konfigurasi-env">2.4 Konfigurasi <code>.env</code></h3>
+<p>Atur <code>DATABASE_URL</code> di <code>.env</code>:</p>
+<pre><code class="language-env">DATABASE_URL=sqlite://./todo.db
+PORT=8080
+</code></pre>
+<p>Kelola perubahan skema dengan <code>krew</code>:</p>
+<pre><code class="language-bash">krew make migration add_due_date   # buat file migrasi baru bertimestamp
+krew migrate up                    # jalankan migrasi yang belum diterapkan
+krew migrate status                # lihat migrasi yang sudah dan belum diterapkan
+krew migrate down                  # rollback migrasi terakhir (alias: rollback)
+krew migrate reset                 # rollback semua migrasi yang telah diterapkan
+krew migrate refresh               # rollback semua lalu jalankan ulang migrasi
+krew migrate fresh                 # hapus semua migrasi lalu jalankan ulang dari awal
+krew migrate redo                  # rollback lalu terapkan ulang migrasi terakhir
+</code></pre>
+<hr>
+<h2 id="langkah-3-tambahkan-query-domain">Langkah 3: Tambahkan Query Domain</h2>
+<p>Tambahkan query khusus tugas pada <code>app/modules/tasks/repository.go</code>:</p>
+<pre><code class="language-go">func (r *Repository) List(ctx context.Context) ([]*Task, error) {
+	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
+		return q.OrderBy(&#34;done&#34;, &#34;ASC&#34;).OrderBy(&#34;id&#34;, &#34;DESC&#34;)
+	})
+}
+
+func (r *Repository) Toggle(ctx context.Context, id int64) error {
+	t, err := r.FindByID(ctx, id)
+	if err != nil {
+		return err
+	}
+	t.Done = !t.Done
+	return r.Update(ctx, t)
+}
+</code></pre>
+<hr>
+<h2 id="langkah-4-buat-view-kiw">Langkah 4: Buat View <code>.kiw</code></h2>
+<p>Buat <code>views/tasks/index.kiw</code>:</p>
+<pre><code class="language-html">&lt;main class=&#34;board&#34;&gt;
+  &lt;header class=&#34;board-head&#34;&gt;
+    &lt;h1&gt;{title}&lt;/h1&gt;
+    &lt;Badge variant=&#34;primary&#34; text={summary} /&gt;
+  &lt;/header&gt;
+
+  {#if error}
+  &lt;Alert variant=&#34;error&#34; title=&#34;Task not saved&#34; message={error} /&gt;
+  {/if}
+
+  &lt;form method=&#34;post&#34; action=&#34;/tasks&#34; class=&#34;task-form&#34;&gt;
+    &lt;Input name=&#34;title&#34; id=&#34;title&#34; label=&#34;Tugas baru&#34; placeholder=&#34;Tulis catatan rilis&#34; value={draft} /&gt;
+    &lt;Button type=&#34;submit&#34; variant=&#34;primary&#34; text=&#34;Tambah tugas&#34; /&gt;
+  &lt;/form&gt;
+
+  &lt;ul class=&#34;task-list&#34;&gt;
+    {#each tasks as task}
+    &lt;li class=&#34;task-row&#34;&gt;
+      &lt;form method=&#34;post&#34; action=&#34;/tasks/{task.ID}/toggle&#34;&gt;
+        &lt;button type=&#34;submit&#34; class=&#34;task-check&#34; aria-label=&#34;Ubah status tugas&#34;&gt;{#if task.Done}✓{:else}○{/if}&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;span class=&#34;task-title&#34;&gt;{task.Title}&lt;/span&gt;
+      {#if task.Done}&lt;Badge variant=&#34;success&#34; size=&#34;sm&#34; text=&#34;selesai&#34; /&gt;{/if}
+      &lt;form method=&#34;post&#34; action=&#34;/tasks/{task.ID}/delete&#34;&gt;
+        &lt;Button type=&#34;submit&#34; variant=&#34;ghost&#34; size=&#34;sm&#34; text=&#34;Hapus&#34; /&gt;
+      &lt;/form&gt;
+    &lt;/li&gt;
+    {:else}
+    &lt;li class=&#34;task-empty&#34;&gt;Belum ada tugas. Tambahkan tugas pertama Anda di atas.&lt;/li&gt;
+    {/each}
+  &lt;/ul&gt;
+
+  &lt;Card title=&#34;Cara kerja halaman ini&#34; variant=&#34;default&#34;&gt;
+    &lt;p&gt;GET /tasks mengambil data dari SQLite lalu merender view ini. Setiap form dikirim ke aksi controller yang tervalidasi.&lt;/p&gt;
+  &lt;/Card&gt;
+&lt;/main&gt;
+
+&lt;style&gt;
+.board { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; display: grid; gap: 1.25rem; }
+.board-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.board-head h1 { margin: 0; font-size: 1.75rem; }
+.task-form { display: grid; gap: 0.75rem; justify-items: start; }
+.task-form .field-group { width: 100%; }
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.task-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.8rem; border: 2px solid var(--border, #0B1F3B); border-radius: 10px; }
+.task-row form { margin: 0; }
+.task-title { flex: 1; }
+.task-check { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--border, #0B1F3B); background: transparent; color: inherit; cursor: pointer; font-weight: 800; }
+.task-empty { opacity: 0.7; padding: 0.6rem 0; }
+&lt;/style&gt;
+</code></pre>
+<ul>
+<li><code>{title}</code>, <code>{summary}</code>, <code>{token}</code>, dan <code>{draft}</code> membaca field yang diekspor pada data view (<code>Title</code>, <code>Summary</code>, <code>Token</code>, <code>Draft</code>).</li>
+<li><code>{#each tasks as task} … {:else} … {/each}</code> melakukan iterasi atas daftar tugas dan menampilkan kondisi kosong saat belum ada data.</li>
+<li>Oper data request ke komponen Krewire UI melalui props (<code>text={summary}</code>, <code>value={draft}</code>, <code>message={error}</code>). Lihat semua komponen di <a href="/id/ui/components">katalog UI</a>.</li>
+</ul>
+<hr>
+<h2 id="langkah-5-controller-validasi-csrf-dan-wiring-aplikasi">Langkah 5: Controller, Validasi, CSRF, dan Wiring Aplikasi</h2>
+<h3 id="51-buat-controller">5.1 Buat controller</h3>
+<p>Buat <code>app/modules/tasks/controller.go</code>:</p>
+<pre><code class="language-go">package tasks
+
+import (
+	&#34;net/http&#34;
+	&#34;net/url&#34;
+	&#34;strconv&#34;
+	&#34;strings&#34;
+	&#34;time&#34;
+
+	&#34;pkg.krewire.com/go/security/validation&#34;
+	&#34;pkg.krewire.com/go/web/router&#34;
+	web &#34;pkg.krewire.com/go/web/server&#34;
+)
+
+type Controller struct {
+	web.BaseController
+	repo *Repository
+}
+
+func NewController(repo *Repository) *Controller {
+	return &amp;Controller{repo: repo}
+}
+
+func (c *Controller) Register(r *router.Router) {
+	r.Get(&#34;/&#34;, c.Index)
+	r.Post(&#34;/&#34;, c.Create)
+	r.Post(&#34;/{id}/toggle&#34;, c.Toggle)
+	r.Post(&#34;/{id}/delete&#34;, c.Delete)
+}
+
+type viewData struct {
+	Title   string
+	Tasks   []*Task
+	Summary string
+	Error   string
+	Draft   string
+}
+
+type createInput struct {
+	Title string `validate:&#34;required,max=120&#34;`
+}
+
+func (c *Controller) Index(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	list, err := c.repo.List(r.Context())
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	open := 0
+	for _, t := range list {
+		if !t.Done {
+			open++
+		}
+	}
+	c.Render(w, &#34;tasks/index&#34;, viewData{
+		Title:   &#34;Tasks&#34;,
+		Tasks:   list,
+		Summary: strconv.Itoa(open) + &#34; terbuka&#34;,
+		Error:   r.URL.Query().Get(&#34;error&#34;),
+		Draft:   r.URL.Query().Get(&#34;title&#34;),
+	})
+}
+
+func (c *Controller) Create(w http.ResponseWriter, r *http.Request, _ router.Params) {
+	in := createInput{Title: strings.TrimSpace(r.PostFormValue(&#34;title&#34;))}
+	if err := validation.Struct(&amp;in); err != nil {
+		msg := &#34;Judul wajib diisi.&#34;
+		if in.Title != &#34;&#34; {
+			msg = &#34;Judul maksimal 120 karakter.&#34;
+		}
+		q := url.Values{&#34;error&#34;: {msg}, &#34;title&#34;: {in.Title}}
+		http.Redirect(w, r, &#34;/tasks?&#34;+q.Encode(), http.StatusSeeOther)
+		return
+	}
+	t := &amp;Task{Title: in.Title, CreatedAt: time.Now().UTC()}
+	if err := c.repo.Create(r.Context(), t); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
+}
+
+func (c *Controller) Toggle(w http.ResponseWriter, r *http.Request, p router.Params) {
+	id, err := strconv.ParseInt(p[&#34;id&#34;], 10, 64)
+	if err != nil {
+		http.Error(w, &#34;id tugas tidak valid&#34;, http.StatusBadRequest)
+		return
+	}
+	if err := c.repo.Toggle(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
+}
+
+func (c *Controller) Delete(w http.ResponseWriter, r *http.Request, p router.Params) {
+	id, err := strconv.ParseInt(p[&#34;id&#34;], 10, 64)
+	if err != nil {
+		http.Error(w, &#34;id tugas tidak valid&#34;, http.StatusBadRequest)
+		return
+	}
+	if err := c.repo.Delete(r.Context(), id); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, &#34;/tasks&#34;, http.StatusSeeOther)
+}
+</code></pre>
+<ul>
+<li><strong>Validasi:</strong> <code>validation.Struct</code> memeriksa aturan <code>required,max=120</code>. Input dipangkas dengan <code>strings.TrimSpace</code> agar input berisi spasi saja ditolak.</li>
+<li><strong>Post/Redirect/Get:</strong> Setiap <code>POST</code> merespons dengan <code>303 See Other</code>, mengembalikan pesan error dan draf judul melalui parameter query.</li>
+<li><strong>CSRF:</strong> Aktif otomatis pada <code>app.New(...)</code> — mengatur cookie <code>XSRF-TOKEN</code> pada request <code>GET</code>, menyuntikkan field tersembunyi <code>csrf_token</code> otomatis melalui <code>app.RenderView</code>, dan menolak <code>POST</code> tidak valid dengan <code>403 Forbidden</code>. Set <code>DisableCSRF: true</code> di <code>app.Config</code> untuk aplikasi khusus API.</li>
+</ul>
+<h3 id="52-hubungkan-aplikasi-di-maingo">5.2 Hubungkan aplikasi di <code>main.go</code></h3>
+<p>Ganti isi <code>main.go</code>:</p>
+<pre><code class="language-go">package main
+
+import (
+	&#34;context&#34;
+	&#34;log&#34;
+	&#34;net/http&#34;
+
+	_ &#34;modernc.org/sqlite&#34;
+	app &#34;pkg.krewire.com/go/app&#34;
+	&#34;pkg.krewire.com/go/web/router&#34;
+
+	&#34;todo-app/app/modules/tasks&#34;
+	&#34;todo-app/migrations&#34;
+)
+
+func buildApp(ctx context.Context) (*app.Application, error) {
+	a := app.New(app.Config{Name: &#34;todo-app&#34;}).
+		WithMigrations(migrations.Files)
+
+	if err := a.Boot(ctx); err != nil {
+		return nil, err
+	}
+
+	repo := tasks.NewRepository(a.DB())
+	a.RegisterController(&#34;/tasks&#34;, tasks.NewController(repo))
+	a.Route(func(r *router.Router) {
+		r.Get(&#34;/&#34;, func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+			http.Redirect(w, req, &#34;/tasks&#34;, http.StatusFound)
+		})
+	})
+	return a, nil
+}
+
+func main() {
+	ctx := context.Background()
+	a, err := buildApp(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := a.Run(ctx); err != nil {
+		log.Fatal(err)
+	}
+}
+</code></pre>
+<hr>
+<h2 id="langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</h2>
+<p>Jalankan aplikasi:</p>
+<pre><code class="language-bash">go mod tidy
+krew dev
+</code></pre>
+<p>Buka <a href="http://localhost:8080">http://localhost:8080</a>, tambahkan tugas, kirim judul kosong untuk menguji validasi, ubah status tugas, lalu hapus tugas.</p>
+<p>Uji proteksi CSRF dari terminal lain:</p>
+<pre><code class="language-bash">curl -i -d title=Hack http://localhost:8080/tasks
+</code></pre>
+<pre><code class="language-text">HTTP/1.1 403 Forbidden
+...
+{&#34;code&#34;:&#34;forbidden&#34;,&#34;message&#34;:&#34;csrf token mismatch&#34;}
+</code></pre>
+<p>Tambahkan pengujian end-to-end pada <code>main_test.go</code>:</p>
+<pre><code class="language-go">package main
+
+import (
+	&#34;context&#34;
+	&#34;net/http&#34;
+	&#34;net/http/httptest&#34;
+	&#34;net/url&#34;
+	&#34;path/filepath&#34;
+	&#34;regexp&#34;
+	&#34;strings&#34;
+	&#34;testing&#34;
+)
+
+func TestTaskFlow(t *testing.T) {
+	t.Setenv(&#34;DATABASE_URL&#34;, &#34;sqlite://&#34;+filepath.Join(t.TempDir(), &#34;test.db&#34;))
+
+	a, err := buildApp(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Shutdown(context.Background())
+
+	get := httptest.NewRecorder()
+	a.ServeHTTP(get, httptest.NewRequest(http.MethodGet, &#34;/tasks&#34;, nil))
+	if get.Code != http.StatusOK {
+		t.Fatalf(&#34;GET /tasks = %d&#34;, get.Code)
+	}
+
+	cookie := get.Result().Cookies()[0]
+	token := regexp.MustCompile(`name=&#34;csrf_token&#34; value=&#34;([^&#34;]+)&#34;`).FindStringSubmatch(get.Body.String())[1]
+
+	post := func(form url.Values) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodPost, &#34;/tasks&#34;, strings.NewReader(form.Encode()))
+		req.Header.Set(&#34;Content-Type&#34;, &#34;application/x-www-form-urlencoded&#34;)
+		req.AddCookie(cookie)
+		rec := httptest.NewRecorder()
+		a.ServeHTTP(rec, req)
+		return rec
+	}
+
+	if rec := post(url.Values{&#34;title&#34;: {&#34;no token&#34;}}); rec.Code != http.StatusForbidden {
+		t.Fatalf(&#34;POST tanpa token CSRF = %d, harapannya 403&#34;, rec.Code)
+	}
+	if rec := post(url.Values{&#34;csrf_token&#34;: {token}, &#34;title&#34;: {&#34;   &#34;}}); !strings.Contains(rec.Header().Get(&#34;Location&#34;), &#34;error=&#34;) {
+		t.Fatalf(&#34;judul kosong seharusnya redirect dengan error, hasil %q&#34;, rec.Header().Get(&#34;Location&#34;))
+	}
+	if rec := post(url.Values{&#34;csrf_token&#34;: {token}, &#34;title&#34;: {&#34;Tulis tutorial&#34;}}); rec.Code != http.StatusSeeOther {
+		t.Fatalf(&#34;POST valid = %d, harapannya 303&#34;, rec.Code)
+	}
+
+	list := httptest.NewRecorder()
+	a.ServeHTTP(list, httptest.NewRequest(http.MethodGet, &#34;/tasks&#34;, nil))
+	if !strings.Contains(list.Body.String(), &#34;Tulis tutorial&#34;) {
+		t.Fatal(&#34;tugas baru tidak tampil di GET /tasks&#34;)
+	}
+}
+</code></pre>
+<p>Jalankan pengujian dan lihat coverage:</p>
+<pre><code class="language-bash">krew test
+krew test coverage
+</code></pre>
+<p>Untuk penulisan suite BDD (<code>Describe</code>, <code>It</code>) dan assertion fluent (<code>Expect</code>), impor <code>pkg.krewire.com/go/testing</code> (<code>package test</code>).</p>
+<hr>
+<h2 id="langkah-7-build-dan-deploy">Langkah 7: Build dan Deploy</h2>
+<p>Kompilasi binary produksi:</p>
+<pre><code class="language-bash">krew build
+</code></pre>
+<p>Cross-compile untuk Linux:</p>
+<pre><code class="language-bash">GOOS=linux GOARCH=amd64 CGO_ENABLED=0 krew build
+</code></pre>
+<p>Salin binary, <code>krewire.yaml</code>, dan <code>views/</code> ke server Anda lalu jalankan:</p>
+<pre><code class="language-bash">scp -r .krewire/build/bin/todo-app krewire.yaml views user@server:/opt/todo-app/
+ssh user@server &#39;cd /opt/todo-app &amp;&amp; PORT=8080 DATABASE_URL=sqlite:///opt/todo-app/data.db ./todo-app&#39;
+</code></pre>
+<p>Untuk systemd unit, reverse proxy dengan TLS, dan image container, lanjutkan ke <a href="/id/guides/deployment-and-operations">Deployment &amp; Operations</a>.</p>
+<hr>
+<h2 id="ringkasan">Ringkasan</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Alat / Paket</th>
+<th align="left">Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>krew new --app</code>, <code>krew make resource</code></td>
+<td align="left">Scaffold aplikasi, model, repository, dan migrasi SQL</td>
+</tr>
+<tr>
+<td align="left"><code>DATABASE_URL</code> + <code>krew migrate</code></td>
+<td align="left">Koneksi database dan perubahan skema berversi</td>
+</tr>
+<tr>
+<td align="left"><code>orm/repository</code></td>
+<td align="left">Query dan CRUD type-safe untuk model domain</td>
+</tr>
+<tr>
+<td align="left"><code>.kiw</code> + Krewire UI</td>
+<td align="left">View server-rendered dengan komponen siap pakai</td>
+</tr>
+<tr>
+<td align="left"><code>web.BaseController</code> + <code>RegisterController</code></td>
+<td align="left">Pengelompokan route, middleware, dan <code>c.Render</code></td>
+</tr>
+<tr>
+<td align="left"><code>validation</code> + CSRF otomatis</td>
+<td align="left">Validasi input dan proteksi CSRF berbasis token bawaan</td>
+</tr>
+<tr>
+<td align="left"><code>krew dev</code>, <code>krew test</code>, <code>krew build</code></td>
+<td align="left">Pengembangan, pengujian, dan build produksi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-berikutnya">Langkah Berikutnya</h2>
+<ul>
+<li>Pahami alur rendering saat build dan per request: <a href="/id/architecture/data-flow">Alur Data: SSG vs Runtime</a>.</li>
+<li>Pelajari lebih dalam: <a href="/id/workloads/app">App workload</a>, <a href="/id/web-ui/web"><code>web</code></a>, <a href="/id/data-services/database-and-orm">Database &amp; ORM</a>, dan <a href="/id/security-platforms/security">Kontrol keamanan</a>.</li>
+<li>Lanjut ke <a href="/id/getting-started/dsl"><strong>2.7 DSL <code>.kiw</code> →</strong></a>.</li>
+</ul>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Selesai membaca bab ini?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/getting-started/fullstack-app-tutorial" data-progress-toggle="/id/getting-started/fullstack-app-tutorial" data-progress-title="Bangun Aplikasi Fullstack dalam 15 Menit" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Tandai selesai</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/id/getting-started/quickstart">&larr; Quickstart</a>
+      <a class="next" href="/id/getting-started/installation">Instalasi &rarr;</a>
+    </nav>
+  </main>
+  
+  <aside class="right-rail" aria-label="Di halaman ini">
+    <div class="right-rail-title">Di halaman ini</div>
+    <nav class="right-rail-toc">
+      <a href="#langkah-1-scaffold-aplikasi">Langkah 1: Scaffold Aplikasi</a><a href="#langkah-2-model-repository-dan-migrasi">Langkah 2: Model, Repository, dan Migrasi</a><a href="#langkah-3-tambahkan-query-domain">Langkah 3: Tambahkan Query Domain</a><a href="#langkah-4-buat-view-kiw">Langkah 4: Buat View .kiw</a><a href="#langkah-5-controller-validasi-csrf-dan-wiring-aplikasi">Langkah 5: Controller, Validasi, CSRF, dan Wiring Aplikasi</a><a href="#langkah-6-jalankan-dan-uji">Langkah 6: Jalankan dan Uji</a><a href="#langkah-7-build-dan-deploy">Langkah 7: Build dan Deploy</a><a href="#ringkasan">Ringkasan</a><a href="#langkah-berikutnya">Langkah Berikutnya</a>
+    </nav>
+  </aside>
+  
+</div>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/id/assets/krewire.js?v=6ac11422" defer></script>
+</body>
+</html>

@@ -65,8 +65,8 @@ def parse_frontmatter(text):
 
 def main():
     repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    en_dir = os.path.join(repo_root, "content", "en", "docs")
-    id_dir = os.path.join(repo_root, "content", "id", "docs")
+    en_dir = os.path.join(repo_root, "apps", "docs", "content", "en", "docs")
+    id_dir = os.path.join(repo_root, "apps", "docs", "content", "id", "docs")
 
     if not os.path.isdir(en_dir) or not os.path.isdir(id_dir):
         print(f"ERROR: directories not found: {en_dir} or {id_dir}", file=sys.stderr)

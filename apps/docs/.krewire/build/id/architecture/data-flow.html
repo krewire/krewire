@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Alur Data: SSG vs Runtime — krewire</title>
+<link rel="stylesheet" href="/id/assets/krewire.css?v=3f0b27b6">
+</head>
+<body>
+<div class="reading-progress-bar" aria-hidden="true"><div class="reading-progress-fill" id="reading-progress-fill" data-kui-reading-progress></div></div>
+
+<header class="topbar">
+  <nav class="container">
+    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="/id/">
+      <span class="brand-icon" aria-hidden="true"><svg viewBox="323 412 614 433" fill="currentColor"><g transform="translate(0,1254) scale(0.1,-0.1)"><path d="M4506 8284 c-279 -60 -518 -247 -637 -499 -60 -129 -73 -190 -74 -350 0 -122 3 -149 24 -210 77 -227 217 -389 433 -500 47 -25 162 -74 255 -110 349 -136 589 -254 788 -387 171 -115 244 -177 485 -413 270 -265 279 -270 475 -270 l130 0 80 38 c73 35 95 54 258 218 204 205 297 286 452 392 216 147 440 260 771 388 334 129 455 191 562 292 99 94 171 211 213 347 20 63 24 96 24 210 -1 156 -15 221 -75 348 -49 102 -85 155 -162 238 -119 127 -256 209 -428 256 -73 20 -107 23 -245 22 -145 0 -168 -3 -249 -28 -178 -54 -367 -176 -475 -305 -28 -34 -96 -130 -153 -214 -219 -327 -406 -447 -697 -447 -119 0 -193 15 -289 60 -151 70 -234 152 -385 380 -49 74 -113 164 -142 200 -147 179 -367 310 -589 349 -84 15 -268 12 -350 -5z m308 -494 c79 -30 164 -111 202 -192 26 -56 29 -74 29 -158 0 -82 -4 -103 -27 -152 -111 -237 -404 -299 -593 -127 -222 204 -136 562 155 644 69 19 157 13 234 -15z m3126 19 c112 -26 209 -101 263 -204 30 -56 32 -67 32 -160 0 -93 -2 -105 -33 -167 -67 -137 -187 -211 -342 -212 -75 -1 -93 3 -152 31 -84 39 -141 97 -181 181 -29 61 -32 76 -32 162 0 86 3 102 31 161 75 158 250 246 414 208z"/><path d="M3845 6533 c-143 -19 -297 -105 -378 -212 -86 -113 -121 -223 -121 -381 1 -249 120 -512 372 -826 309 -383 793 -694 1285 -824 221 -58 397 -73 535 -44 145 30 232 87 281 184 42 85 55 157 48 270 -13 205 -96 439 -242 680 -412 679 -1252 1223 -1780 1153z"/><path d="M8435 6524 c-231 -40 -533 -177 -778 -352 -486 -346 -835 -804 -964 -1262 -23 -81 -27 -115 -28 -230 0 -105 4 -146 18 -186 40 -117 118 -191 247 -236 56 -19 84 -22 205 -22 84 1 176 8 231 17 717 131 1407 636 1710 1252 174 354 157 650 -49 860 -147 148 -347 202 -592 159z"/></g></svg></span>
+      <span class="brand-text">Krewire</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="https://krewire.com">Home</a>
+      <a class="nav-link" href="https://course.krewire.com">Courses</a>
+      <a class="nav-link" href="https://pkg.krewire.com">Packages</a>
+      <a class="nav-link nav-link-github" href="https://github.com/krewire" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="lang-switch" data-lang-toggle aria-label="Toggle language" title="Switch language (EN/ID)"><span class="lang-icon" aria-hidden="true">🌐</span><span class="lang-code">ID</span></button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light/dark theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    </div>
+  </nav>
+</header>
+
+<div class="container layout">
+  
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Contents</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter chapters..." aria-label="Filter chapters" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+    <button class="toc-action-btn" id="toc-toggle-all" aria-label="Toggle all chapters" title="Expand / collapse all" style="flex-shrink:0;">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/><path d="M4 10l4 4 4-4"/></svg>
+    </button>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching chapters</span>
+  </div>
+  
+  <div class="learning-progress" id="learning-progress" data-kui-learning-progress data-progress-key="krewire-book-progress:/id/" data-total-steps="143">
+    <div class="learning-progress-head">
+      <span class="learning-progress-title">Progres Belajar</span>
+      <span class="learning-progress-stats"><span id="learning-progress-count">0/143</span> · <span id="learning-progress-pct">0%</span></span>
+    </div>
+    <div class="learning-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learning-progress-bar">
+      <div class="learning-progress-fill" id="learning-progress-fill"></div>
+    </div>
+    <div class="learning-progress-resume" id="learning-progress-resume" style="display:none"></div>
+  </div>
+  
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">Navigasi</div>
+    <div class="sidebar-mobile-nav-links">
+      <a class="sidebar-nav-link" href="https://krewire.com"><span>Home</span></a>
+      <a class="sidebar-nav-link" href="https://course.krewire.com"><span>Courses</span></a>
+      <a class="sidebar-nav-link" href="https://pkg.krewire.com"><span>Packages</span></a>
+      <a class="sidebar-nav-link sidebar-nav-github" href="https://github.com/krewire" target="_blank" rel="noopener"><span>GitHub</span><span class="ext-icon">↗</span></a>
+    </div>
+  </div>
+  <nav class="toc" id="sidebar-toc">
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/overview" class="toc-link"><span class="num">1.</span> <span class="toc-text">Ikhtisar</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Ikhtisar">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/overview/why-krewire" class="toc-sub"><span class="num">1.1</span> <span class="toc-text">Mengapa Krewire?</span></a>
+            
+          
+            
+            <a href="/id/overview/philosophy" class="toc-sub"><span class="num">1.2</span> <span class="toc-text">Filosofi</span></a>
+            
+          
+            
+            <a href="/id/overview/krewire-workloads" class="toc-sub"><span class="num">1.3</span> <span class="toc-text">Krewire Workloads</span></a>
+            
+          
+            
+            <a href="/id/overview/upgrade-guide" class="toc-sub"><span class="num">1.4</span> <span class="toc-text">Panduan Upgrade</span></a>
+            
+          
+            
+            <a href="/id/overview/licensing" class="toc-sub"><span class="num">1.5</span> <span class="toc-text">Lisensi</span></a>
+            
+          
+            
+            <a href="/id/overview/contributing" class="toc-sub"><span class="num">1.6</span> <span class="toc-text">Berkontribusi</span></a>
+            
+          
+            
+            <a href="/id/overview/sponsorship" class="toc-sub"><span class="num">1.7</span> <span class="toc-text">Sponsorship</span></a>
+            
+          
+            
+            <a href="/id/overview/release-notes" class="toc-sub"><span class="num">1.8</span> <span class="toc-text">Catatan Rilis</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/getting-started" class="toc-link"><span class="num">2.</span> <span class="toc-text">Memulai (Getting Started)</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Memulai (Getting Started)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/getting-started/quickstart" class="toc-sub"><span class="num">2.1</span> <span class="toc-text">Quickstart</span></a>
+            
+          
+            
+            <a href="/id/getting-started/fullstack-app-tutorial" class="toc-sub"><span class="num">2.2</span> <span class="toc-text">Bangun Aplikasi Fullstack dalam 15 Menit</span></a>
+            
+          
+            
+            <a href="/id/getting-started/installation" class="toc-sub"><span class="num">2.3</span> <span class="toc-text">Instalasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/configuration" class="toc-sub"><span class="num">2.4</span> <span class="toc-text">Konfigurasi</span></a>
+            
+          
+            
+            <a href="/id/getting-started/directory-structure" class="toc-sub"><span class="num">2.5</span> <span class="toc-text">Struktur Direktori</span></a>
+            
+          
+            
+            <a href="/id/getting-started/agentic-development" class="toc-sub"><span class="num">2.6</span> <span class="toc-text">Pengembangan Agentik</span></a>
+            
+          
+            
+            <a href="/id/getting-started/dsl" class="toc-sub"><span class="num">2.7</span> <span class="toc-text">DSL (.kiw)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/mcp-server" class="toc-sub"><span class="num">2.8</span> <span class="toc-text">Server Model Context Protocol (MCP)</span></a>
+            
+          
+            
+            <a href="/id/getting-started/krewire-libraries" class="toc-sub"><span class="num">2.9</span> <span class="toc-text">Membangun Aplikasi dengan Krewire Libraries</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/workloads" class="toc-link"><span class="num">3.</span> <span class="toc-text">Workload Mendalam</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Workload Mendalam">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/workloads/app" class="toc-sub"><span class="num">3.1</span> <span class="toc-text">Monolit Fullstack (`app`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/cli" class="toc-sub"><span class="num">3.2</span> <span class="toc-text">Terminal CLI &amp; TUI (`cli`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/site" class="toc-sub"><span class="num">3.3</span> <span class="toc-text">Generator Situs Statis (`site`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/book" class="toc-sub"><span class="num">3.4</span> <span class="toc-text">Buku Dokumentasi (`book`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/worker" class="toc-sub"><span class="num">3.5</span> <span class="toc-text">Worker Latar Belakang (`worker`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/service" class="toc-sub"><span class="num">3.6</span> <span class="toc-text">Microservice (`service`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/infra" class="toc-sub"><span class="num">3.7</span> <span class="toc-text">Infrastruktur Cloud sebagai Kode (`infra`)</span></a>
+            
+          
+            
+            <a href="/id/workloads/gateway" class="toc-sub"><span class="num">3.8</span> <span class="toc-text">API Gateway (`gateway`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/core-libraries" class="toc-link"><span class="num">4.</span> <span class="toc-text">Pustaka Inti &amp; Fondasi</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Inti &amp; Fondasi">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/core-libraries/model" class="toc-sub"><span class="num">4.1</span> <span class="toc-text">Model Workload &amp; Primitif Domain (`model`, `errs`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/lifecycle" class="toc-sub"><span class="num">4.2</span> <span class="toc-text">Supervisi Siklus Hidup &amp; Kernel (`lifecycle`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/config" class="toc-sub"><span class="num">4.3</span> <span class="toc-text">Konfigurasi Deklaratif (`config`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/validation" class="toc-sub"><span class="num">4.4</span> <span class="toc-text">Validasi Struct Deklaratif (`validation`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/resilience" class="toc-sub"><span class="num">4.5</span> <span class="toc-text">Pola Resiliensi &amp; Circuit Breaker (`resilience`)</span></a>
+            
+          
+            
+            <a href="/id/core-libraries/testing" class="toc-sub"><span class="num">4.6</span> <span class="toc-text">Utilitas Pengujian &amp; Asersi (`testing`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/web-ui" class="toc-link"><span class="num">5.</span> <span class="toc-text">Pustaka Web &amp; UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Pustaka Web &amp; UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/web-ui/web" class="toc-sub"><span class="num">5.1</span> <span class="toc-text">Web Engine &amp; Perutean HTTP (`web`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/app" class="toc-sub"><span class="num">5.2</span> <span class="toc-text">Wadah Aplikasi &amp; Assembly (`app`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/web-runtime" class="toc-sub"><span class="num">5.3</span> <span class="toc-text">Web Runtime &amp; WASM (`runtime`)</span></a>
+            
+          
+            
+            <a href="/id/web-ui/ui" class="toc-sub"><span class="num">5.4</span> <span class="toc-text">Komponen Web UI &amp; Design System</span></a>
+            
+          
+            
+            <a href="/id/web-ui/tui" class="toc-sub"><span class="num">5.5</span> <span class="toc-text">Toolkit Terminal UI (`tui`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/ui" class="toc-link"><span class="num">6.</span> <span class="toc-text">Krewire UI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Krewire UI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <div class="toc-group toc-subgroup" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="/id/ui/components" class="toc-sub"><span class="num">6.1</span> <span class="toc-text">Katalog Komponen Krewire UI</span></a>
+                <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Katalog Komponen Krewire UI">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                <a href="/id/ui/components/button" class="toc-sub nested"><span class="num">6.1.1</span> <span class="toc-text">Button</span></a><a href="/id/ui/components/button-group" class="toc-sub nested"><span class="num">6.1.2</span> <span class="toc-text">ButtonGroup</span></a><a href="/id/ui/components/dropdown" class="toc-sub nested"><span class="num">6.1.3</span> <span class="toc-text">Dropdown</span></a><a href="/id/ui/components/action-menu" class="toc-sub nested"><span class="num">6.1.4</span> <span class="toc-text">ActionMenu</span></a><a href="/id/ui/components/link" class="toc-sub nested"><span class="num">6.1.5</span> <span class="toc-text">Link</span></a><a href="/id/ui/components/toggle" class="toc-sub nested"><span class="num">6.1.6</span> <span class="toc-text">Toggle</span></a><a href="/id/ui/components/theme-switch" class="toc-sub nested"><span class="num">6.1.7</span> <span class="toc-text">ThemeSwitch</span></a><a href="/id/ui/components/lang-switch" class="toc-sub nested"><span class="num">6.1.8</span> <span class="toc-text">LangSwitch</span></a><a href="/id/ui/components/card" class="toc-sub nested"><span class="num">6.1.9</span> <span class="toc-text">Card</span></a><a href="/id/ui/components/stat" class="toc-sub nested"><span class="num">6.1.10</span> <span class="toc-text">Stat</span></a><a href="/id/ui/components/modal" class="toc-sub nested"><span class="num">6.1.11</span> <span class="toc-text">Modal</span></a><a href="/id/ui/components/navbar" class="toc-sub nested"><span class="num">6.1.12</span> <span class="toc-text">Navbar</span></a><a href="/id/ui/components/nav-menu" class="toc-sub nested"><span class="num">6.1.13</span> <span class="toc-text">NavMenu</span></a><a href="/id/ui/components/sidebar" class="toc-sub nested"><span class="num">6.1.14</span> <span class="toc-text">Sidebar</span></a><a href="/id/ui/components/side-menu" class="toc-sub nested"><span class="num">6.1.15</span> <span class="toc-text">SideMenu</span></a><a href="/id/ui/components/breadcrumb" class="toc-sub nested"><span class="num">6.1.16</span> <span class="toc-text">Breadcrumb</span></a><a href="/id/ui/components/breadcrumb-item" class="toc-sub nested"><span class="num">6.1.17</span> <span class="toc-text">BreadcrumbItem</span></a><a href="/id/ui/components/tabs" class="toc-sub nested"><span class="num">6.1.18</span> <span class="toc-text">Tabs</span></a><a href="/id/ui/components/pagination" class="toc-sub nested"><span class="num">6.1.19</span> <span class="toc-text">Pagination</span></a><a href="/id/ui/components/drawer" class="toc-sub nested"><span class="num">6.1.20</span> <span class="toc-text">Drawer</span></a><a href="/id/ui/components/hamburger" class="toc-sub nested"><span class="num">6.1.21</span> <span class="toc-text">Hamburger</span></a><a href="/id/ui/components/alert" class="toc-sub nested"><span class="num">6.1.22</span> <span class="toc-text">Alert</span></a><a href="/id/ui/components/banner" class="toc-sub nested"><span class="num">6.1.23</span> <span class="toc-text">Banner</span></a><a href="/id/ui/components/toast" class="toc-sub nested"><span class="num">6.1.24</span> <span class="toc-text">Toast</span></a><a href="/id/ui/components/badge" class="toc-sub nested"><span class="num">6.1.25</span> <span class="toc-text">Badge</span></a><a href="/id/ui/components/tag" class="toc-sub nested"><span class="num">6.1.26</span> <span class="toc-text">Tag</span></a><a href="/id/ui/components/progress" class="toc-sub nested"><span class="num">6.1.27</span> <span class="toc-text">Progress</span></a><a href="/id/ui/components/spinner" class="toc-sub nested"><span class="num">6.1.28</span> <span class="toc-text">Spinner</span></a><a href="/id/ui/components/skeleton" class="toc-sub nested"><span class="num">6.1.29</span> <span class="toc-text">Skeleton</span></a><a href="/id/ui/components/empty" class="toc-sub nested"><span class="num">6.1.30</span> <span class="toc-text">Empty</span></a><a href="/id/ui/components/callout" class="toc-sub nested"><span class="num">6.1.31</span> <span class="toc-text">Callout</span></a><a href="/id/ui/components/table" class="toc-sub nested"><span class="num">6.1.32</span> <span class="toc-text">Table</span></a><a href="/id/ui/components/accordion" class="toc-sub nested"><span class="num">6.1.33</span> <span class="toc-text">Accordion</span></a><a href="/id/ui/components/collapse" class="toc-sub nested"><span class="num">6.1.34</span> <span class="toc-text">Collapse</span></a><a href="/id/ui/components/timeline" class="toc-sub nested"><span class="num">6.1.35</span> <span class="toc-text">Timeline</span></a><a href="/id/ui/components/code-window" class="toc-sub nested"><span class="num">6.1.36</span> <span class="toc-text">CodeWindow</span></a><a href="/id/ui/components/terminal" class="toc-sub nested"><span class="num">6.1.37</span> <span class="toc-text">Terminal</span></a><a href="/id/ui/components/code" class="toc-sub nested"><span class="num">6.1.38</span> <span class="toc-text">Code</span></a><a href="/id/ui/components/avatar" class="toc-sub nested"><span class="num">6.1.39</span> <span class="toc-text">Avatar</span></a><a href="/id/ui/components/kbd" class="toc-sub nested"><span class="num">6.1.40</span> <span class="toc-text">Kbd</span></a><a href="/id/ui/components/divider" class="toc-sub nested"><span class="num">6.1.41</span> <span class="toc-text">Divider</span></a><a href="/id/ui/components/heading" class="toc-sub nested"><span class="num">6.1.42</span> <span class="toc-text">Heading</span></a><a href="/id/ui/components/text" class="toc-sub nested"><span class="num">6.1.43</span> <span class="toc-text">Text</span></a><a href="/id/ui/components/list" class="toc-sub nested"><span class="num">6.1.44</span> <span class="toc-text">List</span></a><a href="/id/ui/components/ecosystem" class="toc-sub nested"><span class="num">6.1.45</span> <span class="toc-text">Ecosystem</span></a><a href="/id/ui/components/form" class="toc-sub nested"><span class="num">6.1.46</span> <span class="toc-text">Form</span></a><a href="/id/ui/components/input" class="toc-sub nested"><span class="num">6.1.47</span> <span class="toc-text">Input</span></a><a href="/id/ui/components/search-input" class="toc-sub nested"><span class="num">6.1.48</span> <span class="toc-text">SearchInput</span></a><a href="/id/ui/components/select" class="toc-sub nested"><span class="num">6.1.49</span> <span class="toc-text">Select</span></a><a href="/id/ui/components/textarea" class="toc-sub nested"><span class="num">6.1.50</span> <span class="toc-text">Textarea</span></a><a href="/id/ui/components/checkbox" class="toc-sub nested"><span class="num">6.1.51</span> <span class="toc-text">Checkbox</span></a><a href="/id/ui/components/radio" class="toc-sub nested"><span class="num">6.1.52</span> <span class="toc-text">Radio</span></a><a href="/id/ui/components/slider" class="toc-sub nested"><span class="num">6.1.53</span> <span class="toc-text">Slider</span></a><a href="/id/ui/components/popover" class="toc-sub nested"><span class="num">6.1.54</span> <span class="toc-text">Popover</span></a><a href="/id/ui/components/tooltip" class="toc-sub nested"><span class="num">6.1.55</span> <span class="toc-text">Tooltip</span></a><a href="/id/ui/components/container" class="toc-sub nested"><span class="num">6.1.56</span> <span class="toc-text">Container</span></a><a href="/id/ui/components/box" class="toc-sub nested"><span class="num">6.1.57</span> <span class="toc-text">Box</span></a><a href="/id/ui/components/flex" class="toc-sub nested"><span class="num">6.1.58</span> <span class="toc-text">Flex</span></a><a href="/id/ui/components/grid" class="toc-sub nested"><span class="num">6.1.59</span> <span class="toc-text">Grid</span></a><a href="/id/ui/components/h-stack" class="toc-sub nested"><span class="num">6.1.60</span> <span class="toc-text">HStack</span></a><a href="/id/ui/components/v-stack" class="toc-sub nested"><span class="num">6.1.61</span> <span class="toc-text">VStack</span></a><a href="/id/ui/components/stack" class="toc-sub nested"><span class="num">6.1.62</span> <span class="toc-text">Stack</span></a><a href="/id/ui/components/section" class="toc-sub nested"><span class="num">6.1.63</span> <span class="toc-text">Section</span></a><a href="/id/ui/components/brand" class="toc-sub nested"><span class="num">6.1.64</span> <span class="toc-text">Brand</span></a><a href="/id/ui/components/head" class="toc-sub nested"><span class="num">6.1.65</span> <span class="toc-text">Head</span></a><a href="/id/ui/components/footer" class="toc-sub nested"><span class="num">6.1.66</span> <span class="toc-text">Footer</span></a>
+              </div>
+            </div>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/data-services" class="toc-link"><span class="num">7.</span> <span class="toc-text">Data, Penyimpanan &amp; Layanan</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Data, Penyimpanan &amp; Layanan">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/data-services/database-and-orm" class="toc-sub"><span class="num">7.1</span> <span class="toc-text">Database &amp; Multi-Driver ORM (`orm`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/storage" class="toc-sub"><span class="num">7.2</span> <span class="toc-text">Penyimpanan Objek Multi-Driver (`storage`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/filesystem" class="toc-sub"><span class="num">7.3</span> <span class="toc-text">Sistem Berkas Virtual &amp; I/O Atomik (`fs`, `file`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/caching" class="toc-sub"><span class="num">7.4</span> <span class="toc-text">Cache Multi-Driver (`cache`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/mail" class="toc-sub"><span class="num">7.5</span> <span class="toc-text">Mailer Transaksional (`mail`)</span></a>
+            
+          
+            
+            <a href="/id/data-services/commerce-and-payments" class="toc-sub"><span class="num">7.6</span> <span class="toc-text">Commerce &amp; Gateway Pembayaran Indonesia (`commerce`)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/security-platforms" class="toc-link"><span class="num">8.</span> <span class="toc-text">Keamanan &amp; Platform Ekosistem</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Keamanan &amp; Platform Ekosistem">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/security-platforms/security" class="toc-sub"><span class="num">8.1</span> <span class="toc-text">Kontrol Keamanan &amp; Hardening (`sec`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/auth" class="toc-sub"><span class="num">8.2</span> <span class="toc-text">Primitif Autentikasi (`auth`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/identity-and-auth" class="toc-sub"><span class="num">8.3</span> <span class="toc-text">Platform Identitas &amp; Autentikasi Enterprise (Krewire Auth)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-distributed" class="toc-sub"><span class="num">8.4</span> <span class="toc-text">Cloud &amp; Sistem Terdistribusi (`cloud`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/cloud-paas" class="toc-sub"><span class="num">8.5</span> <span class="toc-text">Platform Hybrid PaaS (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/ai-and-agents" class="toc-sub"><span class="num">8.6</span> <span class="toc-text">AI &amp; Agen Otonom (`ai`)</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/autonomous-agent" class="toc-sub"><span class="num">8.7</span> <span class="toc-text">Mesin Agen AI Otonom</span></a>
+            
+          
+            
+            <a href="/id/security-platforms/virtual-workspace" class="toc-sub"><span class="num">8.8</span> <span class="toc-text">Workspace Virtual Native AI (Krewire Dash)</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/cli-reference" class="toc-link"><span class="num">9.</span> <span class="toc-text">Referensi CLI</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Referensi CLI">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/cli-reference/commands" class="toc-sub"><span class="num">9.1</span> <span class="toc-text">Katalog Perintah</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/configuration" class="toc-sub"><span class="num">9.2</span> <span class="toc-text">Skema Konfigurasi (konvensi *zero-configuration*)</span></a>
+            
+          
+            
+            <a href="/id/cli-reference/scripting" class="toc-sub"><span class="num">9.3</span> <span class="toc-text">Otomasi Tugas &amp; Skrip</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/guides" class="toc-link"><span class="num">10.</span> <span class="toc-text">Panduan &amp; Praktik Terbaik</span></a>
+          <button class="toc-toggle" aria-expanded="false" aria-label="Toggle submenu for Panduan &amp; Praktik Terbaik">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/guides/open-core-and-licensing" class="toc-sub"><span class="num">10.1</span> <span class="toc-text">Open Core &amp; Lisensi</span></a>
+            
+          
+            
+            <a href="/id/guides/deployment-and-operations" class="toc-sub"><span class="num">10.2</span> <span class="toc-text">Deployment &amp; Operasional</span></a>
+            
+          
+            
+            <a href="/id/guides/agentic-development" class="toc-sub"><span class="num">10.3</span> <span class="toc-text">Pengembangan Berbasis Agen Otonom</span></a>
+            
+          
+            
+            <a href="/id/guides/hybrid-paas-and-cloud" class="toc-sub"><span class="num">10.4</span> <span class="toc-text">PaaS Hibrida &amp; Cloud Terkelola (Krewire Cloud)</span></a>
+            
+          
+            
+            <a href="/id/guides/polyglot-bridge" class="toc-sub"><span class="num">10.5</span> <span class="toc-text">Jembatan Poliglot &amp; Proyek Eksisting</span></a>
+            
+          
+            
+            <a href="/id/guides/ai-native-engineering" class="toc-sub"><span class="num">10.6</span> <span class="toc-text">Buku Panduan AI-Native Engineering</span></a>
+            
+          
+            
+            <a href="/id/guides/community-ecosystem" class="toc-sub"><span class="num">10.7</span> <span class="toc-text">Ekosistem Komunitas &amp; Pembuatan Plugin</span></a>
+            
+          
+            
+            <a href="/id/guides/build-an-online-store" class="toc-sub"><span class="num">10.8</span> <span class="toc-text">Membangun Toko Online</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+      
+      <div class="toc-group open" data-group>
+        <div class="toc-parent-row">
+          <a href="/id/architecture" class="toc-link"><span class="num">11.</span> <span class="toc-text">Pendalaman Arsitektur (Platform Engineering)</span></a>
+          <button class="toc-toggle" aria-expanded="true" aria-label="Toggle submenu for Pendalaman Arsitektur (Platform Engineering)">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          
+            
+            <a href="/id/architecture/layered-pyramid" class="toc-sub"><span class="num">11.1</span> <span class="toc-text">Piramida Berlapis &amp; Invarian</span></a>
+            
+          
+            
+            <a href="/id/architecture/ecosystem-dag" class="toc-sub"><span class="num">11.2</span> <span class="toc-text">DAG Ekosistem</span></a>
+            
+          
+            
+            <a href="/id/architecture/scope-levels" class="toc-sub"><span class="num">11.3</span> <span class="toc-text">Level Cakupan</span></a>
+            
+          
+            
+            <a href="/id/architecture/data-flow" class="toc-sub active"><span class="num">11.4</span> <span class="toc-text">Alur Data: SSG vs Runtime</span></a>
+            
+          
+        </div>
+      </div>
+      
+    
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <main>
+    
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/id/">Home</a><span class="sep">/</span><a href="/id/architecture">Pendalaman Arsitektur (Platform Engineering)</a><span class="sep">/</span><span class="current">Alur Data: SSG vs Runtime</span>
+    </nav>
+    
+    
+    <section class="learning-guide" aria-label="Panduan Belajar">
+      <div class="learning-guide-head">
+        <div class="learning-guide-meta">
+          <span class="lg-pill lg-brand">◈ Panduan Belajar</span>
+          <span class="lg-pill lg-step">Pelajaran 143 dari 143</span>
+          <span class="lg-pill lg-time">~12 menit baca</span>
+          
+          
+        </div>
+        
+        <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/architecture/data-flow" data-progress-toggle="/id/architecture/data-flow" data-progress-title="Alur Data: SSG vs Runtime" aria-pressed="false">
+          <span class="check-icon" aria-hidden="true">○</span>
+          <span class="label-text">Tandai selesai</span>
+        </button>
+        
+      </div>
+      
+      <div class="learning-guide-body">
+        
+        <div class="lg-block">
+          <div class="lg-heading-row">
+            <p class="lg-heading">Peta bagian pelajaran ini</p>
+            <span class="lg-section-counter" id="lg-section-counter" data-kui-section-counter>0/5</span>
+          </div>
+          <ol class="lg-sections">
+            <li><a href="#1-siklus-hidup-request-response" class="lg-section-link" data-section-id="1-siklus-hidup-request-response">1. Siklus Hidup Request-Response</a></li><li><a href="#2-saat-build-bagaimana-situs-mendapatkan-datanya" class="lg-section-link" data-section-id="2-saat-build-bagaimana-situs-mendapatkan-datanya">2. Saat Build: Bagaimana Situs Mendapatkan Datanya</a></li><li><a href="#3-saat-request-handler-go-menyuntikkan-data" class="lg-section-link" data-section-id="3-saat-request-handler-go-menyuntikkan-data">3. Saat Request: Handler Go Menyuntikkan Data</a></li><li><a href="#4-memilih-di-antara-keduanya" class="lg-section-link" data-section-id="4-memilih-di-antara-keduanya">4. Memilih di Antara Keduanya</a></li><li><a href="#5-interaksi-sisi-klien-skrip-fetch-dan-event" class="lg-section-link" data-section-id="5-interaksi-sisi-klien-skrip-fetch-dan-event">5. Interaksi Sisi Klien: Skrip, fetch, dan Event</a></li>
+          </ol>
+        </div>
+        
+        
+        
+      </div>
+      
+    </section>
+    
+    <article class="chapter"><h1 id="alur-data-ssg-vs-runtime">Alur Data: SSG vs Runtime</h1>
+<nav class="track-crumbs" aria-label="Jalur Pendalaman Arsitektur">
+<span class="track-crumbs-label">Jalur pendalaman</span>
+<ol>
+<li><a href="/id/architecture">Ringkasan</a></li>
+<li><a href="/id/architecture/layered-pyramid">1 · Piramida</a></li>
+<li><a href="/id/architecture/ecosystem-dag">2 · DAG ekosistem</a></li>
+<li><a href="/id/architecture/scope-levels">3 · Level cakupan</a></li>
+<li aria-current="step"><span>4 · Alur data</span></li>
+</ol>
+</nav>
+<p>Berkas <code>.kiw</code> tidak pernah mengambil data sendiri. Berkas ini adalah template yang menerima sebuah <strong>nilai data</strong> lalu mengubahnya menjadi HTML. Yang membedakan antar-workload adalah <em>kapan</em> nilai tersebut dihitung dan <em>siapa</em> yang menghitungnya:</p>
+<ul>
+<li>Pada <strong><code>site</code> atau <code>book</code></strong>, data dievaluasi <strong>satu kali, saat build</strong>, oleh <code>krew build</code> (<code>web/ssg</code>, <code>book</code>). Hasilnya berupa berkas biasa; tidak ada server yang menjalankan kode Anda.</li>
+<li>Pada <strong><code>app</code></strong>, data dihitung <strong>per request</strong> oleh fungsi Go yang Anda daftarkan pada <code>web.App</code> (<code>web</code>, dirakit dengan <code>app</code>). Renderer yang sama mengubahnya menjadi HTML pada setiap request.</li>
+<li>Pada keduanya, <strong>skrip klien</strong> dapat berkomunikasi dengan endpoint JSON setelah halaman dimuat — pada <code>app</code>, endpoint tersebut adalah handler Go Anda sendiri.</li>
+</ul>
+<hr>
+<h2 id="1-siklus-hidup-request-response">1. Siklus Hidup Request-Response</h2>
+<pre><code class="language-text">BUILD TIME — site, book (runs once, on your machine or in CI)
+  content/*.md ─┤
+  lang/*.json  ─┼──► krew build ──► page data = yaml values + frontmatter
+  pages/*.kiw  ─┤    (ssg.LoadFromDir)        + Collections + i18n
+  components/  ─┤                                   │
+  layouts/     ─┘                                   ▼
+                                     ssg render: page .kiw + layout + kui
+                                                    │
+                                                    ▼
+                                  .krewire/build/*.html ──► any static host
+
+
+REQUEST TIME — app (runs on every request, inside your binary)
+
+  Browser ── GET / ──► web.App router
+                          │  middleware: Recover → AccessLog → CSRF → …
+                          ▼
+                  PageSpec.DataFunc(r) ──► your Go code ──► SQL, services
+                          │  returns a struct / map / rows
+                          ▼
+                  ssg render: Root .kiw view + layout + kui   (same engine)
+                          │  EmitProps → data-props JSON on the root element
+                          ▼
+  Browser ◄── HTML ───────┘
+     │
+     └── Scripts: fetch /api/… ──► Router().Get / Post ──► web.JSON(…) ──► Browser
+</code></pre>
+<p>Renderer di bagian tengah sama untuk kedua kolom. <code>web.App</code> membangun sebuah <code>ssg.Site</code> dari halaman, komponen, dan layout-nya, sehingga halaman dengan data tetap dirender identik byte demi byte, baik saat disajikan secara langsung maupun saat diekspor.</p>
+<table>
+<thead>
+<tr>
+<th align="left"></th>
+<th align="left">SSG saat build (<code>site</code>, <code>book</code>)</th>
+<th align="left">SSR saat request (<code>app</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Siapa yang menghitung data</td>
+<td align="left"><code>krew build</code></td>
+<td align="left">Kode Go Anda pada setiap request (<code>PageSpec.DataFunc</code>) atau sekali saat startup (<code>PageSpec.Data</code>)</td>
+</tr>
+<tr>
+<td align="left">Sumber data</td>
+<td align="left">konvensi <em>zero-configuration</em>, frontmatter halaman, <code>content/&lt;collection&gt;/*.md</code>, kamus <code>lang/</code></td>
+<td align="left">Apa pun yang dapat dijangkau Go: database (<code>orm</code>), layanan, request (query, cookie, sesi, token CSRF)</td>
+</tr>
+<tr>
+<td align="left">Output</td>
+<td align="left">Berkas <code>.html</code> statis di <code>.krewire/build/</code></td>
+<td align="left">Respons HTML per request, dari satu binary Go</td>
+</tr>
+<tr>
+<td align="left">Server yang dibutuhkan</td>
+<td align="left">Tidak ada — host statis apa pun</td>
+<td align="left">Binary aplikasi</td>
+</tr>
+<tr>
+<td align="left">Konten per pengguna</td>
+<td align="left">Hanya di sisi klien, setelah dimuat</td>
+<td align="left">Ya — dihitung per request</td>
+</tr>
+<tr>
+<td align="left">Kesegaran data</td>
+<td align="left">Hingga build berikutnya</td>
+<td align="left">Setiap request</td>
+</tr>
+<tr>
+<td align="left">Interaktivitas</td>
+<td align="left">Skrip klien yang memanggil API eksternal atau terpisah</td>
+<td align="left">Skrip klien yang memanggil rute JSON di binary yang sama</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-saat-build-bagaimana-situs-mendapatkan-datanya">2. Saat Build: Bagaimana Situs Mendapatkan Datanya</h2>
+<p><code>krew build</code> (melalui <code>ssg.LoadFromDir</code>) menggabungkan beberapa sumber ke dalam data setiap halaman:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Sumber</th>
+<th align="left">Tersedia di template sebagai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">konvensi <em>zero-configuration</em> → <code>project.version</code></td>
+<td align="left"><code>.Version</code> (<code>{version}</code>)</td>
+</tr>
+<tr>
+<td align="left">Frontmatter halaman (<code>title</code>, kunci kustom apa pun)</td>
+<td align="left"><code>.Title</code>, <code>.Description</code>, dan setiap kunci <strong>dengan ejaan aslinya</strong>, misalnya <code>{{.tagline}}</code></td>
+</tr>
+<tr>
+<td align="left">Koleksi <code>content/&lt;name&gt;/*.md</code></td>
+<td align="left"><code>.Collections.&lt;name&gt;</code> — daftar berisi <code>{Title, Date, Permalink, Data, Content, Draft, Slug, Description}</code></td>
+</tr>
+<tr>
+<td align="left"><code>lang/&lt;locale&gt;/*.json</code></td>
+<td align="left">fungsi template <code>t</code> / <code>translate</code></td>
+</tr>
+<tr>
+<td align="left"><code>pages/&lt;dir&gt;/[slug].kiw</code></td>
+<td align="left">satu halaman per entri koleksi, dengan <code>.Title</code>, <code>.Content</code>, dan <code>.Page</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sebuah halaman daftar ditambah satu halaman per postingan — dengan <code>content/posts/hello.md</code> yang memiliki frontmatter <code>title</code>, <code>slug</code>, dan <code>date</code>:</p>
+<pre><code class="language-html">---
+title: Posts
+layout: Base
+tagline: &#34;Notes from the build pipeline&#34;
+---
+&lt;h1&gt;{{.Title}}&lt;/h1&gt;
+&lt;p&gt;{{.tagline}} · site version {version}&lt;/p&gt;
+&lt;ul&gt;
+  {{range .Collections.posts}}
+  &lt;li&gt;&lt;a href=&#34;/posts/{{.Slug}}&#34;&gt;{{.Title}}&lt;/a&gt; — {{.Date.Format &#34;2 Jan 2006&#34;}}&lt;/li&gt;
+  {{end}}
+&lt;/ul&gt;
+</code></pre>
+<pre><code class="language-html">---
+layout: Base
+---
+&lt;article&gt;
+  &lt;h1&gt;{{.Title}}&lt;/h1&gt;
+  &lt;div&gt;{{.Content}}&lt;/div&gt;
+&lt;/article&gt;
+</code></pre>
+<p>Jika disimpan sebagai <code>pages/posts.kiw</code> dan <code>pages/posts/[slug].kiw</code>, <code>krew build --target site</code> akan menulis <code>posts.html</code>, <code>posts/hello.html</code>, dan <code>posts/second.html</code>:</p>
+<pre><code class="language-html">&lt;p&gt;Notes from the build pipeline · site version 0.1.0&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&#34;/posts/second&#34;&gt;Second post&lt;/a&gt; — 5 Nov 2026&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&#34;/posts/hello&#34;&gt;Hello, Krewire&lt;/a&gt; — 1 Nov 2026&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p>Tiga detail yang menghemat waktu debugging:</p>
+<ul>
+<li>Singkatan <code>{name}</code> mengubah huruf pertama menjadi kapital (<code>{tagline}</code> → <code>.Tagline</code>). Data yang dimuat dari YAML mempertahankan ejaannya sendiri, jadi gunakan bentuk eksplisit <code>{{.tagline}}</code> dan <code>{{range .Collections.posts}}</code> untuk kunci frontmatter dan nama koleksi.</li>
+<li>Situs yang memiliki folder <code>content/</code> juga akan diproses oleh pipeline book saat Anda menjalankan <code>krew build</code> biasa. Gunakan <code>krew build --target site</code> jika <code>content/</code> hanya berisi koleksi.</li>
+<li>Tidak ada apa pun di sisi ini yang berjalan saat request. Untuk menampilkan data yang berubah di antara build, lakukan build ulang (misalnya secara terjadwal di CI) atau ambil datanya dari peramban (bagian 5).</li>
+</ul>
+<hr>
+<h2 id="3-saat-request-handler-go-menyuntikkan-data">3. Saat Request: Handler Go Menyuntikkan Data</h2>
+<p>Pada <code>app</code>, setiap halaman adalah sebuah <code>web.PageSpec</code>. <code>Root</code> halaman menyebutkan view <code>.kiw</code> (yang didaftarkan sebagai komponen), dan datanya berasal dari salah satu dari dua field:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="left">Dijalankan</th>
+<th align="left">Diekspor oleh <code>App.Export</code></th>
+<th align="left">Digunakan untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>Data any</code></td>
+<td align="left">tidak pernah — tetap sejak startup</td>
+<td align="left"><strong>ya</strong>, ke HTML statis</td>
+<td align="left">halaman pemasaran, dokumentasi, apa pun yang identik bagi setiap pengunjung</td>
+</tr>
+<tr>
+<td align="left"><code>DataFunc func(*http.Request) (any, error)</code></td>
+<td align="left">pada setiap <code>GET</code></td>
+<td align="left">tidak (halaman dinamis dilewati)</td>
+<td align="left">data per pengguna, query database, apa pun yang bergantung pada request</td>
+</tr>
+</tbody>
+</table>
+<p>Program berikut — contoh lengkap yang sudah dikompilasi — menunjukkan keduanya, ditambah API JSON yang digunakan oleh skrip klien di bagian 5. Dua view-nya berada di <code>views/</code>:</p>
+<pre><code class="language-html">&lt;section&gt;
+  &lt;h1&gt;About v{version}&lt;/h1&gt;
+  &lt;ul&gt;
+    {#each features as f}&lt;li&gt;{f}&lt;/li&gt;{/each}
+  &lt;/ul&gt;
+&lt;/section&gt;
+</code></pre>
+<pre><code class="language-html">&lt;section id=&#34;notes&#34;&gt;
+  &lt;h1&gt;Notes &lt;small&gt;({count})&lt;/small&gt;&lt;/h1&gt;
+  &lt;ul id=&#34;note-list&#34;&gt;
+    {#each notes as n}&lt;li&gt;{n.Text}&lt;/li&gt;{/each}
+  &lt;/ul&gt;
+  &lt;form id=&#34;note-form&#34;&gt;
+    &lt;input name=&#34;text&#34; placeholder=&#34;New note&#34; required&gt;
+    &lt;button type=&#34;submit&#34;&gt;Add&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/section&gt;
+</code></pre>
+<p>Dan sisi Go-nya:</p>
+<pre><code class="language-go">// Command notes demonstrates the three ways data reaches a page in a
+// Krewire app: fixed data (exportable), per-request data, and JSON fetched
+// by a client script.
+package main
+
+import (
+	&#34;embed&#34;
+	&#34;io/fs&#34;
+	&#34;net/http&#34;
+	&#34;os&#34;
+	&#34;strings&#34;
+	&#34;sync&#34;
+
+	&#34;github.com/krewire/ui/kiw&#34;
+	&#34;github.com/krewire/krewire/validation&#34;
+	&#34;github.com/krewire/krewire/web&#34;
+	&#34;github.com/krewire/krewire/web/ssg&#34;
+)
+
+//go:embed views/*.kiw static
+var files embed.FS
+
+// Note is the row type shared by the page, the API, and the script.
+type Note struct {
+	ID   int    `json:&#34;id&#34;`
+	Text string `json:&#34;text&#34;`
+}
+
+// Store stands in for a database (see the fullstack tutorial for orm).
+type Store struct {
+	mu    sync.Mutex
+	notes []Note
+}
+
+func (s *Store) List() []Note {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]Note(nil), s.notes...)
+}
+
+func (s *Store) Add(text string) Note {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n := Note{ID: len(s.notes) + 1, Text: text}
+	s.notes = append(s.notes, n)
+	return n
+}
+
+// AboutPage is fixed at startup, so the page can be exported to HTML.
+type AboutPage struct {
+	Version  string
+	Features []string
+}
+
+// NotesPage is computed per request.
+type NotesPage struct {
+	Notes []Note
+	Count int
+	Token string
+}
+
+const shell = `&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;{{.Title}}&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;&lt;main&gt;{{.Content}}&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;`
+
+// NewApp wires the pages, the API, and the static script.
+func NewApp(st *Store) (*web.App, error) {
+	a := web.NewApp()
+	a.Use(web.CSRF())
+	a.Layout(ssg.Layout{Name: &#34;Shell&#34;, Body: shell})
+
+	views, _ := fs.Glob(files, &#34;views/*.kiw&#34;)
+	for _, p := range views {
+		src, _ := files.ReadFile(p)
+		mod, err := kiw.ParseKiw(string(src))
+		if err != nil {
+			return nil, err
+		}
+		name := strings.TrimSuffix(strings.TrimPrefix(p, &#34;views/&#34;), &#34;.kiw&#34;)
+		a.Component(ssg.Component{Name: name, Body: mod.Body})
+	}
+
+	// 1. Fixed data: rendered the same for everyone, exportable.
+	a.Page(web.PageSpec{
+		Path: &#34;/about&#34;, Title: &#34;About&#34;, Layout: &#34;Shell&#34;, Root: &#34;About&#34;,
+		Data: AboutPage{Version: &#34;1.0.0&#34;, Features: []string{&#34;SSR&#34;, &#34;JSON API&#34;, &#34;Static export&#34;}},
+	})
+
+	// 2. Per-request data: a handler-style function runs on every GET.
+	a.Page(web.PageSpec{
+		Path: &#34;/&#34;, Title: &#34;Notes&#34;, Layout: &#34;Shell&#34;, Root: &#34;Notes&#34;,
+		DataFunc: func(r *http.Request) (any, error) {
+			list := st.List()
+			return NotesPage{Notes: list, Count: len(list), Token: web.CSRFFrom(r.Context())}, nil
+		},
+		EmitProps: true,                        // data-props=&#39;{&#34;Notes&#34;:[…],…}&#39; on the root element
+		Scripts:   []string{&#34;/static/notes.js&#34;}, // client script that talks to the API
+	})
+
+	// 3. JSON endpoints for the client script.
+	a.Router().Get(&#34;/api/notes&#34;, func(w http.ResponseWriter, r *http.Request, _ web.Params) {
+		web.JSON(w, http.StatusOK, st.List())
+	})
+	a.Router().Post(&#34;/api/notes&#34;, func(w http.ResponseWriter, r *http.Request, _ web.Params) {
+		var in struct {
+			Text string `json:&#34;text&#34; validate:&#34;required,max=200&#34;`
+		}
+		if err := web.ReadJSON(r, &amp;in); err != nil {
+			web.Error(w, err)
+			return
+		}
+		if err := validation.Struct(&amp;in); err != nil {
+			web.Error(w, web.BadRequest(err.Error()))
+			return
+		}
+		web.JSON(w, http.StatusCreated, st.Add(in.Text))
+	})
+
+	static, _ := fs.Sub(files, &#34;static&#34;)
+	a.Static(&#34;/static&#34;, static)
+	return a, nil
+}
+
+func main() {
+	a, err := NewApp(&amp;Store{})
+	if err != nil {
+		panic(err)
+	}
+	if len(os.Args) &gt; 1 &amp;&amp; os.Args[1] == &#34;export&#34; {
+		written, err := a.Export(&#34;dist&#34;)
+		if err != nil {
+			panic(err)
+		}
+		println(strings.Join(written, &#34;\n&#34;))
+		return
+	}
+	addr := os.Getenv(&#34;APP_ADDR&#34;)
+	if addr == &#34;&#34; {
+		addr = &#34;:8080&#34;
+	}
+	if err := a.Run(addr); err != nil {
+		panic(err)
+	}
+}
+</code></pre>
+<p>Yang terjadi pada <code>GET /</code>:</p>
+<ol>
+<li>Router menjalankan rantai middleware. <code>web.CSRF()</code> menerbitkan cookie <code>XSRF-TOKEN</code> dan menaruh token di context request.</li>
+<li><code>DataFunc</code> membangun struct <code>NotesPage</code> dari store (di aplikasi nyata, berupa query <code>orm</code> — lihat <a href="/id/getting-started/fullstack-app-tutorial">tutorial fullstack</a>) dan membaca token dengan <code>web.CSRFFrom(r.Context())</code>.</li>
+<li>Renderer mengeksekusi <code>Notes.kiw</code> dengan struct tersebut sebagai <code>.</code>: <code>{count}</code> adalah <code>.Count</code>, <code>{#each notes as n}</code> melakukan perulangan atas <code>.Notes</code>.</li>
+<li>Karena <code>EmitProps</code> diaktifkan, struct tersebut juga diserialisasi ke atribut <code>data-props</code> pada elemen root view, dan <code>/static/notes.js</code> disisipkan sebelum <code>&lt;/body&gt;</code>.</li>
+</ol>
+<p><code>go run . export</code> memanggil <code>App.Export(&#34;dist&#34;)</code>: perintah ini menulis <code>dist/about.html</code> (data tetap) dan melewati <code>/</code> (karena memiliki <code>DataFunc</code>).</p>
+<h3 id="struct-map-dan-hasil-query">Struct, map, dan hasil query</h3>
+<p>Nilai Go apa pun dapat digunakan sebagai data halaman:</p>
+<ul>
+<li><strong>Struct</strong> (disarankan): field dibaca berdasarkan nama — <code>{count}</code> membaca <code>.Count</code>, <code>{n.Text}</code> membaca field <code>Text</code> dari variabel perulangan.</li>
+<li><strong>Map</strong>: <code>map[string]any{&#34;Count&#34;: 3}</code> berperilaku seperti struct dengan kunci-kunci tersebut. Gunakan huruf kapital pada kunci agar singkatan <code>{count}</code> dapat menemukannya.</li>
+<li><strong>Hasil query</strong>: kirimkan slice yang Anda scan, misalnya <code>[]models.Task</code> dari <code>db.Model(&amp;models.Task{}).FindAll(&amp;out)</code>, lalu lakukan perulangan dengan <code>{#each}</code>.</li>
+</ul>
+<h3 id="satu-aturan-untuk-komponen-data-masuk-melalui-props">Satu aturan untuk komponen: data masuk melalui props</h3>
+<p>Komponen Krewire UI (atau komponen buatan Anda sendiri) menerima data <strong>sebagai atribut</strong>: <code>&lt;Badge text={summary} /&gt;</code>, <code>&lt;Input value={draft} /&gt;</code>, <code>&lt;Alert message={error} /&gt;</code>. Ekspresi atribut dievaluasi dalam konteks data halaman, sehingga dapat melihat <code>.Summary</code>, <code>.Draft</code>, <code>.Error</code>.</p>
+<p><strong>Body</strong> sebuah komponen — konten di antara <code>&lt;Card&gt;</code> dan <code>&lt;/Card&gt;</code> — dirender secara terpisah, sebelum diserahkan ke komponen, dan tanpa data halaman. Field halaman yang digunakan di dalam body akan dirender kosong. Biarkan body tetap statis, atau render bagian dinamisnya di luar komponen dan kirimkan nilainya sebagai props. <a href="/id/getting-started/fullstack-app-tutorial"><code>TaskBoard.kiw</code> pada tutorial</a> mengikuti pola ini: form dan daftar tugas ditulis sebagai HTML biasa di sekitar komponen self-closing.</p>
+<h3 id="dua-hal-yang-saat-ini-masih-dihubungkan-sendiri-oleh-aplikasi-live">Dua hal yang (saat ini) masih dihubungkan sendiri oleh aplikasi live</h3>
+<ul>
+<li><strong>View <code>.kiw</code>:</strong> scaffold <code>--app</code> mendaftarkan komponen yang ditulis sebagai string Go. Untuk menulis view sebagai berkas <code>.kiw</code>, urai dengan <code>kiw.ParseKiw</code> dan daftarkan <code>ssg.Component{Name, Body, Style}</code> — seperti yang dilakukan <code>main.go</code> di atas dan <code>views.go</code> pada tutorial. Daftarkan katalog Krewire UI dari <code>ui.ComponentsFS</code> dengan cara yang sama.</li>
+<li><strong>CSS komponen:</strong> halaman menautkan <code>/assets/style.css</code>, tetapi <code>web.App</code> yang berjalan belum menyajikan kumpulan blok <code>&lt;style&gt;</code> dari komponen <code>.kiw</code>. Gabungkan blok-blok tersebut dan daftarkan dengan <code>a.Asset(&#34;assets/style.css&#34;, css)</code> (lihat tutorial).</li>
+</ul>
+<hr>
+<h2 id="4-memilih-di-antara-keduanya">4. Memilih di Antara Keduanya</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Pertanyaan</th>
+<th align="left">Jika ya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Apakah kontennya sama untuk setiap pengunjung dan hanya berubah saat Anda menerbitkannya?</td>
+<td align="left"><code>site</code> / <code>book</code>, atau halaman <code>app</code> dengan <code>Data</code> yang Anda <code>Export</code>.</td>
+</tr>
+<tr>
+<td align="left">Apakah bergantung pada pengguna, sesi, atau baris database yang sering berubah?</td>
+<td align="left">Halaman <code>app</code> dengan <code>DataFunc</code>.</td>
+</tr>
+<tr>
+<td align="left">Apakah berupa bagian interaktif kecil dari halaman yang selebihnya statis?</td>
+<td align="left">Halaman statis + skrip klien yang memanggil endpoint JSON.</td>
+</tr>
+<tr>
+<td align="left">Apakah harus tetap berfungsi saat JavaScript dinonaktifkan?</td>
+<td align="left">Render di server (<code>DataFunc</code>) dan gunakan form HTML (post/redirect/get).</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/id/overview/why-krewire">Pipeline progresif</a> dirancang agar Anda dapat memindahkan halaman dari kolom kiri ke kolom kanan tanpa menulis ulang view <code>.kiw</code>-nya: yang berubah hanya asal datanya.</p>
+<hr>
+<h2 id="5-interaksi-sisi-klien-skrip-fetch-dan-event">5. Interaksi Sisi Klien: Skrip, <code>fetch</code>, dan Event</h2>
+<p>Skrip klien menyempurnakan halaman yang dirender di server; skrip ini tidak menggantikannya. Pada contoh di atas, <code>PageSpec.Scripts</code> menyisipkan <code>static/notes.js</code>:</p>
+<pre><code class="language-text">// Progressive enhancement: the list is already server-rendered; this script
+// adds notes through the JSON API without a full page reload.
+(function () {
+  var root = document.querySelector(&#39;[data-props]&#39;);
+  var props = root ? JSON.parse(root.getAttribute(&#39;data-props&#39;)) : {};
+  var list = document.getElementById(&#39;note-list&#39;);
+  var form = document.getElementById(&#39;note-form&#39;);
+
+  function render(notes) {
+    list.textContent = &#39;&#39;;
+    notes.forEach(function (n) {
+      var li = document.createElement(&#39;li&#39;);
+      li.textContent = n.text; // textContent, never innerHTML, for user data
+      list.appendChild(li);
+    });
+  }
+
+  form.addEventListener(&#39;submit&#39;, function (e) {
+    e.preventDefault();
+    fetch(&#39;/api/notes&#39;, {
+      method: &#39;POST&#39;,
+      headers: { &#39;Content-Type&#39;: &#39;application/json&#39;, &#39;X-CSRF-Token&#39;: props.Token },
+      body: JSON.stringify({ text: form.elements.text.value })
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return fetch(&#39;/api/notes&#39;); })
+      .then(function (r) { return r.json(); })
+      .then(function (notes) { render(notes); form.reset(); })
+      .catch(function (err) { console.error(&#39;add note failed&#39;, err); });
+  });
+})();
+</code></pre>
+<p>Bagaimana bagian-bagiannya saling terhubung:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Aspek</th>
+<th align="left">Mekanisme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">State awal</td>
+<td align="left"><code>EmitProps: true</code> → <code>data-props=&#39;{&#34;Notes&#34;:…,&#34;Count&#34;:…,&#34;Token&#34;:&#34;…&#34;}&#39;</code> pada elemen root; skrip membacanya dengan <code>JSON.parse</code> alih-alih melakukan request pertama.</td>
+</tr>
+<tr>
+<td align="left">Membaca data</td>
+<td align="left"><code>fetch(&#39;/api/notes&#39;)</code> → handler <code>Router().Get</code> yang mengembalikan <code>web.JSON(w, 200, value)</code>.</td>
+</tr>
+<tr>
+<td align="left">Menulis data</td>
+<td align="left"><code>fetch</code> dengan <code>method: &#39;POST&#39;</code> dan body JSON → handler <code>Router().Post</code> yang menggunakan <code>web.ReadJSON</code> dan <code>validation.Struct</code>.</td>
+</tr>
+<tr>
+<td align="left">CSRF pada <code>fetch</code></td>
+<td align="left">Kirim token di header <code>X-CSRF-Token</code> (dari <code>data-props</code>, atau dari cookie <code>XSRF-TOKEN</code>, yang secara default dapat dibaca oleh skrip). Tanpa token, middleware menjawab <code>403 {&#34;code&#34;:&#34;forbidden&#34;,&#34;message&#34;:&#34;csrf token mismatch&#34;}</code>.</td>
+</tr>
+<tr>
+<td align="left">Error</td>
+<td align="left"><code>web.Error</code> menulis <code>{&#34;code&#34;:…,&#34;message&#34;:…}</code> dengan status yang tepat (<code>400</code> untuk validasi, <code>403</code> untuk CSRF), sehingga skrip dapat bercabang berdasarkan <code>r.ok</code>.</td>
+</tr>
+<tr>
+<td align="left">Render ulang</td>
+<td align="left">Perbarui DOM dengan <code>textContent</code> (jangan pernah <code>innerHTML</code> untuk data pengguna), atau muat ulang halaman untuk mendapatkan render server yang baru.</td>
+</tr>
+<tr>
+<td align="left">Event</td>
+<td align="left">Event DOM biasa (<code>submit</code>, <code>click</code>) dalam berkas skrip biasa; pada <code>app</code>, cantumkan URL-nya di <code>PageSpec.Scripts</code> dan sajikan dengan <code>App.Static</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Alur ini telah dijalankan di headless browser terhadap contoh tersebut: mengirim form menghasilkan <code>POST /api/notes</code> (<code>201</code>), diikuti <code>GET /api/notes</code> (<code>200</code>), dan daftar diperbarui tanpa memuat ulang halaman.</p>
+<p>Untuk <code>site</code>, pola skrip yang sama berlaku, dengan JSON yang berasal dari API di tempat lain (<code>app</code> lain, <code>service</code>, atau endpoint pihak ketiga) — hasil build statis itu sendiri tidak memiliki rute server.</p>
+<hr>
+<p><strong>Sebelumnya:</strong> <a href="/id/architecture/scope-levels">11.3 Level Cakupan</a> · <strong>Kembali ke:</strong> <a href="/id/architecture">Pendalaman Arsitektur</a></p>
+</article>
+    
+    <div class="learning-chapter-footer">
+      <span class="lcf-hint">Selesai membaca bab ini?</span>
+      <button type="button" class="learning-complete-btn" data-kui-progress-toggle="/id/architecture/data-flow" data-progress-toggle="/id/architecture/data-flow" data-progress-title="Alur Data: SSG vs Runtime" aria-pressed="false">
+        <span class="check-icon" aria-hidden="true">○</span>
+        <span class="label-text">Tandai selesai</span>
+      </button>
+    </div>
+    
+    <nav class="pager">
+      <a class="prev" href="/id/architecture/scope-levels">&larr; Level Cakupan</a>
+      
+    </nav>
+  </main>
+  
+  <aside class="right-rail" aria-label="Di halaman ini">
+    <div class="right-rail-title">Di halaman ini</div>
+    <nav class="right-rail-toc">
+      <a href="#1-siklus-hidup-request-response">1. Siklus Hidup Request-Response</a><a href="#2-saat-build-bagaimana-situs-mendapatkan-datanya">2. Saat Build: Bagaimana Situs Mendapatkan Datanya</a><a href="#3-saat-request-handler-go-menyuntikkan-data">3. Saat Request: Handler Go Menyuntikkan Data</a><a href="#4-memilih-di-antara-keduanya">4. Memilih di Antara Keduanya</a><a href="#5-interaksi-sisi-klien-skrip-fetch-dan-event">5. Interaksi Sisi Klien: Skrip, fetch, dan Event</a>
+    </nav>
+  </aside>
+  
+</div>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p></p>
+    <p class="built-with">Built with <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Krewire</a> and <a href="https://github.com/krewire/go" target="_blank" rel="noopener">Modular Go Libraries</a>.</p>
+  </div>
+</footer>
+
+<script src="/id/assets/krewire.js?v=6ac11422" defer></script>
+</body>
+</html>
