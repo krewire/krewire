@@ -28,7 +28,7 @@ This page tracks notable releases across Krewire Go Libraries (`pkg.krewire.com/
 
 ### Highlights
 
-- **Updated `krew new --app` scaffold** — generated projects use current import paths (`pkg.krewire.com/go/core/config`, `pkg.krewire.com/go/security/validation`, `pkg.krewire.com/go/web/server`).
+- **Updated `krew new --app` scaffold** — generated projects use current import paths (`pkg.krewire.com/go/config`, `pkg.krewire.com/go/security/validation`, `pkg.krewire.com/go/web/server`).
 
 ---
 

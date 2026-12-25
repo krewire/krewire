@@ -28,7 +28,7 @@ Halaman ini mencatat setiap rilis penting pada Krewire Go Libraries (`pkg.krewir
 
 ### Sorotan
 
-- **Scaffold `krew new --app` diperbarui** — proyek baru langsung memakai import path terkini (`pkg.krewire.com/go/core/config`, `pkg.krewire.com/go/security/validation`, `pkg.krewire.com/go/web/server`).
+- **Scaffold `krew new --app` diperbarui** — proyek baru langsung memakai import path terkini (`pkg.krewire.com/go/config`, `pkg.krewire.com/go/security/validation`, `pkg.krewire.com/go/web/server`).
 
 ---
 
