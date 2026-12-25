@@ -116,7 +116,9 @@ Berkas di dalam `public/` disajikan apa adanya tanpa pra-pemrosesan:
 Dibuat secara otomatis oleh `krew dev` dan `krew build`:
 
 - **`.krewire/build/`:** Menyimpan output produksi hasil kompilasi yang siap untuk hosting statis atau pemaketan citra Docker.
-- Direktori ini dikelola sepenuhnya oleh `krew` dan harus selalu ditambahkan ke dalam `.gitignore` Anda.
+- **`.krewire/build/cache/`:** Menyimpan build cache (graf dependensi SSG inkremental dan cache task/workgraph).
+- State runtime aplikasi — termasuk file-based cache aplikasi (`data/cache/`), log (`data/logs/*.log`), media (`data/media/`), dan database SQLite lokal (`data/db/`) — disimpan di bawah `data/`.
+- Baik `.krewire/` maupun `data/` harus selalu ditambahkan ke dalam `.gitignore` Anda.
 
 ---
 

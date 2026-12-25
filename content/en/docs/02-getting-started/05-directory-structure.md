@@ -118,7 +118,9 @@ Files inside `public/` are served verbatim without preprocessing:
 Created automatically by `krew dev` and `krew build`:
 
 - **`.krewire/build/`:** Houses the compiled production output ready for static hosting or Docker image packaging.
-- This directory is managed by `krew` and should always be added to your `.gitignore`.
+- **`.krewire/build/cache/`:** Stores build caches (incremental SSG dependency graph and task/workgraph caches).
+- Application runtime state — including file-based application cache (`data/cache/`), logs (`data/logs/*.log`), media (`data/media/`), and local SQLite databases (`data/db/`) — lives under `data/`.
+- Both `.krewire/` and `data/` should always be added to your `.gitignore`.
 
 ---
 
