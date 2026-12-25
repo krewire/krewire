@@ -30,7 +30,7 @@ Krewire uses **one CLI (`krew`)** and **independent modular libraries** (`pkg.kr
 Builds a self-contained static Go binary (`CGO_ENABLED=0`) with embedded `.kiw` templates, bundled CSS/JS, HTTP routing, and database access.
 
 - **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
-- **Persistence:** `pkg.krewire.com/go/data/orm` with swappable drivers (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
+- **Persistence:** `pkg.krewire.com/go/data` with swappable drivers (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
 - **UI Library:** 102 `.kiw` components (`pkg.krewire.com/go/ui/components`) with prefix-free CSS and glassmorphism tokens.
 - **Database CLI:** `krew migrate` and `krew seed`.
 

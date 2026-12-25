@@ -105,8 +105,8 @@ Update `app/modules/tasks/repository.go`:
 package tasks
 
 import (
-	"pkg.krewire.com/go/data/orm"
-	"pkg.krewire.com/go/data/orm/repository"
+	"pkg.krewire.com/go/data"
+	"pkg.krewire.com/go/data/repository"
 )
 
 const tasksTable = "tasks"

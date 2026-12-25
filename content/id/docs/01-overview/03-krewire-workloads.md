@@ -30,7 +30,7 @@ Krewire menggunakan **satu CLI (`krew`)** dan **pustaka modular independen** (`p
 Menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) dengan template `.kiw`, aset CSS/JS terbundel, routing HTTP, dan akses database.
 
 - **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
-- **Persistensi:** `pkg.krewire.com/go/data/orm` dengan driver yang bisa ditukar (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
+- **Persistensi:** `pkg.krewire.com/go/data` dengan driver yang bisa ditukar (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
 - **UI Library:** 102 komponen `.kiw` (`pkg.krewire.com/go/ui/components`) dengan CSS tanpa prefix dan token glassmorphism.
 - **CLI Database:** `krew migrate` dan `krew seed`.
 

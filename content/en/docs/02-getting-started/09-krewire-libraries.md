@@ -125,7 +125,7 @@ func main() {
 
 When you are ready for persistent storage or server-rendered views:
 
-1. **Database (`pkg.krewire.com/go/data/orm` + `pkg.krewire.com/go/data/sqlite`)**: Open an isolated SQLite or Postgres connection via `sqlite.Open("/data/app.db")` and inject the `*orm.DB` into your module's `Store`.
+1. **Database (`pkg.krewire.com/go/data` + `pkg.krewire.com/go/data/db/sqlite`)**: Open an isolated SQLite or Postgres connection via `sqlite.Open("/data/app.db")` and inject the `*orm.DB` into your module's `Store`.
 2. **Views (`web/layouts/` & `web/pages/`)**: Author `.kiw` templates and render them from your module handlers via `pkg.krewire.com/go/ui/kiw` and `pkg.krewire.com/go/ui/styles`.
 
 ---

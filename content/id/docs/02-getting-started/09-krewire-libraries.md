@@ -125,7 +125,7 @@ func main() {
 
 Saat Anda siap menambahkan penyimpanan persisten atau tampilan server-rendered:
 
-1. **Database (`pkg.krewire.com/go/data/orm` + `pkg.krewire.com/go/data/sqlite`)**: Buka koneksi SQLite atau Postgres terisolasi melalui `sqlite.Open("/data/app.db")` dan inject `*orm.DB` ke dalam `Store` modul Anda.
+1. **Database (`pkg.krewire.com/go/data` + `pkg.krewire.com/go/data/db/sqlite`)**: Buka koneksi SQLite atau Postgres terisolasi melalui `sqlite.Open("/data/app.db")` dan inject `*orm.DB` ke dalam `Store` modul Anda.
 2. **Tampilan (`web/layouts/` & `web/pages/`)**: Tulis template `.kiw` dan render dari handler modul Anda menggunakan `pkg.krewire.com/go/ui/kiw` dan `pkg.krewire.com/go/ui/styles`.
 
 ---
