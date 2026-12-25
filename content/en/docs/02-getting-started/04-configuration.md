@@ -206,10 +206,10 @@ auto_assets:
 
 ### 3.6 Application Runtime Defaults
 
-Applications created with `krewire.New(krewire.Config{...})` enable **CSRF protection automatically** for all state-changing HTTP requests (`POST`, `PUT`, `PATCH`, `DELETE`). For stateless or public read-only services that do not use cookie sessions, opt out explicitly:
+Applications created with `app.New(app.Config{...})` enable **CSRF protection automatically** for all state-changing HTTP requests (`POST`, `PUT`, `PATCH`, `DELETE`). For stateless or public read-only services that do not use cookie sessions, opt out explicitly:
 
 ```go
-app := krewire.New(krewire.Config{
+app := app.New(app.Config{
     Name:        "my-service",
     DisableCSRF: true,
 })

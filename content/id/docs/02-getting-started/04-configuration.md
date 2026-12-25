@@ -188,10 +188,10 @@ auto_assets:
 
 ### 3.6 Default Runtime Aplikasi
 
-Aplikasi yang dibuat dengan `krewire.New(krewire.Config{...})` mengaktifkan **proteksi CSRF secara otomatis** untuk semua permintaan HTTP yang mengubah state (`POST`, `PUT`, `PATCH`, `DELETE`). Untuk layanan stateless atau read-only yang tidak menggunakan sesi cookie, nonaktifkan secara eksplisit:
+Aplikasi yang dibuat dengan `app.New(app.Config{...})` mengaktifkan **proteksi CSRF secara otomatis** untuk semua permintaan HTTP yang mengubah state (`POST`, `PUT`, `PATCH`, `DELETE`). Untuk layanan stateless atau read-only yang tidak menggunakan sesi cookie, nonaktifkan secara eksplisit:
 
 ```go
-app := krewire.New(krewire.Config{
+app := app.New(app.Config{
     Name:        "my-service",
     DisableCSRF: true,
 })
