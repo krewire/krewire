@@ -3,5 +3,7 @@ dist/
 *.tsbuildinfo
 .DS_Store
 **/.krewire/
+__pycache__/
+*.pyc
 
 .env.staging
