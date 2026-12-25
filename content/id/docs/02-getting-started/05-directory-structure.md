@@ -1,215 +1,195 @@
 ---
 title: "Struktur Direktori"
-description: "Anatomi dan konvensi tata letak direktori proyek Krewire di semua varian workload."
-date: "2026-12-22"
+description: "Tata letak direktori proyek Krewire yang seragam dan domain-first."
+date: "2026-12-26"
 ---
 
 # Struktur Direktori
 
-Krewire menetapkan struktur proyek standar yang terprediksi, dirancang untuk berkembang secara mulus dari prototipe satu berkas menjadi monolit modular tingkat enterprise.
+Setiap proyek Krewire menggunakan satu tata letak direktori yang seragam dan **domain-first**, mudah berkembang dari prototipe kecil hingga aplikasi produksi modular.
 
 ---
 
-## 1. Anatomi Proyek Standar
-
-Berikut adalah tata letak berkas standar terpadu dari proyek Krewire yang komprehensif:
+## 1. Tata Letak Proyek Standar
 
 ```text
-my-project/
+my-app/
 ├── go.mod                # Definisi modul Go
 ├── go.sum                # Checksum dependensi
+├── krewire.yaml          # Metadata proyek & konfigurasi workload
+├── .env.example          # Daftar kunci environment variable
+├── .env                  # Override rahasia lokal (diabaikan git)
+├── .gitignore            # Mengabaikan .env, .krewire/, data/
+├── Dockerfile            # Definisi build container
+├── docker-compose.yml    # Topologi, port, volume, dan injeksi rahasia
+│
+├── cmd/                  # Titik masuk executable tipis (wire & run)
+│   └── my-app/
+│       └── main.go
+│
+├── app/                  # Kode aplikasi berbasis domain (domain-first)
+│   ├── config/           # Konfigurasi bertipe (pkg.krewire.com/go/config)
+│   │   ├── config.go     # Default < file YAML < env override
+│   │   └── config_test.go
+│   ├── modules/          # Irisan vertikal per domain fitur
+│   │   └── orders/       # Contoh modul fitur
+│   │       ├── model.go  # Entitas domain & model data
+│   │       ├── store.go  # Port persistensi & repository
+│   │       ├── service.go # Aturan bisnis & use case
+│   │       ├── handler.go # Handler HTTP / API / RPC
+│   │       ├── module.go  # Registrasi rute & provider
+│   │       └── orders_test.go
+│   ├── middleware/       # Middleware khusus aplikasi (opsional)
+│   └── jobs/             # Worker latar belakang & tugas terjadwal (opsional)
+│
+├── database/             # Evolusi skema & data awal
+│   ├── migrations/       # Migrasi up/down SQL atau Go berurutan
+│   ├── seeds/            # Seeder untuk data lokal dan demo
+│   └── factories/        # Factory data untuk pengujian & seeding
+│
+├── routes/               # Komposisi rute (opsional)
+│   ├── web.go            # Rute SSR browser
+│   ├── api.go            # Rute API JSON / REST
+│   └── mcp.go            # Rute tool MCP (opsional)
 │
 ├── views/                # Template UI (.kiw)
-│   ├── pages/            # Rute berbasis berkas (.kiw)
-│   │   ├── index.kiw     # Menyajikan "/"
-│   │   ├── about.kiw     # Menyajikan "/about"
-│   │   └── 404.kiw       # Halaman error kustom
-│   ├── layouts/          # Pembungkus halaman bersama (.kiw)
-│   │   ├── Base.kiw      # Layout dokumen HTML default
-│   │   └── Landing.kiw   # Layout halaman landing full-bleed
-│   └── components/       # Komponen UI ber-scope yang dapat digunakan kembali (.kiw)
-│       ├── Header.kiw    # Bilah navigasi
-│       ├── Footer.kiw    # Bagian footer
-│       └── CodeBlock.kiw # Komponen syntax highlighter
+│   ├── layouts/          # Shell dokumen HTML bersama
+│   ├── pages/            # Halaman berbasis berkas & ter-render
+│   └── components/       # Komponen UI ber-scope yang dapat dipakai ulang
 │
-├── content/              # Manuskrip & buku dokumentasi (book)
-│   ├── 01-overview/      # Direktori Bab 1
-│   │   ├── index.md      # Halaman utama bab
-│   │   └── 01-arch.md    # Sub-bab 1.1
-│   └── 02-guides/        # Direktori Bab 2
+├── lang/                 # Katalog lokalisasi
+│   ├── en/*.json
+│   └── id/*.json
 │
-├── public/               # Aset statis mentah yang disajikan langsung
-│   ├── favicon.svg       # Favicon browser
-│   ├── robots.txt        # Konfigurasi web crawler
-│   ├── sitemap.xml       # Indeks mesin pencari
+├── content/              # Dokumentasi & artikel Markdown (opsional)
+│
+├── public/               # Aset statis yang disajikan apa adanya
+│   ├── favicon.svg
+│   ├── robots.txt
 │   └── assets/           # Skrip klien, stylesheet, dan gambar
 │
-├── cmd/                  # Titik masuk executable Go
-│   └── my-service/
-│       └── main.go       # Titik masuk service
+├── data/                 # State runtime terpadu (diabaikan git, /app/data di Docker)
+│   ├── db/               # Database SQLite lokal
+│   ├── media/            # Berkas media hasil unggahan
+│   ├── cache/            # File-based cache aplikasi
+│   ├── logs/             # Log runtime (*.log)
+│   └── app/              # Workspace, sertifikat, artefak runtime
 │
-├── internal/             # Logika aplikasi privat (ditegakkan oleh compiler Go)
-│   ├── domain/           # Entitas bisnis inti & model
-│   ├── handler/          # Handler permintaan HTTP & RPC
-│   └── service/          # Domain service & aturan bisnis
+├── docs/                 # Dokumentasi proyek
+├── tests/                # Pengujian integrasi & E2E lintas modul (opsional)
 │
-└── .krewire/             # Status toolchain & artefak build (diabaikan oleh git)
-    ├── build/            # Output kompilasi default
-    └── .krw-build-manifest
+└── .krewire/             # State toolchain & artefak build (diabaikan git)
+    └── build/
+        └── cache/        # Cache build inkremental & graf dependensi
 ```
 
 ---
 
-## 2. Peran & Tanggung Jawab Direktori
+## 2. Tanggung Jawab Direktori
 
-### `views/pages/` (Perutean Berbasis Berkas / File-Based Routing)
-Berkas di dalam `views/pages/` dipetakan langsung ke rute URL publik:
+### `cmd/` (Titik Masuk)
+Jaga `cmd/<app>/main.go` tetap tipis: muat konfigurasi dari `app/config`, daftarkan modul dari `app/modules/*`, pasang rute, lalu jalankan server atau CLI.
 
-- `views/pages/index.kiw` → `https://example.com/`
-- `views/pages/pricing.kiw` → `https://example.com/pricing`
-- `views/pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
+### `app/config/` (Konfigurasi Bertipe)
+Definisikan struct konfigurasi bertipe menggunakan `pkg.krewire.com/go/config`. Urutan prioritas: **default struct < file YAML < environment variable**. Batasi `docker-compose.yml` hanya untuk topologi, port, volume, dan injeksi rahasia.
 
-Setiap berkas halaman `.kiw` merangkum frontmatter YAML, markup template HTML, dan blok `<style>` yang memiliki scope lokal.
+### `app/modules/<domain>/` (Irisan Vertikal Domain-First)
+Kelompokkan model, store, service, handler, registrasi modul, dan pengujian setiap fitur dalam satu folder (`app/modules/orders/`, `app/modules/users/`, `app/modules/billing/`). Buat modul baru dengan:
 
----
-
-### `views/layouts/` (Cangkang Dokumen)
-Layout menyediakan cangkang luar HTML (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) yang membungkus konten halaman melalui `{{.Content}}`. Halaman mendeklarasikan layout yang diinginkan di frontmatter:
-
-```yaml
----
-title: "Dashboard"
-layout: AppLayout
----
+```bash
+krew make module orders
 ```
 
-Untuk menyesuaikan navigasi buku dokumentasi, lihat [**Buku Dokumentasi (`book`) →**](/id/workloads/book#kustomisasi-layout).
+### `database/` (Migrasi, Seeder, Factory)
+- `database/migrations/`: migrasi up/down SQL atau Go berurutan.
+- `database/seeds/`: seeder yang dapat dijalankan ulang untuk setup lokal dan demo.
+- `database/factories/`: pembuat data pengujian.
+
+### `views/` (Template & UI)
+- `views/layouts/`: cangkang HTML luar bersama yang membungkus konten halaman.
+- `views/pages/`: rute berbasis berkas dan ter-render (misalnya `index.kiw` → `/`, `pricing.kiw` → `/pricing`).
+- `views/components/`: komponen `.kiw` ber-scope yang dapat dipakai ulang.
+
+### `lang/` (Lokalisasi)
+Simpan berkas JSON terjemahan di bawah `lang/<locale>/*.json` (misalnya `lang/en/common.json` dan `lang/id/common.json`).
+
+### `public/` (Aset Statis)
+Disajikan apa adanya tanpa pra-pemrosesan:
+- `public/favicon.svg` → `/favicon.svg`
+- `public/robots.txt` → `/robots.txt`
+- `public/assets/*.css` dan `*.js` ditautkan ke halaman secara otomatis.
+
+### `data/` vs `.krewire/build/cache/`
+- **`data/`** (diabaikan git, di-mount di `/app/data` pada Docker): khusus state runtime — `data/db/`, `data/media/`, `data/cache/`, `data/logs/*.log`, dan `data/app/`.
+- **`.krewire/build/cache/`** (diabaikan git): khusus build cache — cache generasi statis inkremental dan cache kompilasi/workgraph. Jangan mencampurkan build cache ke dalam `data/cache/`.
 
 ---
 
-### `views/components/` (Blok UI Ber-Scope yang Dapat Digunakan Kembali)
-Komponen adalah berkas `.kiw` mandiri yang disusun menggunakan sintaksis mirip JSX `<ComponentName />` atau helper template `{{component "Name" .}}` yang kompatibel. Style di dalam komponen secara otomatis diisolasi (scoped) saat waktu kompilasi tanpa ada tabrakan CSS.
+## 3. Tata Letak Khusus per Workload
 
----
+Setiap workload mengikuti konvensi yang sama dan hanya menyertakan folder yang diperlukan:
 
-### `content/` (Engine Manuskrip)
-Menyimpan manuskrip dokumentasi Markdown yang dikompilasi oleh `book`. Awalan numerik (`01-`, `02-`) menentukan urutan membaca bab dan sub-bab pada bilah navigasi samping (sidebar) yang dihasilkan.
-
----
-
-### `public/` (Aset Statis Tanpa Kompilasi)
-Berkas di dalam `public/` disajikan apa adanya tanpa pra-pemrosesan:
-
-- `public/favicon.svg` disajikan di `/favicon.svg`.
-- `public/robots.txt` disajikan di `/robots.txt`.
-- `public/assets/` berisi skrip sisi klien dan stylesheet CSS. Berkas yang berakhiran `.css` atau `.js` ditautkan ke setiap halaman secara otomatis — tidak memerlukan tag `<link>` atau `<script>` manual di dalam layout.
-
----
-
-### `cmd/` & `internal/` (Inti Aplikasi Go)
-- **`cmd/<name>/main.go`:** Titik masuk utama untuk monolit fullstack (`app`), utilitas baris perintah (`cli`), atau worker latar belakang (`worker`).
-- **`internal/`:** Paket privat yang ditegakkan langsung oleh compiler Go. Kode di dalam `internal/` tidak dapat diimpor oleh modul eksternal, menjaga enkapsulasi arsitektur yang bersih.
-
----
-
-### `.krewire/` (Artefak Build)
-Dibuat secara otomatis oleh `krew dev` dan `krew build`:
-
-- **`.krewire/build/`:** Menyimpan output produksi hasil kompilasi yang siap untuk hosting statis atau pemaketan citra Docker.
-- **`.krewire/build/cache/`:** Menyimpan build cache (graf dependensi SSG inkremental dan cache task/workgraph).
-- State runtime aplikasi — termasuk file-based cache aplikasi (`data/cache/`), log (`data/logs/*.log`), media (`data/media/`), dan database SQLite lokal (`data/db/`) — disimpan di bawah `data/`.
-- Baik `.krewire/` maupun `data/` harus selalu ditambahkan ke dalam `.gitignore` Anda.
-
----
-
-## 3. Tata Letak Khusus untuk Masing-Masing Workload
-
-Saat membuat proyek baru melalui `krew new <project> [flags]`, `krew` akan menyiapkan struktur direktori yang disesuaikan untuk workload tersebut:
-
-### 1. Situs Statis (`krew new my-site --site`)
+### Situs Statis (`krew new my-site --site`)
 ```text
 my-site/
 ├── go.mod
 ├── views/
-│   ├── pages/
-│   │   └── index.kiw
-│   ├── layouts/
-│   │   └── Base.kiw
+│   ├── layouts/Base.kiw
+│   ├── pages/index.kiw
 │   └── components/
-└── public/
-    └── assets/
+└── public/assets/
 ```
 
-### 2. Buku Dokumentasi (`krew new my-docs --book`)
+### Buku Dokumentasi (`krew new my-docs --book`)
 ```text
 my-docs/
 ├── go.mod
-└── content/
-    └── docs/
-        ├── 01-introduction.md
-        └── 02-getting-started.md
+└── content/docs/
+    ├── 01-introduction.md
+    └── 02-getting-started.md
 ```
 
-### 3. Monolit Fullstack (`krew new my-app --app`)
+### Aplikasi Fullstack (`krew new my-app`)
 ```text
 my-app/
 ├── go.mod
-├── cmd/
-│   └── my-app/
-│       └── main.go
-├── internal/
-│   ├── app/
-│   ├── config/
-│   └── http/
+├── cmd/my-app/main.go
+├── app/
+│   ├── config/config.go
+│   └── modules/
+├── database/migrations/
+├── routes/
 ├── views/
-│   ├── layouts/
-│   │   └── Base.kiw
-│   ├── pages/
-│   │   └── index.kiw
+│   ├── layouts/Base.kiw
+│   ├── pages/index.kiw
 │   └── components/
-├── public/
-│   └── assets/
-│       ├── krewire.css
-│       └── krewire.js
-├── README.md
-├── .gitignore
+├── lang/
+├── public/assets/
 ├── .env.example
-└── .env
+└── .gitignore
 ```
 
-### 4. CLI Terminal (`krew new my-cli --cli`)
+### CLI Tool (`krew new my-cli --cli`)
 ```text
 my-cli/
 ├── go.mod
-├── cmd/
-│   └── my-cli/
-│       └── main.go
-└── internal/
-    └── commands/
+├── cmd/my-cli/main.go
+└── app/
+    ├── config/config.go
+    └── modules/
 ```
 
 ---
 
-## 4. Menyesuaikan Lokasi Direktori
+## 4. Menyesuaikan Lokasi Path
 
-Jika Anda mengintegrasikan Krewire ke dalam repositori lama yang memiliki konvensi folder non-standar, Anda dapat menimpanya melalui konvensi direktori atau flag CLI:
+Jika Anda mengadopsi Krewire di repositori yang sudah ada, timpa path direktori melalui `krewire.yaml`:
 
 ```yaml
 project:
   name: "custom-app"
   dirs:
-    web: "src/web"
+    views: "ui/views"
     public: "static"
-    internal: "pkg"
     cmd: "entrypoints"
 ```
-
-Kompiler `krew` akan me-resolve semua path terhadap pemetaan ini secara otomatis.
-
----
-
-## Rangkuman
-
-Dengan pemahaman mengenai instalasi, konfigurasi, dan tata letak direktori, Anda siap membangun aplikasi yang tangguh di seluruh varian workload Krewire.
-
-Lanjutkan ke [**2.6 Pengembangan Agentik →**](/getting-started/agentic-development) untuk melengkapi proyek Anda dengan agen coding AI otonom.

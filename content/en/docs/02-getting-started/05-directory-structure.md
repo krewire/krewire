@@ -1,217 +1,195 @@
 ---
 title: "Directory Structure"
-description: "Anatomy and conventions of Krewire project directory layouts across all workload variants."
-date: "2026-12-22"
+description: "Uniform, domain-first project directory layout for applications built with Krewire."
+date: "2026-12-26"
 ---
 
 # Directory Structure
 
-Krewire establishes predictable, standardized project structures designed to scale gracefully from single-file prototypes into enterprise modular monoliths.
+Every Krewire project uses one uniform, **domain-first** directory layout that scales from small prototypes to modular production applications.
 
 ---
 
-## 1. Standard Project Anatomy
-
-Below is the standard, unified file layout of a comprehensive Krewire project:
+## 1. Standard Project Layout
 
 ```text
-my-project/
+my-app/
 ├── go.mod                # Go module definition
 ├── go.sum                # Dependency checksums
+├── krewire.yaml          # Project metadata & workload configuration
+├── .env.example          # Documented environment variable keys
+├── .env                  # Local secret overrides (git-ignored)
+├── .gitignore            # Ignores .env, .krewire/, data/
+├── Dockerfile            # Container build definition
+├── docker-compose.yml    # Topology, ports, volumes, and secret injection
+│
+├── cmd/                  # Thin executable entry points (wire & run)
+│   └── my-app/
+│       └── main.go
+│
+├── app/                  # Domain-first application code
+│   ├── config/           # Typed configuration (pkg.krewire.com/go/config)
+│   │   ├── config.go     # Defaults < YAML file < env overrides
+│   │   └── config_test.go
+│   ├── modules/          # Vertical domain slices
+│   │   └── orders/       # Example feature module
+│   │       ├── model.go  # Domain entities & data models
+│   │       ├── store.go  # Persistence port & repository
+│   │       ├── service.go # Business rules & use cases
+│   │       ├── handler.go # HTTP / API / RPC handlers
+│   │       ├── module.go  # Route & provider registration
+│   │       └── orders_test.go
+│   ├── middleware/       # App-specific middleware (optional)
+│   └── jobs/             # Background workers & scheduled tasks (optional)
+│
+├── database/             # Schema evolution & sample data
+│   ├── migrations/       # Ordered up/down SQL or Go migrations
+│   ├── seeds/            # Seeders for local and demo data
+│   └── factories/        # Test and seed factories
+│
+├── routes/               # Route composition (optional)
+│   ├── web.go            # Browser SSR routes
+│   ├── api.go            # JSON / REST API routes
+│   └── mcp.go            # MCP tool routes (optional)
 │
 ├── views/                # UI templates (.kiw)
-│   ├── pages/            # File-based routes (.kiw)
-│   │   ├── index.kiw     # Serves "/"
-│   │   ├── about.kiw     # Serves "/about"
-│   │   └── 404.kiw       # Custom error page
-│   ├── layouts/          # Shared page wrappers (.kiw)
-│   │   ├── Base.kiw      # Default HTML document layout
-│   │   └── Landing.kiw   # Full-bleed landing page layout
-│   └── components/       # Reusable scoped UI components (.kiw)
-│       ├── Header.kiw    # Navigation bar
-│       ├── Footer.kiw    # Footer section
-│       └── CodeBlock.kiw # Syntax highlighter component
+│   ├── layouts/          # Shared HTML document shells
+│   ├── pages/            # File-based & rendered pages
+│   └── components/       # Reusable scoped UI components
 │
-├── content/              # Documentation manuscripts & books (book)
-│   ├── 01-overview/      # Chapter 1 directory
-│   │   ├── index.md      # Chapter landing page
-│   │   └── 01-arch.md    # Subchapter 1.1
-│   └── 02-guides/        # Chapter 2 directory
+├── lang/                 # Localization catalogs
+│   ├── en/*.json
+│   └── id/*.json
 │
-├── public/               # Raw static assets served directly
-│   ├── favicon.svg       # Browser favicon
-│   ├── robots.txt        # Web crawler configuration
-│   ├── sitemap.xml       # Search engine index
+├── content/              # Markdown docs & articles (optional)
+│
+├── public/               # Static assets served verbatim
+│   ├── favicon.svg
+│   ├── robots.txt
 │   └── assets/           # Client scripts, stylesheets, and images
 │
-├── cmd/                  # Executable Go entry points
-│   └── my-service/
-│       └── main.go       # Service entry point
+├── data/                 # Unified runtime state (git-ignored, /app/data in Docker)
+│   ├── db/               # Local SQLite databases
+│   ├── media/            # Uploaded media files
+│   ├── cache/            # Application file-based cache
+│   ├── logs/             # Runtime logs (*.log)
+│   └── app/              # Workspaces, certificates, runtime artifacts
 │
-├── internal/             # Private application logic (enforced by Go compiler)
-│   ├── domain/           # Core business entities & models
-│   ├── handler/          # HTTP & RPC request handlers
-│   └── service/          # Domain services & business rules
+├── docs/                 # Project documentation
+├── tests/                # Cross-module integration & E2E tests (optional)
 │
 └── .krewire/             # Toolchain state & build artifacts (git-ignored)
-    ├── build/            # Default compilation output
-    └── .krw-build-manifest
+    └── build/
+        └── cache/        # Incremental build & dependency caches
 ```
 
 ---
 
-## 2. Directory Roles & Responsibilities
+## 2. Directory Responsibilities
 
-### `views/pages/` (File-Based Routing)
-Files in `views/pages/` map directly to public URL routes:
+### `cmd/` (Entry Points)
+Keep `cmd/<app>/main.go` thin: load config from `app/config`, register modules from `app/modules/*`, mount routes, and start the server or CLI.
 
-- `views/pages/index.kiw` → `https://example.com/`
-- `views/pages/pricing.kiw` → `https://example.com/pricing`
-- `views/pages/blog/first-post.kiw` → `https://example.com/blog/first-post`
+### `app/config/` (Typed Configuration)
+Define typed configuration structs with `pkg.krewire.com/go/config`. Precedence is strict: **struct defaults < YAML file < environment variables**. Keep `docker-compose.yml` limited to topology, ports, volumes, and secret injection.
 
-Each `.kiw` page file encapsulates its YAML frontmatter, HTML template markup, and scoped `<style>` block.
+### `app/modules/<domain>/` (Domain-First Vertical Slices)
+Group every feature's model, store, service, handler, module wiring, and tests inside one folder (`app/modules/orders/`, `app/modules/users/`, `app/modules/billing/`). Generate a new slice with:
 
----
-
-### `views/layouts/` (Document Shells)
-Layouts provide the outer HTML shell (`<!doctype html>`, `<head>`, `<nav>`, `<footer>`) wrapping page content via `{{.Content}}`. Pages declare their desired layout in frontmatter:
-
-```yaml
----
-title: "Dashboard"
-layout: AppLayout
----
+```bash
+krew make module orders
 ```
 
-To customize the navigation chrome of a documentation book, see [**Documentation Book (`book`) →**](/workloads/book#customizing-layout).
+### `database/` (Migrations, Seeds, Factories)
+- `database/migrations/`: ordered up/down SQL or Go migrations.
+- `database/seeds/`: repeatable seeders for local setup and demos.
+- `database/factories/`: test data builders.
 
----
+### `views/` (Templates & UI)
+- `views/layouts/`: shared outer HTML shells wrapping page content.
+- `views/pages/`: file-based and rendered routes (e.g., `index.kiw` → `/`, `pricing.kiw` → `/pricing`).
+- `views/components/`: reusable scoped `.kiw` components.
 
-### `views/components/` (Reusable Scoped Blocks)
-Components are standalone `.kiw` files composed with either the JSX-like `<ComponentName />` syntax or the compatible `{{component "Name" .}}` template helper. Styles inside components are scoped automatically at compile time with zero CSS collisions.
+### `lang/` (Localization)
+Store translation JSON files under `lang/<locale>/*.json` (for example, `lang/en/common.json` and `lang/id/common.json`).
 
----
+### `public/` (Static Assets)
+Served verbatim without preprocessing:
+- `public/favicon.svg` → `/favicon.svg`
+- `public/robots.txt` → `/robots.txt`
+- `public/assets/*.css` and `*.js` are linked into pages automatically.
 
-### `content/` (Manuscript Engine)
-Stores Markdown documentation manuscripts compiled by `book`. Numeric prefixes (`01-`, `02-`) dictate chapter and subchapter reading order in the generated navigation sidebar.
-
----
-
-### `public/` (Uncompiled Static Assets)
-Files inside `public/` are served verbatim without preprocessing:
-
-- `public/favicon.svg` is served at `/favicon.svg`.
-- `public/robots.txt` is served at `/robots.txt`.
-- `public/assets/` contains client scripts and CSS stylesheets. Files ending
-  in `.css` or `.js` are linked into every page automatically — no `<link>`
-  or `<script>` tag in the layout is required.
-
----
-
-### `cmd/` & `internal/` (Go Application Core)
-- **`cmd/<name>/main.go`:** Main entry points for fullstack monoliths (`app`), CLI utilities (`cli`), or background workers (`worker`).
-- **`internal/`:** Go compiler-enforced private packages. Code inside `internal/` cannot be imported by external modules, preserving clean architectural encapsulation.
-
----
-
-### `.krewire/` (Build Artifacts)
-Created automatically by `krew dev` and `krew build`:
-
-- **`.krewire/build/`:** Houses the compiled production output ready for static hosting or Docker image packaging.
-- **`.krewire/build/cache/`:** Stores build caches (incremental SSG dependency graph and task/workgraph caches).
-- Application runtime state — including file-based application cache (`data/cache/`), logs (`data/logs/*.log`), media (`data/media/`), and local SQLite databases (`data/db/`) — lives under `data/`.
-- Both `.krewire/` and `data/` should always be added to your `.gitignore`.
+### `data/` vs `.krewire/build/cache/`
+- **`data/`** (git-ignored, mounted at `/app/data` in Docker): runtime state only — `data/db/`, `data/media/`, `data/cache/`, `data/logs/*.log`, and `data/app/`.
+- **`.krewire/build/cache/`** (git-ignored): build caches only — incremental static generation and compiler/workgraph caches. Never mix build caches into `data/cache/`.
 
 ---
 
 ## 3. Workload-Specific Layouts
 
-When scaffolding a new project via `krew new <project> [flags]`, `krew` equips the directory structure tailored to that workload:
+Every workload starts from the same convention and includes only the folders it needs:
 
-### 1. Static Site (`krew new my-site --site`)
+### Static Site (`krew new my-site --site`)
 ```text
 my-site/
 ├── go.mod
 ├── views/
-│   ├── pages/
-│   │   └── index.kiw
-│   ├── layouts/
-│   │   └── Base.kiw
+│   ├── layouts/Base.kiw
+│   ├── pages/index.kiw
 │   └── components/
-└── public/
-    └── assets/
+└── public/assets/
 ```
 
-### 2. Documentation Book (`krew new my-docs --book`)
+### Documentation Book (`krew new my-docs --book`)
 ```text
 my-docs/
 ├── go.mod
-└── content/
-    └── docs/
-        ├── 01-introduction.md
-        └── 02-getting-started.md
+└── content/docs/
+    ├── 01-introduction.md
+    └── 02-getting-started.md
 ```
 
-### 3. Fullstack Monolith (`krew new my-app --app`)
+### Fullstack App (`krew new my-app`)
 ```text
 my-app/
 ├── go.mod
-├── cmd/
-│   └── my-app/
-│       └── main.go
-├── internal/
-│   ├── app/
-│   ├── config/
-│   └── http/
+├── cmd/my-app/main.go
+├── app/
+│   ├── config/config.go
+│   └── modules/
+├── database/migrations/
+├── routes/
 ├── views/
-│   ├── layouts/
-│   │   └── Base.kiw
-│   ├── pages/
-│   │   └── index.kiw
+│   ├── layouts/Base.kiw
+│   ├── pages/index.kiw
 │   └── components/
-├── public/
-│   └── assets/
-│       ├── krewire.css
-│       └── krewire.js
-├── README.md
-├── .gitignore
+├── lang/
+├── public/assets/
 ├── .env.example
-└── .env
+└── .gitignore
 ```
 
-### 4. Terminal CLI (`krew new my-cli --cli`)
+### CLI Tool (`krew new my-cli --cli`)
 ```text
 my-cli/
 ├── go.mod
-├── cmd/
-│   └── my-cli/
-│       └── main.go
-└── internal/
-    └── commands/
+├── cmd/my-cli/main.go
+└── app/
+    ├── config/config.go
+    └── modules/
 ```
 
 ---
 
-## 4. Customizing Directory Locations
+## 4. Customizing Paths
 
-If you are incorporating Krewire into an established repository with non-standard folder conventions, override them via directory conventions or CLI flags:
+If you are adopting Krewire inside an existing repository, override directory paths in `krewire.yaml`:
 
 ```yaml
 project:
   name: "custom-app"
   dirs:
-    web: "src/web"
+    views: "ui/views"
     public: "static"
-    internal: "pkg"
     cmd: "entrypoints"
 ```
-
-The `krew` compiler resolves all paths against these mappings automatically.
-
----
-
-## Summary
-
-With the installation, configuration, and directory layout understood, you are equipped to build robust applications across any Krewire workload.
-
-Proceed to [**2.6 Agentic Development →**](/getting-started/agentic-development) to equip your projects with autonomous AI coding agents.
