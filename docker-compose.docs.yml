@@ -2,7 +2,7 @@ services:
   krewire-docs:
     build:
       context: .
-      dockerfile: Dockerfile.docs
+      dockerfile: deploy/docker/Dockerfile.docs
     image: krewire-docs:latest
     container_name: krewire-docs
     restart: unless-stopped

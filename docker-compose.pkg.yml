@@ -2,7 +2,7 @@ services:
   krewire-pkg:
     build:
       context: .
-      dockerfile: Dockerfile.pkg
+      dockerfile: deploy/docker/Dockerfile.pkg
     container_name: krewire-pkg
     restart: unless-stopped
     environment:
