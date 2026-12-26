@@ -30,8 +30,8 @@ layout: App
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
       <Card Class="p-6 flex flex-col gap-4 h-full">
         <div class="flex items-center justify-between gap-2">
-          <Badge Variant="primary" Size="sm">/web/</Badge>
-          <span class="text-xs font-mono text-muted">107 components</span>
+          <Badge Variant="primary" Size="sm">SSR &amp; Reactive</Badge>
+          <span class="text-xs font-mono text-muted">108 components</span>
         </div>
         <h2 class="text-2xl font-black m-0">Web UI</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
@@ -44,8 +44,8 @@ layout: App
 
       <Card Class="p-6 flex flex-col gap-4 h-full">
         <div class="flex items-center justify-between gap-2">
-          <Badge Variant="info" Size="sm">/css/</Badge>
-          <span class="text-xs font-mono text-muted">tokens.css</span>
+          <Badge Variant="info" Size="sm">Zero-Runtime</Badge>
+          <span class="text-xs font-mono text-muted">197 tokens · 823 classes</span>
         </div>
         <h2 class="text-2xl font-black m-0">KrewireCSS</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
@@ -58,8 +58,8 @@ layout: App
 
       <Card Class="p-6 flex flex-col gap-4 h-full">
         <div class="flex items-center justify-between gap-2">
-          <Badge Variant="neutral" Size="sm">/tui/</Badge>
-          <span class="text-xs font-mono text-muted">ui/tui</span>
+          <Badge Variant="neutral" Size="sm">Pure Go · Elm</Badge>
+          <span class="text-xs font-mono text-muted">23 widgets · 3 pkgs</span>
         </div>
         <h2 class="text-2xl font-black m-0">Terminal UI</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
