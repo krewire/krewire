@@ -142,7 +142,7 @@ The following program — a complete, compiled example — shows both, plus a JS
 <section>
   <h1>About v{version}</h1>
   <ul>
-    {#each features as f}<li>{f}</li>{/each}
+    <for f in={features}><li>{f}</li></for>
   </ul>
 </section>
 ```
@@ -151,7 +151,7 @@ The following program — a complete, compiled example — shows both, plus a JS
 <section id="notes">
   <h1>Notes <small>({count})</small></h1>
   <ul id="note-list">
-    {#each notes as n}<li>{n.Text}</li>{/each}
+    <for n in={notes}><li>{n.Text}</li></for>
   </ul>
   <form id="note-form">
     <input name="text" placeholder="New note" required>
@@ -312,7 +312,7 @@ What happens on `GET /`:
 
 1. The router runs the middleware chain. `web.CSRF()` issues an `XSRF-TOKEN` cookie and puts the token in the request context.
 2. `DataFunc` builds a `NotesPage` struct from the store (in a real app, a `orm` query — see the [fullstack tutorial](/getting-started/fullstack-app-tutorial)) and reads the token with `web.CSRFFrom(r.Context())`.
-3. The renderer executes `Notes.kiw` with that struct as `.`: `{count}` is `.Count`, `{#each notes as n}` ranges over `.Notes`.
+3. The renderer executes `Notes.kiw` with that struct as `.`: `{count}` is `.Count`, `<for n in={notes}>` ranges over `.Notes`.
 4. Because `EmitProps` is set, the struct is also serialized into a `data-props` attribute on the view's root element, and `/static/notes.js` is injected before `</body>`.
 
 `go run . export` calls `App.Export("dist")`: it writes `dist/about.html` (fixed data) and skips `/` (it has a `DataFunc`).
@@ -323,7 +323,7 @@ Any Go value works as page data:
 
 - **Structs** (recommended): fields are read by name — `{count}` reads `.Count`, `{n.Text}` reads the field `Text` of the loop variable.
 - **Maps**: `map[string]any{"Count": 3}` behaves like a struct with those keys. Capitalize keys so the `{count}` shorthand finds them.
-- **Query results**: pass the slice you scanned, e.g. `[]models.Task` from `db.Model(&models.Task{}).FindAll(&out)`, and loop over it with `{#each}`.
+- **Query results**: pass the slice you scanned, e.g. `[]models.Task` from `db.Model(&models.Task{}).FindAll(&out)`, and loop over it with `<for>`.
 
 ### The one rule for components: data goes in through props
 

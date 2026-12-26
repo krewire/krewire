@@ -39,8 +39,8 @@ Persona terkonfigurasi yang menyesuaikan system prompt, temperature, dan batasan
 - **Model Context Protocol (MCP):** Server stdio MCP untuk integrasi instan dengan IDE modern (Cursor, Claude Desktop, Antigravity).
 - **Autentikasi & RBAC:** Verifikasi token sesi dengan isolasi tenant dan middleware bearer token.
 
-### 5. `ai/embed` — SDK Go In-Process
-Menyematkan agen otonom ke dalam layanan Go atau CLI Krewire hanya dalam tiga baris kode:
+### 5. `pkg.krewire.com/go/ai/core` — SDK Go In-Process
+Sematkan client AI dan instruksi persona ke dalam layanan Go atau CLI Krewire:
 
 ```go
 package main
@@ -49,24 +49,19 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/krewire/krewire/ai/embed"
+	"pkg.krewire.com/go/ai/core"
 	"pkg.krewire.com/go/ai/persona"
 )
 
-func main() {
-	agent, err := embed.New(embed.Options{
-		Workspace: ".",
-		Persona:   &persona.CodingAssistant,
-	})
-	if err != nil {
-		panic(err)
-	}
+func runAudit(ctx context.Context, provider core.Provider, model string) {
+	client := core.NewClient(provider, model).
+		WithSystem(persona.CodingAssistant.Instructions)
 
-	result, err := agent.Run(context.Background(), "Audit codebase untuk literal hardcoded")
+	out, err := client.Complete(ctx, "Audit codebase untuk literal hardcoded")
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println(result.Content)
+	fmt.Println(out)
 }
 ```
 

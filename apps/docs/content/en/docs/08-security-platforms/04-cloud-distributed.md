@@ -6,7 +6,7 @@ date: "2026-10-10"
 
 # Cloud & Distributed Systems (`cloud`)
 
-Import path: `github.com/krewire/krewire/cloud`
+Import paths: `pkg.krewire.com/go/async/worker`, `pkg.krewire.com/go/core/service`, and `pkg.krewire.com/go/infra`
 
 The **`cloud`** suite equips Krewire applications with production-grade distributed systems primitives, background task scheduling, microservice routing, and declarative cloud infrastructure as code.
 

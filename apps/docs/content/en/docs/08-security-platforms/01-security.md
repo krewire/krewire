@@ -66,10 +66,10 @@ import (
 )
 
 func DeliverWebhook(ctx context.Context, webhookURL string) error {
-	client := sec.NewSafeHTTPClient(sec.SafeClientConfig{
-		Timeout:         5 * time.Second,
-		AllowPrivateIPs: false, // Default: false
-	})
+	client := sec.NewSafeHTTPClient(
+		sec.WithDialTimeout(5*time.Second),
+		sec.WithAllowedHosts("hooks.example.com"),
+	)
 
 	resp, err := client.Get(webhookURL)
 	if err != nil {
@@ -98,8 +98,8 @@ import (
 func main() {
 	rawPassword := "CorrectHorseBatteryStaple!"
 
-	// 1. Hash with secure 16-byte cryptographic salt
-	hash, err := sec.HashPasswordPBKDF2(rawPassword)
+	// 1. Hash with secure random salt
+	hash, err := sec.HashPasswordPBKDF2(rawPassword, sec.DefaultPBKDF2Iterations)
 	if err != nil {
 		panic(err)
 	}
@@ -124,12 +124,10 @@ Automatically injects baseline defense headers into all HTTP responses:
 
 ```go
 mux := http.NewServeMux()
-handler := sec.SecurityHeadersMiddleware(sec.SecurityHeadersConfig{
-	ContentSecurityPolicy: "default-src 'self';",
-	FrameOptions:          "DENY",
-	ContentTypeOptions:    "nosniff",
-	ReferrerPolicy:        "strict-origin-when-cross-origin",
-	HSTSMaxAgeSeconds:     31536000,
+handler := sec.SecurityHeaders(func(o *sec.SecurityOptions) {
+	o.CSP = "default-src 'self';"
+	o.Frame = "DENY"
+	o.HSTS = 31536000
 })(mux)
 ```
 
@@ -140,11 +138,11 @@ handler := sec.SecurityHeadersMiddleware(sec.SecurityHeadersConfig{
 Provides cookie-to-header token verification for state-mutating requests (`POST`, `PUT`, `PATCH`, `DELETE`):
 
 ```go
-csrfMiddleware := sec.CSRF(sec.CSRFConfig{
-	Secret:   os.Getenv("SESSION_SECRET"),
-	Secure:   true,
-	SameSite: http.SameSiteStrictMode,
-})
+csrfMiddleware := sec.CSRF(
+	sec.WithCSRFSecret([]byte(os.Getenv("SESSION_SECRET"))),
+	sec.WithCSRFSecure(),
+	sec.WithCSRFSameSite(http.SameSiteStrictMode),
+)
 ```
 
 ---

@@ -210,9 +210,9 @@ Create `views/tasks/index.kiw`:
     <Badge variant="primary" text={summary} />
   </header>
 
-  {#if error}
-  <Alert variant="error" title="Task not saved" message={error} />
-  {/if}
+  <if={error}>
+    <Alert variant="error" title="Task not saved" message={error} />
+  </if>
 
   <form method="post" action="/tasks" class="task-form">
     <Input name="title" id="title" label="New task" placeholder="Write the release notes" value={draft} />
@@ -220,20 +220,22 @@ Create `views/tasks/index.kiw`:
   </form>
 
   <ul class="task-list">
-    {#each tasks as task}
-    <li class="task-row">
-      <form method="post" action="/tasks/{task.ID}/toggle">
-        <button type="submit" class="task-check" aria-label="Toggle task">{#if task.Done}✓{:else}○{/if}</button>
-      </form>
-      <span class="task-title">{task.Title}</span>
-      {#if task.Done}<Badge variant="success" size="sm" text="done" />{/if}
-      <form method="post" action="/tasks/{task.ID}/delete">
-        <Button type="submit" variant="ghost" size="sm" text="Delete" />
-      </form>
-    </li>
-    {:else}
-    <li class="task-empty">No tasks yet. Add your first one above.</li>
-    {/each}
+    <if={tasks}>
+      <for task in={tasks}>
+        <li class="task-row">
+          <form method="post" action="/tasks/{task.ID}/toggle">
+            <button type="submit" class="task-check" aria-label="Toggle task"><if={task.Done}>✓<else>○</if></button>
+          </form>
+          <span class="task-title">{task.Title}</span>
+          <if={task.Done}><Badge variant="success" size="sm" text="done" /></if>
+          <form method="post" action="/tasks/{task.ID}/delete">
+            <Button type="submit" variant="ghost" size="sm" text="Delete" />
+          </form>
+        </li>
+      </for>
+    <else>
+      <li class="task-empty">No tasks yet. Add your first one above.</li>
+    </if>
   </ul>
 
   <Card title="How this page works" variant="default">
@@ -257,7 +259,7 @@ Create `views/tasks/index.kiw`:
 ```
 
 - `{title}`, `{summary}`, `{token}`, and `{draft}` map to exported fields on the view data (`Title`, `Summary`, `Token`, `Draft`).
-- `{#each tasks as task} … {:else} … {/each}` iterates over tasks and renders the empty state when the slice is empty.
+- `<if={tasks}> … <for task in={tasks}> … </for> <else> … </if>` iterates over tasks and renders the empty state when the slice is empty.
 - Pass request data to Krewire UI components as props (`text={summary}`, `value={draft}`, `message={error}`). Browse all available components in the [UI catalog](/ui/components).
 
 ---

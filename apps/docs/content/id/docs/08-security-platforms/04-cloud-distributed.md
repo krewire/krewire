@@ -6,7 +6,7 @@ date: "2026-10-10"
 
 # Cloud & Sistem Terdistribusi (`cloud`)
 
-Jalur impor (*import path*): `github.com/krewire/krewire/cloud`
+Jalur impor: `pkg.krewire.com/go/async/worker`, `pkg.krewire.com/go/core/service`, dan `pkg.krewire.com/go/infra`
 
 Rangkaian paket **`cloud`** membekali aplikasi Krewire dengan primitif sistem terdistribusi kelas produksi, penjadwalan tugas latar belakang, perutean microservices, dan deklarasi infrastruktur cloud sebagai kode (*Infrastructure as Code*).
 

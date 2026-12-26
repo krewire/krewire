@@ -142,7 +142,7 @@ Program berikut — contoh lengkap yang sudah dikompilasi — menunjukkan keduan
 <section>
   <h1>About v{version}</h1>
   <ul>
-    {#each features as f}<li>{f}</li>{/each}
+    <for f in={features}><li>{f}</li></for>
   </ul>
 </section>
 ```
@@ -151,7 +151,7 @@ Program berikut — contoh lengkap yang sudah dikompilasi — menunjukkan keduan
 <section id="notes">
   <h1>Notes <small>({count})</small></h1>
   <ul id="note-list">
-    {#each notes as n}<li>{n.Text}</li>{/each}
+    <for n in={notes}><li>{n.Text}</li></for>
   </ul>
   <form id="note-form">
     <input name="text" placeholder="New note" required>
@@ -312,7 +312,7 @@ Yang terjadi pada `GET /`:
 
 1. Router menjalankan rantai middleware. `web.CSRF()` menerbitkan cookie `XSRF-TOKEN` dan menaruh token di context request.
 2. `DataFunc` membangun struct `NotesPage` dari store (di aplikasi nyata, berupa query `orm` — lihat [tutorial fullstack](/getting-started/fullstack-app-tutorial)) dan membaca token dengan `web.CSRFFrom(r.Context())`.
-3. Renderer mengeksekusi `Notes.kiw` dengan struct tersebut sebagai `.`: `{count}` adalah `.Count`, `{#each notes as n}` melakukan perulangan atas `.Notes`.
+3. Renderer mengeksekusi `Notes.kiw` dengan struct tersebut sebagai `.`: `{count}` adalah `.Count`, `<for n in={notes}>` melakukan perulangan atas `.Notes`.
 4. Karena `EmitProps` diaktifkan, struct tersebut juga diserialisasi ke atribut `data-props` pada elemen root view, dan `/static/notes.js` disisipkan sebelum `</body>`.
 
 `go run . export` memanggil `App.Export("dist")`: perintah ini menulis `dist/about.html` (data tetap) dan melewati `/` (karena memiliki `DataFunc`).
@@ -323,7 +323,7 @@ Nilai Go apa pun dapat digunakan sebagai data halaman:
 
 - **Struct** (disarankan): field dibaca berdasarkan nama — `{count}` membaca `.Count`, `{n.Text}` membaca field `Text` dari variabel perulangan.
 - **Map**: `map[string]any{"Count": 3}` berperilaku seperti struct dengan kunci-kunci tersebut. Gunakan huruf kapital pada kunci agar singkatan `{count}` dapat menemukannya.
-- **Hasil query**: kirimkan slice yang Anda scan, misalnya `[]models.Task` dari `db.Model(&models.Task{}).FindAll(&out)`, lalu lakukan perulangan dengan `{#each}`.
+- **Hasil query**: kirimkan slice yang Anda scan, misalnya `[]models.Task` dari `db.Model(&models.Task{}).FindAll(&out)`, lalu lakukan perulangan dengan `<for>`.
 
 ### Satu aturan untuk komponen: data masuk melalui props
 

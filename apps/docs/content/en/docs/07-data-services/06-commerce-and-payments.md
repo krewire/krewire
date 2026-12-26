@@ -24,7 +24,7 @@ import (
     "fmt"
     "os"
 
-    "github.com/krewire/krewire/commerce"
+    "example.com/your-app/commerce" // implement or install your payment adapter module
 )
 
 func main() {

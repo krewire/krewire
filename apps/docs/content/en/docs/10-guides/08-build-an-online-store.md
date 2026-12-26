@@ -166,8 +166,8 @@ import (
 	"context"
 
 	"pkg.krewire.com/go/security/auth/authz"
-	"github.com/krewire/krewire/commerce"
-	"github.com/krewire/krewire/commerce/storeaccess"
+	"example.com/your-app/commerce"
+	"example.com/your-app/commerce/storeaccess"
 	"pkg.krewire.com/go/web/server/landing"
 )
 

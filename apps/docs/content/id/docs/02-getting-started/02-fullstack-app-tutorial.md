@@ -210,9 +210,9 @@ Buat `views/tasks/index.kiw`:
     <Badge variant="primary" text={summary} />
   </header>
 
-  {#if error}
-  <Alert variant="error" title="Task not saved" message={error} />
-  {/if}
+  <if={error}>
+    <Alert variant="error" title="Task not saved" message={error} />
+  </if>
 
   <form method="post" action="/tasks" class="task-form">
     <Input name="title" id="title" label="Tugas baru" placeholder="Tulis catatan rilis" value={draft} />
@@ -220,20 +220,22 @@ Buat `views/tasks/index.kiw`:
   </form>
 
   <ul class="task-list">
-    {#each tasks as task}
-    <li class="task-row">
-      <form method="post" action="/tasks/{task.ID}/toggle">
-        <button type="submit" class="task-check" aria-label="Ubah status tugas">{#if task.Done}✓{:else}○{/if}</button>
-      </form>
-      <span class="task-title">{task.Title}</span>
-      {#if task.Done}<Badge variant="success" size="sm" text="selesai" />{/if}
-      <form method="post" action="/tasks/{task.ID}/delete">
-        <Button type="submit" variant="ghost" size="sm" text="Hapus" />
-      </form>
-    </li>
-    {:else}
-    <li class="task-empty">Belum ada tugas. Tambahkan tugas pertama Anda di atas.</li>
-    {/each}
+    <if={tasks}>
+      <for task in={tasks}>
+        <li class="task-row">
+          <form method="post" action="/tasks/{task.ID}/toggle">
+            <button type="submit" class="task-check" aria-label="Ubah status tugas"><if={task.Done}>✓<else>○</if></button>
+          </form>
+          <span class="task-title">{task.Title}</span>
+          <if={task.Done}><Badge variant="success" size="sm" text="selesai" /></if>
+          <form method="post" action="/tasks/{task.ID}/delete">
+            <Button type="submit" variant="ghost" size="sm" text="Hapus" />
+          </form>
+        </li>
+      </for>
+    <else>
+      <li class="task-empty">Belum ada tugas. Tambahkan tugas pertama Anda di atas.</li>
+    </if>
   </ul>
 
   <Card title="Cara kerja halaman ini" variant="default">
@@ -257,7 +259,7 @@ Buat `views/tasks/index.kiw`:
 ```
 
 - `{title}`, `{summary}`, `{token}`, dan `{draft}` membaca field yang diekspor pada data view (`Title`, `Summary`, `Token`, `Draft`).
-- `{#each tasks as task} … {:else} … {/each}` melakukan iterasi atas daftar tugas dan menampilkan kondisi kosong saat belum ada data.
+- `<if={tasks}> … <for task in={tasks}> … </for> <else> … </if>` melakukan iterasi atas daftar tugas dan menampilkan kondisi kosong saat belum ada data.
 - Oper data request ke komponen Krewire UI melalui props (`text={summary}`, `value={draft}`, `message={error}`). Lihat semua komponen di [katalog UI](/id/ui/components).
 
 ---
