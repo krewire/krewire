@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-**DSL Komponen `.kiw`** (`go/ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern—serupa dengan Astro, Svelte, atau Vue—langsung ke ekosistem Go tanpa memerlukan Node.js, `npm`, webpack, ataupun kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`go/ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`go/ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
+**DSL Komponen `.kiw`** (`go/ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern langsung ke ekosistem Go tanpa kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`go/ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`go/ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
 
 Setiap berkas `.kiw` merangkum metadata, markup, scoped style, dan interaksi sisi klien di dalam satu berkas yang mudah dibaca, yang dikompilasi menjadi pohon template Go berkinerja tinggi serta aset statis hanya dalam hitungan milidetik.
 
@@ -440,6 +440,9 @@ Krewire menyediakan fungsi-fungsi helper template bawaan:
 | :--- | :--- | :--- |
 | Tag Komponen | `<Name />` | Me-render komponen turunan menggunakan sintaksis mirip JSX. |
 | `component` | `{{component "Name" .}}` | Bentuk helper template yang kompatibel untuk me-render komponen turunan dengan konteks atau props dict. |
+| `url` | `{url('docs', '/start')}` / `{url('/about')}` | Menyelesaikan URL eksternal, path lokal sadar `BasePath`, atau URL layanan terkonfigurasi (`<SERVICE>_URL`, `APP_URL`, `APP_BASE_DOMAIN`). Menolak skema tidak aman (`javascript:`, `data:`, `vbscript:`). |
+| `asset` | `{asset('app.js')}` | Menyelesaikan path aset terhadap manifest build, menormalisasi awalan `/` atau `assets/`, dan menghormati `ASSET_URL`/`ASSETS_URL` atau `BasePath`. |
+| `route` | `{route('blog.post', 'slug', 'hello')}` | Memperluas pola route bernama (`{param}` atau `:param`), mempertahankan query/fragment, dan menerapkan `BasePath`. |
 | `t` / `translate` | `{{t "home.welcome"}}` | Menerjemahkan kunci menggunakan bundle bahasa yang aktif (`lang/*.json`). |
 | `tLocale` | `{{tLocale "id" "home.welcome"}}` | Menerjemahkan kunci untuk lokal tertentu. |
 | `locales` | `{{locales}}` | Mengembalikan daftar semua kode bahasa yang dikonfigurasi. |

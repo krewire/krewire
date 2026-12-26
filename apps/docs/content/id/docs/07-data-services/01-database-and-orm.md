@@ -76,7 +76,7 @@ _, err = db.Model(&models.User{}).ForceDelete(&user)
 
 ## Fluent Query Builder
 
-Query builder menyediakan ergonomi kueri yang ekspresif menyerupai Laravel Eloquent dengan keamanan tipe Go murni:
+Query builder menyediakan ergonomi kueri yang ekspresif dan chainable dengan keamanan tipe Go-first:
 
 ```go
 // Mengambil kolom tertentu (Pluck)
@@ -103,7 +103,7 @@ err = db.Table("orders").
 
 ## Migrasi Terprogram (`schema.Blueprint`)
 
-Krewire mendukung pembuatan skema secara deklaratif menyerupai Laravel Blueprint di dalam kode Go:
+Krewire mendukung pembuatan skema secara deklaratif di dalam kode Go menggunakan `schema.Blueprint`:
 
 ```go
 package migrations
@@ -235,7 +235,6 @@ Jalankan seeder melalui CLI:
 ```bash
 krew seed                      # Menjalankan DatabaseSeeder
 krew seed --class UserSeeder   # Menjalankan seeder tertentu
-krew seed                   # Alias kompatibel dengan Laravel
 ```
 
 ## Generic Repository Pattern (`data/repository`)

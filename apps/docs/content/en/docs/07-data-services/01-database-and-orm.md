@@ -1,6 +1,6 @@
 ---
 title: "Database & Multi-Driver ORM"
-description: "Reference guide for Krewire's multi-driver ORM: SQLite, MySQL, PostgreSQL, MongoDB, and Elasticsearch with fluent query builder, Laravel-like schema migrations, seeders, factories, and generic repositories."
+description: "Reference guide for Krewire's multi-driver ORM: SQLite, MySQL, PostgreSQL, MongoDB, and Elasticsearch with fluent query builder, Go schema migrations, seeders, factories, and generic repositories."
 date: "2026-11-11"
 ---
 
@@ -76,7 +76,7 @@ _, err = db.Model(&models.User{}).ForceDelete(&user)
 
 ## Fluent Query Builder
 
-The fluent query builder provides Eloquent-like ergonomics with Go-first type safety:
+The fluent query builder provides expressive, chainable ergonomics with Go-first type safety:
 
 ```go
 // Pluck specific column values
@@ -103,7 +103,7 @@ err = db.Table("orders").
 
 ## Programmatic Migrations (`schema.Blueprint`)
 
-Krewire supports Laravel-like schema migrations in Go using `schema.Blueprint`:
+Krewire supports programmatic schema migrations in Go using `schema.Blueprint`:
 
 ```go
 package migrations

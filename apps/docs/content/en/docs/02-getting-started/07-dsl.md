@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-The **`.kiw` Component DSL** (`go/ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics—reminiscent of Astro, Svelte, or Vue—directly to the Go ecosystem without requiring Node.js, `npm`, webpack, or JavaScript build fatigue. Paired with **KrewireCSS** (`go/ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`go/ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
+The **`.kiw` Component DSL** (`go/ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics directly to the Go ecosystem without JavaScript build fatigue. Paired with **KrewireCSS** (`go/ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`go/ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
 
 Every `.kiw` file encapsulates its metadata, markup, scoped styles, and client interactions in a single, readable file that compiles down to high-performance Go template trees and static assets in milliseconds.
 
@@ -446,6 +446,9 @@ Krewire provides built-in template helper functions:
 | :--- | :--- | :--- |
 | Component tags | `<Name />` | Renders a child component using JSX-like syntax. |
 | `component` | `{{component "Name" .}}` | Compatible template-helper form for rendering a child component with context or dict props. |
+| `url` | `{url('docs', '/start')}` / `{url('/about')}` | Resolves external URLs, base-path-aware local paths, or configured service URLs (`<SERVICE>_URL`, `APP_URL`, `APP_BASE_DOMAIN`). Rejects unsafe schemes (`javascript:`, `data:`, `vbscript:`). |
+| `asset` | `{asset('app.js')}` | Resolves a logical asset path against the build manifest, normalizes leading `/` or `assets/`, and respects `ASSET_URL`/`ASSETS_URL` or `BasePath`. |
+| `route` | `{route('blog.post', 'slug', 'hello')}` | Expands a named route pattern (`{param}` or `:param`), preserves query/fragment suffixes, and applies `BasePath`. |
 | `t` / `translate` | `{{t "home.welcome"}}` | Translates a key using the active language bundle (`lang/*.json`). |
 | `tLocale` | `{{tLocale "fr" "home.welcome"}}` | Translates a key for a specific locale. |
 | `locales` | `{{locales}}` | Returns a list of all configured language codes. |
