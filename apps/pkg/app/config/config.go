@@ -7,19 +7,29 @@ import (
 	goconfig "pkg.krewire.com/go/config"
 )
 
-// ServerConfig holds HTTP server and domain settings for krewire-pkg.
+// ServerConfig holds HTTP server, environment, proxy, and domain settings for krewire-pkg.
 type ServerConfig struct {
-	Addr      string `yaml:"addr" env:"KREWIRE_PKG_ADDR"`
-	Domain    string `yaml:"domain" env:"KREWIRE_PKG_DOMAIN"`
-	StaticDir string `yaml:"static_dir" env:"KREWIRE_PKG_STATIC_DIR"`
+	Addr           string   `yaml:"addr" env:"KREWIRE_PKG_ADDR"`
+	Domain         string   `yaml:"domain" env:"KREWIRE_PKG_DOMAIN"`
+	StaticDir      string   `yaml:"static_dir" env:"KREWIRE_PKG_STATIC_DIR"`
+	Environment    string   `yaml:"env" env:"APP_ENV"`
+	TrustedProxies []string `yaml:"trusted_proxies"`
 }
 
 // Defaults returns baseline settings for krewire-pkg.
 func Defaults() ServerConfig {
 	return ServerConfig{
-		Addr:      ":8096",
-		Domain:    "pkg.krewire.com",
-		StaticDir: "/srv/pkg-site",
+		Addr:        ":8096",
+		Domain:      "pkg.krewire.com",
+		StaticDir:   "/srv/pkg-site",
+		Environment: "production",
+		TrustedProxies: []string{
+			"127.0.0.1/32",
+			"::1/128",
+			"10.0.0.0/8",
+			"172.16.0.0/12",
+			"192.168.0.0/16",
+		},
 	}
 }
 

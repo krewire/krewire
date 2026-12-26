@@ -6,7 +6,6 @@ package providers
 import (
 	"context"
 	"net/http"
-	"os"
 
 	pkgcfg "github.com/krewire/krewire/apps/pkg/app/config"
 	pkgreg "github.com/krewire/krewire/apps/pkg/app/modules/registry"
@@ -16,14 +15,6 @@ import (
 	"pkg.krewire.com/go/web/router"
 )
 
-var defaultTrustedProxies = []string{
-	"127.0.0.1/32",
-	"::1/128",
-	"10.0.0.0/8",
-	"172.16.0.0/12",
-	"192.168.0.0/16",
-}
-
 // NewApp assembles the krewire-pkg HTTP registry application using
 // pkg.krewire.com/go/app with TargetService and DefaultHTTPRunner so the
 // read-only public registry runs without requiring session APP_KEY secrets.
@@ -31,11 +22,11 @@ func NewApp(cfg pkgcfg.ServerConfig) *kapp.Application {
 	app := kapp.New(kapp.Config{
 		Name:              "krewire-pkg",
 		Target:            string(kapp.TargetService),
-		Environment:       os.Getenv("APP_ENV"),
+		Environment:       cfg.Environment,
 		Addr:              cfg.Addr,
 		DisableCSRF:       true,
 		DisableErrorFiles: true,
-		TrustedProxies:    defaultTrustedProxies,
+		TrustedProxies:    cfg.TrustedProxies,
 	})
 
 	var regHandler *registry.Server

@@ -11,7 +11,7 @@ func TestDefaultsAndEnvOverride(t *testing.T) {
 	if cfg.Addr != ":9999" {
 		t.Fatalf("Addr = %q, want :9999", cfg.Addr)
 	}
-	if cfg.Domain != "pkg.krewire.com" || cfg.StaticDir != "/srv/pkg-site" {
+	if cfg.Domain != "pkg.krewire.com" || cfg.StaticDir != "/srv/pkg-site" || cfg.Environment != "production" || len(cfg.TrustedProxies) == 0 {
 		t.Fatalf("unexpected defaults: %+v", cfg)
 	}
 }
