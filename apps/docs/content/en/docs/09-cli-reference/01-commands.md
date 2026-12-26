@@ -374,10 +374,10 @@ krew vet [--sec] [--vuln]
 
 ### `krew fmt`
 
-Check formatting and format source files according to Go and `.kiw` standards:
+Check formatting and format Go (`.go`) and template (`.kiw`) source files:
 
 ```bash
-krew fmt [--write]
+krew fmt [--write] [--go=true|false] [--kiw=true|false]
 ```
 
 ### `krew worker`

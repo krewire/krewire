@@ -51,7 +51,8 @@ todo-app/
 └── app/
     └── modules/
         └── tasks/
-            ├── model.go              # Task domain struct
+            ├── entity.go             # pure TaskEntity domain struct
+            ├── model.go              # Task model struct & ToEntity()
             ├── repository.go         # database queries via Krewire ORM
             └── controller.go         # HTTP handlers and view rendering
 ```
@@ -82,7 +83,7 @@ Generate the model, repository, and SQL migration in one command:
 krew make resource Task
 ```
 
-This generates `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, and a timestamped migration.
+This generates `app/modules/tasks/entity.go`, `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, and a timestamped migration.
 
 Update `app/modules/tasks/model.go`:
 

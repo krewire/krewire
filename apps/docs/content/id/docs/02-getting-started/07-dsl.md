@@ -446,7 +446,9 @@ Krewire menyediakan fungsi-fungsi helper template bawaan:
 
 ---
 
-## 9. Linting & Pemeriksaan Kualitas
+## 9. Formatting, Linting & Pemeriksaan Kualitas
+
+Jalankan `krew fmt` untuk memeriksa format `.kiw` (atau `krew fmt --write` untuk memformat langsung dengan indentasi 2 spasi, akhir baris LF, serta mempertahankan frontmatter dan blok `<style>`/`<script>`/`<markdown>`). Gunakan `--go=false` untuk memformat berkas `.kiw` saja.
 
 Jalankan `krew lint` untuk memvalidasi frontmatter `.kiw`, keseimbangan blok (`<if>`/`</if>`, `<for>`/`</for>`), sintaks deprecated, dan kualitas penulisan:
 

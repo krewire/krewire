@@ -374,10 +374,10 @@ krew vet [--sec] [--vuln]
 
 ### `krew fmt`
 
-Memeriksa dan memformat berkas sumber sesuai standar Go dan `.kiw`:
+Memeriksa dan memformat berkas sumber Go (`.go`) dan template (`.kiw`):
 
 ```bash
-krew fmt [--write]
+krew fmt [--write] [--go=true|false] [--kiw=true|false]
 ```
 
 ### `krew worker`

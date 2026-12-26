@@ -44,7 +44,8 @@ my-app/
 │   ├── providers/            # Registrasi service provider & lifecycle hook
 │   ├── modules/              # Irisan vertikal per domain fitur
 │   │   └── orders/           # Contoh modul fitur
-│   │       ├── model.go      # Entitas domain & model data
+│   │       ├── entity.go     # Entitas domain murni (tanpa tag transport/db)
+│   │       ├── model.go      # Model data & konversi entitas
 │   │       ├── store.go      # Port persistensi & repository
 │   │       ├── service.go    # Aturan bisnis, use case, transaksi
 │   │       ├── handler.go    # Handler HTTP / API / RPC

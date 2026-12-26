@@ -44,7 +44,8 @@ my-app/
 │   ├── providers/            # Service provider registration & lifecycle hooks
 │   ├── modules/              # Vertical domain slices
 │   │   └── orders/           # Example feature module
-│   │       ├── model.go      # Domain entities & data models
+│   │       ├── entity.go     # Pure domain entities (no transport/db tags)
+│   │       ├── model.go      # Data models & entity conversions
 │   │       ├── store.go      # Persistence port & repository
 │   │       ├── service.go    # Business rules, use cases, transactions
 │   │       ├── handler.go    # HTTP / API / RPC handlers

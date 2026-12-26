@@ -452,7 +452,9 @@ Krewire provides built-in template helper functions:
 
 ---
 
-## 9. Linting & Quality Checks
+## 9. Formatting, Linting & Quality Checks
+
+Run `krew fmt` to check `.kiw` formatting (or `krew fmt --write` to format in place with 2-space indentation, LF endings, and preserved frontmatter/`<style>`/`<script>`/`<markdown>` blocks). Use `--go=false` to format only `.kiw` files.
 
 Run `krew lint` to validate `.kiw` frontmatter, block balance (`<if>`/`</if>`, `<for>`/`</for>`), deprecations, and authoring quality:
 
