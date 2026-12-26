@@ -69,7 +69,7 @@ fmt.Println(errs.FormatTree(err))
 
 ## Resolusi Lingkungan (`env`)
 
-`env` memiliki kosakata lingkungan; resolusinya diperoleh dari konfigurasi (`env:` melalui konvensi direktori atau flag CLI, `KRW_ENV`, atau flag `--env`).
+`env` memiliki kosakata lingkungan; resolusinya diperoleh dari konfigurasi (`env:` melalui konvensi direktori atau flag CLI, `APP_ENV`, atau flag `--env`).
 
 ```go
 import "pkg.krewire.com/go/core/env"

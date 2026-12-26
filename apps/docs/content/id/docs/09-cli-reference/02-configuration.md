@@ -22,7 +22,7 @@ project:
 
 title: "My Service"             # Judul situs/buku
 author: "Krewire Team"          # Penulis situs/buku
-env: "local"                    # local, production, testing (dapat ditimpa oleh KRW_ENV)
+env: "local"                    # local, production, testing (dapat ditimpa oleh APP_ENV)
 
 # 2. Input Konten
 input: "content"                # Direktori konten untuk workload site dan book
@@ -94,7 +94,7 @@ Proyek bootstrap pra-perancah (pre-scaffold) berada dalam status `pre-init` hing
 | `author` | String | — | Penulis yang ditampilkan pada halaman buku dan metadata. |
 | `version` | String | `project.version` | Versi produk yang disuntikkan sebagai `.Version`. |
 | `env` | String | `local` | Lingkungan target (`local`, `production`, `testing`). |
-| `debug` | Bool | `false` | Mengaktifkan mode debug (`KRW_DEBUG` menimpa ini). |
+| `debug` | Bool | `false` | Mengaktifkan mode debug (`APP_DEBUG` menimpa ini). |
 | `input` | String | `content` | Direktori konten untuk workload site dan book. |
 | `nav` | Array | `[]` | Tautan navigasi (`text` + `url`). |
 | `footer` | String | — | Teks footer. |
@@ -224,7 +224,7 @@ DATABASE_URL=postgres://user:pass@localhost:5432/db
 LOG_LEVEL=debug
 ```
 
-`KRW_ENV` dan `KRW_DEBUG` dibaca langsung dari lingkungan dan memiliki prioritas lebih tinggi dibandingkan kunci `env:` dan `debug:` dalam konvensi *zero-configuration*.
+`APP_ENV` dan `APP_DEBUG` dibaca langsung dari lingkungan dan memiliki prioritas lebih tinggi dibandingkan kunci `env:` dan `debug:` dalam konvensi *zero-configuration*.
 
 Port server dev **bukan** sebuah variabel lingkungan. Alamat dengar ditentukan dengan urutan resolusi berikut:
 

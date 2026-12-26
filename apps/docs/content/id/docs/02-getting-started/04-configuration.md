@@ -227,13 +227,13 @@ Konfigurasi runtime dapat ditimpa menggunakan variabel lingkungan tanpa perlu me
 
 | Variabel | Nilai | Deskripsi |
 | :--- | :--- | :--- |
-| `KRW_ENV` | `local`, `production`, `testing` | Menetapkan profil lingkungan aktif. |
-| `KRW_DEBUG` | `true`, `false`, `1`, `0` | Mengaktifkan logging debug dan diagnostik terperinci. |
+| `APP_ENV` | `local`, `production`, `testing` | Menetapkan profil lingkungan aktif. |
+| `APP_DEBUG` | `true`, `false`, `1`, `0` | Mengaktifkan logging debug dan diagnostik terperinci. |
 
 Contoh:
 
 ```bash
-KRW_ENV=production KRW_DEBUG=false krew run
+APP_ENV=production APP_DEBUG=false krew run
 ```
 
 ---

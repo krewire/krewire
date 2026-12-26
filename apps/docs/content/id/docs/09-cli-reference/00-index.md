@@ -65,8 +65,8 @@ Perintah `krew` mengenali flag dan variabel lingkungan berikut:
 | `--help`, `-h` | Boolean | `false` | Menampilkan cara pakai perintah dan deskripsi flag. |
 | `--verbose`, `-v` | Boolean | `false` | Keluaran tes yang lebih rinci; hanya diterima oleh `krew test` (bukan flag global). |
 | `--addr` | String | `:8080` | Alamat listen untuk `krew serve` dan `krew dev`. |
-| `KRW_ENV` | String | `local` | Lingkungan runtime aktif (`local`, `production`, `testing`). |
-| `KRW_DEBUG` | Flag | `false` | Mengaktifkan mode debug (`1`, `true`, atau `yes`). |
+| `APP_ENV` | String | `local` | Lingkungan runtime aktif (`local`, `production`, `testing`). |
+| `APP_DEBUG` | Flag | `false` | Mengaktifkan mode debug (`1`, `true`, atau `yes`). |
 | `NO_COLOR` | Flag | `false` | Menonaktifkan urutan warna ANSI sesuai standar `NO_COLOR`. |
 
 ---
