@@ -26,7 +26,7 @@ Try reactive state, two-way `model` binding, conditional rendering, and dynamic 
 </div></div>
 <div class="card"><div class="card-body">
 <div class="flex items-center justify-between gap-2"><span class="badge badge-info">model + show + bind</span><span class="badge badge-success" show="ready">Ready</span><span class="badge badge-warning" show="!ready">Draft</span></div>
-<input class="input" type="text" model.trim="name" placeholder="Type your name" aria-label="Name">
+<input class="form-input" type="text" model.trim="name" placeholder="Type your name" aria-label="Name">
 <div class="flex items-center justify-between gap-2 text-xs">
 <span>Hello, <strong text="name || 'Guest'">Krewire</strong></span>
 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" model="ready" checked> Ready</label>
@@ -40,7 +40,7 @@ Try reactive state, two-way `model` binding, conditional rendering, and dynamic 
 <template for="(item, i) in items"><span class="badge badge-neutral" text="(i + 1) + '. ' + item"></span></template>
 </div>
 <div class="flex gap-2">
-<input class="input flex-1" type="text" model.trim="newItem" placeholder="Add an item and press Enter" on:keydown.enter.prevent="newItem && (items.push(newItem), newItem = '')" aria-label="New item">
+<input class="form-input flex-1" type="text" model.trim="newItem" placeholder="Add an item and press Enter" on:keydown.enter.prevent="newItem && (items.push(newItem), newItem = '')" aria-label="New item">
 <button type="button" class="btn btn-secondary btn-sm" on:click="newItem && (items.push(newItem), newItem = '')">Add</button>
 </div>
 </div></div>

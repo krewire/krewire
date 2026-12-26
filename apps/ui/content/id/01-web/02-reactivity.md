@@ -26,7 +26,7 @@ Coba state reaktif, binding dua arah `model`, rendering kondisional, dan binding
 </div></div>
 <div class="card"><div class="card-body">
 <div class="flex items-center justify-between gap-2"><span class="badge badge-info">model + show + bind</span><span class="badge badge-success" show="ready">Siap</span><span class="badge badge-warning" show="!ready">Draf</span></div>
-<input class="input" type="text" model.trim="name" placeholder="Ketik nama Anda" aria-label="Nama">
+<input class="form-input" type="text" model.trim="name" placeholder="Ketik nama Anda" aria-label="Nama">
 <div class="flex items-center justify-between gap-2 text-xs">
 <span>Halo, <strong text="name || 'Tamu'">Krewire</strong></span>
 <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" model="ready" checked> Siap</label>
@@ -40,7 +40,7 @@ Coba state reaktif, binding dua arah `model`, rendering kondisional, dan binding
 <template for="(item, i) in items"><span class="badge badge-neutral" text="(i + 1) + '. ' + item"></span></template>
 </div>
 <div class="flex gap-2">
-<input class="input flex-1" type="text" model.trim="newItem" placeholder="Tambah item lalu tekan Enter" on:keydown.enter.prevent="newItem && (items.push(newItem), newItem = '')" aria-label="Item baru">
+<input class="form-input flex-1" type="text" model.trim="newItem" placeholder="Tambah item lalu tekan Enter" on:keydown.enter.prevent="newItem && (items.push(newItem), newItem = '')" aria-label="Item baru">
 <button type="button" class="btn btn-secondary btn-sm" on:click="newItem && (items.push(newItem), newItem = '')">Tambah</button>
 </div>
 </div></div>

@@ -41,7 +41,7 @@ Sizes:
 | `alert.css` | `.alert`, `.alert-info`, `.alert-success`, `.alert-warning`, `.alert-error`, `.alert-title`, `.alert-message`, `.alert-close` |
 | `badge.css` | `.badge`, `.badge-primary`, `.badge-secondary`, `.badge-accent`, `.badge-muted`, `.badge-dot`, color variants |
 | `card.css` | `.card`, `.card-head`, `.card-body`, `.card-footer` |
-| `form.css` | `.input`, `.select`, `.textarea`, `.checkbox`, `.radio`, `.form-error`, `.field-error` |
+| `form.css` | `.form-group`, `.form-label`, `.form-input`, `.form-select`, `.form-textarea`, `.field-input`, `.form-error`, `.field-error` |
 | `table.css` | `.table-wrapper`, `.table`, `.modern-table` |
 | `navbar.css` / `top-bar.css` | `.topbar`, `.nav-links`, `.nav-link` |
 | `app-shell.css` | `.sidebar`, `.sidebar-heading`, `.sidebar-link`, `.sidebar-overlay` |
