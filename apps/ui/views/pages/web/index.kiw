@@ -37,7 +37,7 @@ layout: App
         <Badge Variant="primary" Size="sm" Class="mb-3">ui.krewire.com/web/</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Web UI</h1>
         <p class="text-base text-muted leading-relaxed m-0 max-w-2xl">
-          107 reusable <Code>.kiw</Code> components, prefix-free CSP-safe reactive directives, <Code>animate:*</Code> transitions, and live side-by-side light and dark previews.
+          108 reusable <Code>.kiw</Code> components, prefix-free CSP-safe reactive directives, <Code>animate:*</Code> transitions, and live side-by-side light and dark previews.
         </p>
       </header>
 
