@@ -17,7 +17,7 @@ layout: App
         Build accessible interfaces with reusable <Code>.kiw</Code> components, prefix-free KrewireCSS tokens, CSP-safe reactive directives, and pure-Go terminal applications — all documented in one unified guide.
       </p>
       <div class="flex flex-wrap gap-3">
-        <Button Variant="primary" Size="md" Href="/web/">Explore Web UI →</Button>
+        <Button Variant="primary" Size="md" Href="/web/">Explore Web UI</Button>
         <Button Variant="secondary" Size="md" Href="/css/">KrewireCSS Reference</Button>
         <Button Variant="outline" Size="md" Href="/tui/">Terminal UI</Button>
       </div>
@@ -38,7 +38,7 @@ layout: App
           Single-file <Code>.kiw</Code> components, standalone Go rendering, prefix-free reactive state (<Code>data</Code>, <Code>model</Code>, <Code>show</Code>, <Code>on:*</Code>), and <Code>animate:*</Code> transitions under strict CSP.
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="primary" Size="sm" Href="/web/">Open Web UI →</Button>
+          <Button Variant="primary" Size="sm" Href="/web/">Open Web UI</Button>
         </div>
       </Card>
 
@@ -52,7 +52,7 @@ layout: App
           Prefix-free CSS tokens, harmonized light/dark semantic palette, typography scale, 4px/8px spacing grid, proportional button radius formula, and elevation utilities.
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="secondary" Size="sm" Href="/css/">Open KrewireCSS →</Button>
+          <Button Variant="secondary" Size="sm" Href="/css/">Open KrewireCSS</Button>
         </div>
       </Card>
 
@@ -66,7 +66,7 @@ layout: App
           Zero-CGO Go terminal toolkit (<Code>core</Code>, <Code>prompt</Code>, <Code>term</Code>, <Code>screen</Code>) with universal CLI output modes (<Code>--colored</Code>, <Code>--plain</Code>, <Code>--ui</Code>, <Code>--json</Code>, <Code>--agent</Code>, <Code>--compact</Code>).
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI →</Button>
+          <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI</Button>
         </div>
       </Card>
     </div>

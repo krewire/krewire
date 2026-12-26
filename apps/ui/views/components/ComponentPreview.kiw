@@ -2,7 +2,7 @@
   <div class="cpv-head">
     <h2 class="cpv-title"><code>&lt;{name} /&gt;</code></h2>
     <if={description}><p class="cpv-desc" data-i18n?={i18n}>{description}</p></if>
-    <if={docs}><a class="cpv-docs" href="{docs}" data-i18n="playground.docs_link">Component docs →</a></if>
+    <if={docs}><a class="cpv-docs" href="{docs}" data-i18n="playground.docs_link">Component docs</a></if>
   </div>
   <div data-component-preview="{name}" data-slug="{slug}">
     <p class="cpv-fallback" data-i18n-html="playground.noscript_html">The live preview needs JavaScript. You can still open the static preview page linked from the component docs.</p>
