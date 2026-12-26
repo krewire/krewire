@@ -15,9 +15,10 @@ layout: App
         <a href="#elevation" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Elevation &amp; Glass</a>
       </nav>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
+        <a href="/css/overview" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Full CSS Docs →</a>
         <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Web UI →</a>
-        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
-        <a href="/web/animations/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Animations →</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Component Docs →</a>
+        <a href="/web/animations" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Animations →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
     </div>
@@ -101,7 +102,8 @@ layout: App
             <Button Variant="primary" Size="sm">sm</Button>
             <Button Variant="primary" Size="md">md</Button>
             <Button Variant="primary" Size="lg">lg</Button>
-            <Button Variant="danger" Size="sm">Danger</Button>
+            <Button Variant="primary" Size="xl">xl</Button>
+            <Button Variant="error" Size="sm">Error</Button>
           </div>
           <CodeWindow title="tokens.css">--btn-radius: clamp(
   6px,

@@ -8,9 +8,10 @@ layout: App
   <Sidebar title="Web UI">
     <div class="flex flex-col gap-5 text-sm">
       <nav class="flex flex-col gap-1" aria-label="Web UI sections">
+        <a href="/web/overview" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg font-semibold">Overview Docs →</a>
         <a href="#reactivity" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Reactivity Lab</a>
         <a href="#animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Animations</a>
-        <a href="/web/animations/" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg text-xs">Animations Docs →</a>
+        <a href="/web/animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg text-xs">Animations Docs →</a>
         <a href="https://docs.krewire.com/getting-started/dsl" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">.kiw DSL Docs ↗</a>
       </nav>
       <div>
@@ -116,7 +117,7 @@ layout: App
             <p class="text-sm text-muted m-0 mt-1">Scroll into view or toggle the controls to preview staggered <Code>fade-in</Code>, <Code>zoom-in</Code>, <Code>slide-left</Code>, and <Code>slide-right</Code> transitions.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <Button Variant="ghost" Size="sm" Href="/web/animations/">Animations Docs →</Button>
+            <Button Variant="ghost" Size="sm" Href="/web/animations">Animations Docs →</Button>
             <button type="button" class="btn btn-outline btn-sm" @click="showCards = !showCards">
               <span text="showCards ? 'Hide cards' : 'Show cards'">Hide cards</span>
             </button>

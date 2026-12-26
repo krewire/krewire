@@ -14,6 +14,8 @@ COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/prod /usr/share/ng
 COPY krewire/apps/ui/public/assets/ui-playground.css /usr/share/nginx/html/assets/ui-playground.css
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/web/components /usr/share/nginx/html/web/components
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/web/overview.html /usr/share/nginx/html/web/overview.html
+COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/web/animations.html /usr/share/nginx/html/web/animations.html
+COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/css /usr/share/nginx/html/css
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/tui /usr/share/nginx/html/tui
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/id /usr/share/nginx/html/id
 EXPOSE 80
