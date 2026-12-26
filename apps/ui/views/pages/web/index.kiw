@@ -13,19 +13,19 @@ layout: App
         <a href="#dsl" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">DSL Syntax</a>
       </nav>
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Components</div>
-        <nav class="flex flex-col gap-1" aria-label="Components">
-          <a href="/web/components/button" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Button</a>
-          <a href="/web/components/badge" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Badge</a>
-          <a href="/web/components/input" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Input</a>
-          <a href="/web/components/card" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Card</a>
-          <a href="/web/components/modal" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Modal</a>
-          <a href="/web/components/tabs" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Tabs</a>
-          <a href="/web/components/alert" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Alert</a>
+        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">UI Catalog (66)</div>
+        <nav class="flex flex-col gap-0.5" aria-label="Component categories">
+          <a href="#cat-actions" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Actions &amp; Controls</span><span class="text-xs font-mono opacity-75">8</span></a>
+          <a href="#cat-forms" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Forms &amp; Inputs</span><span class="text-xs font-mono opacity-75">8</span></a>
+          <a href="#cat-layout" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Layout &amp; Structure</span><span class="text-xs font-mono opacity-75">11</span></a>
+          <a href="#cat-navigation" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Navigation</span><span class="text-xs font-mono opacity-75">10</span></a>
+          <a href="#cat-feedback" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Feedback &amp; Status</span><span class="text-xs font-mono opacity-75">10</span></a>
+          <a href="#cat-data" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Data Display &amp; Content</span><span class="text-xs font-mono opacity-75">16</span></a>
+          <a href="#cat-overlays" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg flex items-center justify-between gap-2"><span>Overlays</span><span class="text-xs font-mono opacity-75">3</span></a>
         </nav>
       </div>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
-        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">All 108 Components →</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">All 66 Docs Pages →</a>
         <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
@@ -143,46 +143,173 @@ rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;
 &lt;/if&gt;</CodeWindow>
       </section>
 
-      <section id="components" class="scroll-mt-20">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <section id="components" class="scroll-mt-20 flex flex-col gap-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Badge Variant="primary" Size="sm" Class="mb-2">1 component = 1 page</Badge>
+            <Badge Variant="primary" Size="sm" Class="mb-2">66 docs · 108 total .kiw</Badge>
             <h2 class="text-2xl font-black tracking-tight m-0">Components &amp; Live Previews</h2>
-            <p class="text-sm text-muted m-0 mt-1">Each component page combines interactive Preview / Code / Split tabs, responsive viewports, copyable source, and full props documentation.</p>
+            <p class="text-sm text-muted m-0 mt-1">Browse all 66 interactive component pages with Preview / Code / Split tabs, Light/Dark toggle, and responsive viewports. Additional specialized &amp; section blocks are included in <Code>github.com/krewire/ui/web/components</Code>.</p>
           </div>
-          <Button Variant="primary" Size="sm" Href="/web/components/">Browse All Components →</Button>
+          <Button Variant="primary" Size="sm" Href="/web/components/">Open Docs Index →</Button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <a href="/web/components/button" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Button /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Primary, secondary, accent, outline, and ghost variants with sm/md/lg scale.</p>
-          </a>
-          <a href="/web/components/badge" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Badge /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Semantic status labels with the ◈ diamond indicator dot.</p>
-          </a>
-          <a href="/web/components/input" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Input /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Labelled text fields with help text, validation errors, and disabled states.</p>
-          </a>
-          <a href="/web/components/card" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Card /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Surface containers with title, body slot, and emphasis variants.</p>
-          </a>
-          <a href="/web/components/modal" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Modal /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Native dialog element with Esc and button close support.</p>
-          </a>
-          <a href="/web/components/tabs" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Tabs /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Accessible tab list with keyboard navigation.</p>
-          </a>
-          <a href="/web/components/alert" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
-            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Alert /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
-            <p class="text-xs text-muted m-0">Inline feedback banner for info, success, warning, and error messages.</p>
-          </a>
+        <div id="cat-actions" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Actions &amp; Controls</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Buttons, menus, links, and interactive switches.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">8 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/button" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Button /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Interactive button with primary, secondary, ghost, and danger variants</p></a>
+            <a href="/web/components/button-group" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;ButtonGroup /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Segmented button group for view switching or filter toggles</p></a>
+            <a href="/web/components/dropdown" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Dropdown /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Composable dropdown menu with trigger, item shortcuts, and dividers</p></a>
+            <a href="/web/components/action-menu" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;ActionMenu /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Contextual kebab action menu for table rows and card action items</p></a>
+            <a href="/web/components/link" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Link /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Accessible hyperlink with hover states and external indicator</p></a>
+            <a href="/web/components/toggle" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Toggle /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Binary switch toggle for boolean settings</p></a>
+            <a href="/web/components/theme-switch" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;ThemeSwitch /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Light and dark mode theme toggle switch</p></a>
+            <a href="/web/components/lang-switch" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;LangSwitch /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Multi-language locale switcher dropdown</p></a>
+          </div>
         </div>
+
+        <div id="cat-forms" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Forms &amp; Inputs</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Labelled inputs, pickers, sliders, and validation states.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">8 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/form" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Form /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Form layout wrapper with accessible grouping and validation slots</p></a>
+            <a href="/web/components/input" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Input /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Text input with prefix/suffix icons, helper text, and error states</p></a>
+            <a href="/web/components/search-input" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;SearchInput /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Search input box with shortcut badge and clear button</p></a>
+            <a href="/web/components/select" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Select /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Dropdown selection menu with custom styled options</p></a>
+            <a href="/web/components/textarea" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Textarea /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Multi-line text input with autoresize and character counter</p></a>
+            <a href="/web/components/checkbox" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Checkbox /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Accessible checkbox input with label and description support</p></a>
+            <a href="/web/components/radio" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Radio /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Radio selection control for mutually exclusive options</p></a>
+            <a href="/web/components/slider" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Slider /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Range slider input with thumb, track, and value indicator</p></a>
+          </div>
+        </div>
+
+        <div id="cat-layout" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Layout &amp; Structure</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Containers, responsive grids, stacks, and document chrome.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">11 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/container" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Container /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Responsive max-width page container</p></a>
+            <a href="/web/components/box" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Box /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Generic layout container with customizable padding, margin, and borders</p></a>
+            <a href="/web/components/flex" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Flex /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Flexible box layout container with direction, wrap, and alignment</p></a>
+            <a href="/web/components/grid" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Grid /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Responsive CSS grid container with customizable columns and gaps</p></a>
+            <a href="/web/components/h-stack" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;HStack /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Horizontal flex stack with configurable spacing and alignment</p></a>
+            <a href="/web/components/v-stack" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;VStack /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Vertical flex stack with configurable spacing and alignment</p></a>
+            <a href="/web/components/stack" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Stack /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Directional stack wrapper with uniform spacing</p></a>
+            <a href="/web/components/section" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Section /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Semantic section wrapper with vertical rhythm</p></a>
+            <a href="/web/components/brand" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Brand /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">App brand logo and name display</p></a>
+            <a href="/web/components/head" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Head /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">HTML head document tags injector for titles, meta, and styles</p></a>
+            <a href="/web/components/footer" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Footer /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Full-width site footer with customizable link columns and copyright</p></a>
+          </div>
+        </div>
+
+        <div id="cat-navigation" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Navigation</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Top bars, sidebars, breadcrumbs, tabs, drawers, and pagination.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">10 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/navbar" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Navbar /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Top navigation bar with brand, menu links, slots, and responsive drawer</p></a>
+            <a href="/web/components/nav-menu" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;NavMenu /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Composable navigation item list with slot for active page tracking</p></a>
+            <a href="/web/components/sidebar" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Sidebar /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Full-height vertical collapsible side navigation container</p></a>
+            <a href="/web/components/side-menu" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;SideMenu /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Structured sidebar links with category groupings and badges</p></a>
+            <a href="/web/components/breadcrumb" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Breadcrumb /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Hierarchical page breadcrumb navigation trail</p></a>
+            <a href="/web/components/breadcrumb-item" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;BreadcrumbItem /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Individual crumb segment within a Breadcrumb navigation</p></a>
+            <a href="/web/components/tabs" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Tabs /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Tabbed content switcher with underline or pill styling</p></a>
+            <a href="/web/components/pagination" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Pagination /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Responsive pagination bar with page numbers, prev/next, and ellipsis</p></a>
+            <a href="/web/components/drawer" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Drawer /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Slide-out panel overlay anchored to left or right screen edge</p></a>
+            <a href="/web/components/hamburger" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Hamburger /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Animated mobile navigation toggle button</p></a>
+          </div>
+        </div>
+
+        <div id="cat-feedback" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Feedback &amp; Status</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Alerts, banners, toasts, badges, loaders, and empty states.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">10 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/alert" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Alert /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Contextual alert box with info, success, warning, and error types</p></a>
+            <a href="/web/components/banner" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Banner /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Top or bottom announcement banner with action link and dismiss button</p></a>
+            <a href="/web/components/toast" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Toast /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Floating notification toast banner with auto-dismiss and status variants</p></a>
+            <a href="/web/components/badge" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Badge /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Compact label for status, counts, or categorization</p></a>
+            <a href="/web/components/tag" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Tag /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Interactive tag chip with optional removable button and filter state</p></a>
+            <a href="/web/components/progress" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Progress /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Determinate or indeterminate progress bar indicator</p></a>
+            <a href="/web/components/spinner" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Spinner /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Loading spinner indicator with speed and color variants</p></a>
+            <a href="/web/components/skeleton" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Skeleton /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Content placeholder loading skeleton with subtle shimmer animation</p></a>
+            <a href="/web/components/empty" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Empty /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Zero-data state illustration with title, message, and call-to-action button</p></a>
+            <a href="/web/components/callout" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Callout /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Prominent callout banner for highlights, tips, or quotes</p></a>
+          </div>
+        </div>
+
+        <div id="cat-data" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Data Display &amp; Content</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Cards, metrics, tables, disclosures, code viewers, and typography.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">16 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/card" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Card /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Content card container with header, media, body, and footer slots</p></a>
+            <a href="/web/components/stat" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Stat /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Metric KPI display card with label, value, trend badge, and subtitle</p></a>
+            <a href="/web/components/table" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Table /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Responsive data table with striped, bordered, and hover states</p></a>
+            <a href="/web/components/accordion" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Accordion /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Multi-item collapsible disclosure accordion with smooth chevron rotation</p></a>
+            <a href="/web/components/collapse" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Collapse /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Expandable accordion disclosure block with smooth animation</p></a>
+            <a href="/web/components/timeline" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Timeline /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Vertical event history and changelog milestone timeline</p></a>
+            <a href="/web/components/code-window" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;CodeWindow /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Syntax-highlighted code display window with copy button and titlebar</p></a>
+            <a href="/web/components/terminal" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Terminal /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Retro-modern CLI terminal window display with animated prompts</p></a>
+            <a href="/web/components/code" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Code /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Inline code badge with monospace typography</p></a>
+            <a href="/web/components/avatar" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Avatar /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Image or initials avatar with size variants and status indicators</p></a>
+            <a href="/web/components/kbd" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Kbd /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Keyboard shortcut keycap indicator</p></a>
+            <a href="/web/components/divider" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Divider /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Horizontal or vertical separator line</p></a>
+            <a href="/web/components/heading" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Heading /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Semantic heading element (h1-h6) with consistent typography tokens</p></a>
+            <a href="/web/components/text" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Text /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Versatile typography text atom with muted, lead, and size props</p></a>
+            <a href="/web/components/list" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;List /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Styled bulleted or numbered list container with custom markers</p></a>
+            <a href="/web/components/ecosystem" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Ecosystem /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Interactive ecosystem showcase grid with category filtering</p></a>
+          </div>
+        </div>
+
+        <div id="cat-overlays" class="scroll-mt-20 flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <div>
+              <h3 class="text-lg font-black m-0">Overlays</h3>
+              <p class="text-xs text-muted m-0 mt-0.5">Dialogs, popovers, and tooltips with keyboard support.</p>
+            </div>
+            <span class="text-xs font-mono text-muted shrink-0">3 docs</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/web/components/modal" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Modal /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Accessible dialog modal overlay with header, body, and footer slots</p></a>
+            <a href="/web/components/popover" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Popover /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Floating rich content popover with header and trigger button</p></a>
+            <a href="/web/components/tooltip" class="card p-4 flex flex-col gap-1.5 no-underline text-fg hover:border-primary"><div class="flex items-center justify-between gap-2"><strong class="font-mono text-sm">&lt;Tooltip /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div><p class="text-xs text-muted m-0">Contextual hover tooltip bubble</p></a>
+          </div>
+        </div>
+
+        <Card Class="p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold m-0">Need more specialized blocks?</h3>
+            <p class="text-xs text-muted m-0 mt-1">The remaining 42 components cover auth flows, command palette, data tables, dropzones, OTP inputs, preloaders, and composable landing sections (<Code>Section*</Code>).</p>
+          </div>
+          <Button Variant="outline" Size="sm" Href="https://github.com/krewire/ui/tree/main/web/components">View All 108 on GitHub →</Button>
+        </Card>
       </section>
   </div>
 </div>
