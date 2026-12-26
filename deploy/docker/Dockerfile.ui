@@ -4,8 +4,8 @@ COPY go/ ./go/
 COPY ui/ ./ui/
 COPY krew/ ./krew/
 COPY krewire/apps/ui/ ./krewire/apps/ui/
-RUN cd /workspace/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
-RUN cd /workspace/krewire/apps/ui && /bin/krew build --env production
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build cd /workspace/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build cd /workspace/krewire/apps/ui && /bin/krew build --env production
 
 FROM nginx:alpine
 RUN rm -f /etc/nginx/conf.d/default.conf
