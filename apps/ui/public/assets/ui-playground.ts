@@ -144,7 +144,7 @@
       ['split', t.split]
     ].map(function (pair) {
       var b = el('button', {
-        type: 'button',
+        'type': 'button',
         class: 'cpv-tab',
         role: 'tab',
         'data-mode-btn': pair[0],
@@ -172,7 +172,7 @@
       ['mobile', t.mobile]
     ].map(function (pair) {
       var b = el('button', {
-        type: 'button',
+        'type': 'button',
         class: 'cpv-vp',
         'data-vp-btn': pair[0],
         'aria-pressed': pair[0] === viewport ? 'true' : 'false'
@@ -222,13 +222,13 @@
     var codeWrap = el('div', { class: 'cpv-code-wrap' });
     var codeHead = el('div', { class: 'cpv-code-head' });
     var codeTabs = el('div', { class: 'cpv-code-tabs' });
-    var btnUsage = el('button', { type: 'button', class: 'cpv-code-tab', 'aria-pressed': 'true' }, t.usage);
-    var btnSource = el('button', { type: 'button', class: 'cpv-code-tab', 'aria-pressed': 'false' }, t.source);
+    var btnUsage = el('button', { 'type': 'button', class: 'cpv-code-tab', 'aria-pressed': 'true' }, t.usage);
+    var btnSource = el('button', { 'type': 'button', class: 'cpv-code-tab', 'aria-pressed': 'false' }, t.source);
     codeTabs.appendChild(btnUsage);
     codeTabs.appendChild(btnSource);
 
     var actions = el('div', { class: 'cpv-actions' });
-    var copyBtn = el('button', { type: 'button', class: 'cpv-copy-btn' }, t.copy);
+    var copyBtn = el('button', { 'type': 'button', class: 'cpv-copy-btn' }, t.copy);
     actions.appendChild(copyBtn);
     codeHead.appendChild(codeTabs);
     codeHead.appendChild(actions);
@@ -328,7 +328,7 @@
         var group = el('div', { class: 'cpv-group', role: 'group', 'aria-label': axis });
         group.appendChild(el('span', { class: 'cpv-group-label' }, axis));
         values.forEach(function (v) {
-          var b = el('button', { type: 'button', class: 'cpv-toggle', 'data-axis': axis, 'data-value': v, 'aria-pressed': 'false' }, v);
+          var b = el('button', { 'type': 'button', class: 'cpv-toggle', 'data-axis': axis, 'data-value': v, 'aria-pressed': 'false' }, v);
           b.addEventListener('click', function () { state[axis] = v; render(); });
           group.appendChild(b);
         });
