@@ -61,7 +61,7 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 					for i := range pkgs {
 						if pkgs[i].Lang == "npm" && pkgs[i].Name == tb.Name {
 							pkgs[i].Version = tb.Version
-							pkgs[i].TarballURL = "https://" + cfg.Domain + "/npm/" + tb.Name + "/-/" + tb.Filename
+							pkgs[i].TarballURL = "https://" + cfg.Domain + "/ts/" + tb.Name + "/-/" + tb.Filename
 							pkgs[i].Shasum = tb.Shasum
 							pkgs[i].Integrity = tb.Integrity
 							break
@@ -90,6 +90,7 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 				}
 				r.GET("/v1/index.json").Name("pkg.index").Handle(regRoute)
 				r.GET("/go/{path...}").Name("pkg.go").Handle(regRoute)
+				r.GET("/ts/{path...}").Name("pkg.ts").Handle(regRoute)
 				r.GET("/npm/{path...}").Name("pkg.npm").Handle(regRoute)
 				r.GET("/rs/index/config.json").Name("pkg.rs.config").Handle(regRoute)
 				r.GET("/php/packages.json").Name("pkg.php.packages").Handle(regRoute)
@@ -110,10 +111,15 @@ func serveTarballIfMatch(w http.ResponseWriter, req *http.Request, tb *pkgreg.NP
 	if rawPath == "" {
 		rawPath = req.URL.Path
 	}
-	if !strings.HasPrefix(rawPath, "/npm/") {
+	var trimmed string
+	switch {
+	case strings.HasPrefix(rawPath, "/ts/"):
+		trimmed = strings.TrimPrefix(rawPath, "/ts/")
+	case strings.HasPrefix(rawPath, "/npm/"):
+		trimmed = strings.TrimPrefix(rawPath, "/npm/")
+	default:
 		return false
 	}
-	trimmed := strings.TrimPrefix(rawPath, "/npm/")
 	unescaped, err := url.PathUnescape(trimmed)
 	if err != nil {
 		return false

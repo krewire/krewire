@@ -63,6 +63,8 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 		{"/healthz", `"status":"ok"`},
 		{"/v1/index.json", "pkg.krewire.com/go/app"},
 		{"/go/app?go-get=1", "go-import"},
+		{"/ts/@krewire/ui", `"latest":"0.2.0"`},
+		{"/ts/@krewire%2fui", `"integrity":"sha512-`},
 		{"/npm/@krewire/ui", `"latest":"0.2.0"`},
 		{"/npm/@krewire%2fui", `"integrity":"sha512-`},
 		{"/rs/index/config.json", "pkg.krewire.com"},
@@ -84,10 +86,12 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 		}
 	}
 
-	// Verify tarball download endpoint
-	tgzRec := httptest.NewRecorder()
-	a.ServeHTTP(tgzRec, httptest.NewRequest(http.MethodGet, "/npm/@krewire/ui/-/ui-0.2.0.tgz", nil))
-	if tgzRec.Code != http.StatusOK || tgzRec.Header().Get("Content-Type") != "application/gzip" || tgzRec.Body.Len() == 0 {
-		t.Fatalf("GET tarball failed: code=%d ct=%q len=%d", tgzRec.Code, tgzRec.Header().Get("Content-Type"), tgzRec.Body.Len())
+	// Verify tarball download endpoints (/ts/ canonical + /npm/ alias)
+	for _, p := range []string{"/ts/@krewire/ui/-/ui-0.2.0.tgz", "/npm/@krewire/ui/-/ui-0.2.0.tgz"} {
+		tgzRec := httptest.NewRecorder()
+		a.ServeHTTP(tgzRec, httptest.NewRequest(http.MethodGet, p, nil))
+		if tgzRec.Code != http.StatusOK || tgzRec.Header().Get("Content-Type") != "application/gzip" || tgzRec.Body.Len() == 0 {
+			t.Fatalf("GET %s failed: code=%d ct=%q len=%d", p, tgzRec.Code, tgzRec.Header().Get("Content-Type"), tgzRec.Body.Len())
+		}
 	}
 }

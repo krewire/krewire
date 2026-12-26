@@ -33,7 +33,7 @@ func DefaultPackages(domain string) []registry.Package {
 		{Lang: "npm", Name: "@krewire/web", Version: "0.1.0", RepoURL: tsRepo, Description: "Typed JSON HttpClient with SSRF protection."},
 		{Lang: "npm", Name: "@krewire/ai", Version: "0.1.0", RepoURL: tsRepo, Description: "SSE event-stream parsing utilities."},
 		{Lang: "npm", Name: "@krewire/mcp", Version: "0.1.0", RepoURL: tsRepo, Description: "JSON-RPC 2.0 MCP client."},
-		{Lang: "npm", Name: "@krewire/ui", Version: "0.2.0", RepoURL: "https://github.com/krewire/ui", TarballURL: "https://" + domain + "/npm/@krewire/ui/-/ui-0.2.0.tgz", Description: "Standalone Krewire UI CSS tokens, components stylesheet, and CSP-safe reactive runtime."},
+		{Lang: "npm", Name: "@krewire/ui", Version: "0.2.0", RepoURL: "https://github.com/krewire/ui", TarballURL: "https://" + domain + "/ts/@krewire/ui/-/ui-0.2.0.tgz", Description: "Standalone Krewire UI CSS tokens, components stylesheet, and CSP-safe reactive runtime."},
 		{Lang: "npm", Name: "@krewire/tui", Version: "0.1.0", RepoURL: tsRepo, Description: "CLI/TUI router, interactive prompts, and ANSI utilities."},
 		{Lang: "npm", Name: "@krewire/test", Version: "0.1.0", RepoURL: tsRepo, Description: "BDD test suite and assertions."},
 		{Lang: "npm", Name: "@krewire/app", Version: "0.1.0", RepoURL: tsRepo, Description: "Composite application runtime combining @krewire/core, ui, tui, and test."},
