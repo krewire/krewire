@@ -59,7 +59,7 @@ layout: App
       <Card Class="p-6 flex flex-col gap-4 h-full">
         <div class="flex items-center justify-between gap-2">
           <Badge Variant="neutral" Size="sm">/tui/</Badge>
-          <span class="text-xs font-mono text-muted">go/tui</span>
+          <span class="text-xs font-mono text-muted">ui/tui</span>
         </div>
         <h2 class="text-2xl font-black m-0">Terminal UI</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
@@ -83,8 +83,9 @@ layout: App
           Install the library, render components via <Code>components.NewRenderer</Code> or <Code>ssg.Site</Code>, and bundle hashed assets with <Code>krew build</Code>.
         </p>
       </div>
-      <CodeWindow title="install.sh">go get pkg.krewire.com/go/ui
-go get pkg.krewire.com/go/tui
+      <CodeWindow title="install.sh">go get github.com/krewire/ui/web
+go get github.com/krewire/ui/css
+go get github.com/krewire/ui/tui
 krew lint -strict views/
 krew build --env production</CodeWindow>
     </div>

@@ -5,52 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>{title}</title>
+    <meta name="description" content="Official documentation and interactive playground for Krewire Web UI (.kiw), KrewireCSS design tokens, and Terminal UI (tui).">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0B1F3B">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="Official documentation and interactive playground for Krewire Web UI (.kiw), KrewireCSS design tokens, and Terminal UI (tui).">
+    <meta property="og:site_name" content="Krewire UI">
   </head>
-  <body class="bg-bg text-fg min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 bg-bg border-b border-border">
-      <div class="container flex items-center justify-between gap-4 py-3">
-        <div class="flex items-center gap-6">
-          <Brand name="Krewire" badge="UI" href="/" />
-          <nav class="hidden sm:flex items-center gap-1" aria-label="Primary">
-            <a href="/web/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Web</a>
-            <a href="/css/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">CSS</a>
-            <a href="/tui/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">TUI</a>
-            <a href="https://docs.krewire.com/" class="text-sm font-semibold text-muted px-3 py-1.5 rounded-md hover:bg-subtle hover:text-fg no-underline">Docs</a>
-          </nav>
+  <body class="relative w-full min-w-0 flex flex-col min-h-screen bg-bg text-fg">
+    <Navbar BrandName="Krewire" badge="UI" showSidebarToggle=false showLangToggle=false gitHubURL="https://github.com/krewire/ui">
+      <a href="/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Overview</a>
+      <a href="/web/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Web UI</a>
+      <a href="/web/components/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Components</a>
+      <a href="/css/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">CSS</a>
+      <a href="/tui/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">TUI</a>
+      <a href="https://docs.krewire.com/" class="text-sm font-semibold text-muted px-3 py-1.5 rounded-md hover:bg-subtle hover:text-fg no-underline">Docs</a>
+
+      <template slot="drawerBody">
+        <div class="flex flex-col gap-2">
+          <a href="/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Overview</a>
+          <a href="/web/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Web UI Playground</a>
+          <a href="/web/components/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Components Docs</a>
+          <a href="/css/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">KrewireCSS Reference</a>
+          <a href="/tui/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Terminal UI</a>
+          <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Ecosystem</span>
+          <a href="https://krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">krewire.com</a>
+          <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">docs.krewire.com</a>
+          <a href="https://pkg.krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">pkg.krewire.com</a>
+          <a href="https://github.com/krewire/ui" target="_blank" rel="noopener" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">GitHub</a>
         </div>
-        <div class="flex items-center gap-2">
-          <ThemeSwitch />
-          <Button Variant="outline" Size="sm" Href="https://github.com/krewire/ui" Target="_blank">GitHub</Button>
+      </template>
+    </Navbar>
+
+    <main id="main" class="w-full min-w-0 flex-1 max-w-none">{content}</main>
+
+    <Footer>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-border">
+        <div>
+          <div class="mb-2.5">
+            <Brand name="Krewire" badge="UI" href="/" />
+          </div>
+          <p class="text-sm text-muted leading-relaxed m-0">Unified design system for Web UI, KrewireCSS, and Terminal UI.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Guides</strong>
+          <a href="/web/" class="text-sm text-muted hover:text-primary no-underline">Web UI Playground</a>
+          <a href="/web/components/" class="text-sm text-muted hover:text-primary no-underline">Component Docs</a>
+          <a href="/css/" class="text-sm text-muted hover:text-primary no-underline">KrewireCSS</a>
+          <a href="/tui/" class="text-sm text-muted hover:text-primary no-underline">Terminal UI</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Open Source</strong>
+          <a href="https://github.com/krewire/ui" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary no-underline">krewire/ui</a>
+          <a href="https://github.com/krewire/go" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary no-underline">krewire/go</a>
+          <a href="https://github.com/krewire/krew" target="_blank" rel="noopener" class="text-sm text-muted hover:text-primary no-underline">krewire/krew</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <strong class="text-xs font-bold tracking-wider uppercase text-fg mb-1">Ecosystem</strong>
+          <a href="https://krewire.com" class="text-sm text-muted hover:text-primary no-underline">krewire.com</a>
+          <a href="https://docs.krewire.com" class="text-sm text-muted hover:text-primary no-underline">docs.krewire.com</a>
+          <a href="https://pkg.krewire.com" class="text-sm text-muted hover:text-primary no-underline">pkg.krewire.com</a>
         </div>
       </div>
-    </header>
-
-    <main id="main" class="flex-1 w-full min-w-0">
-      {content}
-    </main>
-
-    <footer class="border-t border-border bg-bg-2 py-8">
-      <div class="container flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
-        <div class="flex items-center gap-2">
-          <strong class="text-fg">Krewire UI</strong>
-          <span>·</span>
-          <span>Secure · Sustainable · Scalable</span>
-        </div>
-        <nav class="flex flex-wrap items-center gap-4" aria-label="Footer">
-          <a href="/web/" class="hover:text-fg no-underline text-muted">Web UI</a>
-          <a href="/css/" class="hover:text-fg no-underline text-muted">KrewireCSS</a>
-          <a href="/tui/" class="hover:text-fg no-underline text-muted">Terminal UI</a>
-          <a href="https://krewire.com" class="hover:text-fg no-underline text-muted">krewire.com</a>
-          <a href="https://docs.krewire.com" class="hover:text-fg no-underline text-muted">docs.krewire.com</a>
-          <a href="https://pkg.krewire.com" class="hover:text-fg no-underline text-muted">pkg.krewire.com</a>
-        </nav>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-muted">
+        <span>© 2026 Krewire Contributors · MIT License</span>
+        <span>Secure · Sustainable · Scalable</span>
       </div>
-    </footer>
+    </Footer>
   </body>
 </html>

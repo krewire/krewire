@@ -1,0 +1,57 @@
+{{define "sidebar"}}
+<aside class="sidebar" id="sidebar" aria-label="Table of contents">
+  <div class="sidebar-head">
+    <div class="sidebar-head-title">
+      <p class="sidebar-title">Krewire UI</p>
+    </div>
+    <div class="sidebar-head-actions">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close navigation">×</button>
+    </div>
+  </div>
+  <div class="sidebar-search-row" style="display:flex; align-items:center; gap:0.45rem;">
+    <div class="sidebar-search" style="flex:1; min-width:0;">
+      <span class="search-icon-box" aria-hidden="true">
+        <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      </span>
+      <input type="search" id="toc-search" class="toc-search-input" placeholder="Filter components..." aria-label="Filter components" autocomplete="off" spellcheck="false">
+      <kbd class="toc-search-kbd" id="toc-search-kbd" title="Press '/' to filter" aria-hidden="true">/</kbd>
+      <button type="button" id="toc-search-clear" class="toc-search-clear" aria-label="Clear filter" title="Clear filter" style="display:none">×</button>
+    </div>
+  </div>
+  <div class="toc-no-results" id="toc-no-results" style="display:none" aria-live="polite">
+    <span>◈ No matching entries</span>
+  </div>
+  <div class="sidebar-mobile-nav" aria-label="Main Navigation">
+    <div class="sidebar-mobile-nav-title">{{if eq .Locale "id"}}Navigasi{{else}}Navigation{{end}}</div>
+    <div class="sidebar-mobile-nav-links">
+      <a class="sidebar-nav-link" href="/web/"><span>Web UI</span></a>
+      <a class="sidebar-nav-link" href="/css/"><span>KrewireCSS</span></a>
+      <a class="sidebar-nav-link" href="/tui/"><span>Terminal UI</span></a>
+      <a class="sidebar-nav-link" href="https://docs.krewire.com"><span>Docs</span></a>
+      <a class="sidebar-nav-link sidebar-nav-github" href="https://github.com/krewire/ui" target="_blank" rel="noopener"><span>GitHub</span><span class="ext-icon">↗</span></a>
+    </div>
+  </div>
+  <nav class="toc" id="sidebar-toc">
+    {{range .Toc}}
+      {{if .HasSubs}}
+      <div class="toc-group{{if .Open}} open{{end}}" data-group>
+        <div class="toc-parent-row">
+          <a href="{{.Link}}" class="toc-link{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+          <button class="toc-toggle" aria-expanded="{{if .Open}}true{{else}}false{{end}}" aria-label="Toggle submenu for {{.Title}}">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+        <div class="toc-subs">
+          {{range .Subs}}
+            <a href="{{.Link}}" class="toc-sub{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+          {{end}}
+        </div>
+      </div>
+      {{else}}
+      <a href="{{.Link}}" class="toc-link{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+      {{end}}
+    {{end}}
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+{{end}}

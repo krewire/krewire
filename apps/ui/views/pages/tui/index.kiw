@@ -1,6 +1,6 @@
 ---
 title: "Terminal UI — Krewire UI"
-description: "Documentation for Krewire Terminal UI (go/tui) — Elm/Bubble Tea architecture, ANSI styles, themes, layouts, and interactive widgets."
+description: "Documentation for Krewire Terminal UI (github.com/krewire/ui/tui) — ANSI styles, themes, layouts, prompts, and interactive widgets."
 layout: App
 ---
 
@@ -26,7 +26,7 @@ layout: App
         <Badge Variant="neutral" Size="sm" Class="mb-3">ui.krewire.com/tui/</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Terminal UI</h1>
         <p class="text-base text-muted leading-relaxed m-0 max-w-2xl">
-          Zero-CGO Go terminal toolkit (<Code>pkg.krewire.com/go/tui</Code>) paired with the platform-agnostic <Code>pkg.krewire.com/go/app/term</Code> runner.
+          Zero-CGO Go terminal toolkit (<Code>github.com/krewire/ui/tui</Code>) paired with the platform-agnostic <Code>pkg.krewire.com/go/app/term</Code> runner.
         </p>
       </header>
 
@@ -45,7 +45,7 @@ layout: App
           </Card>
           <Card Class="p-5 flex flex-col gap-2">
             <Badge Variant="success" Size="sm">3. TUI Widgets</Badge>
-            <h3 class="text-base font-bold m-0">go/tui</h3>
+            <h3 class="text-base font-bold m-0">ui/tui</h3>
             <p class="text-xs text-muted m-0">ANSI styles, borders, tables, spinners, prompts, viewports, and themes.</p>
           </Card>
         </div>
@@ -79,7 +79,7 @@ layout: App
 import (
     "pkg.krewire.com/go/app"
     "pkg.krewire.com/go/app/term"
-    "pkg.krewire.com/go/tui"
+    "github.com/krewire/ui/tui"
 )
 
 func main() &#123;
