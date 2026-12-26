@@ -45,22 +45,22 @@ Beralih di antara 6 mode output universal untuk membandingkan hasil render perin
 <button type="button" class="btn btn-sm" :class="mode === 'agent' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'agent'">--agent</button>
 <button type="button" class="btn btn-sm" :class="mode === 'compact' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'compact'">--compact</button>
 </div>
-<div class="code-block-wrapper m-0" show="mode === 'colored'"><pre><code> ╭──────────────────╮
- │ ◈ Service Status │
- ╰──────────────────╯
- ✓ api     [UP]      latency=12ms
- ▲ worker  [WARN]    queue=18
- ✖ cache   [DEGRADED] hit_rate=61%</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'colored'"><pre><code> <span class="text-info opacity-75">╭──────────────────╮</span>
+ <span class="text-info opacity-75">│</span> <span class="text-primary font-bold">◈</span> <span class="text-info font-bold">Service Status</span> <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">╰──────────────────╯</span>
+ <span class="text-success font-bold">✓</span> <span class="font-bold">api</span>     <span class="text-success font-bold">[UP]</span>       latency=12ms
+ <span class="text-warning font-bold">▲</span> <span class="font-bold">worker</span>  <span class="text-warning font-bold">[WARN]</span>     queue=18
+ <span class="text-error font-bold">✖</span> <span class="font-bold">cache</span>   <span class="text-error font-bold">[DEGRADED]</span> hit_rate=61%</code></pre></div>
 <div class="code-block-wrapper m-0" show="mode === 'plain'"><pre><code>Service Status
 api     UP        latency=12ms
 worker  WARN      queue=18
 cache   DEGRADED  hit_rate=61%</code></pre></div>
-<div class="code-block-wrapper m-0" show="mode === 'ui'"><pre><code> ╭─ Service Monitor ────────────────────────────────────╮
- │ api     ━━━━━━━━━━━━  UP       12ms                  │
- │ worker  ━━━━━━━━────  WARN     queue=18              │
- │ cache   ━━━━━━──────  DEGRADED 61%                   │
- │ [↑/↓] Pilih   [r] Muat ulang   [q] Keluar            │
- ╰──────────────────────────────────────────────────────╯</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'ui'"><pre><code> <span class="text-info opacity-75">╭─</span> <span class="text-primary font-bold">Service Monitor</span> <span class="text-info opacity-75">────────────────────────────────────╮</span>
+ <span class="text-info opacity-75">│</span> <span class="font-bold">api</span>     <span class="text-success font-bold">━━━━━━━━━━━━</span>  <span class="text-success font-bold">UP</span>       12ms                  <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="font-bold">worker</span>  <span class="text-warning font-bold">━━━━━━━━</span><span class="opacity-35">────</span>  <span class="text-warning font-bold">WARN</span>     queue=18              <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="font-bold">cache</span>   <span class="text-error font-bold">━━━━━━</span><span class="opacity-35">──────</span>  <span class="text-error font-bold">DEGRADED</span> 61%                   <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="opacity-65">[↑/↓] Pilih   [r] Muat ulang   [q] Keluar</span>            <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">╰──────────────────────────────────────────────────────╯</span></code></pre></div>
 <div class="code-block-wrapper m-0" show="mode === 'json'"><pre><code>{
   "ok": true,
   "data": {

@@ -232,15 +232,15 @@ layout: App
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-      <CodeWindow title="krew deploy --colored">╭──────────────────╮
-│ ◈ Deploy Service │
-╰──────────────────╯
-◈ Checking target environment...
-▲ Cache is empty; rebuilding assets.
-▸ Apply pending migrations? (Y/n): y
-◈ Uploading [━━━━━━━━━━━━──────]  70%
-✓ Service deployed cleanly.
-✖ Missing optional webhook secret (skipped)</CodeWindow>
+      <CodeWindow title="krew deploy --colored"><span class="text-info opacity-75">╭──────────────────╮</span>
+<span class="text-info opacity-75">│</span> <span class="text-primary font-bold">◈</span> <span class="text-info font-bold">Deploy Service</span> <span class="text-info opacity-75">│</span>
+<span class="text-info opacity-75">╰──────────────────╯</span>
+<span class="text-info font-bold">◈</span> Checking target environment...
+<span class="text-warning font-bold">▲</span> <span class="text-warning">Cache is empty; rebuilding assets.</span>
+<span class="text-info font-bold">▸</span> <span class="font-bold">Apply pending migrations?</span> <span class="opacity-65">(Y/n):</span> y
+<span class="text-info font-bold">◈</span> Uploading [<span class="text-primary font-bold">━━━━━━━━━━━━</span><span class="opacity-35">──────</span>] <span class="text-info font-bold">70%</span>
+<span class="text-success font-bold">✓</span> <span class="text-success">Service deployed cleanly.</span>
+<span class="text-error font-bold">✖</span> <span class="text-error">Missing optional webhook secret (skipped)</span></CodeWindow>
 
       <CodeWindow title="cmd/cli/main.go">package main
 
