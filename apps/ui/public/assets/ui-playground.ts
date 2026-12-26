@@ -1,27 +1,25 @@
-/* Krewire UI live preview playground — zero dependencies, no network.
+/* Krewire UI live preview widget — zero dependencies, CSP-safe.
  *
- * Two roles, both inert unless their markup is present:
- * 1. Frame: inside /web/preview/<slug> (layout Preview) forces ?theme=light|dark,
- *    selects the variant from URL hash, and handles clickable tabs.
- * 2. Host: hydrates [data-component-preview] with:
- *    - View mode tabs: Preview | Code | Split (left Preview, right Code)
- *    - Responsive viewport controls: Desktop (100%) | Tablet (768px) | Mobile (375px)
- *    - Variant/size toggle controls derived from the preview page
- *    - Code viewer toggling Usage snippet and full .kiw component source with Copy button
+ * 1. Frame (/web/preview/<slug>): applies ?theme=light|dark, shows active
+ *    variant from hash, and exposes a clean postMessage/direct theme switcher.
+ * 2. Host ([data-component-preview]): single clean preview stage with:
+ *    - View mode tabs: Preview (default) | Code | Split (left Preview, right Code)
+ *    - Theme toggle button: Light / Dark (re-themes the live stage instantly)
+ *    - Responsive viewport switcher: Desktop (100%) | Tablet (768px) | Mobile (375px)
+ *    - Variant & size toggle controls
+ *    - Code viewer (Usage | .kiw Source) with Copy button
  */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-
   var forcedTheme = new URLSearchParams(window.location.search).get('theme');
 
-  function applyForcedTheme() {
-    if (forcedTheme !== 'light' && forcedTheme !== 'dark') return;
-    if (!document.querySelector('.pv-main') && document.readyState !== 'loading') return;
-    root.dataset.theme = forcedTheme;
-    root.classList.toggle('dark', forcedTheme === 'dark');
-    root.style.colorScheme = forcedTheme;
+  function setFrameTheme(theme) {
+    if (theme !== 'light' && theme !== 'dark') return;
+    root.dataset.theme = theme;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
   }
 
   function selectFromHash() {
@@ -38,10 +36,14 @@
   }
 
   function initFrame() {
-    applyForcedTheme();
+    if (forcedTheme === 'light' || forcedTheme === 'dark') {
+      setFrameTheme(forcedTheme);
+    }
     selectFromHash();
     root.classList.add('pv-ready');
-    window.addEventListener('load', applyForcedTheme);
+    window.addEventListener('load', function () {
+      if (forcedTheme === 'light' || forcedTheme === 'dark') setFrameTheme(forcedTheme);
+    });
     window.addEventListener('hashchange', selectFromHash);
     document.addEventListener('click', function (e) {
       var tab = e.target && e.target.closest ? e.target.closest('.tab') : null;
@@ -57,17 +59,17 @@
 
   var STRINGS = {
     en: {
-      light: 'Light', dark: 'Dark',
       preview: 'Preview', code: 'Code', split: 'Split',
       desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile',
+      light: '☀ Light', dark: '☾ Dark',
       usage: 'Usage', source: '.kiw Source',
       copy: 'Copy', copied: 'Copied!', failed: 'Failed',
       loading: 'Loading…'
     },
     id: {
-      light: 'Terang', dark: 'Gelap',
       preview: 'Preview', code: 'Code', split: 'Split',
       desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile',
+      light: '☀ Terang', dark: '☾ Gelap',
       usage: 'Penggunaan', source: 'Sumber .kiw',
       copy: 'Salin', copied: 'Tersalin!', failed: 'Gagal',
       loading: 'Memuat…'
@@ -76,10 +78,6 @@
 
   function strings() {
     var lang = (root.getAttribute('lang') || 'en').slice(0, 2);
-    try {
-      var stored = localStorage.getItem('krewire-lang');
-      if (stored && STRINGS[stored]) lang = stored;
-    } catch (e) {}
     return STRINGS[lang] || STRINGS.en;
   }
 
@@ -124,8 +122,9 @@
     var base = (host.getAttribute('data-base') || '/').replace(/\/?$/, '/');
     var state = {};
     var axes = [];
-    var mode = 'split';
+    var mode = 'preview';
     var viewport = 'desktop';
+    var previewTheme = root.classList.contains('dark') || root.dataset.theme === 'dark' ? 'dark' : 'light';
     var codeView = 'usage';
     var usageText = '';
     var sourceText = null;
@@ -133,9 +132,10 @@
     host.classList.add('cpv');
     host.setAttribute('data-mode', mode);
     host.setAttribute('data-viewport', viewport);
+    host.setAttribute('data-preview-theme', previewTheme);
     host.textContent = '';
 
-    // Toolbar: Preview | Code | Split + Desktop | Tablet | Mobile
+    // Toolbar
     var toolbar = el('div', { class: 'cpv-toolbar' });
     var modeGroup = el('div', { class: 'cpv-seg', role: 'tablist', 'aria-label': name + ' view mode' });
     var modeButtons = [
@@ -156,13 +156,13 @@
         modeButtons.forEach(function (mb) {
           mb.setAttribute('aria-selected', mb.getAttribute('data-mode-btn') === mode ? 'true' : 'false');
         });
-        frames.forEach(resize);
+        resize();
       });
       modeGroup.appendChild(b);
       return b;
     });
 
-    var vpWrap = el('div', { class: 'cpv-group' });
+    var right = el('div', { class: 'cpv-toolbar-right' });
     var vpGroup = el('div', { class: 'cpv-seg', role: 'group', 'aria-label': 'Viewport size' });
     var vpWidths = { desktop: '100%', tablet: '768px', mobile: '375px' };
     var vpBadge = el('span', { class: 'cpv-vp-badge' }, vpWidths[viewport]);
@@ -184,40 +184,39 @@
         vpButtons.forEach(function (vb) {
           vb.setAttribute('aria-pressed', vb.getAttribute('data-vp-btn') === viewport ? 'true' : 'false');
         });
-        setTimeout(function () { frames.forEach(resize); }, 240);
+        setTimeout(resize, 240);
       });
       vpGroup.appendChild(b);
       return b;
     });
-    vpWrap.appendChild(vpGroup);
-    vpWrap.appendChild(vpBadge);
 
+    var themeBtn = el('button', {
+      'type': 'button',
+      class: 'cpv-theme-btn',
+      'aria-label': 'Toggle preview theme'
+    }, previewTheme === 'dark' ? t.dark : t.light);
+
+    right.appendChild(vpGroup);
+    right.appendChild(vpBadge);
+    right.appendChild(themeBtn);
     toolbar.appendChild(modeGroup);
-    toolbar.appendChild(vpWrap);
+    toolbar.appendChild(right);
 
     // Variant controls
     var controls = el('div', { class: 'cpv-controls', 'aria-label': name + ' variants' });
 
-    // Workspace: left Preview stages, right Code panel
+    // Workspace: single clean Preview frame + Code panel
     var workspace = el('div', { class: 'cpv-workspace' });
-    var stagesWrap = el('div', { class: 'cpv-stages-wrap' });
+    var stageWrap = el('div', { class: 'cpv-stage-wrap' });
     var vpShell = el('div', { class: 'cpv-viewport-shell' });
-    var stages = el('div', { class: 'cpv-stages' });
-    var frames = ['light', 'dark'].map(function (theme) {
-      var fig = el('figure', { class: 'cpv-stage cpv-stage-' + theme });
-      fig.appendChild(el('figcaption', { class: 'cpv-stage-label' }, theme === 'light' ? t.light : t.dark));
-      var frame = el('iframe', {
-        class: 'cpv-frame',
-        src: base + 'web/preview/' + slug + '?theme=' + theme,
-        title: name + ' — ' + (theme === 'light' ? t.light : t.dark),
-        loading: 'lazy'
-      });
-      fig.appendChild(frame);
-      stages.appendChild(fig);
-      return frame;
+    var frame = el('iframe', {
+      class: 'cpv-frame',
+      src: base + 'web/preview/' + slug + '?theme=' + previewTheme,
+      title: name + ' live preview',
+      loading: 'eager'
     });
-    vpShell.appendChild(stages);
-    stagesWrap.appendChild(vpShell);
+    vpShell.appendChild(frame);
+    stageWrap.appendChild(vpShell);
 
     var codeWrap = el('div', { class: 'cpv-code-wrap' });
     var codeHead = el('div', { class: 'cpv-code-head' });
@@ -227,32 +226,60 @@
     codeTabs.appendChild(btnUsage);
     codeTabs.appendChild(btnSource);
 
-    var actions = el('div', { class: 'cpv-actions' });
     var copyBtn = el('button', { 'type': 'button', class: 'cpv-copy-btn' }, t.copy);
-    actions.appendChild(copyBtn);
     codeHead.appendChild(codeTabs);
-    codeHead.appendChild(actions);
+    codeHead.appendChild(copyBtn);
 
     var pre = el('pre', { class: 'cpv-code-pre' });
     var codeEl = el('code', {}, t.loading);
     pre.appendChild(codeEl);
-
     codeWrap.appendChild(codeHead);
     codeWrap.appendChild(pre);
 
-    workspace.appendChild(stagesWrap);
+    workspace.appendChild(stageWrap);
     workspace.appendChild(codeWrap);
 
     host.appendChild(toolbar);
     host.appendChild(controls);
     host.appendChild(workspace);
 
-    function docOf(frame) {
+    function docOf() {
       try { return frame.contentDocument; } catch (e) { return null; }
     }
 
+    function applyTheme() {
+      host.setAttribute('data-preview-theme', previewTheme);
+      themeBtn.textContent = previewTheme === 'dark' ? t.dark : t.light;
+      var doc = docOf();
+      if (doc && doc.documentElement) {
+        doc.documentElement.dataset.theme = previewTheme;
+        doc.documentElement.classList.toggle('dark', previewTheme === 'dark');
+        doc.documentElement.style.colorScheme = previewTheme;
+      }
+    }
+
+    themeBtn.addEventListener('click', function () {
+      previewTheme = previewTheme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+    });
+
     function matches(block) {
       return axes.every(function (a) { return block.getAttribute('data-' + a) === state[a]; });
+    }
+
+    function loadSource() {
+      if (sourceText !== null) return Promise.resolve(sourceText);
+      var srcURL = base + 'registry/' + slug + '.json';
+      return fetch(srcURL).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }).then(function (item) {
+        var file = item && Array.isArray(item.files) ? item.files[0] : null;
+        var text = file && typeof file.content === 'string' ? file.content : '';
+        if (!text) throw new Error('missing');
+        sourceText = text;
+        return text;
+      });
     }
 
     function updateCode() {
@@ -283,30 +310,29 @@
       });
     });
 
-    function resize(frame) {
-      var doc = docOf(frame);
+    function resize() {
+      var doc = docOf();
       if (!doc || !doc.body) return;
       var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
       frame.style.height = Math.max(h, 110) + 'px';
     }
 
     function render() {
-      frames.forEach(function (frame) {
-        var doc = docOf(frame);
-        if (!doc) return;
+      var doc = docOf();
+      if (doc) {
         var active = null;
         doc.querySelectorAll('[data-pv]').forEach(function (b) {
           var on = matches(b);
           b.classList.toggle('is-active', on);
           if (on) active = b;
         });
-        if (frame === frames[0] && active) {
+        if (active) {
           var usage = active.querySelector('.pv-usage');
           usageText = usage ? usage.textContent.trim() : '';
           if (codeView === 'usage') updateCode();
         }
-        resize(frame);
-      });
+        resize();
+      }
       controls.querySelectorAll('button[data-axis]').forEach(function (b) {
         var on = state[b.getAttribute('data-axis')] === b.getAttribute('data-value');
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -336,31 +362,13 @@
       });
     }
 
-    var srcURL = base + 'registry/' + slug + '.json';
-    function loadSource() {
-      if (sourceText !== null) return Promise.resolve(sourceText);
-      return fetch(srcURL).then(function (r) {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      }).then(function (item) {
-        var file = item && Array.isArray(item.files) ? item.files[0] : null;
-        var text = file && typeof file.content === 'string' ? file.content : '';
-        if (!text) throw new Error('missing');
-        sourceText = text;
-        return text;
-      });
-    }
-
-    var loaded = 0;
-    frames.forEach(function (frame) {
-      frame.addEventListener('load', function () {
-        loaded += 1;
-        var doc = docOf(frame);
-        if (doc && !axes.length && !controls.childNodes.length) buildControls(doc);
-        render();
-        setTimeout(function () { resize(frame); }, 250);
-        if (loaded === frames.length) host.classList.add('is-loaded');
-      });
+    frame.addEventListener('load', function () {
+      var doc = docOf();
+      if (doc && !axes.length && !controls.childNodes.length) buildControls(doc);
+      applyTheme();
+      render();
+      setTimeout(resize, 200);
+      host.classList.add('is-loaded');
     });
   }
 
