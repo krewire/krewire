@@ -1,8 +1,6 @@
 title: "Krewire UI"
 description: "Documentation and interactive playground for Krewire Web UI, KrewireCSS, and Terminal UI."
 base: "/"
-book:
-  mode: docs
 styles:
   prefix: ""
   tailwind: "false"
