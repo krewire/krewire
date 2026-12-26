@@ -35,40 +35,47 @@ Struktur direktori yang dihasilkan mengikuti arsitektur modular monolit kanonika
 
 ```text
 storefront/
-├── go.mod                # Definisi modul Go
-├── main.go               # Titik masuk aplikasi yang ringkas (entry point)
-├── internal/
-│   ├── app/
-│   │   └── app.go        # Komposisi root: merakit provider ke dalam *web.App
+├── go.mod                  # Definisi modul Go
+├── krewire.yaml            # Metadata proyek & konfigurasi workload
+├── cmd/
+│   └── storefront/
+│       └── main.go         # Titik masuk aplikasi yang ringkas (wire & run saja)
+├── app/
 │   ├── config/
-│   │   └── config.go     # Konfigurasi bertipe dimuat dari konvensi zero-configuration & env
-│   └── http/
-│       └── http.go       # Handler HTTP API JSON & registrasi rute
-├── web/
+│   │   └── config.go       # Konfigurasi bertipe (default < YAML < env)
+│   └── modules/
+│       └── home/           # Irisan domain vertikal (entity, model, dto, repository, service, handler, module)
+│           ├── entity.go
+│           ├── model.go
+│           ├── dto.go
+│           ├── repository.go
+│           ├── service.go
+│           ├── handler.go
+│           └── module.go
+├── routes/
+│   ├── web.go              # Rute halaman SSR
+│   └── api.go              # Rute JSON / REST API
+├── views/
 │   ├── layouts/
-│   │   └── shell.go      # Shell layout HTML dengan theme toggle
+│   │   └── Base.kiw        # Shell dokumen HTML bersama
 │   ├── pages/
-│   │   └── pages.go      # Registrasi halaman SSR (web.PageSpec)
-│   ├── components/
-│   │   └── components.go # Komponen UI SSR (misalnya Hero)
-│   └── theme/
-│       └── theme.go      # Palet tema aplikasi (light / dark)
-├── assets/
-│   ├── embed.go          # Filesystem aset statis embedded (embed.FS)
-│   └── public/
-│       ├── app.css       # Style CSS klien
-│       └── app.js        # Script JS klien
-├── README.md             # Dokumentasi proyek
-├── .gitignore            # Aturan eksklusi Git
-├── .env.example          # Template variabel lingkungan
-└── .env                  # File lingkungan lokal runtime
+│   │   └── index.kiw       # Halaman berbasis berkas & ter-render
+│   └── components/
+│       └── Hero.kiw        # Komponen UI .kiw yang dapat dipakai ulang
+├── resources/              # Sumber TS/CSS/gambar yang dikompilasi ke public/assets/
+├── public/                 # Berkas statis yang disajikan
+├── data/                   # State runtime (db, media, cache, logs — gitignored)
+├── README.md               # Dokumentasi proyek
+├── .gitignore              # Aturan eksklusi Git
+├── .env.example            # Template variabel lingkungan
+└── .env                    # File lingkungan lokal runtime (gitignored)
 ```
 
 ---
 
-## Titik Masuk Aplikasi (`main.go`)
+## Titik Masuk Aplikasi (`cmd/storefront/main.go`)
 
-Dalam arsitektur modular Krewire, `main.go` dirancang sebagai titik masuk yang ramping: memuat konfigurasi bertipe, menginisialisasi kontainer aplikasi, dan menjalankan HTTP runner:
+Dalam arsitektur domain-first Krewire, `cmd/storefront/main.go` dirancang sebagai titik masuk yang ramping: memuat konfigurasi bertipe, menginisialisasi kontainer aplikasi, dan menjalankan HTTP runner:
 
 ```go
 // Titik masuk ringkas: muat konfigurasi, bangun app, jalankan.
@@ -78,8 +85,8 @@ import (
 	"fmt"
 	"os"
 
-	"storefront/internal/app"
-	"storefront/internal/config"
+	"storefront/app/config"
+	"storefront/app/modules/home"
 )
 
 // Signature adalah watermark ekosistem yang disematkan saat kompilasi via -ldflags.
@@ -107,7 +114,7 @@ func main() {
 
 ## Komponen Utama & Arsitektur
 
-### 1. Komposisi Root (`internal/app/app.go`)
+### 1. Komposisi Root (`app/modules/<domain>/module.go`)
 
 Komposisi root merakit semua subsistem provider (`configProvider`, `webProvider`, `http.Provider`) melalui `app`:
 
@@ -142,7 +149,7 @@ func New(meta *config.Metadata) (*rvweb.App, error) {
 }
 ```
 
-### 2. Perutean HTTP & Handler API (`internal/http/http.go`)
+### 2. Perutean HTTP & Handler API (`app/modules/<domain>/handler.go`)
 
 Handler API HTTP mengikat data input, menjalankan validasi dengan `validation`, dan dipasang ke router aplikasi:
 
@@ -185,7 +192,7 @@ func (p *Provider) Boot(c *rvapp.Container) error {
 }
 ```
 
-### 3. Server-Side Rendering (`web/pages/pages.go`)
+### 3. Server-Side Rendering (`views/pages/` & `routes/web.go`)
 
 Halaman didaftarkan secara deklaratif menggunakan spesifikasi `web.PageSpec` yang mendukung data statis maupun resolver dinamis per-permintaan:
 

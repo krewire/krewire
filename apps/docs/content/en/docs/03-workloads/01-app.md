@@ -35,40 +35,47 @@ The resulting directory tree follows Krewire's canonical modular monolith struct
 
 ```text
 storefront/
-├── go.mod                # Go module definition
-├── main.go               # Thin application entry point
-├── internal/
-│   ├── app/
-│   │   └── app.go        # Composition root: wires providers into *web.App
+├── go.mod                  # Go module definition
+├── krewire.yaml            # Project metadata & workload configuration
+├── cmd/
+│   └── storefront/
+│       └── main.go         # Thin application entry point (wire & run only)
+├── app/
 │   ├── config/
-│   │   └── config.go     # Typed configuration loaded from zero-configuration conventions & env
-│   └── http/
-│       └── http.go       # HTTP JSON API handlers & route mounting
-├── web/
+│   │   └── config.go       # Typed configuration (defaults < YAML < env)
+│   └── modules/
+│       └── home/           # Vertical domain slices (entity, model, dto, repository, service, handler, module)
+│           ├── entity.go
+│           ├── model.go
+│           ├── dto.go
+│           ├── repository.go
+│           ├── service.go
+│           ├── handler.go
+│           └── module.go
+├── routes/
+│   ├── web.go              # SSR page routes
+│   └── api.go              # JSON / REST API routes
+├── views/
 │   ├── layouts/
-│   │   └── shell.go      # HTML shell layout with theme toggles
+│   │   └── Base.kiw        # Shared HTML document shell
 │   ├── pages/
-│   │   └── pages.go      # SSR page registrations (web.PageSpec)
-│   ├── components/
-│   │   └── components.go # SSR UI components (e.g. Hero)
-│   └── theme/
-│       └── theme.go      # Theme palettes (light / dark)
-├── assets/
-│   ├── embed.go          # Embedded static filesystem (embed.FS)
-│   └── public/
-│       ├── app.css       # Client styling
-│       └── app.js        # Client script bundle
-├── README.md             # Project documentation
-├── .gitignore            # Git exclusion rules
-├── .env.example          # Environment variable template
-└── .env                  # Local runtime environment file
+│   │   └── index.kiw       # File-based & rendered pages
+│   └── components/
+│       └── Hero.kiw        # Reusable .kiw UI components
+├── resources/              # Source TS/CSS/images compiled to public/assets/
+├── public/                 # Served static files
+├── data/                   # Runtime state (db, media, cache, logs — gitignored)
+├── README.md               # Project documentation
+├── .gitignore              # Git exclusion rules
+├── .env.example            # Environment variable template
+└── .env                    # Local runtime environment file (gitignored)
 ```
 
 ---
 
-## Application Entry Point (`main.go`)
+## Application Entry Point (`cmd/storefront/main.go`)
 
-In Krewire's modular architecture, `main.go` remains an intentionally thin entry point that loads typed configuration, instantiates the application container, and initiates the HTTP runner:
+In Krewire's domain-first architecture, `cmd/storefront/main.go` remains an intentionally thin entry point that loads typed configuration, instantiates the application container, and initiates the HTTP runner:
 
 ```go
 // Thin entry point: load config, build app, run.
@@ -78,8 +85,8 @@ import (
 	"fmt"
 	"os"
 
-	"storefront/internal/app"
-	"storefront/internal/config"
+	"storefront/app/config"
+	"storefront/app/modules/home"
 )
 
 // Signature is the ecosystem watermark embedded into the binary at compile time via -ldflags.
@@ -107,7 +114,7 @@ func main() {
 
 ## Core Components & Architecture
 
-### 1. Composition Root (`internal/app/app.go`)
+### 1. Composition Root (`app/modules/<domain>/module.go`)
 
 The composition root wires all subsystem providers (`configProvider`, `webProvider`, `http.Provider`) through `app`:
 
@@ -142,7 +149,7 @@ func New(meta *config.Metadata) (*rvweb.App, error) {
 }
 ```
 
-### 2. HTTP Routing & API Handlers (`internal/http/http.go`)
+### 2. HTTP Routing & API Handlers (`app/modules/<domain>/handler.go`)
 
 HTTP API handlers bind input payloads, perform validation with `validation`, and mount onto the application router:
 
@@ -185,7 +192,7 @@ func (p *Provider) Boot(c *rvapp.Container) error {
 }
 ```
 
-### 3. Server-Side Rendering (`web/pages/pages.go`)
+### 3. Server-Side Rendering (`views/pages/` & `routes/web.go`)
 
 Pages are registered with declarative `web.PageSpec` configurations supporting static data or dynamic per-request resolvers:
 
