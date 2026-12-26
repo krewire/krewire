@@ -17,6 +17,7 @@ layout: App
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
         <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Web UI →</a>
         <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
+        <a href="/web/animations/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Animations →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
     </div>

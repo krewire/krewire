@@ -1,0 +1,245 @@
+---
+title: "Animations & Transitions — Krewire UI"
+description: "Interactive documentation and live previews for Krewire UI enter/leave transitions, scroll-reveal directives, CSS keyframes, and motion tokens."
+layout: App
+---
+
+<div class="container layout" data="{ showEnter: true, showCards: true, showFade: true, showZoom: true, showLeft: true, showRight: true }">
+  <Sidebar title="Animations">
+    <div class="flex flex-col gap-5 text-sm">
+      <nav class="flex flex-col gap-1" aria-label="Animation sections">
+        <a href="#enter-leave" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Enter &amp; Leave</a>
+        <a href="#onscroll" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Scroll Reveal</a>
+        <a href="#keyframes" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Keyframes &amp; Tokens</a>
+        <a href="#directives" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Directive Reference</a>
+        <a href="#js-api" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Programmatic API</a>
+      </nav>
+      <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
+        <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">← Back to Web UI</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
+        <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
+        <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
+      </div>
+    </div>
+  </Sidebar>
+
+  <div class="flex flex-col gap-12 min-w-0">
+    <header class="pb-8 border-b border-border">
+      <Badge Variant="primary" Size="sm" Class="mb-3">animate:* · KrewireTS + KrewireCSS</Badge>
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Animations &amp; Transitions</h1>
+      <p class="text-base text-muted leading-relaxed m-0 max-w-2xl">
+        Declarative enter/leave transitions, scroll-triggered reveals, motion tokens, and utility keyframes — zero external animation libraries and automatic <Code>prefers-reduced-motion</Code> support.
+      </p>
+    </header>
+
+    <section id="enter-leave" class="scroll-mt-20 flex flex-col gap-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Badge Variant="secondary" Size="sm" Class="mb-2">Live Preview</Badge>
+          <h2 class="text-2xl font-black tracking-tight m-0">Enter &amp; Leave Transitions</h2>
+          <p class="text-sm text-muted m-0 mt-1">Pair <Code>show</Code> with <Code>animate:enter</Code> and <Code>animate:leave</Code> to animate mount/unmount visibility smoothly.</p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" @click="showEnter = !showEnter">
+          <span text="showEnter ? 'Hide panel' : 'Show panel'">Hide panel</span>
+        </button>
+      </div>
+
+      <div class="min-h-24">
+        <div show="showEnter" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220">
+          <Alert Variant="info" title="Transition panel">
+            <p class="text-xs m-0 mb-2">Applies <Code>.enter-from</Code> → <Code>.enter-to</Code> on show and <Code>.leave-from</Code> → <Code>.leave-to</Code> on hide.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <Code variant="primary">show="showEnter"</Code>
+              <Code>animate:enter="enter"</Code>
+              <Code>animate:enter.duration="320"</Code>
+              <Code>animate:leave="leave"</Code>
+              <Code>animate:leave.duration="220"</Code>
+            </div>
+          </Alert>
+        </div>
+      </div>
+
+      <CodeWindow title="enter-leave.html">&lt;button type="button" class="btn btn-primary btn-sm" @click="open = !open"&gt;Toggle&lt;/button&gt;
+
+&lt;div show="open"
+     animate:enter="enter"
+     animate:enter.duration="320"
+     animate:leave="leave"
+     animate:leave.duration="220"&gt;
+  &lt;div class="alert alert-info"&gt;Animated panel&lt;/div&gt;
+&lt;/div&gt;</CodeWindow>
+    </section>
+
+    <section id="onscroll" class="scroll-mt-20 flex flex-col gap-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Badge Variant="info" Size="sm" Class="mb-2">IntersectionObserver</Badge>
+          <h2 class="text-2xl font-black tracking-tight m-0">Scroll Reveal Presets</h2>
+          <p class="text-sm text-muted m-0 mt-1">Elements reveal as they enter the viewport. Toggle all cards or test each preset individually below.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" @click="showCards = !showCards">
+          <span text="showCards ? 'Hide all' : 'Show all'">Hide all</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Card Class="h-full">
+          <div class="flex items-center justify-between gap-2">
+            <Badge Variant="neutral" Size="sm">fade-in</Badge>
+            <button type="button" class="btn btn-ghost btn-xs" @click="showFade = !showFade">
+              <span text="showFade ? 'Hide' : 'Replay'">Hide</span>
+            </button>
+          </div>
+          <div class="min-h-14 flex items-center" animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0" animate:onscroll.once="false">
+            <div show="showCards && showFade" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
+              Opacity <Code>0 → 1</Code> · <Code>0ms</Code> delay
+            </div>
+          </div>
+        </Card>
+
+        <Card Class="h-full">
+          <div class="flex items-center justify-between gap-2">
+            <Badge Variant="info" Size="sm">zoom-in</Badge>
+            <button type="button" class="btn btn-ghost btn-xs" @click="showZoom = !showZoom">
+              <span text="showZoom ? 'Hide' : 'Replay'">Hide</span>
+            </button>
+          </div>
+          <div class="min-h-14 flex items-center" animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80" animate:onscroll.once="false">
+            <div show="showCards && showZoom" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
+              Scale <Code>0.96 → 1</Code> · <Code>80ms</Code> delay
+            </div>
+          </div>
+        </Card>
+
+        <Card Class="h-full">
+          <div class="flex items-center justify-between gap-2">
+            <Badge Variant="warning" Size="sm">slide-left</Badge>
+            <button type="button" class="btn btn-ghost btn-xs" @click="showLeft = !showLeft">
+              <span text="showLeft ? 'Hide' : 'Replay'">Hide</span>
+            </button>
+          </div>
+          <div class="min-h-14 flex items-center" animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160" animate:onscroll.once="false">
+            <div show="showCards && showLeft" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
+              TranslateX <Code>-20px → 0</Code> · <Code>160ms</Code> delay
+            </div>
+          </div>
+        </Card>
+
+        <Card Class="h-full">
+          <div class="flex items-center justify-between gap-2">
+            <Badge Variant="success" Size="sm">slide-right</Badge>
+            <button type="button" class="btn btn-ghost btn-xs" @click="showRight = !showRight">
+              <span text="showRight ? 'Hide' : 'Replay'">Hide</span>
+            </button>
+          </div>
+          <div class="min-h-14 flex items-center" animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240" animate:onscroll.once="false">
+            <div show="showCards && showRight" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
+              TranslateX <Code>20px → 0</Code> · <Code>240ms</Code> delay
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      <Alert Variant="warning" title="Place animate:onscroll on a real HTML element">
+        Attach <Code>animate:onscroll</Code> directly to a DOM element such as <Code>&lt;div&gt;</Code> or <Code>&lt;section&gt;</Code> (wrapping a component like <Code>&lt;Card&gt;</Code>) so <Code>IntersectionObserver</Code> can detect and animate it.
+      </Alert>
+
+      <CodeWindow title="scroll-reveal.html">&lt;div animate:onscroll="zoom-in"
+     animate:onscroll.duration="450"
+     animate:onscroll.delay="80"
+     animate:onscroll.threshold="0.1"
+     animate:onscroll.once="false"&gt;
+  &lt;Card&gt;Reveals when scrolled into view&lt;/Card&gt;
+&lt;/div&gt;</CodeWindow>
+    </section>
+
+    <section id="keyframes" class="scroll-mt-20 flex flex-col gap-5">
+      <div>
+        <Badge Variant="neutral" Size="sm" Class="mb-2">KrewireCSS</Badge>
+        <h2 class="text-2xl font-black tracking-tight m-0">Keyframes &amp; Motion Tokens</h2>
+        <p class="text-sm text-muted m-0 mt-1">Defined in <Code>github.com/krewire/ui/css</Code> with consistent timing curves and automatic reduced-motion handling.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card Class="p-0 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
+                <th class="p-3">Token</th>
+                <th class="p-3">Value</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono text-xs">
+              <tr class="border-b border-border"><td class="p-3 font-bold">--duration-fast</td><td class="p-3">150ms</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">--duration-normal</td><td class="p-3">200ms</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">--duration-slow</td><td class="p-3">300ms</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">--ease-standard</td><td class="p-3">cubic-bezier(0.16, 1, 0.3, 1)</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">--ease-out</td><td class="p-3">cubic-bezier(0, 0, 0.2, 1)</td></tr>
+              <tr><td class="p-3 font-bold">--ease-in</td><td class="p-3">cubic-bezier(0.4, 0, 1, 1)</td></tr>
+            </tbody>
+          </table>
+        </Card>
+
+        <Card>
+          <h3 class="text-base font-bold m-0">Built-in Keyframes</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <Code>fade-in</Code>
+            <Code>fade-out</Code>
+            <Code>zoom-in</Code>
+            <Code>zoom-out</Code>
+            <Code>pop-in</Code>
+            <Code>pop-out</Code>
+            <Code>pulse</Code>
+            <Code>spin</Code>
+          </div>
+          <div class="flex items-center gap-4 pt-2 mt-auto">
+            <div class="flex items-center gap-2 text-xs text-muted">
+              <Spinner size="sm" label="Spinning" />
+              <span><Code>spin</Code></span>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-muted">
+              <StatusDot variant="success" />
+              <span><Code>pulse</Code></span>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </section>
+
+    <section id="directives" class="scroll-mt-20 flex flex-col gap-4">
+      <h2 class="text-2xl font-black tracking-tight m-0">Directive Reference</h2>
+      <Card Class="p-0 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
+              <th class="p-3">Attribute</th>
+              <th class="p-3">Default</th>
+              <th class="p-3">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:enter</td><td class="p-3 font-mono text-xs">enter</td><td class="p-3 text-xs text-muted">Base class added while entering (pairs with <Code>-from</Code>/<Code>-to</Code>).</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:enter.duration</td><td class="p-3 font-mono text-xs">260</td><td class="p-3 text-xs text-muted">Transition duration in milliseconds.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:enter.delay</td><td class="p-3 font-mono text-xs">0</td><td class="p-3 text-xs text-muted">Delay before the enter transition begins (ms).</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:enter.from / .to</td><td class="p-3 font-mono text-xs">enter-from / enter-to</td><td class="p-3 text-xs text-muted">Custom start and end class names for enter transitions.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:leave</td><td class="p-3 font-mono text-xs">leave</td><td class="p-3 text-xs text-muted">Base class added while leaving; hides element on completion.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll</td><td class="p-3 font-mono text-xs">fade-up</td><td class="p-3 text-xs text-muted">Scroll-reveal preset: <Code>fade-in</Code>, <Code>zoom-in</Code>, <Code>slide-left</Code>, <Code>slide-right</Code>.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.duration</td><td class="p-3 font-mono text-xs">550</td><td class="p-3 text-xs text-muted">Scroll-reveal transition duration in milliseconds.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.delay</td><td class="p-3 font-mono text-xs">0</td><td class="p-3 text-xs text-muted">Stagger delay before revealing when intersecting (ms).</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.threshold</td><td class="p-3 font-mono text-xs">0.08</td><td class="p-3 text-xs text-muted">Intersection ratio (0–1) required to trigger reveal.</td></tr>
+            <tr><td class="p-3 font-mono text-xs font-bold">animate:onscroll.once</td><td class="p-3 font-mono text-xs">true</td><td class="p-3 text-xs text-muted">Set to <Code>false</Code> to replay exit/enter when scrolling back.</td></tr>
+          </tbody>
+        </table>
+      </Card>
+    </section>
+
+    <section id="js-api" class="scroll-mt-20 flex flex-col gap-4">
+      <div>
+        <h2 class="text-2xl font-black tracking-tight m-0">Programmatic API</h2>
+        <p class="text-sm text-muted m-0 mt-1">Trigger the same CSS class transitions directly from scripts using the Promise-based runtime helpers.</p>
+      </div>
+      <CodeWindow title="transition.js">await window.krewire.enter('#drawer', { duration: 280 });
+await window.krewire.leave('#drawer', { duration: 200 });</CodeWindow>
+    </section>
+  </div>
+</div>
