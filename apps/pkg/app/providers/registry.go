@@ -10,7 +10,7 @@ import (
 
 	pkgcfg "github.com/krewire/krewire/apps/pkg/app/config"
 	pkgreg "github.com/krewire/krewire/apps/pkg/app/modules/registry"
-	fwapp "pkg.krewire.com/go/app"
+	kapp "pkg.krewire.com/go/app"
 	"pkg.krewire.com/go/web"
 	"pkg.krewire.com/go/web/registry"
 	"pkg.krewire.com/go/web/router"
@@ -27,10 +27,10 @@ var defaultTrustedProxies = []string{
 // NewApp assembles the krewire-pkg HTTP registry application using
 // pkg.krewire.com/go/app with TargetService and DefaultHTTPRunner so the
 // read-only public registry runs without requiring session APP_KEY secrets.
-func NewApp(cfg pkgcfg.ServerConfig) *fwapp.Application {
-	a := fwapp.New(fwapp.Config{
+func NewApp(cfg pkgcfg.ServerConfig) *kapp.Application {
+	app := kapp.New(kapp.Config{
 		Name:              "krewire-pkg",
-		Target:            string(fwapp.TargetService),
+		Target:            string(kapp.TargetService),
 		Environment:       os.Getenv("APP_ENV"),
 		Addr:              cfg.Addr,
 		DisableCSRF:       true,
@@ -41,30 +41,30 @@ func NewApp(cfg pkgcfg.ServerConfig) *fwapp.Application {
 	var regHandler *registry.Server
 	fileServer := http.FileServer(http.Dir(cfg.StaticDir))
 
-	a.Use(fwapp.AppProvider{
+	app.Use(kapp.AppProvider{
 		ProviderName: "krewire-pkg",
 		Middlewares: []router.Middleware{
 			web.Compress(),
 		},
-		Hooks: []fwapp.Hook{
+		Hooks: []kapp.Hook{
 			{
 				OnStart: func(_ context.Context) error {
-					a.Logger().Info("starting krewire-pkg registry", "addr", cfg.Addr, "domain", cfg.Domain, "static_dir", cfg.StaticDir)
+					app.Logger().Info("starting krewire-pkg registry", "addr", cfg.Addr, "domain", cfg.Domain, "static_dir", cfg.StaticDir)
 					return nil
 				},
 				OnStop: func(_ context.Context) error {
-					a.Logger().Info("stopping krewire-pkg registry")
+					app.Logger().Info("stopping krewire-pkg registry")
 					return nil
 				},
 			},
 		},
-		OnRegister: func(ap *fwapp.Application) error {
+		OnRegister: func(app *kapp.Application) error {
 			regHandler = registry.NewServer(registry.Config{
 				Domain:   cfg.Domain,
 				Packages: pkgreg.DefaultPackages(cfg.Domain),
 			})
-			ap.Bind("registry_config", cfg)
-			ap.Bind("registry_server", regHandler)
+			app.Bind("registry_config", cfg)
+			app.Bind("registry_server", regHandler)
 			return nil
 		},
 		Routes: []func(r *router.Router){
@@ -85,6 +85,6 @@ func NewApp(cfg pkgcfg.ServerConfig) *fwapp.Application {
 		},
 	})
 
-	a.UseRunner(a.DefaultHTTPRunner())
-	return a
+	app.UseRunner(app.DefaultHTTPRunner())
+	return app
 }

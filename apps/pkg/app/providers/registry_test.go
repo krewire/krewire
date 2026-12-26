@@ -11,7 +11,7 @@ import (
 
 	pkgcfg "github.com/krewire/krewire/apps/pkg/app/config"
 	"github.com/krewire/krewire/apps/pkg/app/providers"
-	fwapp "pkg.krewire.com/go/app"
+	kapp "pkg.krewire.com/go/app"
 )
 
 func TestNewApp_BootAndRoutes(t *testing.T) {
@@ -29,7 +29,7 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 	}
 
 	a := providers.NewApp(cfg)
-	if a.Target() != fwapp.TargetService {
+	if a.Target() != kapp.TargetService {
 		t.Fatalf("Target() = %q, want service", a.Target())
 	}
 
