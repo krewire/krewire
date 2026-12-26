@@ -8,12 +8,12 @@ layout: Base
   <h1 class="text-4xl font-bold tracking-tight">Krewire Package Registry</h1>
   <p class="text-muted">Official packages for every language in the Krewire ecosystem — install directly with your native package manager.</p>
   <div id="registry-filters" class="flex items-center gap-2 flex-wrap">
-    <button type="button" class="btn btn-primary btn-sm" data-lang="">All</button>
-    <button type="button" class="btn btn-outline btn-sm" data-lang="go">Go Modules</button>
-    <button type="button" class="btn btn-outline btn-sm" data-lang="npm">TypeScript / npm</button>
-    <button type="button" class="btn btn-outline btn-sm" data-lang="rs">Rust Crates</button>
-    <button type="button" class="btn btn-outline btn-sm" data-lang="php">PHP Composer</button>
-    <button type="button" class="btn btn-outline btn-sm" data-lang="py">Python Packages</button>
+    <span data-lang=""><Button Variant="primary" Size="sm">All</Button></span>
+    <span data-lang="go"><Button Variant="outline" Size="sm">Go Modules</Button></span>
+    <span data-lang="npm"><Button Variant="outline" Size="sm">TypeScript / npm</Button></span>
+    <span data-lang="rs"><Button Variant="outline" Size="sm">Rust Crates</Button></span>
+    <span data-lang="php"><Button Variant="outline" Size="sm">PHP Composer</Button></span>
+    <span data-lang="py"><Button Variant="outline" Size="sm">Python Packages</Button></span>
   </div>
 </section>
 

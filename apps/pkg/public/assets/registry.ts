@@ -109,14 +109,15 @@ async function initRegistry(): Promise<void> {
     let activeLang = "";
     renderSections(packages, activeLang);
 
-    const buttons = document.querySelectorAll("#registry-filters button[data-lang]");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeLang = btn.getAttribute("data-lang") || "";
-        buttons.forEach((b) => {
-          const isCurrent = (b.getAttribute("data-lang") || "") === activeLang;
-          b.classList.toggle("btn-primary", isCurrent);
-          b.classList.toggle("btn-outline", !isCurrent);
+    const filterItems = document.querySelectorAll("#registry-filters [data-lang]");
+    filterItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        activeLang = item.getAttribute("data-lang") || "";
+        filterItems.forEach((el) => {
+          const isCurrent = (el.getAttribute("data-lang") || "") === activeLang;
+          const btn = el.querySelector("button") || el;
+          btn.classList.toggle("btn-primary", isCurrent);
+          btn.classList.toggle("btn-outline", !isCurrent);
         });
         renderSections(packages, activeLang);
       });
