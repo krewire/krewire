@@ -16,7 +16,7 @@ Compact pill badge with color variants for tags, counts, and status indicators.
 
 <div data-component-preview="Badge" data-slug="badge"></div>
 
-The frames above load the real `Badge.kiw` from Krewire UI, prebuilt by `krew build` for every variant, in the light and dark themes side by side. Use the toggles to switch variants, then copy the component source or the usage snippet. **Open in playground** shows it next to the other core components.
+The frames above load the real `Badge.kiw` from Krewire UI, prebuilt by `krew build` for every variant, in the light and dark themes side by side. Use the toggles to switch variants, then copy the component source or the usage snippet.
 
 ---
 

@@ -54,9 +54,8 @@
         <div class="flex flex-col gap-2">
           <span class="px-3 pt-1 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Krewire UI</span>
           <a href="/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Overview</a>
-          <a href="/web/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Web UI Playground</a>
-          <a href="/web/components/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Component Docs</a>
-          <a href="/css/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">KrewireCSS Reference</a>
+          <a href="/web/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Web UI</a>
+          <a href="/css/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">KrewireCSS</a>
           <a href="/tui/" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Terminal UI</a>
           <span class="px-3 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-muted">Ecosystem</span>
           <a href="https://krewire.com" class="text-sm font-semibold text-fg px-3 py-2 rounded-md hover:bg-subtle no-underline">Home</a>
@@ -72,7 +71,6 @@
       <div class="container flex items-center gap-1 py-2 overflow-x-auto text-xs font-semibold">
         <a href="/" class="px-2.5 py-1 rounded-md text-fg hover:bg-subtle hover:text-primary no-underline whitespace-nowrap">Overview</a>
         <a href="/web/" class="px-2.5 py-1 rounded-md text-fg hover:bg-subtle hover:text-primary no-underline whitespace-nowrap">Web UI</a>
-        <a href="/web/components/" class="px-2.5 py-1 rounded-md text-fg hover:bg-subtle hover:text-primary no-underline whitespace-nowrap">Components</a>
         <a href="/css/" class="px-2.5 py-1 rounded-md text-fg hover:bg-subtle hover:text-primary no-underline whitespace-nowrap">KrewireCSS</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md text-fg hover:bg-subtle hover:text-primary no-underline whitespace-nowrap">Terminal UI</a>
       </div>

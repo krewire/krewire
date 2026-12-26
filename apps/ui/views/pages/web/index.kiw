@@ -15,17 +15,17 @@ layout: App
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Components</div>
         <nav class="flex flex-col gap-1" aria-label="Components">
-          <a href="#button" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Button</a>
-          <a href="#badge" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Badge</a>
-          <a href="#input" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Input</a>
-          <a href="#card" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Card</a>
-          <a href="#modal" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Modal</a>
-          <a href="#tabs" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Tabs</a>
-          <a href="#alert" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Alert</a>
+          <a href="/web/components/button" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Button</a>
+          <a href="/web/components/badge" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Badge</a>
+          <a href="/web/components/input" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Input</a>
+          <a href="/web/components/card" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Card</a>
+          <a href="/web/components/modal" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Modal</a>
+          <a href="/web/components/tabs" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Tabs</a>
+          <a href="/web/components/alert" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Alert</a>
         </nav>
       </div>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
-        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">All Component Docs →</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">All 108 Components →</a>
         <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
@@ -142,14 +142,46 @@ rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;
 &lt;/if&gt;</CodeWindow>
       </section>
 
-      <section class="cpv-page flex flex-col gap-6">
-        <ComponentPreview name="Button" slug="button" docs="/web/components/button" description="Primary interactive element. Variants map to intent; sizes follow the sm / md / lg scale." />
-        <ComponentPreview name="Badge" slug="badge" docs="/web/components/badge" description="Compact status or category label in harmonized semantic colors and two sizes." />
-        <ComponentPreview name="Input" slug="input" docs="/web/components/input" description="Labelled text field with help text, validation error, and disabled states." />
-        <ComponentPreview name="Card" slug="card" docs="/web/components/card" description="Surface container with a title block and a body slot, in four emphasis variants." />
-        <ComponentPreview name="Modal" slug="modal" docs="/web/components/modal" description="Native dialog element with Esc and button close support." />
-        <ComponentPreview name="Tabs" slug="tabs" docs="/web/components/tabs" description="Accessible tab list with keyboard navigation." />
-        <ComponentPreview name="Alert" slug="alert" docs="/web/components/alert" description="Inline feedback banner for info, success, warning, and error messages." />
+      <section id="components" class="scroll-mt-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <Badge Variant="primary" Size="sm" Class="mb-2">1 component = 1 page</Badge>
+            <h2 class="text-2xl font-black tracking-tight m-0">Components &amp; Live Previews</h2>
+            <p class="text-sm text-muted m-0 mt-1">Each component page combines interactive Preview / Code / Split tabs, responsive viewports, copyable source, and full props documentation.</p>
+          </div>
+          <Button Variant="primary" Size="sm" Href="/web/components/">Browse All Components →</Button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="/web/components/button" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Button /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Primary, secondary, accent, outline, and ghost variants with sm/md/lg scale.</p>
+          </a>
+          <a href="/web/components/badge" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Badge /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Semantic status labels with the ◈ diamond indicator dot.</p>
+          </a>
+          <a href="/web/components/input" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Input /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Labelled text fields with help text, validation errors, and disabled states.</p>
+          </a>
+          <a href="/web/components/card" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Card /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Surface containers with title, body slot, and emphasis variants.</p>
+          </a>
+          <a href="/web/components/modal" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Modal /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Native dialog element with Esc and button close support.</p>
+          </a>
+          <a href="/web/components/tabs" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Tabs /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Accessible tab list with keyboard navigation.</p>
+          </a>
+          <a href="/web/components/alert" class="card p-5 flex flex-col gap-2 no-underline text-fg hover:border-primary">
+            <div class="flex items-center justify-between"><strong class="font-mono text-sm">&lt;Alert /&gt;</strong><Badge Variant="primary" Size="sm">Live</Badge></div>
+            <p class="text-xs text-muted m-0">Inline feedback banner for info, success, warning, and error messages.</p>
+          </a>
+        </div>
       </section>
   </div>
 </div>
