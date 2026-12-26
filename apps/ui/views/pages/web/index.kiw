@@ -4,7 +4,7 @@ description: "Interactive playground, reactive directives, animate:* transitions
 layout: App
 ---
 
-<div class="container layout" data="{ tab: 0, count: 1, name: 'Krewire', showPanel: true, role: 'builder', agreed: true, filter: 'all' }">
+<div class="container layout" data="{ tab: 0, count: 1, name: 'Krewire', showPanel: true, showCards: true, role: 'builder', agreed: true, filter: 'all' }">
   <Sidebar title="Web UI">
     <div class="flex flex-col gap-5 text-sm">
       <nav class="flex flex-col gap-1" aria-label="Web UI sections">
@@ -112,10 +112,16 @@ layout: App
           <div>
             <Badge Variant="primary" Size="sm" Class="mb-2">animate:*</Badge>
             <h2 class="text-2xl font-black tracking-tight m-0">Enter, Leave &amp; Scroll Animations</h2>
+            <p class="text-sm text-muted m-0 mt-1">Scroll into view or toggle the controls to preview staggered <Code>fade-in</Code>, <Code>zoom-in</Code>, <Code>slide-left</Code>, and <Code>slide-right</Code> transitions.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" @click="showPanel = !showPanel">
-            <span text="showPanel ? 'Hide panel' : 'Show panel'">Hide panel</span>
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline btn-sm" @click="showCards = !showCards">
+              <span text="showCards ? 'Hide cards' : 'Show cards'">Hide cards</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" @click="showPanel = !showPanel">
+              <span text="showPanel ? 'Hide panel' : 'Show panel'">Hide panel</span>
+            </button>
+          </div>
         </div>
         <div show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220" class="mb-5">
           <Alert Variant="info" title="Enter &amp; leave transition active">
@@ -129,11 +135,19 @@ layout: App
             </div>
           </Alert>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card Class="p-4" animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0 mt-2">0ms delay</p></Card>
-          <Card Class="p-4" animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80"><Badge Variant="info" Size="sm">zoom-in</Badge><p class="text-xs text-muted m-0 mt-2">80ms delay</p></Card>
-          <Card Class="p-4" animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0 mt-2">160ms delay</p></Card>
-          <Card Class="p-4" animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0 mt-2">240ms delay</p></Card>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0" animate:onscroll.once="false" show="showCards" animate:enter="fade-in" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0">Opacity transition · 0ms delay</p></Card>
+          </div>
+          <div animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80" animate:onscroll.once="false" show="showCards" animate:enter="zoom-in-95" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="info" Size="sm">zoom-in</Badge><p class="text-xs text-muted m-0">Scale reveal · 80ms delay</p></Card>
+          </div>
+          <div animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160" animate:onscroll.once="false" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0">Translate from left · 160ms delay</p></Card>
+          </div>
+          <div animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240" animate:onscroll.once="false" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0">Translate from right · 240ms delay</p></Card>
+          </div>
         </div>
       </section>
 
