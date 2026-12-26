@@ -99,5 +99,3 @@ Trigger the same transitions from JavaScript using the Promise-based runtime hel
 await window.krewire.enter('#drawer', { duration: 280 });
 await window.krewire.leave('#drawer', { duration: 200 });
 ```
-
-For the interactive live playground, visit [Web UI Playground](/web/#animations).

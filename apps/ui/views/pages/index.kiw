@@ -14,7 +14,7 @@ layout: App
         One cohesive UI system for Web, CSS &amp; Terminal.
       </h1>
       <p class="text-base sm:text-lg text-muted leading-relaxed m-0 mb-8 max-w-2xl">
-        Build accessible interfaces with reusable <Code>.kiw</Code> components, prefix-free KrewireCSS tokens, CSP-safe reactive directives, and Elm-architecture terminal applications — without heavy JavaScript toolchains.
+        Build accessible interfaces with reusable <Code>.kiw</Code> components, prefix-free KrewireCSS tokens, CSP-safe reactive directives, and pure-Go terminal applications — all documented in one unified guide.
       </p>
       <div class="flex flex-wrap gap-3">
         <Button Variant="primary" Size="md" Href="/web/">Explore Web UI →</Button>
@@ -58,12 +58,12 @@ layout: App
 
       <Card Class="p-6 flex flex-col gap-4 h-full">
         <div class="flex items-center justify-between gap-2">
-          <Badge Variant="neutral" Size="sm">Pure Go · Elm</Badge>
-          <span class="text-xs font-mono text-muted">23 widgets · 3 pkgs</span>
+          <Badge Variant="neutral" Size="sm">Pure Go · Zero-CGO</Badge>
+          <span class="text-xs font-mono text-muted">4 pkgs · 6 modes</span>
         </div>
         <h2 class="text-2xl font-black m-0">Terminal UI</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
-          Pure Go Elm-architecture widgets, ANSI styles, themes, responsive layouts, tables, forms, viewports, and prompts wired through <Code>app/term</Code>.
+          Zero-CGO Go terminal toolkit (<Code>core</Code>, <Code>prompt</Code>, <Code>term</Code>, <Code>screen</Code>) with universal CLI output modes (<Code>--colored</Code>, <Code>--plain</Code>, <Code>--ui</Code>, <Code>--json</Code>, <Code>--agent</Code>, <Code>--compact</Code>).
         </p>
         <div class="mt-auto pt-4 border-t border-border">
           <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI →</Button>

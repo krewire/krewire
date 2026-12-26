@@ -5,4 +5,6 @@ description: "Semantic design tokens, typography scale, spacing grid, proportion
 
 # KrewireCSS
 
-Zero-dependency CSS design tokens and utilities compiled automatically with native light and dark mode polarity.
+Zero-dependency, prefix-free CSS design tokens and utility classes compiled automatically by `krew build`, with consistent light and dark theme polarity.
+
+- [**2.1 Tokens & Utilities Overview**](/css/overview) — Emerald-Carbon semantic color tokens, typography scale, 4px/8px grid, proportional button radius, elevation, and code block scrollbars.

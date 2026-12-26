@@ -97,5 +97,3 @@ Keyframe bawaan: `fade-in`, `fade-out`, `zoom-in`, `zoom-out`, `pop-in`, `pop-ou
 await window.krewire.enter('#drawer', { duration: 280 });
 await window.krewire.leave('#drawer', { duration: 200 });
 ```
-
-Untuk playground interaktif langsung, kunjungi [Playground Web UI](/web/#animations).

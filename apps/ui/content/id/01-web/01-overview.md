@@ -40,7 +40,7 @@ Krewire UI dirancang untuk kejelasan, kecepatan, dan keberlanjutan jangka panjan
 3. **Visual clean, modern Berkontras Tinggi**:
    - **Pop-Border Tegas**: Garis batas solid `2px` hingga `2.5px` untuk batas elemen yang jelas.
    - **Bayangan Kotak Kaku (*Hard Offset Drop Shadows*)**: Bayangan `2px 2px`, `4px 4px`, dan `6px 6px` tanpa efek blur kabur.
-   - **Palet Warna Segar & Berenergi**: Hijau zamrud (`#39D353`), cyan kontras tinggi (`#00D1C1`), dan merah peringatan (`#FF3B2E`).
+   - **Palet Warna Segar & Berenergi**: Hijau zamrud (`#39D353` primary / `#15803D` accent), biru langit info (`#0EA5E9`), amber warning (`#F59E0B`), dan coral-rose error (`#F43F5E`).
    - **Kepatuhan Aksesibilitas WCAG AA/AAA**: Rasio kontras teks dan warna diuji ketat untuk keterbacaan optimal.
 4. **Pewarisan Token CSS Deterministik**:
    Seluruh style komponen mewarisi custom properties CSS terpusat. Mengubah nilai token pada `:root` atau kontainer tertentu akan otomatis diterapkan ke seluruh hierarki komponen di dalamnya.
@@ -128,16 +128,16 @@ Krewire UI mendefinisikan token semantik standar menggunakan CSS custom properti
 ```css
 :root {
   --primary: #39D353;           /* Hijau zamrud cerah */
-  --primary-content: #0B1F3B;   /* Teks biru navy malam berkontras tinggi */
-  --primary-hover: #2ecc50;
-  --secondary: #00D1C1;         /* Cyan cerah */
-  --secondary-content: #0B1F3B;
-  --accent: #FF3B2E;            /* Merah crimson peringatan */
-  --accent-content: #ffffff;
-  --success: #39D353;
-  --warning: #ffb703;           /* Emas amber */
-  --error: #FF3B2E;             /* Merah peringatan */
-  --info: #00D1C1;              /* Cyan informasi */
+  --primary-content: #06130B;   /* Teks gelap berkontras tinggi */
+  --primary-hover: #2FC449;
+  --secondary: #FFFFFF;         /* Permukaan sekunder dengan border primary */
+  --secondary-content: #111613;
+  --accent: #15803D;            /* Aksen merek emerald */
+  --accent-content: #FFFFFF;
+  --success: #22C55E;
+  --warning: #F59E0B;           /* Emas amber */
+  --error: #F43F5E;             /* Merah coral-rose error */
+  --info: #0EA5E9;              /* Biru langit informasi */
 }
 ```
 

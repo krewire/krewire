@@ -41,7 +41,7 @@ Krewire UI is engineered for clarity, speed, and long-term sustainability:
    - **Subtle Modern Borders**: `1px solid var(--border)` (`#e2ded4` light / `#1c3a63` dark) for crisp boundary definition.
    - **Layered Multi-Stop Elevation Shadows**: `0 1px 2px`, `0 4px 6px`, `0 10px 15px` ambient shadows without harsh solid black offset blocks.
    - **Glassmorphic Card Surfaces**: Translucent surface backgrounds (`rgba(255, 255, 255, 0.78)` light / `rgba(17, 38, 70, 0.75)` dark) with `backdrop-filter: blur(12px)`.
-   - **Vibrant Accent Palette**: Emerald green (`#39D353`), high-contrast cyan (`#00D1C1`), and warning crimson (`#FF3B2E`).
+   - **Vibrant Accent Palette**: Emerald green (`#39D353` primary / `#15803D` accent), sky blue info (`#0EA5E9`), amber warning (`#F59E0B`), and coral-rose error (`#F43F5E`).
    - **Full WCAG AA/AAA Compliance**: Colors and text contrast ratios pass strict accessibility audits.
 4. **Deterministic Token Cascading**:
    Styles inherit from single-sourced CSS custom properties. Overriding a token at `:root` or on a container element instantly cascades down the DOM hierarchy.
@@ -129,16 +129,16 @@ Krewire UI defines standardized semantic design tokens using CSS custom properti
 ```css
 :root {
   --primary: #39D353;           /* Vivid emerald green */
-  --primary-content: #0B1F3B;   /* High-contrast midnight navy text */
-  --primary-hover: #2ecc50;
-  --secondary: #00D1C1;         /* Bright cyan */
-  --secondary-content: #0B1F3B;
-  --accent: #FF3B2E;            /* Alert crimson */
-  --accent-content: #ffffff;
-  --success: #39D353;
-  --warning: #ffb703;           /* Amber gold */
-  --error: #FF3B2E;             /* Alert red */
-  --info: #00D1C1;              /* Informational cyan */
+  --primary-content: #06130B;   /* High-contrast deep carbon text */
+  --primary-hover: #2FC449;
+  --secondary: #FFFFFF;         /* Surface secondary with primary border */
+  --secondary-content: #111613;
+  --accent: #15803D;            /* Deep emerald brand accent */
+  --accent-content: #FFFFFF;
+  --success: #22C55E;
+  --warning: #F59E0B;           /* Amber warning */
+  --error: #F43F5E;             /* Coral-rose error */
+  --info: #0EA5E9;              /* Sky-blue info */
 }
 ```
 
