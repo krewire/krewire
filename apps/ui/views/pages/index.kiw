@@ -1,6 +1,6 @@
 ---
 title: "Krewire UI — Web Components, KrewireCSS & Terminal UI"
-description: "Official documentation and interactive playground for Krewire Web UI (.kiw), KrewireCSS tokens, and Terminal UI (tui)."
+description: "Unified documentation and live previews for Krewire Web UI (.kiw), KrewireCSS design tokens, and Terminal UI (tui)."
 layout: App
 ---
 
@@ -17,9 +17,9 @@ layout: App
         Build accessible interfaces with reusable <Code>.kiw</Code> components, prefix-free KrewireCSS tokens, CSP-safe reactive directives, and pure-Go terminal applications — all documented in one unified guide.
       </p>
       <div class="flex flex-wrap gap-3">
-        <Button Variant="primary" Size="md" Href="/web/">Explore Web UI</Button>
-        <Button Variant="secondary" Size="md" Href="/css/">KrewireCSS Reference</Button>
-        <Button Variant="outline" Size="md" Href="/tui/">Terminal UI</Button>
+        <Button Variant="primary" Size="md" Href="/web/">Explore Web UI →</Button>
+        <Button Variant="secondary" Size="md" Href="/css/">KrewireCSS Reference →</Button>
+        <Button Variant="outline" Size="md" Href="/tui/">Terminal UI →</Button>
       </div>
     </div>
   </div>
@@ -38,7 +38,7 @@ layout: App
           Single-file <Code>.kiw</Code> components, standalone Go rendering, prefix-free reactive state (<Code>data</Code>, <Code>model</Code>, <Code>show</Code>, <Code>on:*</Code>), and <Code>animate:*</Code> transitions under strict CSP.
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="primary" Size="sm" Href="/web/">Open Web UI</Button>
+          <Button Variant="primary" Size="sm" Href="/web/">Open Web UI →</Button>
         </div>
       </Card>
 
@@ -52,7 +52,7 @@ layout: App
           Prefix-free CSS tokens, harmonized light/dark semantic palette, typography scale, 4px/8px spacing grid, proportional button radius formula, and elevation utilities.
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="secondary" Size="sm" Href="/css/">Open KrewireCSS</Button>
+          <Button Variant="secondary" Size="sm" Href="/css/">Open KrewireCSS →</Button>
         </div>
       </Card>
 
@@ -66,21 +66,227 @@ layout: App
           Zero-CGO Go terminal toolkit (<Code>core</Code>, <Code>prompt</Code>, <Code>term</Code>, <Code>screen</Code>) with universal CLI output modes (<Code>--colored</Code>, <Code>--plain</Code>, <Code>--ui</Code>, <Code>--json</Code>, <Code>--agent</Code>, <Code>--compact</Code>).
         </p>
         <div class="mt-auto pt-4 border-t border-border">
-          <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI</Button>
+          <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI →</Button>
         </div>
       </Card>
     </div>
   </div>
 </section>
 
-<section class="w-full bg-bg py-14">
+<section class="w-full bg-bg py-16 border-b border-border" data="{ count: 1, showPanel: true, ready: true, role: 'builder' }">
+  <div class="container flex flex-col gap-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <Badge Variant="primary" Size="sm" Class="mb-3">01 · Web UI Preview</Badge>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0 mb-2">Interactive components &amp; directives</h2>
+        <p class="text-sm text-muted m-0">Try real <Code>.kiw</Code> button variants, sizes (<Code>xs</Code>–<Code>xl</Code>), reactive state, and enter/leave transitions directly in the browser.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Button Variant="outline" Size="sm" Href="/web/components">66 Components →</Button>
+        <Button Variant="ghost" Size="sm" Href="/web/animations">Animations →</Button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+      <Card Class="p-5 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold m-0">Reactive Counter</h3>
+          <Badge Variant="primary" Size="sm">@click</Badge>
+        </div>
+        <p class="text-xs text-muted m-0">Prefix-free state updates with zero custom JavaScript.</p>
+        <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-bg-2 border border-border mt-auto">
+          <button type="button" class="btn btn-outline btn-sm" @click="count = Math.max(0, count - 1)">-</button>
+          <span class="text-xl font-black font-mono tabular-nums" text="count">1</span>
+          <button type="button" class="btn btn-primary btn-sm" @click="count = count + 1">+</button>
+        </div>
+      </Card>
+
+      <Card Class="p-5 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold m-0">Form Binding</h3>
+          <Badge Variant="info" Size="sm">model</Badge>
+        </div>
+        <Select id="home-role" name="role" ariaLabel="Role" model="role">
+          <option value="builder">Builder</option>
+          <option value="maintainer">Maintainer</option>
+          <option value="reviewer">Reviewer</option>
+        </Select>
+        <div class="flex items-center justify-between gap-2 mt-auto">
+          <Checkbox id="home-ready" name="ready" label="Ready to ship" model="ready" checked=true />
+          <Badge Variant="success" Size="sm" show="ready">Ready</Badge>
+          <Badge Variant="warning" Size="sm" show="!ready">Draft</Badge>
+        </div>
+      </Card>
+
+      <Card Class="p-5 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold m-0">Transition Panel</h3>
+          <button type="button" class="btn btn-ghost btn-xs" @click="showPanel = !showPanel">
+            <span text="showPanel ? 'Hide' : 'Show'">Hide</span>
+          </button>
+        </div>
+        <div class="min-h-16 mt-auto">
+          <div show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220">
+            <Alert Variant="info" Class="m-0">
+              <span class="text-xs"><Code>animate:enter</Code> / <Code>animate:leave</Code> with automatic reduced-motion support.</span>
+            </Alert>
+          </div>
+        </div>
+      </Card>
+    </div>
+
+    <Card Class="p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-muted">12 Distinct Button Variants</span>
+        <span class="text-xs font-mono text-muted">xs · sm · md · lg · xl</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button Variant="primary" Size="sm">Primary</Button>
+        <Button Variant="secondary" Size="sm">Secondary</Button>
+        <Button Variant="accent" Size="sm">Accent</Button>
+        <Button Variant="info" Size="sm">Info</Button>
+        <Button Variant="warning" Size="sm">Warning</Button>
+        <Button Variant="success" Size="sm">Success</Button>
+        <Button Variant="error" Size="sm">Error</Button>
+        <Button Variant="neutral" Size="sm">Neutral</Button>
+        <Button Variant="muted" Size="sm">Muted</Button>
+        <Button Variant="outline" Size="sm">Outline</Button>
+        <Button Variant="ghost" Size="sm">Ghost</Button>
+        <Button Variant="disabled" Size="sm" disabled=true>Disabled</Button>
+      </div>
+    </Card>
+  </div>
+</section>
+
+<section class="w-full bg-bg-2 py-16 border-b border-border">
+  <div class="container flex flex-col gap-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <Badge Variant="info" Size="sm" Class="mb-3">02 · KrewireCSS Preview</Badge>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0 mb-2">Emerald-Carbon tokens &amp; utilities</h2>
+        <p class="text-sm text-muted m-0">Single-source CSS variables, harmonized light/dark polarity, responsive 4px/8px grid, and proportional corner radii.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Button Variant="outline" Size="sm" Href="/css/tokens-and-themes">Tokens &amp; Themes →</Button>
+        <Button Variant="ghost" Size="sm" Href="/css/semantic-classes">Semantic Classes →</Button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+      <Card Class="p-5 h-full">
+        <span class="text-xs font-bold uppercase tracking-wider text-muted">Semantic Polarity</span>
+        <div class="flex flex-wrap gap-2">
+          <Badge Variant="primary">Primary</Badge>
+          <Badge Variant="secondary">Secondary</Badge>
+          <Badge Variant="accent">Accent</Badge>
+          <Badge Variant="success">Success</Badge>
+          <Badge Variant="info">Info</Badge>
+          <Badge Variant="warning">Warning</Badge>
+          <Badge Variant="error">Error</Badge>
+          <Badge Variant="neutral">Neutral</Badge>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-auto">
+          <Alert Variant="success" Class="m-0">Success · Emerald confirmation</Alert>
+          <Alert Variant="info" Class="m-0">Info · Sky-blue status</Alert>
+          <Alert Variant="warning" Class="m-0">Warning · Clear amber caution</Alert>
+          <Alert Variant="error" Class="m-0">Error · Coral-rose failure</Alert>
+        </div>
+      </Card>
+
+      <Card Class="p-5 h-full">
+        <span class="text-xs font-bold uppercase tracking-wider text-muted">Scale, Grid &amp; Proportional Radius</span>
+        <div class="flex flex-col gap-1">
+          <div class="text-3xl font-black tracking-tight leading-tight">Display 3xl · 1.875rem</div>
+          <div class="text-sm text-muted">Balanced body copy · 0.90625rem · <Code>--ui-font-mono</Code></div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs font-mono">
+          <div class="p-2 rounded-md bg-primary text-primary-content font-bold">1</div>
+          <div class="p-2 rounded-md bg-primary text-primary-content font-bold">2</div>
+          <div class="p-2 rounded-md bg-primary text-primary-content font-bold">3</div>
+          <div class="p-2 rounded-md bg-primary text-primary-content font-bold">4</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 mt-auto">
+          <Button Variant="primary" Size="xs">xs</Button>
+          <Button Variant="primary" Size="sm">sm</Button>
+          <Button Variant="primary" Size="md">md</Button>
+          <Button Variant="primary" Size="lg">lg</Button>
+          <Button Variant="primary" Size="xl">xl</Button>
+        </div>
+      </Card>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-bg py-16 border-b border-border">
+  <div class="container flex flex-col gap-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <Badge Variant="neutral" Size="sm" Class="mb-3">03 · Terminal UI Preview</Badge>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0 mb-2">Pure-Go prompts, display &amp; output modes</h2>
+        <p class="text-sm text-muted m-0">Universal CLI flags (<Code>--colored</Code>, <Code>--plain</Code>, <Code>--ui</Code>, <Code>--json</Code>, <Code>--agent</Code>, <Code>--compact</Code>) owned by <Code>ui/tui/core</Code> with zero-CGO rendering.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <Button Variant="outline" Size="sm" Href="/tui/output-modes">Output Modes →</Button>
+        <Button Variant="ghost" Size="sm" Href="/tui/prompts-and-feedback">Prompts &amp; Feedback →</Button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+      <Terminal title="krew deploy --colored"> ╭──────────────────╮
+ │ ◈ Deploy Service │
+ ╰──────────────────╯
+ ◈ Checking target environment...
+ ▲ Cache is empty; rebuilding assets.
+ ▸ Apply pending migrations? (Y/n): y
+ ◈ Uploading [━━━━━━━━━━━━──────]  70%
+ ✓ Service deployed cleanly.
+ ✖ Missing optional webhook secret (skipped)</Terminal>
+
+      <CodeWindow title="cmd/cli/main.go">package main
+
+import (
+    "flag"
+    "os"
+
+    tui "github.com/krewire/ui/tui/core"
+    "github.com/krewire/ui/tui/core/prompt"
+)
+
+func main() &#123;
+    app := tui.NewApp("mycli", "1.0.0")
+    app.Command(tui.NewCommand("deploy", "Deploy service", tui.RegisterOutputFlags, func(fs *flag.FlagSet) tui.ExitCode &#123;
+        mode := tui.ResolveOutputMode(fs)
+        p := &amp;prompt.IO&#123;Out: os.Stdout, Plain: mode == tui.ModePlain&#125;
+        p.Info("Checking target environment...")
+        ok, _ := p.Confirm("Continue deployment?", true)
+        if ok &#123;
+            p.Success("Service deployed.")
+        &#125;
+        return tui.ExitCodeSuccess
+    &#125;))
+    os.Exit(int(app.Run(os.Args[1:])))
+&#125;</CodeWindow>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <Badge Variant="primary" Size="sm">--colored</Badge>
+      <Badge Variant="neutral" Size="sm">--plain</Badge>
+      <Badge Variant="info" Size="sm">--ui</Badge>
+      <Badge Variant="success" Size="sm">--json</Badge>
+      <Badge Variant="warning" Size="sm">--agent</Badge>
+      <Badge Variant="accent" Size="sm">--compact</Badge>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-bg-2 py-14">
   <div class="container">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
       <div>
         <Badge Variant="secondary" Class="mb-3" Size="sm">Quick Start</Badge>
         <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0 mb-3">Ship UI in pure Go</h2>
         <p class="text-sm text-muted leading-relaxed m-0">
-          Install the library, render components via <Code>components.NewRenderer</Code> or <Code>ssg.Site</Code>, and bundle hashed assets with <Code>krew build</Code>.
+          Install the modules you need, render components via <Code>components.NewRenderer</Code> or <Code>ssg.Site</Code>, and bundle content-hashed assets with <Code>krew build</Code>.
         </p>
       </div>
       <CodeWindow title="install.sh">go get github.com/krewire/ui/web
