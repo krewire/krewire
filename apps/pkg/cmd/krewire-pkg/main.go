@@ -7,11 +7,11 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
-	"strings"
 	"time"
 
 	pkgcfg "github.com/krewire/krewire/apps/pkg/app/config"
 	pkgreg "github.com/krewire/krewire/apps/pkg/app/modules/registry"
+	"pkg.krewire.com/go/web"
 	"pkg.krewire.com/go/web/registry"
 )
 
@@ -28,26 +28,26 @@ func main() {
 	})
 	fileServer := http.FileServer(http.Dir(cfg.StaticDir))
 
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		p := r.URL.Path
-		switch {
-		case p == "/healthz",
-			p == "/v1/index.json",
-			strings.HasPrefix(p, "/go/"),
-			strings.HasPrefix(p, "/npm/"),
-			p == "/rs/index/config.json",
-			p == "/php/packages.json",
-			p == "/py/simple",
-			strings.HasPrefix(p, "/py/simple/"):
-			regHandler.ServeHTTP(w, r)
-		default:
-			fileServer.ServeHTTP(w, r)
-		}
+	r := web.NewRouter()
+	r.Use(web.RequestID(), web.SecurityHeaders(), web.Compress())
+
+	regRoute := func(w http.ResponseWriter, req *http.Request, _ web.Params) {
+		regHandler.ServeHTTP(w, req)
+	}
+	r.GET("/healthz").Name("pkg.healthz").Handle(regRoute)
+	r.GET("/v1/index.json").Name("pkg.index").Handle(regRoute)
+	r.GET("/go/{path...}").Name("pkg.go").Handle(regRoute)
+	r.GET("/npm/{path...}").Name("pkg.npm").Handle(regRoute)
+	r.GET("/rs/index/config.json").Name("pkg.rs.config").Handle(regRoute)
+	r.GET("/php/packages.json").Name("pkg.php.packages").Handle(regRoute)
+	r.GET("/py/simple/{path...?}").Name("pkg.py.simple").Handle(regRoute)
+	r.Fallback(func(w http.ResponseWriter, req *http.Request, _ web.Params) {
+		fileServer.ServeHTTP(w, req)
 	})
 
 	httpSrv := &http.Server{
 		Addr:              cfg.Addr,
-		Handler:           handler,
+		Handler:           r,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		WriteTimeout:      30 * time.Second,

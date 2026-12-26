@@ -8,15 +8,32 @@ require (
 )
 
 require (
-	github.com/kr/text v0.2.0 // indirect
+	github.com/chai2010/webp v1.4.0 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
+	github.com/tdewolff/minify/v2 v2.24.19 // indirect
+	github.com/tdewolff/parse/v2 v2.8.16 // indirect
+	golang.org/x/image v0.49.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
+	pkg.krewire.com/go/async v0.1.0 // indirect
+	pkg.krewire.com/go/core v0.1.0 // indirect
+	pkg.krewire.com/go/data v0.1.0 // indirect
+	pkg.krewire.com/go/runtime v0.1.0 // indirect
+	pkg.krewire.com/go/security v0.1.0 // indirect
+	pkg.krewire.com/go/ui v0.1.0 // indirect
 )
 
 replace (
+	pkg.krewire.com/go/async => ../../../go/async
+	pkg.krewire.com/go/cache => ../../../go/cache
 	pkg.krewire.com/go/config => ../../../go/config
 	pkg.krewire.com/go/core => ../../../go/core
+	pkg.krewire.com/go/data => ../../../go/data
+	pkg.krewire.com/go/messaging => ../../../go/messaging
+	pkg.krewire.com/go/observability => ../../../go/observability
+	pkg.krewire.com/go/runtime => ../../../go/runtime
 	pkg.krewire.com/go/security => ../../../go/security
+	pkg.krewire.com/go/testing => ../../../go/testing
 	pkg.krewire.com/go/ui => ../../../go/ui
 	pkg.krewire.com/go/web => ../../../go/web
 )
