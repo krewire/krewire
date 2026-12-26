@@ -81,4 +81,16 @@ These libraries support both server-rendered and interactive experiences:
     </p>
   </div>
 
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">5.6</span>
+      <h3 class="chapter-card-title">
+        <a href="/web-ui/multi-engine-views-and-ssr">Multi-Engine Views, SSR Adapters &amp; AppPhase <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Frontend-agnostic renderers for .kiw, .go, .md, .vue, .jsx, .tsx, .astro, .svelte, .blade.php, and Livewire with HTTP/command SSR adapters and AppPhase transitions.
+    </p>
+  </div>
+
 </div>

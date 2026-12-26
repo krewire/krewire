@@ -81,4 +81,16 @@ Pustaka ini mendukung pengalaman render di sisi server maupun interaktivitas sis
     </p>
   </div>
 
+  <div class="chapter-card">
+    <div class="chapter-card-head">
+      <span class="chapter-card-num">5.6</span>
+      <h3 class="chapter-card-title">
+        <a href="/web-ui/multi-engine-views-and-ssr">View Multi-Engine, Adapter SSR &amp; AppPhase <span class="arrow">→</span></a>
+      </h3>
+    </div>
+    <p class="chapter-card-desc">
+      Renderer agnostik frontend untuk .kiw, .go, .md, .vue, .jsx, .tsx, .astro, .svelte, .blade.php, dan Livewire dengan adapter SSR HTTP/command serta transisi AppPhase.
+    </p>
+  </div>
+
 </div>
