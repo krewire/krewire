@@ -232,7 +232,7 @@ layout: App
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
-      <CodeWindow title="krew deploy --colored"><span class="text-info opacity-75">╭──────────────────╮</span>
+      <Terminal title="krew deploy --colored" multiline=true><span class="text-info opacity-75">╭──────────────────╮</span>
 <span class="text-info opacity-75">│</span> <span class="text-primary font-bold">◈</span> <span class="text-info font-bold">Deploy Service</span> <span class="text-info opacity-75">│</span>
 <span class="text-info opacity-75">╰──────────────────╯</span>
 <span class="text-info font-bold">◈</span> Checking target environment...
@@ -240,7 +240,7 @@ layout: App
 <span class="text-info font-bold">▸</span> <span class="font-bold">Apply pending migrations?</span> <span class="opacity-70">(Y/n):</span> y
 <span class="text-info font-bold">◈</span> Uploading [<span class="text-primary font-bold">━━━━━━━━━━━━</span><span class="opacity-40">──────</span>] <span class="text-info font-bold">70%</span>
 <span class="text-success font-bold">✓</span> <span class="text-success">Service deployed cleanly.</span>
-<span class="text-error font-bold">✖</span> <span class="text-error">Missing optional webhook secret (skipped)</span></CodeWindow>
+<span class="text-error font-bold">✖</span> <span class="text-error">Missing optional webhook secret (skipped)</span></Terminal>
 
       <CodeWindow title="cmd/cli/main.go">package main
 

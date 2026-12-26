@@ -28,7 +28,9 @@ Gunakan `<Terminal />` langsung di dalam halaman `.kiw` atau template tata letak
 
 - `actions`: Mengonfigurasi atribut atau perilaku `actions`.
 - `command`: Mengonfigurasi atribut atau perilaku `command`.
+- `hideCopy`: Menyembunyikan tombol salin saat disetel.
 - `id`: Mengonfigurasi atribut atau perilaku `id`.
+- `multiline`: Merender isi slot di dalam `<pre>` dengan baris baru utuh tanpa prompt awal.
 - `prompt`: Mengonfigurasi atribut atau perilaku `prompt`.
 - `promptColor`: Mengonfigurasi atribut atau perilaku `promptColor`.
 - `title`: Mengonfigurasi atribut atau perilaku `title`.
