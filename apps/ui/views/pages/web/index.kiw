@@ -48,59 +48,60 @@ layout: App
           <p class="text-sm text-muted m-0 mt-1">Prefix-free directives running under strict <Code>script-src 'self'</Code> CSP with zero <Code>eval</Code>.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          <Card Class="p-5 flex flex-col gap-4 h-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+          <Card Class="flex flex-col h-full">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold m-0">State &amp; Events</h3>
               <Badge Variant="primary" Size="sm">on:click</Badge>
             </div>
+            <p class="text-xs text-muted m-0">Reactive counter updated declaratively without custom JavaScript.</p>
             <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-bg-2 border border-border mt-auto">
               <button type="button" class="btn btn-outline btn-sm" @click="count = Math.max(0, count - 1)">-</button>
               <span class="text-2xl font-black tabular-nums" text="count">1</span>
               <button type="button" class="btn btn-primary btn-sm" @click="count = count + 1">+</button>
             </div>
-            <div class="flex items-center justify-between text-xs text-muted">
+            <div class="flex items-center justify-between text-xs text-muted pt-1">
               <span text="count === 0 ? 'Zero items' : count + ' selected'">1 selected</span>
               <button type="button" class="btn btn-ghost btn-xs" @click="count = 1">Reset</button>
             </div>
           </Card>
 
-          <Card Class="p-5 flex flex-col gap-3 h-full">
+          <Card Class="flex flex-col h-full">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold m-0">Two-Way Binding</h3>
               <Badge Variant="info" Size="sm">model.trim</Badge>
             </div>
             <input type="text" class="form-input" model.trim="name" placeholder="Type a name..." aria-label="Display name" />
-            <div class="grid grid-cols-2 gap-2">
-              <select class="form-input" model="role" aria-label="Role">
-                <option value="builder">Builder</option>
-                <option value="reviewer">Reviewer</option>
-                <option value="admin">Admin</option>
-              </select>
-              <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" model="agreed" />
-                <span>Ready</span>
-              </label>
+            <Select name="role" model="role" ariaLabel="Role">
+              <option value="builder">Builder</option>
+              <option value="reviewer">Reviewer</option>
+              <option value="admin">Admin</option>
+            </Select>
+            <div class="flex items-center justify-between gap-2">
+              <Checkbox name="agreed" model="agreed" checked=true label="Ready" />
+              <span class="badge badge-success badge-sm" show="agreed">Ready</span>
+              <span class="badge badge-warning badge-sm" show="!agreed" style="display:none">Draft</span>
             </div>
-            <div class="p-3 rounded-lg bg-bg-2 border border-border text-sm mt-auto">
-              Hello, <strong text="name || 'Guest'">Krewire</strong> · <span class="font-mono text-xs text-muted" text="role">builder</span>
+            <div class="p-3 rounded-lg bg-bg-2 border border-border text-xs mt-auto flex flex-col gap-2">
+              <div>Hello, <strong text="name || 'Guest'">Krewire</strong> · <span class="font-mono text-muted" text="role">builder</span></div>
+              <button type="button" class="btn btn-primary btn-sm w-full" :class="{ 'btn-primary': agreed, 'btn-outline': !agreed }" :disabled="!agreed" text="agreed ? 'Publish as ' + role : 'Check Ready to publish'">Publish as builder</button>
             </div>
           </Card>
 
-          <Card Class="p-5 flex flex-col gap-3 h-full">
+          <Card Class="flex flex-col h-full">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-base font-bold m-0">Declarative Tabs</h3>
               <Badge Variant="neutral" Size="sm">show / :class</Badge>
             </div>
-            <div class="tabs-list m-0" role="tablist" aria-label="Tabs demo">
-              <button type="button" class="tab is-active" role="tab" aria-selected="true" :class="{ 'is-active': tab === 0 }" :aria-selected="tab === 0 ? 'true' : 'false'" @click="tab = 0">State</button>
-              <button type="button" class="tab" role="tab" aria-selected="false" :class="{ 'is-active': tab === 1 }" :aria-selected="tab === 1 ? 'true' : 'false'" @click="tab = 1">Events</button>
-              <button type="button" class="tab" role="tab" aria-selected="false" :class="{ 'is-active': tab === 2 }" :aria-selected="tab === 2 ? 'true' : 'false'" @click="tab = 2">CSS</button>
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tabs demo">
+              <button type="button" class="btn btn-primary btn-sm" role="tab" aria-selected="true" :class="{ 'btn-primary': tab === 0, 'btn-outline': tab !== 0 }" :aria-selected="tab === 0 ? 'true' : 'false'" @click="tab = 0">State</button>
+              <button type="button" class="btn btn-outline btn-sm" role="tab" aria-selected="false" :class="{ 'btn-primary': tab === 1, 'btn-outline': tab !== 1 }" :aria-selected="tab === 1 ? 'true' : 'false'" @click="tab = 1">Events</button>
+              <button type="button" class="btn btn-outline btn-sm" role="tab" aria-selected="false" :class="{ 'btn-primary': tab === 2, 'btn-outline': tab !== 2 }" :aria-selected="tab === 2 ? 'true' : 'false'" @click="tab = 2">CSS</button>
             </div>
             <div class="p-3 rounded-lg bg-bg-2 border border-border text-xs min-h-14 mt-auto">
               <div show="tab === 0" animate:enter="enter" animate:enter.duration="220">Scope via <Code>data="&#123; ... &#125;"</Code>.</div>
               <div show="tab === 1" style="display:none" animate:enter="enter" animate:enter.duration="220">Modifiers: <Code>.outside</Code>, <Code>.escape</Code>, <Code>.ctrl</Code>.</div>
-              <div show="tab === 2" style="display:none" animate:enter="enter" animate:enter.duration="220">Toggle with <Code>:class="&#123; 'is-active': tab === 2 &#125;"</Code>.</div>
+              <div show="tab === 2" style="display:none" animate:enter="enter" animate:enter.duration="220">Toggle with <Code>:class="&#123; 'btn-primary': tab === 2 &#125;"</Code>.</div>
             </div>
           </Card>
         </div>
