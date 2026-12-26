@@ -57,9 +57,9 @@ worker  WARN      queue=18
 cache   DEGRADED  hit_rate=61%</code></pre></div>
 <div class="code-block-wrapper m-0" show="mode === 'ui'"><pre><code> <span class="text-info opacity-75">╭─</span> <span class="text-primary font-bold">Service Monitor</span> <span class="text-info opacity-75">────────────────────────────────────╮</span>
  <span class="text-info opacity-75">│</span> <span class="font-bold">api</span>     <span class="text-success font-bold">━━━━━━━━━━━━</span>  <span class="text-success font-bold">UP</span>       12ms                  <span class="text-info opacity-75">│</span>
- <span class="text-info opacity-75">│</span> <span class="font-bold">worker</span>  <span class="text-warning font-bold">━━━━━━━━</span><span class="opacity-35">────</span>  <span class="text-warning font-bold">WARN</span>     queue=18              <span class="text-info opacity-75">│</span>
- <span class="text-info opacity-75">│</span> <span class="font-bold">cache</span>   <span class="text-error font-bold">━━━━━━</span><span class="opacity-35">──────</span>  <span class="text-error font-bold">DEGRADED</span> 61%                   <span class="text-info opacity-75">│</span>
- <span class="text-info opacity-75">│</span> <span class="opacity-65">[↑/↓] Select   [r] Refresh   [q] Quit</span>                <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="font-bold">worker</span>  <span class="text-warning font-bold">━━━━━━━━</span><span class="opacity-40">────</span>  <span class="text-warning font-bold">WARN</span>     queue=18              <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="font-bold">cache</span>   <span class="text-error font-bold">━━━━━━</span><span class="opacity-40">──────</span>  <span class="text-error font-bold">DEGRADED</span> 61%                   <span class="text-info opacity-75">│</span>
+ <span class="text-info opacity-75">│</span> <span class="opacity-70">[↑/↓] Select   [r] Refresh   [q] Quit</span>                <span class="text-info opacity-75">│</span>
  <span class="text-info opacity-75">╰──────────────────────────────────────────────────────╯</span></code></pre></div>
 <div class="code-block-wrapper m-0" show="mode === 'json'"><pre><code>{
   "ok": true,

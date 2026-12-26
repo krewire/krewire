@@ -237,8 +237,8 @@ layout: App
 <span class="text-info opacity-75">╰──────────────────╯</span>
 <span class="text-info font-bold">◈</span> Checking target environment...
 <span class="text-warning font-bold">▲</span> <span class="text-warning">Cache is empty; rebuilding assets.</span>
-<span class="text-info font-bold">▸</span> <span class="font-bold">Apply pending migrations?</span> <span class="opacity-65">(Y/n):</span> y
-<span class="text-info font-bold">◈</span> Uploading [<span class="text-primary font-bold">━━━━━━━━━━━━</span><span class="opacity-35">──────</span>] <span class="text-info font-bold">70%</span>
+<span class="text-info font-bold">▸</span> <span class="font-bold">Apply pending migrations?</span> <span class="opacity-70">(Y/n):</span> y
+<span class="text-info font-bold">◈</span> Uploading [<span class="text-primary font-bold">━━━━━━━━━━━━</span><span class="opacity-40">──────</span>] <span class="text-info font-bold">70%</span>
 <span class="text-success font-bold">✓</span> <span class="text-success">Service deployed cleanly.</span>
 <span class="text-error font-bold">✖</span> <span class="text-error">Missing optional webhook secret (skipped)</span></CodeWindow>
 
