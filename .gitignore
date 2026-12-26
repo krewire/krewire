@@ -6,4 +6,6 @@ dist/
 __pycache__/
 *.pyc
 
-.env.staging
+.env
+.env.*
+!.env.example

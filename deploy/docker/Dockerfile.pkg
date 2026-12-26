@@ -10,6 +10,6 @@ RUN cd /workspace/krewire/apps/pkg && /bin/krew build --env production
 FROM alpine:3.21
 RUN apk add --no-cache ca-certificates wget
 COPY --from=builder /bin/krewire-pkg /usr/local/bin/krewire-pkg
-COPY --from=builder /workspace/krewire/apps/pkg/.krewire/build/production /srv/pkg-site
+COPY --from=builder /workspace/krewire/apps/pkg/.krewire/build/prod /srv/pkg-site
 EXPOSE 8096
 ENTRYPOINT ["/usr/local/bin/krewire-pkg"]

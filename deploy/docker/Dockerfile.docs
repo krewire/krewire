@@ -9,5 +9,5 @@ RUN cd /workspace/krewire/apps/docs && /bin/krew build --env production
 FROM nginx:alpine
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY krewire/deploy/docker/nginx.docs.conf /etc/nginx/conf.d/docs.conf
-COPY --from=builder /workspace/krewire/apps/docs/.krewire/build/production /usr/share/nginx/html
+COPY --from=builder /workspace/krewire/apps/docs/.krewire/build/prod /usr/share/nginx/html
 EXPOSE 80
