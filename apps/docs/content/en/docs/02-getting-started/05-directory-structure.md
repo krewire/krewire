@@ -49,7 +49,7 @@ my-app/
 │   │       ├── store.go      # Persistence port & repository
 │   │       ├── service.go    # Business rules, use cases, transactions
 │   │       ├── handler.go    # HTTP / API / RPC handlers
-│   │       ├── dto.go        # Request/response DTOs & validation (optional)
+│   │       ├── dto.go        # Request/response DTOs & Data conversions
 │   │       ├── policy.go     # Authorization / RBAC rules (optional)
 │   │       ├── events.go     # Domain events, commands, queries (optional)
 │   │       ├── module.go     # Route, job & provider registration

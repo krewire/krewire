@@ -49,7 +49,7 @@ my-app/
 │   │       ├── store.go      # Port persistensi & repository
 │   │       ├── service.go    # Aturan bisnis, use case, transaksi
 │   │       ├── handler.go    # Handler HTTP / API / RPC
-│   │       ├── dto.go        # DTO request/response & validasi (opsional)
+│   │       ├── dto.go        # DTO / Data request/response & konversi
 │   │       ├── policy.go     # Aturan otorisasi / RBAC (opsional)
 │   │       ├── events.go     # Domain event, command, query (opsional)
 │   │       ├── module.go     # Registrasi rute, job & provider

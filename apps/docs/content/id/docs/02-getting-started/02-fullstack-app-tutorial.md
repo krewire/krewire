@@ -53,6 +53,7 @@ todo-app/
         └── tasks/
             ├── entity.go             # struct domain murni TaskEntity
             ├── model.go              # struct model Task & ToEntity()
+            ├── dto.go                # TaskDTO, request Create/Update & konversi
             ├── repository.go         # query database melalui Krewire ORM
             └── controller.go         # handler HTTP dan render view
 ```
@@ -83,7 +84,7 @@ Buat model, repository, dan migrasi SQL dalam satu perintah:
 krew make resource Task
 ```
 
-Perintah ini membuat `app/modules/tasks/entity.go`, `app/modules/tasks/model.go`, `app/modules/tasks/repository.go`, dan file migrasi bertimestamp.
+Perintah ini membuat `app/modules/tasks/entity.go`, `app/modules/tasks/model.go`, `app/modules/tasks/dto.go`, `app/modules/tasks/repository.go`, dan file migrasi bertimestamp.
 
 Perbarui `app/modules/tasks/model.go`:
 
