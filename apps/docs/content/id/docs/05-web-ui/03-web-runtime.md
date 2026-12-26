@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Web Runtime & WASM (`runtime`)
 
-Jalur impor: `github.com/krewire/krewire/runtime`
+Jalur impor: `pkg.krewire.com/go/runtime`
 
 Pustaka `runtime` menghadirkan mesin eksekusi WebAssembly (WASM) di sisi klien, algoritma diffing dan rekonsiliasi Virtual DOM (VDOM), penjadwal siklus hidup komponen Fiber, serta kontrak hidrasi pulau (island hydration) progresif lintas framework.
 
@@ -64,7 +64,7 @@ Melalui `runtime/mount` dan ekosistem plugin Krewire, titik pemasangan mendukung
 ## 3. Mesin Virtual DOM (`runtime/vdom`)
 
 ```go
-import "github.com/krewire/krewire/runtime/vdom"
+import "pkg.krewire.com/go/runtime/wasm/vdom"
 
 tree := vdom.El("section", map[string]string{"class": "hero"},
 	vdom.El("h1", nil, vdom.Text("Halo dari Go")),
@@ -98,8 +98,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/krewire/krewire/runtime/component"
-	"github.com/krewire/krewire/runtime/vdom"
+	"pkg.krewire.com/go/runtime/wasm/component"
+	"pkg.krewire.com/go/runtime/wasm/vdom"
 )
 
 type Counter struct{}
@@ -136,8 +136,8 @@ Runtime klien secara otomatis melakukan booting dan memasang komponen saat DOM s
 package main
 
 import (
-	"github.com/krewire/krewire/runtime/boot"
-	"github.com/krewire/krewire/runtime/component"
+	"pkg.krewire.com/go/runtime/wasm/boot"
+	"pkg.krewire.com/go/runtime/wasm/component"
 )
 
 func main() {
@@ -156,7 +156,7 @@ func main() {
 ## 6. Membangun Modul Biner WASM (`runtime/build`)
 
 ```go
-import "github.com/krewire/krewire/runtime/build"
+import "pkg.krewire.com/go/runtime/wasm/build"
 
 artifacts, err := build.BuildWASM(build.Config{
 	Entry:  "./frontend",

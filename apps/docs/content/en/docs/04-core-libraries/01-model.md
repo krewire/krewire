@@ -9,10 +9,10 @@ date: "2026-10-25"
 Import paths:
 
 ```text
-github.com/krewire/krewire/model
-github.com/krewire/krewire/errs
-github.com/krewire/krewire/env
-github.com/krewire/krewire/version
+pkg.krewire.com/go/core/model
+pkg.krewire.com/go/core/errors
+pkg.krewire.com/go/core/env
+pkg.krewire.com/go/core/version
 ```
 
 As a foundational core package, `model` may depend **only on Go standard library packages** and its internal `errs` sibling — never on higher-level packages and never on `krew`.
@@ -45,7 +45,7 @@ func (p Project) Validate() error
 Krewire standardizes errors across all packages with a structured taxonomy and POSIX exit codes:
 
 ```go
-import "github.com/krewire/krewire/errs"
+import "pkg.krewire.com/go/core/errors"
 
 // Exit codes
 errs.ExitCodeSuccess // 0
@@ -74,7 +74,7 @@ fmt.Println(errs.FormatTree(err))
 `env` owns the environment vocabulary; resolution itself comes from configuration (`env:` via directory conventions or CLI flags, `KRW_ENV`, or `--env`).
 
 ```go
-import "github.com/krewire/krewire/env"
+import "pkg.krewire.com/go/core/env"
 
 current, err := env.ParseEnv(cfg.Env) // empty input yields env.DefaultEnv
 if err != nil {
@@ -98,7 +98,7 @@ case env.EnvTesting:
 Semantic versions are parsed, compared, and validated:
 
 ```go
-import "github.com/krewire/krewire/version"
+import "pkg.krewire.com/go/core/version"
 
 v := version.MustParseVersion("0.1.0")
 fmt.Println(v.String()) // 0.1.0

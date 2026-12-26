@@ -177,9 +177,9 @@ import (
 	"sync"
 
 	"github.com/krewire/ui/kiw"
-	"github.com/krewire/krewire/validation"
-	"github.com/krewire/krewire/web"
-	"github.com/krewire/krewire/web/ssg"
+	"pkg.krewire.com/go/security/validation"
+	"pkg.krewire.com/go/web"
+	"pkg.krewire.com/go/web/server/ssg"
 )
 
 //go:embed views/*.kiw static

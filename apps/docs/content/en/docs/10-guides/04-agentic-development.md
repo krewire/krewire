@@ -138,8 +138,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/krewire/ai"
-	"github.com/krewire/krewire/ai/providers"
+	"pkg.krewire.com/go/ai"
+	"pkg.krewire.com/go/ai/providers"
 )
 
 type CodeReview struct {

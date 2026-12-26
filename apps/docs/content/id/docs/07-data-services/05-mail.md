@@ -27,7 +27,7 @@ import (
     "context"
     "os"
 
-    "github.com/krewire/krewire/mail"
+    "pkg.krewire.com/go/messaging/mail"
 )
 
 func main() {

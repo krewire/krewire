@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Authentication Primitives (`auth`)
 
-Import path: `github.com/krewire/krewire/auth`
+Import path: `pkg.krewire.com/go/security/auth`
 
 `auth` provides core cryptographic authentication primitives and token verification routines for APIs and web services.
 
@@ -22,8 +22,8 @@ package main
 import (
 	"time"
 
-	"github.com/krewire/krewire/auth"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/security/auth"
+	"pkg.krewire.com/go/web"
 )
 
 func main() {

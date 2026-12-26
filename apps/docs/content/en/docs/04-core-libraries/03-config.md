@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Declarative Configuration (`config`)
 
-Import path: `github.com/krewire/krewire/config`
+Import path: `pkg.krewire.com/go/config`
 
 The `config` package provides typed configuration loading from YAML files with environment variable overlays for the Krewire ecosystem.
 
@@ -41,8 +41,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/config"
-	"github.com/krewire/krewire/validation"
+	"pkg.krewire.com/go/config"
+	"pkg.krewire.com/go/security/validation"
 )
 
 type ServerConfig struct {

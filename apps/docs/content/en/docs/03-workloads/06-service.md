@@ -55,8 +55,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/krewire/krewire/cloud/service"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/core/service"
+	"pkg.krewire.com/go/web"
 )
 
 func main() {

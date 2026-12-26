@@ -7,8 +7,8 @@ date: "2026-10-25"
 # Virtual Filesystem & Atomic I/O (`fs`, `file`)
 
 Import paths:
-- `github.com/krewire/krewire/fs`
-- `github.com/krewire/krewire/file`
+- `pkg.krewire.com/go/data/fs`
+- `pkg.krewire.com/go/data/file`
 
 Krewire provides clean, testable filesystem abstractions and atomic file writing primitives designed to eliminate partial write corruptions, symlink race conditions, and hostile traversal attacks.
 
@@ -64,7 +64,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/krewire/file"
+	"pkg.krewire.com/go/data/file"
 )
 
 func SaveConfiguration(configJSON []byte) error {

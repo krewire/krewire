@@ -6,7 +6,7 @@ date: "2026-10-31"
 
 # Application Container & Assembly (`app`)
 
-Import path: `github.com/krewire/krewire/app`
+Import path: `pkg.krewire.com/go/app`
 
 The `app` package provides Krewire's typed dependency container, provider assembly system, and graceful process supervision. It serves as the single composition root of an application—every dependency is declared with strict Go type safety, resolved in deterministic order, and observable via structured logging and tracer hooks.
 
@@ -88,7 +88,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/krewire/krewire/app"
+	"pkg.krewire.com/go/app"
 )
 
 // Service defines a business logic interface.

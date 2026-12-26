@@ -8,8 +8,8 @@ date: "2026-10-18"
 
 Jalur impor (*import paths*):
 
-- `github.com/krewire/krewire/ai`
-- `github.com/krewire/krewire/ai/providers`
+- `pkg.krewire.com/go/ai`
+- `pkg.krewire.com/go/ai/providers`
 
 Paket `ai` menyediakan SDK Go terpadu dan agnostik terhadap penyedia (*provider-agnostic*) untuk mengintegrasikan model bahasa besar (LLM) ke dalam aplikasi web Krewire, worker latar belakang, dan alur agen otonom tanpa dependensi runtime eksternal.
 
@@ -37,8 +37,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/ai"
-	"github.com/krewire/krewire/ai/providers"
+	"pkg.krewire.com/go/ai"
+	"pkg.krewire.com/go/ai/providers"
 )
 
 func main() {

@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Testing Utilities & Assertions (`testing`)
 
-Import path: `github.com/krewire/krewire/testing`
+Import path: `pkg.krewire.com/go/testing`
 
 `testing` delivers an idiomatic, Go-first testing toolkit for the Krewire ecosystem. It includes fluent HTTP request builders, chainable response assertion matchers, temporary fixture management, golden file diffing, UI component inspection, and headless browser automation.
 
@@ -23,7 +23,7 @@ import (
 	"net/http"
 	"testing"
 
-	ftest "github.com/krewire/krewire/testing"
+	ftest "pkg.krewire.com/go/testing"
 )
 
 func TestProfileEndpoint(t *testing.T) {
@@ -77,7 +77,7 @@ package compiler_test
 import (
 	"testing"
 
-	ftest "github.com/krewire/krewire/testing"
+	ftest "pkg.krewire.com/go/testing"
 )
 
 func TestTemplateRendering(t *testing.T) {
@@ -101,7 +101,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/krewire/krewire/testing/browser"
+	"pkg.krewire.com/go/testing/browser"
 )
 
 func TestWebUI_E2E(t *testing.T) {

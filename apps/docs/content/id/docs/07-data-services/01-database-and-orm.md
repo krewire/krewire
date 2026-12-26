@@ -28,7 +28,7 @@ package models
 import (
     "context"
 
-    "github.com/krewire/krewire/orm"
+    "pkg.krewire.com/go/data"
 )
 
 type User struct {
@@ -111,8 +111,8 @@ package migrations
 import (
     "context"
 
-    "github.com/krewire/krewire/orm/migrate"
-    "github.com/krewire/krewire/orm/schema"
+    "pkg.krewire.com/go/data/migrate"
+    "pkg.krewire.com/go/data/schema"
 )
 
 func init() {
@@ -151,7 +151,7 @@ krew migrate status   # Periksa status seluruh berkas migrasi
 Generator data tiruan (*fake data*) deterministik dan aman terhadap goroutine (*thread-safe*) berbasis Go murni:
 
 ```go
-import "github.com/krewire/krewire/orm/faker"
+import "pkg.krewire.com/go/data/faker"
 
 f := faker.New() // atau faker.New(42) untuk data deterministik yang dapat direproduksi
 
@@ -175,9 +175,9 @@ Buat dataset pengujian yang konsisten dan inisialisasi status sistem menggunakan
 package factories
 
 import (
-    "github.com/krewire/krewire/orm"
-    "github.com/krewire/krewire/orm/faker"
-    "github.com/krewire/krewire/orm/seeder"
+    "pkg.krewire.com/go/data"
+    "pkg.krewire.com/go/data/faker"
+    "pkg.krewire.com/go/data/seeder"
     "my-app/models"
 )
 
@@ -214,8 +214,8 @@ package seeds
 import (
     "context"
 
-    "github.com/krewire/krewire/orm"
-    "github.com/krewire/krewire/orm/seeder"
+    "pkg.krewire.com/go/data"
+    "pkg.krewire.com/go/data/seeder"
     "my-app/factories"
 )
 
@@ -248,8 +248,8 @@ package repositories
 import (
     "context"
 
-    "github.com/krewire/krewire/orm"
-    "github.com/krewire/krewire/orm/repository"
+    "pkg.krewire.com/go/data"
+    "pkg.krewire.com/go/data/repository"
     "my-app/models"
 )
 

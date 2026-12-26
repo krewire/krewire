@@ -57,8 +57,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/krewire/krewire/cloud/service/registry"
-	"github.com/krewire/krewire/web/gateway"
+	"pkg.krewire.com/go/web/registry"
+	"pkg.krewire.com/go/web/server/gateway"
 	"my-gateway/internal/config"
 )
 

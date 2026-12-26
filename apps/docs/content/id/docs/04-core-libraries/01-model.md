@@ -9,10 +9,10 @@ date: "2026-10-25"
 Jalur impor:
 
 ```text
-github.com/krewire/krewire/model
-github.com/krewire/krewire/errs
-github.com/krewire/krewire/env
-github.com/krewire/krewire/version
+pkg.krewire.com/go/core/model
+pkg.krewire.com/go/core/errors
+pkg.krewire.com/go/core/env
+pkg.krewire.com/go/core/version
 ```
 
 Sebagai paket fondasi inti, `model` **hanya boleh bergantung pada pustaka standar Go** dan saudara internalnya `errs` — tidak boleh bergantung pada paket tingkat lebih tinggi dan tidak boleh mengimpor `krew`.
@@ -45,7 +45,7 @@ func (p Project) Validate() error
 Krewire menstandardisasi galat di seluruh paket dengan taksonomi terstruktur dan kode keluar POSIX:
 
 ```go
-import "github.com/krewire/krewire/errs"
+import "pkg.krewire.com/go/core/errors"
 
 // Kode keluar
 errs.ExitCodeSuccess // 0
@@ -72,7 +72,7 @@ fmt.Println(errs.FormatTree(err))
 `env` memiliki kosakata lingkungan; resolusinya diperoleh dari konfigurasi (`env:` melalui konvensi direktori atau flag CLI, `KRW_ENV`, atau flag `--env`).
 
 ```go
-import "github.com/krewire/krewire/env"
+import "pkg.krewire.com/go/core/env"
 
 current, err := env.ParseEnv(cfg.Env) // input kosong menghasilkan env.DefaultEnv
 if err != nil {
@@ -96,7 +96,7 @@ case env.EnvTesting:
 Versi semantik diurai, dibandingkan, dan divalidasi:
 
 ```go
-import "github.com/krewire/krewire/version"
+import "pkg.krewire.com/go/core/version"
 
 v := version.MustParseVersion("0.1.0")
 fmt.Println(v.String()) // 0.1.0

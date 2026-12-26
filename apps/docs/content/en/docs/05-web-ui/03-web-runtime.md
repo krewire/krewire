@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Web Runtime & WASM (`runtime`)
 
-Import path: `github.com/krewire/krewire/runtime`
+Import path: `pkg.krewire.com/go/runtime`
 
 The `runtime` library delivers a client-side WebAssembly (WASM) execution engine, Virtual DOM (VDOM) diffing and reconciliation algorithm, Fiber component lifecycle scheduler, and progressive multi-framework island hydration contracts.
 
@@ -64,7 +64,7 @@ Through `runtime/mount` and the Krewire plugin ecosystem, mount points support:
 ## 3. Virtual DOM Engine (`runtime/vdom`)
 
 ```go
-import "github.com/krewire/krewire/runtime/vdom"
+import "pkg.krewire.com/go/runtime/wasm/vdom"
 
 tree := vdom.El("section", map[string]string{"class": "hero"},
 	vdom.El("h1", nil, vdom.Text("Hello from Go")),
@@ -98,8 +98,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/krewire/krewire/runtime/component"
-	"github.com/krewire/krewire/runtime/vdom"
+	"pkg.krewire.com/go/runtime/wasm/component"
+	"pkg.krewire.com/go/runtime/wasm/vdom"
 )
 
 type Counter struct{}
@@ -136,8 +136,8 @@ The client runtime automatically boots and mounts components upon DOM ready:
 package main
 
 import (
-	"github.com/krewire/krewire/runtime/boot"
-	"github.com/krewire/krewire/runtime/component"
+	"pkg.krewire.com/go/runtime/wasm/boot"
+	"pkg.krewire.com/go/runtime/wasm/component"
 )
 
 func main() {
@@ -156,7 +156,7 @@ func main() {
 ## 6. Building WASM Binaries (`runtime/build`)
 
 ```go
-import "github.com/krewire/krewire/runtime/build"
+import "pkg.krewire.com/go/runtime/wasm/build"
 
 artifacts, err := build.BuildWASM(build.Config{
 	Entry:  "./frontend",

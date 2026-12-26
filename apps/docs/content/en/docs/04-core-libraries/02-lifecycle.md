@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Lifecycle Supervision & Kernel (`lifecycle`)
 
-Import path: `github.com/krewire/krewire/lifecycle`
+Import path: `pkg.krewire.com/go/core/lifecycle`
 
 `lifecycle.Kernel` is the imperative control plane: it binds a validated `model.Project` to registered modules and executes a declared workload.
 
@@ -21,8 +21,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/krewire/krewire/lifecycle"
-	"github.com/krewire/krewire/model"
+	"pkg.krewire.com/go/core/lifecycle"
+	"pkg.krewire.com/go/core/model"
 )
 
 func main() {

@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Primitif Autentikasi (`auth`)
 
-Jalur impor: `github.com/krewire/krewire/auth`
+Jalur impor: `pkg.krewire.com/go/security/auth`
 
 `auth` menyediakan primitif autentikasi kriptografis inti dan rutinitas verifikasi token untuk API dan layanan web.
 
@@ -22,8 +22,8 @@ package main
 import (
 	"time"
 
-	"github.com/krewire/krewire/auth"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/security/auth"
+	"pkg.krewire.com/go/web"
 )
 
 func main() {

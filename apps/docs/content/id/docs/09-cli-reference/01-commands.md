@@ -141,15 +141,19 @@ Membuat perancah artefak aplikasi secara cepat mengikuti konvensi idiomatik:
 krew make component <Name>       # Membuat perancah components/<Name>.kiw
 krew make component <Name.Part>  # Membuat perancah komponen majemuk components/<Name>/<Part>.kiw
 krew make page <name>            # Membuat perancah pages/<name>.kiw
-krew make handler <Name>         # Membuat perancah internal/handlers/<name>.go
-krew make migration <name>       # Membuat perancah migrations/YYYYMMDDHHMMSS_<name>.go
-krew make model <Name>           # Membuat perancah internal/models/<name>.go (dengan orm.BaseModel)
-krew make seeder <Name>          # Membuat perancah seeds/<name>_seeder.go
-krew make factory <Name>         # Membuat perancah factories/<name>_factory.go
-krew make repository <Name>      # Membuat perancah internal/repositories/<name>_repository.go
-krew make middleware <Name>      # Membuat perancah internal/middleware/<name>.go
-krew make service <Name>         # Membuat perancah internal/services/<name>.go
-krew make job <Name>             # Membuat perancah internal/jobs/<name>_job.go
+krew make handler <Name>         # Membuat perancah app/modules/<domain>/handler.go
+krew make migration <name>       # Membuat perancah database/migrations/YYYYMMDDHHMMSS_<name>.go
+krew make model <Name>           # Membuat entity.go, model.go, dto.go, dan repository.go di app/modules/<domain>/
+krew make entity <Name>          # Membuat struct domain murni app/modules/<domain>/entity.go
+krew make dto <Name>             # Membuat struct DTO/request & Validate() di app/modules/<domain>/dto.go (alias: data)
+krew make resource <Name>        # Membuat entity, model, dto, repository, dan migrasi sekaligus
+krew make module <Name>          # Membuat modul vertical slice lengkap di app/modules/<domain>/
+krew make seeder <Name>          # Membuat perancah database/seeds/<name>_seeder.go
+krew make factory <Name>         # Membuat perancah database/factories/<name>_factory.go
+krew make repository <Name>      # Membuat perancah app/modules/<domain>/repository.go
+krew make middleware <Name>      # Membuat perancah app/middleware/<name>.go
+krew make service <Name>         # Membuat perancah app/modules/<domain>/service.go
+krew make job <Name>             # Membuat perancah app/jobs/<name>_job.go
 krew make chapter <name>         # Membuat perancah bab buku dokumentasi
 krew make doc <name>             # Membuat perancah artikel dokumentasi
 ```

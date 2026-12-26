@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Konfigurasi Deklaratif (`config`)
 
-Jalur impor: `github.com/krewire/krewire/config`
+Jalur impor: `pkg.krewire.com/go/config`
 
 Paket `config` menyediakan pemuatan konfigurasi bertipe kuat dari berkas YAML dengan *overlay* variabel lingkungan untuk seluruh ekosistem Krewire.
 
@@ -41,8 +41,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/config"
-	"github.com/krewire/krewire/validation"
+	"pkg.krewire.com/go/config"
+	"pkg.krewire.com/go/security/validation"
 )
 
 type ServerConfig struct {

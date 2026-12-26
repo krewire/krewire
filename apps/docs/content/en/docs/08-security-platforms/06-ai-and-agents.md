@@ -8,8 +8,8 @@ date: "2026-10-18"
 
 Import paths:
 
-- `github.com/krewire/krewire/ai`
-- `github.com/krewire/krewire/ai/providers`
+- `pkg.krewire.com/go/ai`
+- `pkg.krewire.com/go/ai/providers`
 
 The `ai` package provides a unified, provider-agnostic Go SDK for integrating Large Language Models into Krewire web apps, background workers, and autonomous agent workflows with zero external runtime dependencies.
 
@@ -37,8 +37,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/ai"
-	"github.com/krewire/krewire/ai/providers"
+	"pkg.krewire.com/go/ai"
+	"pkg.krewire.com/go/ai/providers"
 )
 
 func main() {

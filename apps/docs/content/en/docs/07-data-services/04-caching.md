@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Multi-Driver Cache (`cache`)
 
-Import path: `github.com/krewire/krewire/cache`
+Import path: `pkg.krewire.com/go/cache`
 
 The `cache` library delivers a unified key-value caching abstraction with support for TTL expiration, LRU eviction bounds, background cleanup sweeps, and the atomic `Remember` pattern across the Krewire ecosystem.
 
@@ -78,7 +78,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/krewire/krewire/cache"
+	"pkg.krewire.com/go/cache"
 )
 
 func GetUserProfile(ctx context.Context, c cache.Cache, userID string) ([]byte, error) {

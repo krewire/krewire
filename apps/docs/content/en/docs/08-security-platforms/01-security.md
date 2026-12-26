@@ -1,12 +1,12 @@
 ---
 title: "Security Controls & Hardening"
-description: "Hardened security defaults, SafePath sandbox, SafeHTTPClient SSRF defense, PBKDF2 hashing, OWASP middleware, and PII redaction in sec."
-date: "2026-10-25"
+description: "Hardened security defaults, SafePath sandbox, SafeHTTPClient SSRF defense, PBKDF2 hashing, OWASP middleware, bot detector, honeypot, and PII redaction."
+date: "2026-12-26"
 ---
 
-# Security Controls & Hardening (`sec`)
+# Security Controls & Hardening (`security`)
 
-Import path: `github.com/krewire/krewire/sec`
+Import path: `pkg.krewire.com/go/security` (HTTP middleware subpackage: `pkg.krewire.com/go/security/http`)
 
 Security is Krewire's primary pillar (**Pillar 1: Secure / S1: Safety by Default**). Rather than treating hardening as an afterthought or an enterprise add-on, `sec` delivers battle-tested, secure-by-default primitives aligned with OWASP Top 10 and CWE benchmarks.
 
@@ -28,7 +28,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func ServeUserUpload(filename string) ([]byte, error) {
@@ -62,7 +62,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func DeliverWebhook(ctx context.Context, webhookURL string) error {
@@ -92,7 +92,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func main() {
@@ -160,7 +160,60 @@ safeLog := sec.MaskPII(rawUserData)
 
 ---
 
-## 7. Alignment with the Three Pillars (3S)
+## 7. Bot Detector (`security.BotDetector`)
+
+Detects automated clients, scrapers, scanners, and trap-path probes using configurable User-Agent lists, allowlists, skip paths, missing User-Agent checks, and custom scoring callbacks.
+
+Choose how detected traffic is handled via `WithBotAction`:
+
+- **`BotActionLog`** *(default)*: Records a structured `slog.Warn` event, calls `OnDetect`, stores the event on the request context (readable with `security.BotEventFrom(r.Context())`), and allows the request to proceed.
+- **`BotActionBlock`**: Records the event, calls `OnDetect`, and rejects the request with `WithBotBlockStatus` (default `403 Forbidden`).
+- **`BotActionSilent`**: Records the event and returns `200 OK` without invoking downstream handlers.
+
+```go
+// Log and allow (inspect via security.BotEventFrom in downstream handlers)
+handler = security.BotDetector(
+	security.WithBotAction(security.BotActionLog),
+	security.WithBotAllowUserAgents("Googlebot", "Bingbot"),
+	security.WithBotSkipPaths("/healthz", "/readyz"),
+)(mux)
+
+// Log and block detected bots with HTTP 403
+handler = security.BotDetector(
+	security.WithBotAction(security.BotActionBlock),
+	security.WithBotBlockStatus(http.StatusForbidden),
+	security.WithBotTrapPaths("/.env", "/wp-admin"),
+	security.WithBotCustomDetector(func(r *http.Request) (int, string) {
+		if r.Header.Get("X-Bot-Score") == "high" {
+			return 100, "custom-header"
+		}
+		return 0, ""
+	}),
+)(mux)
+```
+
+---
+
+## 8. Honeypot Protection (`security.Honeypot`)
+
+Protects HTML forms and JSON API endpoints against automated spam submissions using a hidden trap field (`website_url` by default) and an optional HMAC-signed minimum submit duration.
+
+```go
+secret := []byte(os.Getenv("HONEYPOT_SECRET"))
+
+handler = security.Honeypot(
+	security.WithHoneypotField("website_url"),
+	security.WithHoneypotTimestamp("form_rendered_at", 2*time.Second),
+	security.WithHoneypotSecret(secret),
+	security.WithHoneypotAction(security.BotActionBlock), // BotActionLog | BotActionBlock | BotActionSilent
+)(mux)
+```
+
+Embed `security.HoneypotTimestamp(secret)` inside a hidden form field when enforcing minimum submit duration. For `application/json` requests, the body is restored after inspection so downstream handlers read it normally.
+
+---
+
+## 9. Alignment with the Three Pillars (3S)
 
 - **Secure (S1)**: Active prevention against OWASP Top 10 risks: Path Traversal (CWE-22), SSRF (CWE-918), XSS, and Clickjacking.
 - **Sustainable (S2)**: 100% Go-first using standard library primitives (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) with zero native linkages.

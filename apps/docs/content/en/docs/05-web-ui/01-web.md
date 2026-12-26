@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Web Engine & HTTP Routing (`web`)
 
-Import path: `github.com/krewire/krewire/web`
+Import path: `pkg.krewire.com/go/web`
 
 The `web` package wraps Go's `net/http` with expressive routing, parameter extraction, middleware chains, and JSON serialization without external runtime dependencies.
 
@@ -28,7 +28,7 @@ package main
 
 import (
 	"net/http"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/web"
 )
 
 func main() {

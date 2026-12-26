@@ -7,8 +7,8 @@ date: "2026-10-25"
 # Sistem Berkas Virtual & I/O Atomik (`fs`, `file`)
 
 Jalur impor:
-- `github.com/krewire/krewire/fs`
-- `github.com/krewire/krewire/file`
+- `pkg.krewire.com/go/data/fs`
+- `pkg.krewire.com/go/data/file`
 
 Krewire menyediakan abstraksi sistem berkas yang bersih dan dapat diuji, serta primitif penulisan berkas atomik yang dirancang untuk mencegah kerusakan akibat penulisan parsial, race condition symlink, serta serangan traversal berkas.
 
@@ -64,7 +64,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/krewire/file"
+	"pkg.krewire.com/go/data/file"
 )
 
 func SaveConfiguration(configJSON []byte) error {

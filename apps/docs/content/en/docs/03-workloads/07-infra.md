@@ -47,8 +47,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/krewire/krewire/cloud/infra"
-	"github.com/krewire/krewire/cloud/infra/providers/aws"
+	"pkg.krewire.com/go/infra"
+	"pkg.krewire.com/go/infra/providers"
 )
 
 func main() {

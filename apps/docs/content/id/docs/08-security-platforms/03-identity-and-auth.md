@@ -76,8 +76,8 @@ Bagi proyek open-source yang berjalan mandiri tanpa layanan cloud, Krewire menye
 
 ```go
 import (
-    "github.com/krewire/krewire/auth"
-    "github.com/krewire/krewire/sec"
+    "pkg.krewire.com/go/security/auth"
+    "pkg.krewire.com/go/security/http"
 )
 ```
 

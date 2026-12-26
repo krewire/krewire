@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Utilitas Pengujian & Asersi (`testing`)
 
-Jalur impor: `github.com/krewire/krewire/testing`
+Jalur impor: `pkg.krewire.com/go/testing`
 
 `testing` menghadirkan perangkat pengujian murni Go (Go-first) yang idiomatik untuk ekosistem Krewire. Paket ini mencakup pembangun permintaan HTTP yang fasih (fluent), matcher asersi respons yang dapat dirangkai berantai (chainable), manajemen fixture sementara, perbandingan berkas snapshot golden, inspeksi komponen UI, serta otomasi peramban tanpa kepala (headless browser automation).
 
@@ -23,7 +23,7 @@ import (
 	"net/http"
 	"testing"
 
-	ftest "github.com/krewire/krewire/testing"
+	ftest "pkg.krewire.com/go/testing"
 )
 
 func TestProfileEndpoint(t *testing.T) {
@@ -77,7 +77,7 @@ package compiler_test
 import (
 	"testing"
 
-	ftest "github.com/krewire/krewire/testing"
+	ftest "pkg.krewire.com/go/testing"
 )
 
 func TestTemplateRendering(t *testing.T) {
@@ -101,7 +101,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/krewire/krewire/testing/browser"
+	"pkg.krewire.com/go/testing/browser"
 )
 
 func TestWebUI_E2E(t *testing.T) {

@@ -6,7 +6,7 @@ date: "2026-10-31"
 
 # Wadah Aplikasi & Assembly (`app`)
 
-Jalur impor: `github.com/krewire/krewire/app`
+Jalur impor: `pkg.krewire.com/go/app`
 
 Paket `app` menyediakan kontainer dependensi bertipe (typed dependency container), sistem perakitan penyedia (provider assembly), dan supervisi proses dengan graceful shutdown. Paket ini berfungsi sebagai akar komposisi tunggal (single composition root) aplikasi—setiap dependensi dideklarasikan dengan keamanan tipe statis Go, diselesaikan secara deterministik, dan dapat diobservasi melalui log terstruktur serta hook tracer.
 
@@ -88,7 +88,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/krewire/krewire/app"
+	"pkg.krewire.com/go/app"
 )
 
 // Service mendefinisikan antarmuka logika bisnis.

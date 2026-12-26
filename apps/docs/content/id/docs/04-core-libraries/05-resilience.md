@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Pola Resiliensi & Circuit Breaker (`resilience`)
 
-Jalur impor: `github.com/krewire/krewire/resilience`
+Jalur impor: `pkg.krewire.com/go/async/resilience`
 
 Sistem terdistribusi dan aplikasi web kerap menghadapi kegagalan jaringan. `resilience` menyediakan primitif keandalan bawaan untuk mengisolasi kegagalan sementara dan melindungi sistem downstream.
 
@@ -20,7 +20,7 @@ package main
 import (
 	"context"
 	"time"
-	"github.com/krewire/krewire/resilience"
+	"pkg.krewire.com/go/async/resilience"
 )
 
 func main() {

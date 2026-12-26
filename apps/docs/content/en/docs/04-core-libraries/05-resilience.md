@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Resilience Patterns & Circuit Breakers (`resilience`)
 
-Import path: `github.com/krewire/krewire/resilience`
+Import path: `pkg.krewire.com/go/async/resilience`
 
 Distributed systems and web applications fail over network boundaries. `resilience` provides built-in resilience primitives to isolate transient failures and protect downstream systems.
 
@@ -20,7 +20,7 @@ package main
 import (
 	"context"
 	"time"
-	"github.com/krewire/krewire/resilience"
+	"pkg.krewire.com/go/async/resilience"
 )
 
 func main() {

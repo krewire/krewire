@@ -50,7 +50,7 @@ import (
 	"fmt"
 
 	"github.com/krewire/krewire/ai/embed"
-	"github.com/krewire/krewire/ai/persona"
+	"pkg.krewire.com/go/ai/persona"
 )
 
 func main() {

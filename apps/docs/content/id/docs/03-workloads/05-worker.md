@@ -55,8 +55,8 @@ import (
 	"os"
 	"time"
 
-	"github.com/krewire/krewire/cloud/worker"
-	"github.com/krewire/krewire/resilience"
+	"pkg.krewire.com/go/async/worker"
+	"pkg.krewire.com/go/async/resilience"
 )
 
 type SendEmailPayload struct {

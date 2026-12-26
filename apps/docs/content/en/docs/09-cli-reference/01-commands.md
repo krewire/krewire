@@ -141,15 +141,19 @@ Rapidly scaffold application artifacts with idiomatic conventions:
 krew make component <Name>       # Scaffold components/<Name>.kiw
 krew make component <Name.Part>  # Scaffold compound component components/<Name>/<Part>.kiw
 krew make page <name>            # Scaffold pages/<name>.kiw
-krew make handler <Name>         # Scaffold internal/handlers/<name>.go
-krew make migration <name>       # Scaffold migrations/YYYYMMDDHHMMSS_<name>.go
-krew make model <Name>           # Scaffold internal/models/<name>.go (with orm.BaseModel)
-krew make seeder <Name>          # Scaffold seeds/<name>_seeder.go
-krew make factory <Name>         # Scaffold factories/<name>_factory.go
-krew make repository <Name>      # Scaffold internal/repositories/<name>_repository.go
-krew make middleware <Name>      # Scaffold internal/middleware/<name>.go
-krew make service <Name>         # Scaffold internal/services/<name>.go
-krew make job <Name>             # Scaffold internal/jobs/<name>_job.go
+krew make handler <Name>         # Scaffold app/modules/<domain>/handler.go
+krew make migration <name>       # Scaffold database/migrations/YYYYMMDDHHMMSS_<name>.go
+krew make model <Name>           # Scaffold entity.go, model.go, dto.go, and repository.go in app/modules/<domain>/
+krew make entity <Name>          # Scaffold pure domain struct app/modules/<domain>/entity.go
+krew make dto <Name>             # Scaffold DTO/request structs & Validate() in app/modules/<domain>/dto.go (alias: data)
+krew make resource <Name>        # Scaffold entity, model, dto, repository, and migration
+krew make module <Name>          # Scaffold full vertical slice module in app/modules/<domain>/
+krew make seeder <Name>          # Scaffold database/seeds/<name>_seeder.go
+krew make factory <Name>         # Scaffold database/factories/<name>_factory.go
+krew make repository <Name>      # Scaffold app/modules/<domain>/repository.go
+krew make middleware <Name>      # Scaffold app/middleware/<name>.go
+krew make service <Name>         # Scaffold app/modules/<domain>/service.go
+krew make job <Name>             # Scaffold app/jobs/<name>_job.go
 krew make chapter <name>         # Scaffold book chapter manuscript
 krew make doc <name>             # Scaffold docs article
 ```

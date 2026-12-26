@@ -1,12 +1,12 @@
 ---
 title: "Kontrol Keamanan & Hardening"
-description: "Default keamanan tangguh, sandbox SafePath, proteksi SSRF SafeHTTPClient, hashing PBKDF2, middleware OWASP, dan redaksi PII di sec."
-date: "2026-10-25"
+description: "Default keamanan tangguh, sandbox SafePath, proteksi SSRF SafeHTTPClient, hashing PBKDF2, middleware OWASP, bot detector, honeypot, dan redaksi PII."
+date: "2026-12-26"
 ---
 
-# Kontrol Keamanan & Hardening (`sec`)
+# Kontrol Keamanan & Hardening (`security`)
 
-Jalur impor: `github.com/krewire/krewire/sec`
+Jalur impor: `pkg.krewire.com/go/security` (subpaket middleware HTTP: `pkg.krewire.com/go/security/http`)
 
 Keamanan adalah pilar utama Krewire (**Pilar 1: Aman / S1: Keamanan Secara Bawaan**). Alih-alih menjadikan pengerasan sistem sebagai pemikiran tambahan atau fitur komersial berbayar, `sec` menghadirkan primitif teruji yang aman secara default (*secure-by-default*) selaras dengan tolok ukur OWASP Top 10 dan CWE.
 
@@ -28,7 +28,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func ServeUserUpload(filename string) ([]byte, error) {
@@ -62,7 +62,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func DeliverWebhook(ctx context.Context, webhookURL string) error {
@@ -92,7 +92,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/krewire/krewire/sec"
+	"pkg.krewire.com/go/security/http"
 )
 
 func main() {
@@ -160,7 +160,60 @@ safeLog := sec.MaskPII(rawUserData)
 
 ---
 
-## 7. Keselarasan dengan Tiga Pilar (3S)
+## 7. Bot Detector (`security.BotDetector`)
+
+Mendeteksi klien otomatis, scraper, scanner, dan akses ke trap path menggunakan daftar User-Agent yang dapat dikonfigurasi, allowlist, skip path, pemeriksaan User-Agent kosong, dan callback skor kustom.
+
+Pilih penanganan saat bot terdeteksi melalui `WithBotAction`:
+
+- **`BotActionLog`** *(default)*: Mencatat log terstruktur `slog.Warn`, memanggil `OnDetect`, menyimpan event di context request (dapat dibaca via `security.BotEventFrom(r.Context())`), dan **membiarkan** request diteruskan.
+- **`BotActionBlock`**: Mencatat event, memanggil `OnDetect`, dan **memblokir** request dengan status dari `WithBotBlockStatus` (default `403 Forbidden`).
+- **`BotActionSilent`**: Mencatat event dan mengembalikan `200 OK` tanpa memanggil handler berikutnya.
+
+```go
+// Opsi 1: dicatat dan dibiarkan (cek via security.BotEventFrom di handler)
+handler = security.BotDetector(
+	security.WithBotAction(security.BotActionLog),
+	security.WithBotAllowUserAgents("Googlebot", "Bingbot"),
+	security.WithBotSkipPaths("/healthz", "/readyz"),
+)(mux)
+
+// Opsi 2: dicatat dan diblokir dengan HTTP 403
+handler = security.BotDetector(
+	security.WithBotAction(security.BotActionBlock),
+	security.WithBotBlockStatus(http.StatusForbidden),
+	security.WithBotTrapPaths("/.env", "/wp-admin"),
+	security.WithBotCustomDetector(func(r *http.Request) (int, string) {
+		if r.Header.Get("X-Bot-Score") == "high" {
+			return 100, "custom-header"
+		}
+		return 0, ""
+	}),
+)(mux)
+```
+
+---
+
+## 8. Proteksi Honeypot (`security.Honeypot`)
+
+Melindungi form HTML dan endpoint JSON API dari pengiriman spam otomatis menggunakan field jebakan tersembunyi (default `website_url`) dan durasi submit minimum opsional dengan timestamp bertanda tangan HMAC.
+
+```go
+secret := []byte(os.Getenv("HONEYPOT_SECRET"))
+
+handler = security.Honeypot(
+	security.WithHoneypotField("website_url"),
+	security.WithHoneypotTimestamp("form_rendered_at", 2*time.Second),
+	security.WithHoneypotSecret(secret),
+	security.WithHoneypotAction(security.BotActionBlock), // BotActionLog | BotActionBlock | BotActionSilent
+)(mux)
+```
+
+Sematkan `security.HoneypotTimestamp(secret)` di field tersembunyi form saat mengaktifkan durasi submit minimum. Untuk request `application/json`, isi `r.Body` dipulihkan kembali setelah inspeksi agar handler berikutnya tetap membacanya secara normal.
+
+---
+
+## 9. Keselarasan dengan Tiga Pilar (3S)
 
 - **Aman (S1 - Secure)**: Pencegahan aktif terhadap risiko OWASP Top 10: Path Traversal (CWE-22), SSRF (CWE-918), XSS, dan Clickjacking.
 - **Berkelanjutan (S2 - Sustainable)**: 100% Go-first menggunakan primitif pustaka standar (`crypto/sha256`, `crypto/subtle`, `crypto/rand`, `net/http`) tanpa tautan binary native eksternal.

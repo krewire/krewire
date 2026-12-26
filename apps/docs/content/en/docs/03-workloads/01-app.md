@@ -117,8 +117,8 @@ package app
 import (
 	"io/fs"
 
-	rvapp "github.com/krewire/krewire/app"
-	rvweb "github.com/krewire/krewire/web"
+	rvapp "pkg.krewire.com/go/app"
+	rvweb "pkg.krewire.com/go/web"
 	"storefront/assets"
 	"storefront/internal/config"
 	"storefront/internal/http"
@@ -152,8 +152,8 @@ package http
 import (
 	"net/http"
 
-	rvapp "github.com/krewire/krewire/app"
-	rvweb "github.com/krewire/krewire/web"
+	rvapp "pkg.krewire.com/go/app"
+	rvweb "pkg.krewire.com/go/web"
 )
 
 type Handler struct{}
@@ -196,7 +196,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/web"
 )
 
 func Register(a *web.App) {

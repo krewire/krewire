@@ -76,8 +76,8 @@ For open-source projects operating independently of the cloud service, Krewire p
 
 ```go
 import (
-    "github.com/krewire/krewire/auth"
-    "github.com/krewire/krewire/sec"
+    "pkg.krewire.com/go/security/auth"
+    "pkg.krewire.com/go/security/http"
 )
 ```
 

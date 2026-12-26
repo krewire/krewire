@@ -46,7 +46,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/krewire/krewire/model"
+	"pkg.krewire.com/go/core/model"
 )
 
 func main() {

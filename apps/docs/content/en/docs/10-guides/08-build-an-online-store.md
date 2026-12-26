@@ -165,10 +165,10 @@ package shop
 import (
 	"context"
 
-	"github.com/krewire/krewire/auth/authz"
+	"pkg.krewire.com/go/security/auth/authz"
 	"github.com/krewire/krewire/commerce"
 	"github.com/krewire/krewire/commerce/storeaccess"
-	"github.com/krewire/krewire/web/landing"
+	"pkg.krewire.com/go/web/server/landing"
 )
 
 // Open opens your own stores. Unlike Seed, it also runs in production.

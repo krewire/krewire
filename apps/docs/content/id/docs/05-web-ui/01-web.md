@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Web Engine & Perutean HTTP (`web`)
 
-Jalur impor: `github.com/krewire/krewire/web`
+Jalur impor: `pkg.krewire.com/go/web`
 
 Paket `web` membungkus pustaka standar Go `net/http` dengan perutean ekspresif, ekstraksi parameter, rantai middleware, dan serialisasi JSON tanpa dependensi runtime eksternal.
 
@@ -28,7 +28,7 @@ package main
 
 import (
 	"net/http"
-	"github.com/krewire/krewire/web"
+	"pkg.krewire.com/go/web"
 )
 
 func main() {

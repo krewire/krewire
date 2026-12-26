@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Cache Multi-Driver (`cache`)
 
-Jalur impor: `github.com/krewire/krewire/cache`
+Jalur impor: `pkg.krewire.com/go/cache`
 
 Pustaka `cache` menghadirkan abstraksi penyimpanan cache kunci-nilai (key-value) terpadu dengan dukungan kedaluwarsa TTL, batas eviksi LRU, pembersihan latar belakang otomatis, serta pola atomik `Remember` di seluruh ekosistem Krewire.
 
@@ -78,7 +78,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/krewire/krewire/cache"
+	"pkg.krewire.com/go/cache"
 )
 
 func GetUserProfile(ctx context.Context, c cache.Cache, userID string) ([]byte, error) {

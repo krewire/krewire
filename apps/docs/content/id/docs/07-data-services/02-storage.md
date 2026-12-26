@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Penyimpanan Objek Multi-Driver (`storage`)
 
-Jalur impor: `github.com/krewire/krewire/storage`
+Jalur impor: `pkg.krewire.com/go/data/storage`
 
 Paket `storage` mendefinisikan abstraksi penyimpanan objek biner berkinerja tinggi yang ter-decoupling. Melalui antarmuka `storage.Store`, aplikasi tidak terikat secara kaku pada SDK vendor cloud tertentu, sehingga tetap portabel dan dapat bertransisi dengan mulus dari satu VPS hemat hingga lingkungan cloud terdistribusi.
 
@@ -87,7 +87,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/krewire/storage"
+	"pkg.krewire.com/go/data/storage"
 )
 
 type MediaService struct {

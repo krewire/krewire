@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Multi-Driver Object Storage (`storage`)
 
-Import path: `github.com/krewire/krewire/storage`
+Import path: `pkg.krewire.com/go/data/storage`
 
 The `storage` package defines a decoupled, high-performance object storage abstraction for binary payloads. By programming to the `storage.Store` interface rather than cloud-specific SDKs, applications remain fully portable and can transition smoothly from a single minimal VPS to distributed cloud environments.
 
@@ -87,7 +87,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/krewire/krewire/storage"
+	"pkg.krewire.com/go/data/storage"
 )
 
 type MediaService struct {
