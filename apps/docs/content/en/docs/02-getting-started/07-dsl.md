@@ -96,39 +96,64 @@ All custom keys declared in frontmatter are exposed directly inside template exp
 
 ---
 
-## 3. Template Body & Go Expressions
+## 3. Template Body & Expressions
 
-The body of a `.kiw` file uses Go's standard `html/template` syntax. It provides context-aware HTML escaping to prevent Cross-Site Scripting (XSS) by default.
+The body of a `.kiw` file compiles to Go's standard `html/template` with context-aware HTML escaping to prevent Cross-Site Scripting (XSS) by default.
 
 ### Common Expressions:
 
 #### Data Interpolation
+Use single braces for data paths and function calls:
 ```html
-<h1>{{.Title}}</h1>
-<p>Author: {{.Author.Name}}</p>
+<h1>{title}</h1>
+<p>Author: {author.name}</p>
+<a href={url('docs', '/getting-started')}>Documentation</a>
 ```
+
+Double-brace Go template syntax (`{{.Title}}`) remains supported when needed.
 
 #### Conditional Rendering
 ```html
-{{if .IsAdmin}}
+<if={user.isAdmin}>
   <a href="/admin/dashboard" class="btn btn-danger">Admin Panel</a>
-{{else if .IsSubscriber}}
+<else if={user.isSubscriber}>
   <span class="badge">Subscriber</span>
-{{else}}
+<else>
   <a href="/signup" class="btn">Join Now</a>
-{{end}}
+</if>
 ```
 
 #### Looping over Slices and Maps
 ```html
 <ul class="tag-list">
-  {{range .Tags}}
-    <li class="tag-item">{{.}}</li>
-  {{else}}
-    <li class="empty">No tags available</li>
-  {{end}}
+  <for tag, i in={tags}>
+    <li class="tag-item">{i}: {tag}</li>
+  </for>
 </ul>
 ```
+
+Inside `<for>`, loop variables resolve automatically across interpolations, `class:*` directives, optional attributes, nested components, and punned props (while outer fields remain accessible).
+
+#### Operators & Ternary Expressions
+Infix operators (`==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||`, `!`), escaped string quotes, and nested ternaries work directly inside expressions:
+
+```html
+<if={status === 'ok' && count > 0}>
+  <aside role="{role ? role : variant == 'error' ? 'alert' : 'note'}">Ready</aside>
+</if>
+```
+
+#### Class Directives & Optional Attributes
+Toggle conditional CSS classes and optional HTML attributes without verbose blocks:
+
+```html
+<button type="button" class="btn" class:is-active={active} disabled?={busy}>
+  {label}
+</button>
+<a data-mode?={active ? 'on' : 'off'}>Toggle</a>
+```
+
+HTML comments (`<!-- ... -->`) are preserved verbatim during compilation and skipped by linting.
 
 #### Class Composition Helper (`class`)
 To collapse verbose conditional modifier blocks inside class attributes without bypassing contextual HTML escaping:
@@ -230,7 +255,7 @@ Child content passed inside a paired tag populates the default slot (`{body}`). 
 </div>
 ```
 
-Callers supply slot content using `<template slot="...">` or `<slot:...>`:
+Callers supply slot content using `<template slot="...">`, `<div slot="...">`, or `<slot:...>`. Kebab-case and snake_case slot names (such as `card-header`) map automatically to their corresponding template fields (`.CardHeader`):
 
 ```html
 <Card.Header>
@@ -424,6 +449,19 @@ Krewire provides built-in template helper functions:
 | `t` / `translate` | `{{t "home.welcome"}}` | Translates a key using the active language bundle (`lang/*.json`). |
 | `tLocale` | `{{tLocale "fr" "home.welcome"}}` | Translates a key for a specific locale. |
 | `locales` | `{{locales}}` | Returns a list of all configured language codes. |
+
+---
+
+## 9. Linting & Quality Checks
+
+Run `krew lint` to validate `.kiw` frontmatter, block balance (`<if>`/`</if>`, `<for>`/`</for>`), deprecations, and authoring quality:
+
+| Code | Check | Fix |
+| :--- | :--- | :--- |
+| `KIW-A11Y-001` | `<img>` missing `alt` attribute | Add `alt="description"` or `alt=""` for decorative images. |
+| `KIW-HTML-001` | Duplicate static `id` attribute in a template | Make element `id` values unique. |
+| `KIW-HTML-002` | `<button>` missing explicit `type` attribute | Add `type="button"`, `type="submit"`, or `type="reset"`. |
+| `KIW-SEC-001` | `<a target="_blank">` missing `rel="noopener"` | Add `rel="noopener noreferrer"`. |
 
 ---
 

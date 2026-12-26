@@ -96,39 +96,64 @@ Semua kunci kustom yang dideklarasikan dalam frontmatter dapat diakses langsung 
 
 ---
 
-## 3. Body Template & Ekspresi Go
+## 3. Body Template & Ekspresi
 
-Body dari berkas `.kiw` menggunakan sintaksis standar `html/template` bawaan Go. Ini menyediakan fitur escaping HTML yang sadar konteks (context-aware) untuk mencegah celah Cross-Site Scripting (XSS) secara default.
+Body dari berkas `.kiw` dikompilasi ke `html/template` standar Go dengan escaping HTML sadar konteks untuk mencegah Cross-Site Scripting (XSS) secara default.
 
 ### Ekspresi Umum:
 
 #### Interpolasi Data
+Gunakan kurung kurawal tunggal untuk path data dan pemanggilan fungsi:
 ```html
-<h1>{{.Title}}</h1>
-<p>Penulis: {{.Author.Name}}</p>
+<h1>{title}</h1>
+<p>Penulis: {author.name}</p>
+<a href={url('docs', '/getting-started')}>Dokumentasi</a>
 ```
+
+Sintaksis kurung kurawal ganda Go template (`{{.Title}}`) tetap didukung bila diperlukan.
 
 #### Render Bersyarat (Conditional Rendering)
 ```html
-{{if .IsAdmin}}
+<if={user.isAdmin}>
   <a href="/admin/dashboard" class="btn btn-danger">Admin Panel</a>
-{{else if .IsSubscriber}}
+<else if={user.isSubscriber}>
   <span class="badge">Subscriber</span>
-{{else}}
+<else>
   <a href="/signup" class="btn">Daftar Sekarang</a>
-{{end}}
+</if>
 ```
 
 #### Looping pada Slice dan Map
 ```html
 <ul class="tag-list">
-  {{range .Tags}}
-    <li class="tag-item">{{.}}</li>
-  {{else}}
-    <li class="empty">Tidak ada tag tersedia</li>
-  {{end}}
+  <for tag, i in={tags}>
+    <li class="tag-item">{i}: {tag}</li>
+  </for>
 </ul>
 ```
+
+Di dalam `<for>`, variabel loop otomatis dikenali pada interpolasi, direktif `class:*`, atribut opsional, komponen anak, dan prop punned (sementara field luar tetap dapat diakses).
+
+#### Operator & Ekspresi Ternary
+Operator infiks (`==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||`, `!`), kutip ter-escape, serta ternary bersarang didukung langsung di dalam ekspresi:
+
+```html
+<if={status === 'ok' && count > 0}>
+  <aside role="{role ? role : variant == 'error' ? 'alert' : 'note'}">Siap</aside>
+</if>
+```
+
+#### Direktif Class & Atribut Opsional
+Aktifkan class CSS bersyarat dan atribut HTML opsional secara ringkas:
+
+```html
+<button type="button" class="btn" class:is-active={active} disabled?={busy}>
+  {label}
+</button>
+<a data-mode?={active ? 'on' : 'off'}>Toggle</a>
+```
+
+Komentar HTML (`<!-- ... -->`) dipertahankan apa adanya saat kompilasi dan dilewati oleh linter.
 
 #### Helper Komposisi Kelas (`class`)
 Untuk meringkas blok modifikasi bersyarat yang panjang di dalam atribut class tanpa melewati escaping kontekstual HTML:
@@ -224,7 +249,7 @@ Konten anak yang diteruskan di dalam tag berpasangan mengisi slot default (`{bod
 </div>
 ```
 
-Pemanggil dapat menyediakan konten slot menggunakan `<template slot="...">` atau `<slot:...>`:
+Pemanggil dapat menyediakan konten slot menggunakan `<template slot="...">`, `<div slot="...">`, atau `<slot:...>`. Nama slot kebab-case dan snake_case (seperti `card-header`) dipetakan otomatis ke field template yang sesuai (`.CardHeader`):
 
 ```html
 <Card.Header>
@@ -418,6 +443,19 @@ Krewire menyediakan fungsi-fungsi helper template bawaan:
 | `t` / `translate` | `{{t "home.welcome"}}` | Menerjemahkan kunci menggunakan bundle bahasa yang aktif (`lang/*.json`). |
 | `tLocale` | `{{tLocale "id" "home.welcome"}}` | Menerjemahkan kunci untuk lokal tertentu. |
 | `locales` | `{{locales}}` | Mengembalikan daftar semua kode bahasa yang dikonfigurasi. |
+
+---
+
+## 9. Linting & Pemeriksaan Kualitas
+
+Jalankan `krew lint` untuk memvalidasi frontmatter `.kiw`, keseimbangan blok (`<if>`/`</if>`, `<for>`/`</for>`), sintaks deprecated, dan kualitas penulisan:
+
+| Kode | Pemeriksaan | Perbaikan |
+| :--- | :--- | :--- |
+| `KIW-A11Y-001` | `<img>` tanpa atribut `alt` | Tambahkan `alt="deskripsi"` atau `alt=""` untuk gambar dekoratif. |
+| `KIW-HTML-001` | Atribut `id` statis duplikat dalam satu template | Pastikan nilai `id` elemen unik. |
+| `KIW-HTML-002` | `<button>` tanpa atribut `type` eksplisit | Tambahkan `type="button"`, `type="submit"`, atau `type="reset"`. |
+| `KIW-SEC-001` | `<a target="_blank">` tanpa `rel="noopener"` | Tambahkan `rel="noopener noreferrer"`. |
 
 ---
 
