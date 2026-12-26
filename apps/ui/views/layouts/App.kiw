@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  </head>
+  <body class="bg-bg text-fg min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-bg border-b border-border">
+      <div class="container flex items-center justify-between gap-4 py-3">
+        <div class="flex items-center gap-6">
+          <Brand name="Krewire" badge="UI" href="/" />
+          <nav class="hidden sm:flex items-center gap-1" aria-label="Primary">
+            <a href="/web/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Web</a>
+            <a href="/css/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">CSS</a>
+            <a href="/tui/" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">TUI</a>
+            <a href="https://docs.krewire.com/" class="text-sm font-semibold text-muted px-3 py-1.5 rounded-md hover:bg-subtle hover:text-fg no-underline">Docs</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-2">
+          <ThemeSwitch />
+          <Button Variant="outline" Size="sm" Href="https://github.com/krewire/go" Target="_blank">GitHub</Button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1 w-full min-w-0">
+      {content}
+    </main>
+
+    <footer class="border-t border-border bg-bg-2 py-8">
+      <div class="container flex flex-wrap items-center justify-between gap-4 text-xs text-muted">
+        <div class="flex items-center gap-2">
+          <strong class="text-fg">Krewire UI</strong>
+          <span>·</span>
+          <span>Secure · Sustainable · Scalable</span>
+        </div>
+        <nav class="flex flex-wrap items-center gap-4" aria-label="Footer">
+          <a href="/web/" class="hover:text-fg no-underline text-muted">Web UI</a>
+          <a href="/css/" class="hover:text-fg no-underline text-muted">KrewireCSS</a>
+          <a href="/tui/" class="hover:text-fg no-underline text-muted">Terminal UI</a>
+          <a href="https://krewire.com" class="hover:text-fg no-underline text-muted">krewire.com</a>
+          <a href="https://docs.krewire.com" class="hover:text-fg no-underline text-muted">docs.krewire.com</a>
+          <a href="https://pkg.krewire.com" class="hover:text-fg no-underline text-muted">pkg.krewire.com</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

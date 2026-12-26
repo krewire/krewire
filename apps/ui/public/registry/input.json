@@ -1,0 +1,12 @@
+{
+  "name": "input",
+  "type": "krewire:ui",
+  "title": "Input",
+  "files": [
+    {
+      "path": "components/Input.kiw",
+      "type": "krewire:component",
+      "content": "<div class=\"field-group {class}\" data-component=\"Input\">\n  {#if label}\n  <label class=\"field-label\" {#if id}for=\"{id}\"{/if}>\n    {label}\n    {#if required}<span class=\"field-required\" aria-hidden=\"true\">*</span>{/if}\n  </label>\n  {/if}\n  <input\n    type=\"{#if type}{type}{:else}text{/if}\"\n    name=\"{name}\"\n    {#if id}id=\"{id}\"{/if}\n    {#if placeholder}placeholder=\"{placeholder}\"{/if}\n    {#if value}value=\"{value}\"{/if}\n    {#if required}required{/if}\n    {#if disabled}disabled{/if}\n    class=\"field-input {#if error}has-error{/if}\"\n    {#if help}aria-describedby=\"{id}-help\"{/if}\n  >\n  {#if help}\n  <span class=\"field-help\" {#if id}id=\"{id}-help\"{/if}>{help}</span>\n  {/if}\n  {#if error}\n  <span class=\"field-error\">{error}</span>\n  {/if}\n</div>\n\n<style>\n.field-group {\n  display: flex;\n  flex-direction: column;\n  gap: 0.35rem;\n  margin-bottom: 1rem;\n  box-sizing: border-box;\n}\n.field-label {\n  font-size: 0.85rem;\n  font-weight: 700;\n  color: var(--fg, #1c1917);\n  display: flex;\n  align-items: center;\n  gap: 0.25rem;\n}\n.field-required {\n  color: var(--error, #FF3B2E);\n  font-weight: 900;\n}\n.field-input {\n  width: 100%;\n  padding: 0.62rem 0.88rem;\n  font-size: 0.9rem;\n  font-family: inherit;\n  border-radius: var(--radius, 10px);\n  border: 1px solid var(--border-glass, var(--border));\n  background: var(--surface-glass, var(--surface, #ffffff));\n  backdrop-filter: blur(8px);\n  color: var(--fg, #0B1F3B);\n  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.04));\n  outline: none;\n  box-sizing: border-box;\n  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;\n}\n.field-input:focus {\n  border-color: var(--secondary, #00D1C1);\n  box-shadow: 0 0 0 3px rgba(0, 209, 193, 0.18), 0 0 14px rgba(57, 211, 83, 0.12);\n}\n.field-input.has-error {\n  border-color: var(--error, #FF3B2E);\n}\n.field-input:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n.field-help {\n  font-size: 0.78rem;\n  color: var(--muted, #475569);\n}\n.field-error {\n  font-size: 0.78rem;\n  font-weight: 700;\n  color: var(--error, #FF3B2E);\n}\n</style>\n"
+    }
+  ]
+}

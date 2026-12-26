@@ -61,7 +61,7 @@ Pustaka ini mendukung pengalaman render di sisi server maupun interaktivitas sis
     <div class="chapter-card-head">
       <span class="chapter-card-num">5.4</span>
       <h3 class="chapter-card-title">
-        <a href="/web-ui/ui">Komponen Web UI & Token Desain (ui) <span class="arrow">→</span></a>
+        <a href="https://ui.krewire.com/web/">Komponen Web UI & Token Desain (ui) <span class="arrow">→</span></a>
       </h3>
     </div>
     <p class="chapter-card-desc">
@@ -73,7 +73,7 @@ Pustaka ini mendukung pengalaman render di sisi server maupun interaktivitas sis
     <div class="chapter-card-head">
       <span class="chapter-card-num">5.5</span>
       <h3 class="chapter-card-title">
-        <a href="/web-ui/tui">Toolkit Terminal UI (tui) <span class="arrow">→</span></a>
+        <a href="https://ui.krewire.com/tui/">Toolkit Terminal UI (tui) <span class="arrow">→</span></a>
       </h3>
     </div>
     <p class="chapter-card-desc">

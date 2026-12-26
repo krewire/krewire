@@ -1,0 +1,157 @@
+---
+title: "Web UI — Krewire UI"
+description: "Interactive playground, reactive directives, animate:* transitions, DSL reference, and live Light/Dark component previews for Krewire Web UI."
+layout: App
+---
+
+<div class="container py-8" data="{ tab: 0, count: 1, name: 'Krewire', showPanel: true, role: 'builder', agreed: true, filter: 'all' }">
+  <div class="grid grid-cols-1 lg:grid-cols-[14rem_minmax(0,1fr)] gap-8 items-start">
+    <aside class="lg:sticky lg:top-20 flex flex-col gap-5 text-sm">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Web UI</div>
+        <nav class="flex flex-col gap-1" aria-label="Web UI sections">
+          <a href="#reactivity" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Reactivity Lab</a>
+          <a href="#animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Animations</a>
+          <a href="#dsl" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">DSL Syntax</a>
+        </nav>
+      </div>
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Components</div>
+        <nav class="flex flex-col gap-1" aria-label="Components">
+          <a href="#button" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Button</a>
+          <a href="#badge" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Badge</a>
+          <a href="#input" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Input</a>
+          <a href="#card" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Card</a>
+          <a href="#modal" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Modal</a>
+          <a href="#tabs" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Tabs</a>
+          <a href="#alert" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Alert</a>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
+        <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
+        <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
+      </div>
+    </aside>
+
+    <div class="flex flex-col gap-12 min-w-0">
+      <header class="pb-8 border-b border-border">
+        <Badge Variant="primary" Size="sm" Class="mb-3">ui.krewire.com/web/</Badge>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Web UI</h1>
+        <p class="text-base text-muted leading-relaxed m-0 max-w-2xl">
+          107 reusable <Code>.kiw</Code> components, prefix-free CSP-safe reactive directives, <Code>animate:*</Code> transitions, and live side-by-side light and dark previews.
+        </p>
+      </header>
+
+      <section id="reactivity" class="scroll-mt-20">
+        <div class="mb-6">
+          <Badge Variant="secondary" Size="sm" Class="mb-2">Zero custom JS</Badge>
+          <h2 class="text-2xl font-black tracking-tight m-0">Interactive Reactivity Lab</h2>
+          <p class="text-sm text-muted m-0 mt-1">Prefix-free directives running under strict <Code>script-src 'self'</Code> CSP with zero <Code>eval</Code>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <Card Class="p-5 flex flex-col gap-4 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold m-0">State &amp; Events</h3>
+              <Badge Variant="primary" Size="sm">on:click</Badge>
+            </div>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-lg bg-bg-2 border border-border mt-auto">
+              <button type="button" class="btn btn-outline btn-sm" @click="count = Math.max(0, count - 1)">-</button>
+              <span class="text-2xl font-black tabular-nums" text="count">1</span>
+              <button type="button" class="btn btn-primary btn-sm" @click="count = count + 1">+</button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-muted">
+              <span text="count === 0 ? 'Zero items' : count + ' selected'">1 selected</span>
+              <button type="button" class="btn btn-ghost btn-xs" @click="count = 1">Reset</button>
+            </div>
+          </Card>
+
+          <Card Class="p-5 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold m-0">Two-Way Binding</h3>
+              <Badge Variant="info" Size="sm">model.trim</Badge>
+            </div>
+            <input type="text" class="form-input" model.trim="name" placeholder="Type a name..." aria-label="Display name" />
+            <div class="grid grid-cols-2 gap-2">
+              <select class="form-input" model="role" aria-label="Role">
+                <option value="builder">Builder</option>
+                <option value="reviewer">Reviewer</option>
+                <option value="admin">Admin</option>
+              </select>
+              <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                <input type="checkbox" model="agreed" />
+                <span>Ready</span>
+              </label>
+            </div>
+            <div class="p-3 rounded-lg bg-bg-2 border border-border text-sm mt-auto">
+              Hello, <strong text="name || 'Guest'">Krewire</strong> · <span class="font-mono text-xs text-muted" text="role">builder</span>
+            </div>
+          </Card>
+
+          <Card Class="p-5 flex flex-col gap-3 h-full">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold m-0">Declarative Tabs</h3>
+              <Badge Variant="neutral" Size="sm">show / :class</Badge>
+            </div>
+            <div class="tabs-list m-0" role="tablist" aria-label="Tabs demo">
+              <button type="button" class="tab is-active" role="tab" aria-selected="true" :class="{ 'is-active': tab === 0 }" :aria-selected="tab === 0 ? 'true' : 'false'" @click="tab = 0">State</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" :class="{ 'is-active': tab === 1 }" :aria-selected="tab === 1 ? 'true' : 'false'" @click="tab = 1">Events</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" :class="{ 'is-active': tab === 2 }" :aria-selected="tab === 2 ? 'true' : 'false'" @click="tab = 2">CSS</button>
+            </div>
+            <div class="p-3 rounded-lg bg-bg-2 border border-border text-xs min-h-14 mt-auto">
+              <div show="tab === 0" animate:enter="enter" animate:enter.duration="220">Scope via <Code>data="&#123; ... &#125;"</Code>.</div>
+              <div show="tab === 1" style="display:none" animate:enter="enter" animate:enter.duration="220">Modifiers: <Code>.outside</Code>, <Code>.escape</Code>, <Code>.ctrl</Code>.</div>
+              <div show="tab === 2" style="display:none" animate:enter="enter" animate:enter.duration="220">Toggle with <Code>:class="&#123; 'is-active': tab === 2 &#125;"</Code>.</div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      <section id="animations" class="scroll-mt-20">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <Badge Variant="primary" Size="sm" Class="mb-2">animate:*</Badge>
+            <h2 class="text-2xl font-black tracking-tight m-0">Enter, Leave &amp; Scroll Animations</h2>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" @click="showPanel = !showPanel">
+            <span text="showPanel ? 'Hide panel' : 'Show panel'">Hide panel</span>
+          </button>
+        </div>
+        <div show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220" class="mb-5">
+          <Alert Variant="info">Animated via <Code>show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220"</Code>.</Alert>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <Card Class="p-4" animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0 mt-2">0ms delay</p></Card>
+          <Card Class="p-4" animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80"><Badge Variant="info" Size="sm">zoom-in</Badge><p class="text-xs text-muted m-0 mt-2">80ms delay</p></Card>
+          <Card Class="p-4" animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0 mt-2">160ms delay</p></Card>
+          <Card Class="p-4" animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0 mt-2">240ms delay</p></Card>
+        </div>
+      </section>
+
+      <section id="dsl" class="scroll-mt-20">
+        <div class="mb-6">
+          <Badge Variant="neutral" Size="sm" Class="mb-2">.kiw DSL</Badge>
+          <h2 class="text-2xl font-black tracking-tight m-0">Canonical DSL Syntax</h2>
+        </div>
+        <CodeWindow title="example.kiw">class="&#123;class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)&#125;"
+&#123;title ?? "Untitled"&#125;
+&#123;course.Lessons[0].Slug&#125;
+rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;
+
+&lt;if=&#123;user != nil &amp;&amp; count &gt; -1&#125;&gt;
+  &lt;Badge Variant="success"&gt;Active&lt;/Badge&gt;
+&lt;/if&gt;</CodeWindow>
+      </section>
+
+      <section class="cpv-page flex flex-col gap-6">
+        <ComponentPreview name="Button" slug="button" docs="/web/components/button" description="Primary interactive element. Variants map to intent; sizes follow the sm / md / lg scale." />
+        <ComponentPreview name="Badge" slug="badge" docs="/web/components/badge" description="Compact status or category label in harmonized semantic colors and two sizes." />
+        <ComponentPreview name="Input" slug="input" docs="/web/components/input" description="Labelled text field with help text, validation error, and disabled states." />
+        <ComponentPreview name="Card" slug="card" docs="/web/components/card" description="Surface container with a title block and a body slot, in four emphasis variants." />
+        <ComponentPreview name="Modal" slug="modal" docs="/web/components/modal" description="Native dialog element with Esc and button close support." />
+        <ComponentPreview name="Tabs" slug="tabs" docs="/web/components/tabs" description="Accessible tab list with keyboard navigation." />
+        <ComponentPreview name="Alert" slug="alert" docs="/web/components/alert" description="Inline feedback banner for info, success, warning, and error messages." />
+      </section>
+    </div>
+  </div>
+</div>

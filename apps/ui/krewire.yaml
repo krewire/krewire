@@ -1,0 +1,6 @@
+title: "Krewire UI"
+description: "Documentation and interactive playground for Krewire Web UI, KrewireCSS, and Terminal UI."
+base: "/"
+styles:
+  prefix: ""
+  tailwind: "false"

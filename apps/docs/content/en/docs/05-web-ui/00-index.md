@@ -61,7 +61,7 @@ These libraries support both server-rendered and interactive experiences:
     <div class="chapter-card-head">
       <span class="chapter-card-num">5.4</span>
       <h3 class="chapter-card-title">
-        <a href="/web-ui/ui">Web UI Components & Tokens (ui) <span class="arrow">→</span></a>
+        <a href="https://ui.krewire.com/web/">Web UI Components & Tokens (ui) <span class="arrow">→</span></a>
       </h3>
     </div>
     <p class="chapter-card-desc">
@@ -73,7 +73,7 @@ These libraries support both server-rendered and interactive experiences:
     <div class="chapter-card-head">
       <span class="chapter-card-num">5.5</span>
       <h3 class="chapter-card-title">
-        <a href="/web-ui/tui">Terminal UI Toolkit (tui) <span class="arrow">→</span></a>
+        <a href="https://ui.krewire.com/tui/">Terminal UI Toolkit (tui) <span class="arrow">→</span></a>
       </h3>
     </div>
     <p class="chapter-card-desc">

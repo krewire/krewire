@@ -1,0 +1,92 @@
+---
+title: "Krewire UI — Web Components, KrewireCSS & Terminal UI"
+description: "Official documentation and interactive playground for Krewire Web UI (.kiw), KrewireCSS tokens, and Terminal UI (tui)."
+layout: App
+---
+
+<section class="w-full bg-bg py-16 sm:py-24 border-b border-border">
+  <div class="container">
+    <div class="max-w-3xl">
+      <div class="mb-4">
+        <Badge Variant="primary" dot=true>ui.krewire.com</Badge>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight m-0 mb-5">
+        One cohesive UI system for Web, CSS &amp; Terminal.
+      </h1>
+      <p class="text-base sm:text-lg text-muted leading-relaxed m-0 mb-8 max-w-2xl">
+        Build accessible interfaces with reusable <Code>.kiw</Code> components, prefix-free KrewireCSS tokens, CSP-safe reactive directives, and Elm-architecture terminal applications — without heavy JavaScript toolchains.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button Variant="primary" Size="md" Href="/web/">Explore Web UI →</Button>
+        <Button Variant="secondary" Size="md" Href="/css/">KrewireCSS Reference</Button>
+        <Button Variant="outline" Size="md" Href="/tui/">Terminal UI</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-bg-2 py-14 border-b border-border">
+  <div class="container">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <Card Class="p-6 flex flex-col gap-4 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <Badge Variant="primary" Size="sm">/web/</Badge>
+          <span class="text-xs font-mono text-muted">107 components</span>
+        </div>
+        <h2 class="text-2xl font-black m-0">Web UI</h2>
+        <p class="text-sm text-muted leading-relaxed m-0">
+          Single-file <Code>.kiw</Code> components, standalone Go rendering, prefix-free reactive state (<Code>data</Code>, <Code>model</Code>, <Code>show</Code>, <Code>on:*</Code>), and <Code>animate:*</Code> transitions under strict CSP.
+        </p>
+        <div class="mt-auto pt-4 border-t border-border">
+          <Button Variant="primary" Size="sm" Href="/web/">Open Web UI →</Button>
+        </div>
+      </Card>
+
+      <Card Class="p-6 flex flex-col gap-4 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <Badge Variant="info" Size="sm">/css/</Badge>
+          <span class="text-xs font-mono text-muted">tokens.css</span>
+        </div>
+        <h2 class="text-2xl font-black m-0">KrewireCSS</h2>
+        <p class="text-sm text-muted leading-relaxed m-0">
+          Prefix-free CSS tokens, harmonized light/dark semantic palette, typography scale, 4px/8px spacing grid, proportional button radius formula, and elevation utilities.
+        </p>
+        <div class="mt-auto pt-4 border-t border-border">
+          <Button Variant="secondary" Size="sm" Href="/css/">Open KrewireCSS →</Button>
+        </div>
+      </Card>
+
+      <Card Class="p-6 flex flex-col gap-4 h-full">
+        <div class="flex items-center justify-between gap-2">
+          <Badge Variant="neutral" Size="sm">/tui/</Badge>
+          <span class="text-xs font-mono text-muted">go/tui</span>
+        </div>
+        <h2 class="text-2xl font-black m-0">Terminal UI</h2>
+        <p class="text-sm text-muted leading-relaxed m-0">
+          Pure Go Elm-architecture widgets, ANSI styles, themes, responsive layouts, tables, forms, viewports, and prompts wired through <Code>app/term</Code>.
+        </p>
+        <div class="mt-auto pt-4 border-t border-border">
+          <Button Variant="outline" Size="sm" Href="/tui/">Open Terminal UI →</Button>
+        </div>
+      </Card>
+    </div>
+  </div>
+</section>
+
+<section class="w-full bg-bg py-14">
+  <div class="container">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+      <div>
+        <Badge Variant="secondary" Class="mb-3" Size="sm">Quick Start</Badge>
+        <h2 class="text-2xl sm:text-3xl font-black tracking-tight m-0 mb-3">Ship UI in pure Go</h2>
+        <p class="text-sm text-muted leading-relaxed m-0">
+          Install the library, render components via <Code>components.NewRenderer</Code> or <Code>ssg.Site</Code>, and bundle hashed assets with <Code>krew build</Code>.
+        </p>
+      </div>
+      <CodeWindow title="install.sh">go get pkg.krewire.com/go/ui
+go get pkg.krewire.com/go/tui
+krew lint -strict views/
+krew build --env production</CodeWindow>
+    </div>
+  </div>
+</section>

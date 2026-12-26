@@ -1,0 +1,12 @@
+{
+  "name": "badge",
+  "type": "krewire:ui",
+  "title": "Badge",
+  "files": [
+    {
+      "path": "components/Badge.kiw",
+      "type": "krewire:component",
+      "content": "<span class=\"{{class \"badge\" .Variant \"neutral\" .Size \"md\" .Class}}\" {#if id}id=\"{id}\"{/if} data-component=\"Badge\">\n  {#if dot}<span class=\"badge-dot\" aria-hidden=\"true\"></span>{/if}\n  <span class=\"badge-text\">{#if body}{body}{:else if text}{text}{:else}{label}{/if}</span>\n</span>\n\n<style>\n.badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.35rem;\n  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n  font-weight: 800;\n  border-radius: 999px;\n  border: 1px solid var(--border-subtle, var(--border));\n  box-shadow: var(--shadow-sm, 0 1px 2px 0 rgba(0, 0, 0, 0.04));\n  line-height: 1;\n  white-space: nowrap;\n  letter-spacing: 0.02em;\n}\n.badge-sm { padding: 0.15rem 0.45rem; font-size: 0.7rem; }\n.badge-md { padding: 0.25rem 0.65rem; font-size: 0.78rem; }\n\n.badge-neutral {\n  background: var(--bg-2, #f0ede5);\n  color: var(--fg, #1c1917);\n}\n.badge-primary {\n  background: var(--primary, #10b981);\n  color: var(--primary-content, #1c1917);\n}\n.badge-secondary {\n  background: var(--secondary, #00D1C1);\n  color: var(--secondary-content, #1c1917);\n}\n.badge-accent {\n  background: var(--accent, #FF3B2E);\n  color: #ffffff;\n}\n.badge-success {\n  background: var(--success, #10b981);\n  color: var(--primary-content, #1c1917);\n}\n.badge-warning {\n  background: var(--warning, #ffb703);\n  color: #1c1917;\n}\n.badge-error {\n  background: var(--error, #FF3B2E);\n  color: #ffffff;\n}\n\n.badge-dot {\n  width: 6px;\n  height: 6px;\n  border-radius: 50%;\n  background: currentColor;\n  box-shadow: 0 0 8px currentColor;\n  animation: pulse-ring 2.4s infinite;\n  display: inline-block;\n}\n</style>\n"
+    }
+  ]
+}
