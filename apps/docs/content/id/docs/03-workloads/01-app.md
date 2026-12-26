@@ -90,7 +90,7 @@ import (
 )
 
 // Signature adalah watermark ekosistem yang disematkan saat kompilasi via -ldflags.
-var Signature = "build with krewire"
+var Signature = "Built with Krewire"
 
 func main() {
 	meta, err := config.LoadMetadata("config.yaml")

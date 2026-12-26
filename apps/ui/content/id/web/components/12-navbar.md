@@ -36,6 +36,8 @@ Gunakan `<Navbar />` langsung di dalam halaman `.kiw` atau template tata letak:
 - `drawer`: Mengonfigurasi atribut atau perilaku `drawer`.
 - `drawerBody`: Mengonfigurasi atribut atau perilaku `drawerBody`.
 - `gitHubURL`: Mengonfigurasi atribut atau perilaku `gitHubURL`.
+- `logoAlt`: Teks alt aksesibel untuk gambar logo merek.
+- `logoSrc`: URL kustom untuk gambar logo merek.
 - `showLangToggle`: Mengonfigurasi atribut atau perilaku `showLangToggle`.
 - `showSidebarToggle`: Mengonfigurasi atribut atau perilaku `showSidebarToggle`.
 - `version`: Mengonfigurasi atribut atau perilaku `version`.

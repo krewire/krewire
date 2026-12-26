@@ -90,7 +90,7 @@ import (
 )
 
 // Signature is the ecosystem watermark embedded into the binary at compile time via -ldflags.
-var Signature = "build with krewire"
+var Signature = "Built with Krewire"
 
 func main() {
 	meta, err := config.LoadMetadata("config.yaml")

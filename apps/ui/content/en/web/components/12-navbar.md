@@ -36,6 +36,8 @@ Use `<Navbar />` directly within your `.kiw` page or layout templates:
 - `drawer`: Configures the `drawer` attribute or behavior.
 - `drawerBody`: Configures the `drawerBody` attribute or behavior.
 - `gitHubURL`: Configures the `gitHubURL` attribute or behavior.
+- `logoAlt`: Accessible alt text for the brand logo image.
+- `logoSrc`: Custom URL for the brand logo image.
 - `showLangToggle`: Configures the `showLangToggle` attribute or behavior.
 - `showSidebarToggle`: Configures the `showSidebarToggle` attribute or behavior.
 - `version`: Configures the `version` attribute or behavior.

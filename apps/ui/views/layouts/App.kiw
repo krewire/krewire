@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="light dark">
     <title>{title}</title>
     <meta name="description" content="Official documentation and interactive playground for Krewire Web UI (.kiw), KrewireCSS design tokens, and Terminal UI (tui).">
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-    <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
-    <link rel="icon" href="/favicon-32x32.png?v=2" sizes="32x32" type="image/png">
-    <link rel="icon" href="/favicon-16x16.png?v=2" sizes="16x16" type="image/png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#090C0A">
     <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
     <meta property="og:site_name" content="Krewire UI">
   </head>
   <body class="relative w-full min-w-0 flex flex-col min-h-screen bg-bg text-fg">
-    <Navbar brandName="Krewire" brandBadge="UI" brandHref="/" showSidebarToggle=false showLangToggle=false gitHubURL="https://github.com/krewire/ui" actionHref="https://auth.krewire.com/login" actionLabel="Sign In">
+    <Navbar brandName="Krewire" brandBadge="UI" brandHref="/" logoSrc="/assets/images/krewire-logo.svg" logoAlt="Krewire" showSidebarToggle=false showLangToggle=false gitHubURL="https://github.com/krewire/ui" actionHref="https://auth.krewire.com/login" actionLabel="Sign In">
       <a href="https://krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Home</a>
       <a href="https://docs.krewire.com" class="text-sm font-semibold text-fg px-3 py-1.5 rounded-md hover:bg-subtle hover:text-primary no-underline">Docs</a>
 
@@ -82,7 +82,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-border">
         <div>
           <div class="mb-2.5">
-            <Brand name="Krewire" href="https://krewire.com" hide-badge=true />
+            <Brand name="Krewire" href="https://krewire.com" logoSrc="/assets/images/krewire-logo.svg" logoAlt="Krewire" hide-badge=true />
           </div>
           <p class="text-sm text-muted leading-relaxed m-0">Secure, sustainable, and scalable web platform and developer tools.</p>
         </div>
@@ -115,7 +115,7 @@
         <div class="flex flex-wrap items-center gap-4">
           <a href="https://krewire.com/privacy" class="text-muted hover:text-primary no-underline">Privacy Policy</a>
           <a href="https://krewire.com/terms" class="text-muted hover:text-primary no-underline">Terms &amp; Conditions</a>
-          <span>Built with Krewire Ecosystem</span>
+          <span>Built with Krewire</span>
         </div>
       </div>
     </Footer>
