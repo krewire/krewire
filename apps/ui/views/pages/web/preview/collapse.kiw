@@ -1,0 +1,22 @@
+---
+title: "Collapse preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Collapse" data-pv-axes="state">
+  <div class="pv" data-pv data-state="closed" data-default>
+    <div class="pv-stage">
+      <Collapse title="Show build details" badge="Optional">
+        <p class="text-sm text-muted m-0">Assets are content-hashed automatically during production builds.</p>
+      </Collapse>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Collapse title="Show build details" badge="Optional"&gt;Details…&lt;/Collapse&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="open">
+    <div class="pv-stage">
+      <Collapse title="Show build details" badge="Optional" open=true>
+        <p class="text-sm text-muted m-0">Assets are content-hashed automatically during production builds.</p>
+      </Collapse>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Collapse title="Show build details" badge="Optional" open=true&gt;Details…&lt;/Collapse&gt;</pre>
+  </div>
+</div>

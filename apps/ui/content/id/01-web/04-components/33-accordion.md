@@ -12,6 +12,12 @@ Panel konten lipat buka-tutup dengan aksesibilitas keyboard lengkap.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Accordion" data-slug="accordion"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Accordion />` langsung di dalam halaman `.kiw` atau template tata letak:

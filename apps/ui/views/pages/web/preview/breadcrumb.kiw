@@ -1,0 +1,27 @@
+---
+title: "Breadcrumb preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Breadcrumb" data-pv-axes="depth">
+  <div class="pv" data-pv data-depth="short" data-default>
+    <div class="pv-stage">
+      <Breadcrumb label="Breadcrumb">
+        <li><a class="breadcrumb-item" href="/">Home</a></li>
+        <li><a class="breadcrumb-item" href="/web/">Web UI</a></li>
+        <li><span class="breadcrumb-item is-current" aria-current="page">Breadcrumb</span></li>
+      </Breadcrumb>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Breadcrumb label="Breadcrumb"&gt;&lt;li&gt;&lt;a class="breadcrumb-item" href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;span class="breadcrumb-item is-current"&gt;Breadcrumb&lt;/span&gt;&lt;/li&gt;&lt;/Breadcrumb&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-depth="deep">
+    <div class="pv-stage">
+      <Breadcrumb label="Breadcrumb">
+        <li><a class="breadcrumb-item" href="/">Home</a></li>
+        <li><a class="breadcrumb-item" href="/web/">Web UI</a></li>
+        <li><a class="breadcrumb-item" href="/web/components">Components</a></li>
+        <li><span class="breadcrumb-item is-current" aria-current="page">Breadcrumb</span></li>
+      </Breadcrumb>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Breadcrumb label="Breadcrumb"&gt;…&lt;/Breadcrumb&gt;</pre>
+  </div>
+</div>

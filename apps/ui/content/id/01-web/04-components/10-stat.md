@@ -12,6 +12,12 @@ Kartu metrik indikator kinerja utama (KPI) dengan angka dan indikator tren.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Stat" data-slug="stat"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Stat />` langsung di dalam halaman `.kiw` atau template tata letak:

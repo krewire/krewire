@@ -1,0 +1,24 @@
+---
+title: "Stat preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Stat" data-pv-axes="trend">
+  <div class="pv" data-pv data-trend="up" data-default>
+    <div class="pv-stage">
+      <Stat label="Deployments" value="1,429" change="+18.4%" trend="up" positive=true subtitle="Last 30 days" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Stat label="Deployments" value="1,429" change="+18.4%" trend="up" positive=true subtitle="Last 30 days" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-trend="down">
+    <div class="pv-stage">
+      <Stat label="Error rate" value="0.4%" change="-0.2%" trend="down" negative=true subtitle="Last 24 hours" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Stat label="Error rate" value="0.4%" change="-0.2%" trend="down" negative=true subtitle="Last 24 hours" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-trend="plain">
+    <div class="pv-stage">
+      <Stat label="Latency" value="12" unit="ms" subtitle="p95 response time" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Stat label="Latency" value="12" unit="ms" subtitle="p95 response time" /&gt;</pre>
+  </div>
+</div>

@@ -12,6 +12,12 @@ Expandable and collapsible content panels with keyboard accessibility.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Accordion" data-slug="accordion"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Accordion />` directly within your `.kiw` page or layout templates:

@@ -12,6 +12,12 @@ Bilah navigasi halaman dengan tombol sebelum, sesudah, dan tautan angka.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Pagination" data-slug="pagination"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Pagination />` langsung di dalam halaman `.kiw` atau template tata letak:

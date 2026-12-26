@@ -12,6 +12,12 @@ Page navigation bar with previous, next, and numbered page links.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Pagination" data-slug="pagination"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Pagination />` directly within your `.kiw` page or layout templates:

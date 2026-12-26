@@ -12,6 +12,12 @@ Navigasi jejak hierarkis yang menunjukkan lokasi halaman saat ini.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Breadcrumb" data-slug="breadcrumb"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Breadcrumb />` langsung di dalam halaman `.kiw` atau template tata letak:

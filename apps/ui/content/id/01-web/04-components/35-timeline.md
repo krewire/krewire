@@ -12,6 +12,12 @@ Garis waktu kronologis vertikal untuk jejak aktivitas dan riwayat peristiwa.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Timeline" data-slug="timeline"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Timeline />` langsung di dalam halaman `.kiw` atau template tata letak:

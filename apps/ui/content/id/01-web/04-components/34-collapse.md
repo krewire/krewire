@@ -12,6 +12,12 @@ Kontainer lipat tunggal untuk menampilkan atau menyembunyikan konten.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Collapse" data-slug="collapse"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Collapse />` langsung di dalam halaman `.kiw` atau template tata letak:

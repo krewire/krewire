@@ -1,0 +1,24 @@
+---
+title: "Pagination preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Pagination" data-pv-axes="state">
+  <div class="pv" data-pv data-state="middle" data-default>
+    <div class="pv-stage">
+      <Pagination currentPage=2 totalPages=5 hasPrev=true hasNext=true prevUrl="?page=1" nextUrl="?page=3" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Pagination currentPage=2 totalPages=5 hasPrev=true hasNext=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="first">
+    <div class="pv-stage">
+      <Pagination currentPage=1 totalPages=5 hasPrev=false hasNext=true nextUrl="?page=2" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Pagination currentPage=1 totalPages=5 hasPrev=false hasNext=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="last">
+    <div class="pv-stage">
+      <Pagination currentPage=5 totalPages=5 hasPrev=true hasNext=false prevUrl="?page=4" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Pagination currentPage=5 totalPages=5 hasPrev=true hasNext=false /&gt;</pre>
+  </div>
+</div>

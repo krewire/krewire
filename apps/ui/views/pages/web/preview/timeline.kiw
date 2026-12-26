@@ -1,0 +1,29 @@
+---
+title: "Timeline preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Timeline" data-pv-axes="state">
+  <div class="pv" data-pv data-state="default" data-default>
+    <div class="pv-stage">
+      <Timeline>
+        <div class="timeline-item">
+          <div class="timeline-line"></div>
+          <div class="timeline-dot">●</div>
+          <div class="timeline-content">
+            <div class="timeline-head"><span class="timeline-title">Build completed</span><span class="timeline-date">2m ago</span></div>
+            <p class="text-xs text-muted m-0">Compiled CSS and hashed static assets.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-line"></div>
+          <div class="timeline-dot">●</div>
+          <div class="timeline-content">
+            <div class="timeline-head"><span class="timeline-title">Deployed to production</span><span class="timeline-date">just now</span></div>
+            <p class="text-xs text-muted m-0">Health checks passed across all replicas.</p>
+          </div>
+        </div>
+      </Timeline>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Timeline&gt;…&lt;/Timeline&gt;</pre>
+  </div>
+</div>

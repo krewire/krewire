@@ -1,0 +1,31 @@
+---
+title: "Table preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Table" data-pv-axes="variant">
+  <div class="pv" data-pv data-variant="default" data-default>
+    <div class="pv-stage">
+      <Table hover=true>
+        <thead><tr><th>Service</th><th>Status</th><th>Port</th></tr></thead>
+        <tbody>
+          <tr><td>web</td><td>Healthy</td><td>8090</td></tr>
+          <tr><td>api</td><td>Healthy</td><td>18090</td></tr>
+        </tbody>
+      </Table>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Table hover=true&gt;&lt;thead&gt;…&lt;/thead&gt;&lt;tbody&gt;…&lt;/tbody&gt;&lt;/Table&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="striped">
+    <div class="pv-stage">
+      <Table striped=true bordered=true hover=true>
+        <thead><tr><th>Service</th><th>Status</th><th>Port</th></tr></thead>
+        <tbody>
+          <tr><td>web</td><td>Healthy</td><td>8090</td></tr>
+          <tr><td>api</td><td>Healthy</td><td>18090</td></tr>
+          <tr><td>worker</td><td>Healthy</td><td>8091</td></tr>
+        </tbody>
+      </Table>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Table striped=true bordered=true hover=true&gt;&lt;thead&gt;…&lt;/thead&gt;&lt;tbody&gt;…&lt;/tbody&gt;&lt;/Table&gt;</pre>
+  </div>
+</div>

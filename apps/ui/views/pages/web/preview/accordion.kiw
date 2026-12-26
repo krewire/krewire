@@ -1,0 +1,21 @@
+---
+title: "Accordion preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Accordion" data-pv-axes="state">
+  <div class="pv" data-pv data-state="default" data-default>
+    <div class="pv-stage">
+      <Accordion>
+        <details class="accordion-item" open>
+          <summary class="accordion-header"><span class="accordion-title">Zero runtime dependencies</span></summary>
+          <div class="accordion-body"><div class="accordion-content">Built with native HTML details/summary for full keyboard support.</div></div>
+        </details>
+        <details class="accordion-item">
+          <summary class="accordion-header"><span class="accordion-title">Light and dark themes</span></summary>
+          <div class="accordion-body"><div class="accordion-content">Inherits Emerald-Carbon CSS variables automatically.</div></div>
+        </details>
+      </Accordion>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Accordion&gt;&lt;details class="accordion-item" open&gt;&lt;summary class="accordion-header"&gt;Title&lt;/summary&gt;&lt;div class="accordion-body"&gt;Content&lt;/div&gt;&lt;/details&gt;&lt;/Accordion&gt;</pre>
+  </div>
+</div>

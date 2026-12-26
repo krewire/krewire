@@ -12,6 +12,12 @@ Key performance indicator card with numeric metrics and trend indicators.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Stat" data-slug="stat"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Stat />` directly within your `.kiw` page or layout templates:

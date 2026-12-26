@@ -12,6 +12,12 @@ Responsive data table with striped, bordered, and hover highlight states.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Table" data-slug="table"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Table />` directly within your `.kiw` page or layout templates:

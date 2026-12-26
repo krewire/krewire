@@ -12,6 +12,12 @@ Hierarchical navigation trail indicating current page location.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Breadcrumb" data-slug="breadcrumb"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Breadcrumb />` directly within your `.kiw` page or layout templates:

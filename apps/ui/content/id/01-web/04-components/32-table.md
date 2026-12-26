@@ -12,6 +12,12 @@ Tabel data responsif dengan gaya bergaris, bingkai, dan sorot baris.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Table" data-slug="table"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Table />` langsung di dalam halaman `.kiw` atau template tata letak:

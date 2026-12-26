@@ -12,6 +12,12 @@ Chronological vertical activity and event timeline.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Timeline" data-slug="timeline"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Timeline />` directly within your `.kiw` page or layout templates:

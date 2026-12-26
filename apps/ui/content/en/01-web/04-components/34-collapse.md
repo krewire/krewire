@@ -12,6 +12,12 @@ Collapsible single-panel container for toggling visibility.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Collapse" data-slug="collapse"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Collapse />` directly within your `.kiw` page or layout templates:
