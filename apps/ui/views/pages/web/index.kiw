@@ -138,17 +138,17 @@ layout: App
           </Alert>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0" animate:onscroll.once="false" show="showCards" animate:enter="fade-in" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
-            <Card Class="h-full"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0">Opacity transition · 0ms delay</p></Card>
+          <div animate:onscroll="fade-in" animate:onscroll.duration="500" animate:delay="0" animate:repeat animate:repeat.delay="1400" show="showCards" animate:enter="fade-in" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0">Opacity loop · 0ms delay</p></Card>
           </div>
-          <div animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80" animate:onscroll.once="false" show="showCards" animate:enter="zoom-in-95" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
-            <Card Class="h-full"><Badge Variant="info" Size="sm">zoom-in</Badge><p class="text-xs text-muted m-0">Scale reveal · 80ms delay</p></Card>
+          <div animate:onscroll="zoom-in" animate:onscroll.duration="500" animate:delay="180" animate:repeat animate:repeat.delay="1400" show="showCards" animate:enter="zoom-in-95" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="info" Size="sm">zoom-in</Badge><p class="text-xs text-muted m-0">Scale loop · 180ms delay</p></Card>
           </div>
-          <div animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160" animate:onscroll.once="false" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
-            <Card Class="h-full"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0">Translate from left · 160ms delay</p></Card>
+          <div animate:onscroll="slide-left" animate:onscroll.duration="500" animate:delay="360" animate:repeat animate:repeat.delay="1400" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0">Slide from left · 360ms delay</p></Card>
           </div>
-          <div animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240" animate:onscroll.once="false" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
-            <Card Class="h-full"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0">Translate from right · 240ms delay</p></Card>
+          <div animate:onscroll="slide-right" animate:onscroll.duration="500" animate:delay="540" animate:repeat animate:repeat.delay="1400" show="showCards" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200">
+            <Card Class="h-full"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0">Slide from right · 540ms delay</p></Card>
           </div>
         </div>
       </section>

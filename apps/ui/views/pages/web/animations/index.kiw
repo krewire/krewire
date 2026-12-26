@@ -90,9 +90,9 @@ layout: App
               <span text="showFade ? 'Hide' : 'Replay'">Hide</span>
             </button>
           </div>
-          <div class="min-h-14 flex items-center" animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0" animate:onscroll.once="false">
+          <div class="min-h-14 flex items-center" animate:onscroll="fade-in" animate:onscroll.duration="500" animate:delay="0" animate:repeat animate:repeat.delay="1400">
             <div show="showCards && showFade" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
-              Opacity <Code>0 → 1</Code> · <Code>0ms</Code> delay
+              Opacity <Code>0 → 1</Code> · <Code>animate:delay="0"</Code> · <Code>animate:repeat</Code>
             </div>
           </div>
         </Card>
@@ -104,9 +104,9 @@ layout: App
               <span text="showZoom ? 'Hide' : 'Replay'">Hide</span>
             </button>
           </div>
-          <div class="min-h-14 flex items-center" animate:onscroll="zoom-in" animate:onscroll.duration="450" animate:onscroll.delay="80" animate:onscroll.once="false">
+          <div class="min-h-14 flex items-center" animate:onscroll="zoom-in" animate:onscroll.duration="500" animate:delay="180" animate:repeat animate:repeat.delay="1400">
             <div show="showCards && showZoom" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
-              Scale <Code>0.96 → 1</Code> · <Code>80ms</Code> delay
+              Scale <Code>0.96 → 1</Code> · <Code>animate:delay="180"</Code> · <Code>animate:repeat</Code>
             </div>
           </div>
         </Card>
@@ -118,9 +118,9 @@ layout: App
               <span text="showLeft ? 'Hide' : 'Replay'">Hide</span>
             </button>
           </div>
-          <div class="min-h-14 flex items-center" animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160" animate:onscroll.once="false">
+          <div class="min-h-14 flex items-center" animate:onscroll="slide-left" animate:onscroll.duration="500" animate:delay="360" animate:repeat animate:repeat.delay="1400">
             <div show="showCards && showLeft" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
-              TranslateX <Code>-20px → 0</Code> · <Code>160ms</Code> delay
+              TranslateX <Code>-20px → 0</Code> · <Code>animate:delay="360"</Code> · <Code>animate:repeat</Code>
             </div>
           </div>
         </Card>
@@ -132,9 +132,9 @@ layout: App
               <span text="showRight ? 'Hide' : 'Replay'">Hide</span>
             </button>
           </div>
-          <div class="min-h-14 flex items-center" animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240" animate:onscroll.once="false">
+          <div class="min-h-14 flex items-center" animate:onscroll="slide-right" animate:onscroll.duration="500" animate:delay="540" animate:repeat animate:repeat.delay="1400">
             <div show="showCards && showRight" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">
-              TranslateX <Code>20px → 0</Code> · <Code>240ms</Code> delay
+              TranslateX <Code>20px → 0</Code> · <Code>animate:delay="540"</Code> · <Code>animate:repeat</Code>
             </div>
           </div>
         </Card>
@@ -145,12 +145,15 @@ layout: App
       </Alert>
 
       <CodeWindow title="scroll-reveal.html">&lt;div animate:onscroll="zoom-in"
-     animate:onscroll.duration="450"
-     animate:onscroll.delay="80"
-     animate:onscroll.threshold="0.1"
-     animate:onscroll.once="false"&gt;
-  &lt;Card&gt;Reveals when scrolled into view&lt;/Card&gt;
-&lt;/div&gt;</CodeWindow>
+     animate:onscroll.duration="500"
+     animate:delay="180"
+     animate:repeat
+     animate:repeat.delay="1400"&gt;
+  &lt;Card&gt;Loops continuously after initial delay&lt;/Card&gt;
+&lt;/div&gt;
+
+&lt;!-- Repeat a fixed number of times --&gt;
+&lt;div animate:onscroll="fade-in" animate:delay="200" animate:repeat="3"&gt;...&lt;/div&gt;</CodeWindow>
     </section>
 
     <section id="keyframes" class="scroll-mt-20 flex flex-col gap-5">
@@ -227,7 +230,10 @@ layout: App
             <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.duration</td><td class="p-3 font-mono text-xs">550</td><td class="p-3 text-xs text-muted">Scroll-reveal transition duration in milliseconds.</td></tr>
             <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.delay</td><td class="p-3 font-mono text-xs">0</td><td class="p-3 text-xs text-muted">Stagger delay before revealing when intersecting (ms).</td></tr>
             <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.threshold</td><td class="p-3 font-mono text-xs">0.08</td><td class="p-3 text-xs text-muted">Intersection ratio (0–1) required to trigger reveal.</td></tr>
-            <tr><td class="p-3 font-mono text-xs font-bold">animate:onscroll.once</td><td class="p-3 font-mono text-xs">true</td><td class="p-3 text-xs text-muted">Set to <Code>false</Code> to replay exit/enter when scrolling back.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:onscroll.once</td><td class="p-3 font-mono text-xs">true</td><td class="p-3 text-xs text-muted">Set to <Code>false</Code> to replay exit/enter when scrolling back.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:delay</td><td class="p-3 font-mono text-xs">0</td><td class="p-3 text-xs text-muted">Shared delay in milliseconds before enter, leave, or scroll-reveal starts.</td></tr>
+            <tr class="border-b border-border"><td class="p-3 font-mono text-xs font-bold">animate:repeat</td><td class="p-3 font-mono text-xs">false</td><td class="p-3 text-xs text-muted">Loop animation continuously (<Code>animate:repeat</Code> / <Code>"true"</Code> / <Code>"infinite"</Code>) or for a fixed count (<Code>"3"</Code>).</td></tr>
+            <tr><td class="p-3 font-mono text-xs font-bold">animate:repeat.delay</td><td class="p-3 font-mono text-xs">delay / 1200</td><td class="p-3 text-xs text-muted">Pause duration (ms) between repeat cycles.</td></tr>
           </tbody>
         </table>
       </Card>
