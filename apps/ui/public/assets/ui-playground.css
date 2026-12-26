@@ -251,3 +251,62 @@
   white-space: pre;
 }
 .cpv-fallback { margin: 0; font-size: 0.85rem; color: var(--fg-muted, #64748b); }
+
+/* ── Live Preview iframe (/web/preview/<slug>) ─────────────────────────────── */
+html:has(body.pv-body),
+body.pv-body {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  color: var(--fg, #0B1F3B);
+}
+.pv-main {
+  padding: 1.25rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv-grid {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv {
+  display: none !important;
+  width: 100%;
+}
+.pv.is-active {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+html:not(.pv-ready) .pv[data-default] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.pv-usage {
+  display: none !important;
+}
+.pv-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 120px;
+  box-sizing: border-box;
+}
+.pv-stage > [data-component="Card"],
+.pv-stage > [data-component="Alert"],
+.pv-stage > [data-component="Input"],
+.pv-stage > [data-component="Tabs"] {
+  flex: 1 1 100%;
+  max-width: 32rem;
+}

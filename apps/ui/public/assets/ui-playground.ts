@@ -313,8 +313,10 @@
     function resize() {
       var doc = docOf();
       if (!doc || !doc.body) return;
-      var h = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
-      frame.style.height = Math.max(h, 110) + 'px';
+      var stage = doc.querySelector('.pv.is-active .pv-stage') || doc.querySelector('.pv-main');
+      var h = stage ? Math.ceil(stage.getBoundingClientRect().height + 40) : Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+      if (slug === 'modal') h = Math.max(h, 300);
+      frame.style.height = Math.max(h, 160) + 'px';
     }
 
     function render() {
