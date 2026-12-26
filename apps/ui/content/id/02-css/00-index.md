@@ -1,10 +1,15 @@
 ---
 title: "KrewireCSS"
-description: "Token desain semantik, skala tipografi, grid jarak, radius proporsional, dan kelas utilitas di github.com/krewire/ui/css."
+description: "Dokumentasi lengkap KrewireCSS: API kompilator, token desain, tema terang/gelap, utilitas tata letak, tipografi, border, animasi, dan kelas semantik."
 ---
 
 # KrewireCSS
 
-Token desain dan utilitas CSS tanpa dependensi yang dikompilasi otomatis oleh `krew build`, dengan polaritas tema terang dan gelap yang konsisten.
+Token desain, utilitas JIT, dan kelas komponen semantik CSS tanpa dependensi dan tanpa prefix yang dikompilasi langsung di Go lewat `github.com/krewire/ui/css`.
 
-- [**2.1 Ringkasan Token & Utilitas**](/id/css/overview) — Token warna semantik Emerald-Carbon, skala tipografi, grid 4px/8px, radius tombol proporsional, elevasi, dan scrollbar blok kode.
+- [**2.1 Ringkasan & Kompilator**](/id/css/overview) — Arsitektur, API kompilator Go, opsi, dan purging CSS.
+- [**2.2 Token & Tema**](/id/css/tokens-and-themes) — Palet terang & gelap Emerald-Carbon, permukaan, token glass, dan skala z-index.
+- [**2.3 Tata Letak & Jarak**](/id/css/layout-and-spacing) — Flexbox, Grid, breakpoint responsif, container, dan grid 4px/8px.
+- [**2.4 Tipografi & Warna**](/id/css/typography-and-colors) — Stack font, skala tipografi, bobot, leading, tracking, utilitas warna, dan nilai arbitrer.
+- [**2.5 Border, Efek & Gerak**](/id/css/borders-effects-and-motion) — Radius proporsional, bayangan, glassmorphism, keyframe, token gerak, dan scrollbar kode.
+- [**2.6 Kelas Semantik**](/id/css/semantic-classes) — `.btn` (12 varian, `xs`–`xl`), `.badge`, `.alert`, `.card`, `.form-*`, `.table`, `.navbar`, `.sidebar`, dan `.drawer`.

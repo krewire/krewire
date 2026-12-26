@@ -1,55 +1,55 @@
 ---
-title: "Ringkasan Token & Utilitas"
-description: "Referensi token semantik Emerald-Carbon KrewireCSS, skala tipografi, grid jarak 4px/8px, radius proporsional, dan utilitas elevasi."
+title: "Ringkasan & Kompilator"
+description: "Kompilasi, purge, dan resolusi utilitas KrewireCSS secara programatis di Go menggunakan github.com/krewire/ui/css."
 date: "2026-12-27"
 ---
 
-# Ringkasan Token & Utilitas
+# Ringkasan & Kompilator
 
 Jalur impor: `github.com/krewire/ui/css`
 
-KrewireCSS mendefinisikan CSS custom properties dan kelas utilitas tunggal yang dikompilasi otomatis oleh `krew build`, dengan polaritas tema terang dan gelap yang konsisten.
+KrewireCSS adalah mesin CSS tanpa CGO yang memindai template dan sumber Go, menghasilkan hanya utilitas yang dipakai, lalu membundel token desain, reset, keyframe, dan kelas komponen semantik menjadi satu stylesheet.
 
 ---
 
-## Token Warna Semantik
+## Mulai Cepat
 
-| Token | Terang | Gelap | Konten (Terang / Gelap) |
-| --- | --- | --- | --- |
-| `--primary` | `#39D353` | `#39D353` | `#06130B` / `#06130B` |
-| `--secondary` | `#FFFFFF` | `#121915` | `#111613` / `#F2F5F3` |
-| `--accent` | `#15803D` | `#22C55E` | `#FFFFFF` / `#06130B` |
-| `--success` | `#22C55E` | `#39D353` | `#052E16` / `#06130B` |
-| `--info` | `#0EA5E9` | `#38BDF8` | `#FFFFFF` / `#082F49` |
-| `--warning` | `#F59E0B` | `#FBBF24` | `#1C1917` / `#1C1917` |
-| `--error` | `#F43F5E` | `#FB7185` | `#FFFFFF` / `#1F0A10` |
+```go
+package main
 
----
+import (
+	"fmt"
+	"log"
 
-## Tipografi, Jarak & Grid
+	"github.com/krewire/ui/css"
+)
 
-- **Skala**: `text-xs`, `text-sm`, `text-base` (`0.90625rem`), `text-2xl`, `text-4xl`, `text-5xl`.
-- **Monospace**: `font-mono` (`--ui-font-mono`) dengan `tabular-nums`.
-- **Jarak**: grid 4px/8px (`--ui-space-1` hingga `--ui-space-24`).
-- **Grid**: `grid`, `grid-cols-1..4`, prefix responsif (`sm:`, `md:`, `lg:`, `xl:`), dan `gap-*`.
-
----
-
-## Radius Sudut Proporsional
-
-```css
---btn-radius: clamp(
-  6px,
-  calc((var(--btn-pad-y) * 2 + var(--btn-font) * var(--btn-lh)) * 0.24),
-  12px
-);
+func main() {
+	sheet, err := css.CompileDir("./views")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(sheet)
+}
 ```
 
+Saat dibangun lewat `krew build`, KrewireCSS otomatis dikompilasi dan diberi content-hash.
+
 ---
 
-## Elevasi & Scrollbar
+## API yang Diekspor
 
-- Bayangan ambient: `shadow-sm`, `shadow-md`, `shadow-lg`, serta `backdrop-blur-md`.
-- Scrollbar pada blok kode (`pre`, `.chapter pre`, `.code`, `.code-window-pre`, `.terminal`, `.cpv-code-pre`) disembunyikan secara default tetapi tetap dapat digulir.
+| Fungsi / Tipe | Fungsi |
+| --- | --- |
+| `css.Compile(root, opts...)` | Memindai direktori proyek dan mengembalikan stylesheet terkompilasi. |
+| `css.CompileDir(dir, opts...)` | Alias kompilasi direktori yang mengembalikan string CSS dan error. |
+| `css.CompileClasses(classes, opts...)` | Menghasilkan CSS langsung dari daftar nama kelas eksplisit. |
+| `css.NewCompiler(opts...)` | Membuat `*Compiler` yang dapat digunakan ulang (`GenerateCSS`, `CompileDir`, `CompileSource`). |
+| `css.PurgeCSS(sheet, used)` | Menghapus selector yang tidak terpakai dari string CSS. |
+| `css.ResolveJITUtility(cls, prefix)` | Meresolusi satu utilitas, modifier opasitas, atau nilai arbitrer menjadi aturan CSS. |
+| `css.DetectMissingClasses(classes, sheet)` | Melaporkan kelas yang belum ada di stylesheet terkompilasi. |
 
-Untuk pratinjau visual langsung, kunjungi [Referensi KrewireCSS](/css/).
+### Opsi Kompilator
+
+- `css.WithAllSemantic(true)` — menyertakan semua kelas komponen semantik meskipun tidak terdeteksi langsung.
+- `css.WithPrefix("kui-")` — menambahkan prefix opsional untuk widget tersemat atau halaman multi-framework.

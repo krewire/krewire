@@ -1,57 +1,55 @@
 ---
-title: "Tokens & Utilities Overview"
-description: "Reference for KrewireCSS Emerald-Carbon semantic tokens, typography scale, 4px/8px spacing grid, proportional radius, and elevation utilities."
+title: "Overview & Compiler"
+description: "Compile, purge, and resolve KrewireCSS utilities programmatically in Go using github.com/krewire/ui/css."
 date: "2026-12-27"
 ---
 
-# Tokens & Utilities Overview
+# Overview & Compiler
 
 Import path: `github.com/krewire/ui/css`
 
-KrewireCSS defines single-source CSS custom properties and utility classes compiled automatically by `krew build`, with consistent light and dark theme polarity.
+KrewireCSS is a zero-CGO CSS engine that scans templates and Go source files, generates only the utilities your project uses, and bundles design tokens, resets, keyframes, and semantic component styles into a single stylesheet.
 
 ---
 
-## Semantic Color Tokens
+## Quick Start
 
-| Token | Light | Dark | Content (Light / Dark) |
-| --- | --- | --- | --- |
-| `--primary` | `#39D353` | `#39D353` | `#06130B` / `#06130B` |
-| `--secondary` | `#FFFFFF` | `#121915` | `#111613` / `#F2F5F3` |
-| `--accent` | `#15803D` | `#22C55E` | `#FFFFFF` / `#06130B` |
-| `--success` | `#22C55E` | `#39D353` | `#052E16` / `#06130B` |
-| `--info` | `#0EA5E9` | `#38BDF8` | `#FFFFFF` / `#082F49` |
-| `--warning` | `#F59E0B` | `#FBBF24` | `#1C1917` / `#1C1917` |
-| `--error` | `#F43F5E` | `#FB7185` | `#FFFFFF` / `#1F0A10` |
+```go
+package main
 
----
+import (
+	"fmt"
+	"log"
 
-## Typography, Spacing & Grid
+	"github.com/krewire/ui/css"
+)
 
-- **Scale**: `text-xs`, `text-sm`, `text-base` (`0.90625rem`), `text-2xl`, `text-4xl`, `text-5xl`.
-- **Monospace**: `font-mono` (`--ui-font-mono`) with `tabular-nums`.
-- **Spacing**: 4px/8px scale (`--ui-space-1` through `--ui-space-24`).
-- **Grid**: `grid`, `grid-cols-1..4`, responsive prefixes (`sm:`, `md:`, `lg:`, `xl:`), and `gap-*`.
-
----
-
-## Proportional Border Radius
-
-Buttons compute their corner radius proportionally from padding, font size, and line height:
-
-```css
---btn-radius: clamp(
-  6px,
-  calc((var(--btn-pad-y) * 2 + var(--btn-font) * var(--btn-lh)) * 0.24),
-  12px
-);
+func main() {
+	sheet, err := css.CompileDir("./views")
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(sheet)
+}
 ```
 
+When building with `krew build`, KrewireCSS compiles and content-hashes the stylesheet automatically.
+
 ---
 
-## Elevation & Scrollbar Behavior
+## Exported API
 
-- Ambient shadows: `shadow-sm`, `shadow-md`, `shadow-lg`, and `backdrop-blur-md`.
-- Scrollbars on code blocks (`pre`, `.chapter pre`, `.code`, `.code-window-pre`, `.terminal`, `.cpv-code-pre`) are hidden by default while remaining scrollable.
+| Function / Type | Purpose |
+| --- | --- |
+| `css.Compile(root, opts...)` | Scans a project directory and returns the compiled stylesheet. |
+| `css.CompileDir(dir, opts...)` | Alias for directory compilation returning CSS string and error. |
+| `css.CompileClasses(classes, opts...)` | Generates CSS directly from an explicit slice of class names. |
+| `css.NewCompiler(opts...)` | Creates a reusable `*Compiler` (`GenerateCSS`, `CompileDir`, `CompileSource`). |
+| `css.PurgeCSS(sheet, used)` | Strips unused selectors from a compiled CSS string. |
+| `css.ResolveJITUtility(cls, prefix)` | Resolves a single utility, opacity modifier, or arbitrary value into a CSS rule. |
+| `css.DetectMissingClasses(classes, sheet)` | Reports classes missing from a compiled stylesheet. |
 
-For live visual swatches, visit [KrewireCSS Reference](/css/).
+### Compiler Options
+
+- `css.WithAllSemantic(true)` — includes all semantic component classes even when not directly scanned.
+- `css.WithPrefix("kui-")` — adds an optional class prefix for embedded widgets or multi-framework pages.
