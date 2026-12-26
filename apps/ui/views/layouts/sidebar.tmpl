@@ -43,7 +43,21 @@
         </div>
         <div class="toc-subs">
           {{range .Subs}}
+            {{if .HasSubs}}
+            <div class="toc-group toc-subgroup{{if .Open}} open{{end}}" data-subgroup>
+              <div class="toc-parent-row">
+                <a href="{{.Link}}" class="toc-sub{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+                <button class="toc-toggle" aria-expanded="{{if .Open}}true{{else}}false{{end}}" aria-label="Toggle submenu for {{.Title}}">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+              </div>
+              <div class="toc-subs">
+                {{range .Subs}}<a href="{{.Link}}" class="toc-sub nested{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>{{end}}
+              </div>
+            </div>
+            {{else}}
             <a href="{{.Link}}" class="toc-sub{{if .Active}} active{{end}}"><span class="num">{{.Label}}</span> <span class="toc-text">{{.Title}}</span></a>
+            {{end}}
           {{end}}
         </div>
       </div>
