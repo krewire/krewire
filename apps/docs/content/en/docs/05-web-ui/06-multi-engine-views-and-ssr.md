@@ -19,6 +19,7 @@ Applications built on `pkg.krewire.com/go/app` decouple domain logic from presen
 | `kiw` | `.kiw` | `app.KiwRenderer` | Native server-side HTML rendering with automatic CSRF token injection |
 | `go` | `.go` | `app.GoUIRenderer` | Declarative Go UI component trees (`pkg.krewire.com/go/ui/node`) |
 | `md` | `.md`, `.markdown` | `app.MarkdownRenderer` | Sanitized Markdown-to-HTML rendering (`pkg.krewire.com/go/web/markdown`) |
+| `tui` | `.tui`, `.term` | `app.TUIRenderer` | Terminal screen and command output rendering (`pkg.krewire.com/go/tui`) |
 | `vue` | `.vue` | `app.IslandRenderer` | SSR adapter when attached, else `<krewire-island data-engine="vue">` envelope |
 | `jsx` | `.jsx` | `app.IslandRenderer` | SSR adapter when attached, else `<krewire-island data-engine="jsx">` envelope |
 | `tsx` | `.tsx` | `app.IslandRenderer` | SSR adapter when attached, else `<krewire-island data-engine="tsx">` envelope |
@@ -101,3 +102,40 @@ a.OnPhaseChange(func(prev, next app.AppPhase) {
     a.Log().Info("phase changed", "from", prev, "to", next)
 })
 ```
+
+---
+
+## 5. Platform-Agnostic Targets & Runners
+
+The same `app.New(cfg)` runtime, container, provider registration, plugin hooks, and `AppPhase` lifecycle power web, terminal/CLI, background services, desktop, native, mobile, and IoT applications. Only the active `Runner` changes:
+
+| Target | Constant | Typical Runner |
+| :--- | :--- | :--- |
+| Web HTTP | `app.TargetWeb` | `a.DefaultHTTPRunner()` |
+| Terminal / CLI | `app.TargetCLI` | `appterm.Kernel.NewRunner()` or `app.RunnerFor(app.TargetCLI, ...)` |
+| Service / Daemon | `app.TargetService` | `a.DefaultHTTPRunner()` or custom service loop |
+| Background Worker | `app.TargetWorker` | `a.AddWorker(...)` with worker runner |
+| Desktop / Native / Mobile / IoT | `app.TargetDesktop`, `app.TargetNative`, `app.TargetMobile`, `app.TargetIoT` | `app.RunnerFor(target, name, fn)` |
+
+```go
+a := app.New(app.Config{
+    Name:   "my-cli",
+    Target: string(app.TargetCLI),
+})
+a.UseRunner(app.RunnerFor(app.TargetCLI, "my-cli", func(ctx context.Context, reg service.Registry) error {
+    // Execute terminal commands or TUI views via pkg.krewire.com/go/app/term
+    return nil
+}))
+```
+
+Note that `APP_KEY` enforcement applies to `app.TargetWeb` applications (for sessions and CSRF protection), while CLI and read-only service targets run without requiring session secrets.
+
+---
+
+## 6. Runtime Adapter Boundaries
+
+Use standalone library packages directly when you only need a single capability, and compose them through `pkg.krewire.com/go/app/*` when building a full application:
+
+- **View presentation:** `pkg.krewire.com/go/ui` provides `.kiw` parsing, JIT CSS, and component primitives; `pkg.krewire.com/go/app/view` integrates them with the application view lifecycle and SSR registry.
+- **Terminal / CLI:** `pkg.krewire.com/go/tui` provides terminal routing, prompts, and full-screen widgets; `pkg.krewire.com/go/app/term` adapts them to the application kernel and runner contract.
+- **Project scaffolding:** Run `krew new`, `krew init`, and `krew make` from the `krew` developer CLI to generate new applications and domain slices.

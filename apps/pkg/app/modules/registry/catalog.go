@@ -20,7 +20,7 @@ func DefaultPackages(domain string) []registry.Package {
 		{Lang: "go", Name: "ui", Version: "v0.5.0", ImportPath: domain + "/go/ui", RepoURL: goRepo, Description: ".kiw components, JIT CSS engine, node/dsl/form/panel/widget, TS transpiler."},
 		{Lang: "go", Name: "tui", Version: "v0.5.0", ImportPath: domain + "/go/tui", RepoURL: goRepo, Description: "Terminal UI framework, full-screen engine, prompts, and ANSI utilities."},
 		{Lang: "go", Name: "testing", Version: "v0.5.0", ImportPath: domain + "/go/testing", RepoURL: goRepo, Description: "BDD assertions, browser, gotest, HTTP, mutate, perturb, quarantine, synctime, UI."},
-		{Lang: "go", Name: "app", Version: "v0.5.0", ImportPath: domain + "/go/app", RepoURL: goRepo, Description: "Composite application runtime: container, config, HTTP error handler, logging, data, UI, TUI, worker."},
+		{Lang: "go", Name: "app", Version: "v0.5.0", ImportPath: domain + "/go/app", RepoURL: goRepo, Description: "Platform-agnostic composite application runtime: AppPhase, container, config, kernel, runners, providers, plugins, events, data, view, term, worker."},
 		{Lang: "go", Name: "ai", Version: "v0.5.0", ImportPath: domain + "/go/ai", RepoURL: goRepo, Description: "Core LLM interfaces, memory, persona, providers, SDLC workflow, and tools."},
 		{Lang: "go", Name: "mcp", Version: "v0.5.0", ImportPath: domain + "/go/mcp", RepoURL: goRepo, Description: "Model Context Protocol server and client helpers."},
 		{Lang: "go", Name: "async", Version: "v0.5.0", ImportPath: domain + "/go/async", RepoURL: goRepo, Description: "Bus, lock, worker, feature flags, process, queue, resilience, schedule, workflow."},

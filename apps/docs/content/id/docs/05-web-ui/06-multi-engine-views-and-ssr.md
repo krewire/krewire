@@ -19,6 +19,7 @@ Aplikasi berbasis `pkg.krewire.com/go/app` memisahkan logika domain dari mesin r
 | `kiw` | `.kiw` | `app.KiwRenderer` | Server-side HTML native dengan injeksi token CSRF otomatis |
 | `go` | `.go` | `app.GoUIRenderer` | Tree komponen Go deklaratif (`pkg.krewire.com/go/ui/node`) |
 | `md` | `.md`, `.markdown` | `app.MarkdownRenderer` | Rendering Markdown-ke-HTML ter-sanitasi (`pkg.krewire.com/go/web/markdown`) |
+| `tui` | `.tui`, `.term` | `app.TUIRenderer` | Rendering layar terminal dan output perintah (`pkg.krewire.com/go/tui`) |
 | `vue` | `.vue` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="vue">` |
 | `jsx` | `.jsx` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="jsx">` |
 | `tsx` | `.tsx` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="tsx">` |
@@ -101,3 +102,40 @@ a.OnPhaseChange(func(prev, next app.AppPhase) {
     a.Log().Info("phase changed", "from", prev, "to", next)
 })
 ```
+
+---
+
+## 5. Target & Runner Agnostik Platform
+
+Runtime `app.New(cfg)`, container, registrasi provider, hook plugin, dan siklus hidup `AppPhase` yang sama dapat menjalankan aplikasi web, terminal/CLI, layanan latar belakang, desktop, native, mobile, hingga IoT. Hanya `Runner` aktif yang berbeda:
+
+| Target | Konstanta | Runner Umum |
+| :--- | :--- | :--- |
+| Web HTTP | `app.TargetWeb` | `a.DefaultHTTPRunner()` |
+| Terminal / CLI | `app.TargetCLI` | `appterm.Kernel.NewRunner()` atau `app.RunnerFor(app.TargetCLI, ...)` |
+| Layanan / Daemon | `app.TargetService` | `a.DefaultHTTPRunner()` atau loop layanan kustom |
+| Worker Latar Belakang | `app.TargetWorker` | `a.AddWorker(...)` dengan worker runner |
+| Desktop / Native / Mobile / IoT | `app.TargetDesktop`, `app.TargetNative`, `app.TargetMobile`, `app.TargetIoT` | `app.RunnerFor(target, name, fn)` |
+
+```go
+a := app.New(app.Config{
+    Name:   "my-cli",
+    Target: string(app.TargetCLI),
+})
+a.UseRunner(app.RunnerFor(app.TargetCLI, "my-cli", func(ctx context.Context, reg service.Registry) error {
+    // Jalankan perintah terminal atau view TUI melalui pkg.krewire.com/go/app/term
+    return nil
+}))
+```
+
+Kewajiban `APP_KEY` berlaku untuk aplikasi `app.TargetWeb` (untuk sesi dan proteksi CSRF), sedangkan target CLI dan layanan read-only dapat berjalan tanpa rahasia sesi.
+
+---
+
+## 6. Batas Adapter Runtime
+
+Gunakan paket pustaka mandiri secara langsung bila Anda hanya memerlukan satu kapabilitas, dan komposisikan melalui `pkg.krewire.com/go/app/*` saat membangun aplikasi penuh:
+
+- **Presentasi view:** `pkg.krewire.com/go/ui` menyediakan parsing `.kiw`, JIT CSS, dan primitif komponen; `pkg.krewire.com/go/app/view` mengintegrasikannya dengan siklus hidup view dan registri SSR aplikasi.
+- **Terminal / CLI:** `pkg.krewire.com/go/tui` menyediakan routing terminal, prompt, dan widget layar penuh; `pkg.krewire.com/go/app/term` mengadaptasinya ke kontrak kernel dan runner aplikasi.
+- **Scaffolding proyek:** Jalankan `krew new`, `krew init`, dan `krew make` melalui CLI pengembang `krew` untuk membuat aplikasi dan modul domain baru.
