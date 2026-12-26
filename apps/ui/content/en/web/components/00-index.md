@@ -1,10 +1,10 @@
 ---
-title: "UI Components Catalog"
-description: "Comprehensive reference catalog for all 66 Krewire UI Code Garden / Modern Single-File Components (.kiw)."
+title: "Components"
+description: "Reference catalog for Krewire UI single-file .kiw components with live previews and props."
 date: "2026-11-09"
 ---
 
-# Krewire UI Components Catalog
+# Components
 
 Welcome to the **Krewire UI (`kui`) Components Catalog**.
 

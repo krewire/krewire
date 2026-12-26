@@ -4,7 +4,7 @@ description: "Interactive terminal user interfaces, Elm/Bubble Tea architecture,
 date: "2026-10-25"
 ---
 
-# Terminal UI Toolkit (`tui`)
+# Terminal UI Toolkit
 
 Import path: `github.com/krewire/ui/tui`
 

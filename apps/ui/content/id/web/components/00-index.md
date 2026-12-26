@@ -4,7 +4,7 @@ description: "Katalog referensi komprehensif untuk seluruh 66 Single-File Compon
 date: "2026-11-09"
 ---
 
-# Katalog Komponen Krewire UI
+# Komponen
 
 Selamat datang di **Katalog Komponen Krewire UI (`kui`)**.
 

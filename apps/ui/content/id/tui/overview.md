@@ -4,7 +4,7 @@ description: "Antarmuka pengguna terminal interaktif, arsitektur Elm/Bubble Tea,
 date: "2026-10-25"
 ---
 
-# Toolkit Terminal UI (`tui`)
+# Toolkit Terminal UI
 
 Jalur impor: `github.com/krewire/ui/tui`
 
