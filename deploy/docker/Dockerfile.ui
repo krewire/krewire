@@ -11,8 +11,8 @@ FROM nginx:alpine
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY krewire/deploy/docker/nginx.ui.conf /etc/nginx/conf.d/ui.conf
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/prod /usr/share/nginx/html
-COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/en/web/components /usr/share/nginx/html/web/components
-COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/en/web/overview.html /usr/share/nginx/html/web/overview.html
-COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/en/tui/overview.html /usr/share/nginx/html/tui/overview.html
+COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/web/components /usr/share/nginx/html/web/components
+COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/web/overview.html /usr/share/nginx/html/web/overview.html
+COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/tui/overview.html /usr/share/nginx/html/tui/overview.html
 COPY --from=builder /workspace/krewire/apps/ui/.krewire/build/id /usr/share/nginx/html/id
 EXPOSE 80
