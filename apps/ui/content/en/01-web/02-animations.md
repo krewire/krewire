@@ -14,8 +14,27 @@ Krewire Web UI provides declarative enter/leave transitions, scroll-triggered re
 
 Pair `show` with `animate:enter` and `animate:leave` to smoothly animate visibility changes:
 
+<div class="card" data="{ showEnter: true }">
+<div class="card-body">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<span class="badge badge-primary">Live Preview</span>
+<button type="button" class="btn btn-primary btn-sm" on:click="showEnter = !showEnter"><span text="showEnter ? 'Hide panel' : 'Show panel'">Hide panel</span></button>
+</div>
+<div class="min-h-20">
+<div show="showEnter" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220">
+<div class="alert alert-info">
+<div class="alert-content">
+<div class="alert-title">Transition panel</div>
+<div class="alert-message">Applies <code>.enter-from</code> → <code>.enter-to</code> on show and <code>.leave-from</code> → <code>.leave-to</code> on hide.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
 ```html
-<button type="button" class="btn btn-primary btn-sm" @click="open = !open">
+<button type="button" class="btn btn-primary btn-sm" on:click="open = !open">
   Toggle panel
 </button>
 
@@ -34,7 +53,32 @@ On show, KrewireTS applies `.enter-from` → `.enter-to`. On hide, it applies `.
 
 ## Scroll Reveal, Delay & Repeat
 
-Attach `animate:onscroll` directly to a real DOM element (such as `<div>` or `<section>` wrapping a `<Card>`):
+Attach `animate:onscroll` directly to a real DOM element (such as `<div>` or `<section>` wrapping a `<Card>`). Each card below loops automatically after its stagger delay:
+
+<div class="flex flex-col gap-4" data="{ showCards: true, showFade: true, showZoom: true, showLeft: true, showRight: true }">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<span class="badge badge-info">IntersectionObserver · animate:repeat</span>
+<button type="button" class="btn btn-outline btn-sm" on:click="showCards = !showCards"><span text="showCards ? 'Hide all' : 'Show all'">Hide all</span></button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="card"><div class="card-body">
+<div class="flex items-center justify-between gap-2"><span class="badge badge-neutral">fade-in</span><button type="button" class="btn btn-ghost btn-xs" on:click="showFade = !showFade"><span text="showFade ? 'Hide' : 'Replay'">Hide</span></button></div>
+<div class="min-h-14 flex items-center" animate:onscroll="fade-in" animate:onscroll.duration="500" animate:delay="0" animate:repeat animate:repeat.delay="1400"><div show="showCards && showFade" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">Opacity <code>0 → 1</code> · delay <code>0ms</code> · repeat</div></div>
+</div></div>
+<div class="card"><div class="card-body">
+<div class="flex items-center justify-between gap-2"><span class="badge badge-info">zoom-in</span><button type="button" class="btn btn-ghost btn-xs" on:click="showZoom = !showZoom"><span text="showZoom ? 'Hide' : 'Replay'">Hide</span></button></div>
+<div class="min-h-14 flex items-center" animate:onscroll="zoom-in" animate:onscroll.duration="500" animate:delay="180" animate:repeat animate:repeat.delay="1400"><div show="showCards && showZoom" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">Scale <code>0.96 → 1</code> · delay <code>180ms</code> · repeat</div></div>
+</div></div>
+<div class="card"><div class="card-body">
+<div class="flex items-center justify-between gap-2"><span class="badge badge-warning">slide-left</span><button type="button" class="btn btn-ghost btn-xs" on:click="showLeft = !showLeft"><span text="showLeft ? 'Hide' : 'Replay'">Hide</span></button></div>
+<div class="min-h-14 flex items-center" animate:onscroll="slide-left" animate:onscroll.duration="500" animate:delay="360" animate:repeat animate:repeat.delay="1400"><div show="showCards && showLeft" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">TranslateX <code>-20px → 0</code> · delay <code>360ms</code> · repeat</div></div>
+</div></div>
+<div class="card"><div class="card-body">
+<div class="flex items-center justify-between gap-2"><span class="badge badge-success">slide-right</span><button type="button" class="btn btn-ghost btn-xs" on:click="showRight = !showRight"><span text="showRight ? 'Hide' : 'Replay'">Hide</span></button></div>
+<div class="min-h-14 flex items-center" animate:onscroll="slide-right" animate:onscroll.duration="500" animate:delay="540" animate:repeat animate:repeat.delay="1400"><div show="showCards && showRight" animate:enter="enter" animate:enter.duration="450" animate:leave="leave" animate:leave.duration="200" class="w-full p-3 rounded-lg bg-bg-2 border border-border text-xs">TranslateX <code>20px → 0</code> · delay <code>540ms</code> · repeat</div></div>
+</div></div>
+</div>
+</div>
 
 ```html
 <div animate:onscroll="zoom-in"
