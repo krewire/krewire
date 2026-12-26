@@ -126,7 +126,7 @@ layout: Base
 Simpan. Terminal mencatat `site rebuilt successfully` dan peramban menampilkan judul yang baru.
 
 - Blok di antara baris `---` adalah **frontmatter**: `title` tersedia sebagai `{{.Title}}`, `layout: Base` memilih `views/layouts/Base.kiw`.
-- `<Badge … />` adalah komponen dari **Krewire UI** — 102 komponen bawaan tersedia di setiap situs tanpa perlu menginstal apa pun. Jelajahi semuanya di [katalog UI](/id/ui/components).
+- `<Badge … />` adalah komponen dari **Krewire UI** — 105 komponen bawaan tersedia di setiap situs tanpa perlu menginstal apa pun. Jelajahi semuanya di [katalog UI](/id/ui/components).
 - Blok `<style>` bersifat **scoped**: aturannya hanya berlaku untuk markup halaman ini.
 
 ---

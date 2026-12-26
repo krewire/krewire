@@ -13,7 +13,7 @@ Selamat datang di **Dokumentasi Krewire**.
 Alih-alih menggabungkan semuanya ke satu paket monolitik, Krewire menyediakan **pustaka satu tujuan yang dapat dikomposisikan** dan dibangun bersih dengan `CGO_ENABLED=0`:
 
 - **Web & Docs:** template `.kiw`, SSR, routing radix, dan dokumentasi Markdown (`krew build --target book`).
-- **UI Library:** 102 komponen `.kiw`, CSS modular tanpa prefix dengan glassmorphism, dan modul browser TypeScript murni.
+- **UI Library:** 105 komponen `.kiw`, CSS modular tanpa prefix dengan glassmorphism, dan modul browser TypeScript murni.
 - **App & Data:** container dependensi, konfigurasi bertipe, ORM & migrasi (`sqlite`, `postgres`, `mysql`), cache (`redis`), search, dan storage.
 - **TUI, Testing & AI:** antarmuka terminal reaktif (`go/tui`), harness pengujian (`go/app/testkit`, `@krewire/test`), serta perkakas MCP/AI (`krew mcp`).
 
@@ -119,7 +119,7 @@ Semua komponen di bawah sudah diimplementasikan dan menjalankan portal Krewire (
 | :--- | :--- | :--- |
 | **Pustaka Go (16 modul)** | `pkg.krewire.com/go/*` (`ai`, `api`, `app`, `async`, `cloud`, `core`, `data`, `devtools`, `mcp`, `messaging`, `observability`, `runtime`, `security`, `tui`, `ui`, `web`) | `go.mod` independen per modul; impor hanya yang dipakai. |
 | **Paket TypeScript (9)** | `@krewire/*` (`ai`, `app`, `core`, `mcp`, `security`, `test`, `tui`, `ui`, `web`) | Reaktivitas browser, behavior DOM, dan integrasi JS/TS. |
-| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | 102 komponen `.kiw`, CSS tanpa prefix (`go/ui/styles/src/`), token glassmorphism, dan modul browser `.ts` murni (`go/ui/ts/embedded/`). |
+| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | 105 komponen `.kiw`, CSS tanpa prefix (`go/ui/styles/src/`), token glassmorphism, dan modul browser `.ts` murni (`go/ui/ts/embedded/`). |
 | **Docs & Situs Statis** | `pkg.krewire.com/go/web/docs` + `krew build --target book` | Bab Markdown dwibahasa (142 EN + 142 ID), indeks pencarian, manifest navigasi, progres belajar, dan *content-hash* SHA-256 otomatis (`?v=<hash>`). |
 | **Data & Storage** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`, `file`) | Driver yang bisa ditukar di balik satu alur query dan migrasi (`krew migrate`, `krew seed`). |
 | **CLI Tunggal** | `krew` | `new`, `init`, `dev`, `build`, `bundle`, `serve`, `run`, `test`, `verify`, `vet`, `fmt`, `migrate`, `seed`, `deploy`, `worker`, `gateway`, `mcp`, `compact`, `doctor`, `release`, `auth`. |

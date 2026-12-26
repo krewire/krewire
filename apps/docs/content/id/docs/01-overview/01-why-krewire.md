@@ -42,7 +42,7 @@ Setiap kemampuan berikut sudah diimplementasikan dan dipakai langsung di portal 
 | :--- | :--- | :--- |
 | **Dokumentasi & Buku Statis** | `krew build --target book` (`pkg.krewire.com/go/web/docs`) | Bab Markdown, i18n dwibahasa, indeks pencarian, manifest navigasi, progres belajar, dan *content-hash* otomatis SHA-256 (`?v=<hash>`). |
 | **Situs Statis & SSR** | `krew build` (`pkg.krewire.com/go/web/http`, `router`, `server`) | Template `.kiw`, *server-side rendering*, routing radix, dan bundling aset statis via `krew bundle`. |
-| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **102 komponen `.kiw`**, token CSS modular & glassmorphism (`go/ui/styles/src/`), serta modul browser TypeScript murni (`go/ui/ts/embedded/`). |
+| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **105 komponen `.kiw`**, token CSS modular & glassmorphism (`go/ui/styles/src/`), serta modul browser TypeScript murni (`go/ui/ts/embedded/`). |
 | **Runtime Aplikasi** | `pkg.krewire.com/go/app` + `@krewire/app` | Container dependensi, konfigurasi bertipe, wiring HTTP/data/mail/worker, utilitas keamanan, dan scaffolding. |
 | **Database & ORM** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`) | Satu alur query & migrasi (`krew migrate`, `krew seed`) dengan driver database dan cache yang dapat ditukar. |
 | **TUI Library** | `pkg.krewire.com/go/tui` + `@krewire/tui` | Komponen terminal reaktif dan prompt CLI. |

@@ -31,7 +31,7 @@ Menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) dengan template `.kiw`, 
 
 - **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
 - **Persistensi:** `pkg.krewire.com/go/data` dengan driver yang bisa ditukar (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
-- **UI Library:** 102 komponen `.kiw` (`pkg.krewire.com/go/ui/components`) dengan CSS tanpa prefix dan token glassmorphism.
+- **UI Library:** 105 komponen `.kiw` (`pkg.krewire.com/go/ui/components`) dengan CSS tanpa prefix dan token glassmorphism.
 - **CLI Database:** `krew migrate` dan `krew seed`.
 
 ```bash
