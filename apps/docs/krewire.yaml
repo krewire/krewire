@@ -1,8 +1,6 @@
 title: Krewire Documentation
 description: Official bilingual documentation for the Krewire ecosystem.
 base: /
-book:
-  mode: docs
 input: content/en/docs
 output: .krewire/build
 i18n:
