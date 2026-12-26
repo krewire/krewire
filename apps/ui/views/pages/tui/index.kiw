@@ -1,6 +1,6 @@
 ---
 title: "Terminal UI — Krewire UI"
-description: "Documentation for Krewire Terminal UI (github.com/krewire/ui/tui) — ANSI styles, themes, layouts, prompts, and interactive widgets."
+description: "Documentation for Krewire Terminal UI (github.com/krewire/ui/tui) — output modes, prompts, feedback helpers, display components, ANSI styling, and full-screen engine."
 layout: App
 ---
 
@@ -8,67 +8,115 @@ layout: App
   <Sidebar title="Terminal UI">
     <div class="flex flex-col gap-5 text-sm">
       <nav class="flex flex-col gap-1" aria-label="Terminal UI sections">
-        <a href="#architecture" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Architecture</a>
-        <a href="#widgets" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Widgets</a>
+        <a href="#packages" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Packages</a>
+        <a href="#modes" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Output Modes</a>
+        <a href="#components" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Components</a>
+        <a href="#guides" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Documentation</a>
         <a href="#example" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Quick Example</a>
       </nav>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
         <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Web UI →</a>
-        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
         <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
+        <a href="/tui/overview" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Full TUI Docs →</a>
       </div>
     </div>
   </Sidebar>
 
   <div class="flex flex-col gap-12 min-w-0">
       <header class="pb-8 border-b border-border">
-        <Badge Variant="neutral" Size="sm" Class="mb-3">ui.krewire.com/tui/</Badge>
+        <Badge Variant="neutral" Size="sm" Class="mb-3">Pure Go · Zero-CGO</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Terminal UI</h1>
         <p class="text-base text-muted leading-relaxed m-0 max-w-2xl">
-          Zero-CGO Go terminal toolkit (<Code>github.com/krewire/ui/tui</Code>) paired with the platform-agnostic <Code>pkg.krewire.com/go/app/term</Code> runner.
+          Zero-CGO Go terminal toolkit (<Code>github.com/krewire/ui/tui</Code>) for universal CLI output modes, prompts, feedback messages, display components, ANSI/TrueColor styling, and a full-screen cell engine.
         </p>
       </header>
 
-      <section id="architecture" class="scroll-mt-20 flex flex-col gap-4">
-        <h2 class="text-2xl font-black tracking-tight m-0">Architecture</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <section id="packages" class="scroll-mt-20 flex flex-col gap-4">
+        <h2 class="text-2xl font-black tracking-tight m-0">Package Structure</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card Class="p-5 flex flex-col gap-2">
-            <Badge Variant="primary" Size="sm">1. App Kernel</Badge>
-            <h3 class="text-base font-bold m-0">app.New()</h3>
-            <p class="text-xs text-muted m-0">Shared lifecycle, config, container, events, and root error handling.</p>
+            <Badge Variant="primary" Size="sm">core</Badge>
+            <h3 class="text-base font-bold m-0">ui/tui/core</h3>
+            <p class="text-xs text-muted m-0">App/Command model, help, Suggest, Env, JSON Result, and universal output modes.</p>
           </Card>
           <Card Class="p-5 flex flex-col gap-2">
-            <Badge Variant="info" Size="sm">2. Term Runner</Badge>
-            <h3 class="text-base font-bold m-0">app/term</h3>
-            <p class="text-xs text-muted m-0">CLI commands, flags, signals, TTY detection, and structured output modes.</p>
+            <Badge Variant="info" Size="sm">prompt</Badge>
+            <h3 class="text-base font-bold m-0">ui/tui/core/prompt</h3>
+            <p class="text-xs text-muted m-0">Info, Warning, Success, Error, Confirm, Text, Select, Spinner, Table, Cards, BarChart.</p>
           </Card>
           <Card Class="p-5 flex flex-col gap-2">
-            <Badge Variant="success" Size="sm">3. TUI Widgets</Badge>
-            <h3 class="text-base font-bold m-0">ui/tui</h3>
-            <p class="text-xs text-muted m-0">ANSI styles, borders, tables, spinners, prompts, viewports, and themes.</p>
+            <Badge Variant="success" Size="sm">term</Badge>
+            <h3 class="text-base font-bold m-0">ui/tui/term</h3>
+            <p class="text-xs text-muted m-0">ANSI/TrueColor Paint, Sanitize, TTY detection, wrapping, sparklines, and graphics.</p>
+          </Card>
+          <Card Class="p-5 flex flex-col gap-2">
+            <Badge Variant="neutral" Size="sm">screen</Badge>
+            <h3 class="text-base font-bold m-0">ui/tui/screen</h3>
+            <p class="text-xs text-muted m-0">Double-buffered alt-screen engine with DrawBox, DrawProgressBar, and mouse/key events.</p>
           </Card>
         </div>
       </section>
 
-      <section id="widgets" class="scroll-mt-20 flex flex-col gap-4">
-        <h2 class="text-2xl font-black tracking-tight m-0">Core Widgets &amp; Capabilities</h2>
+      <section id="modes" class="scroll-mt-20 flex flex-col gap-4">
+        <h2 class="text-2xl font-black tracking-tight m-0">Universal Output Modes</h2>
+        <p class="text-sm text-muted m-0 max-w-2xl">
+          Defined in <Code>github.com/krewire/ui/tui/core</Code> and consumed by <Code>pkg.krewire.com/go/app/term</Code> and the <Code>krew</Code> CLI. Precedence: <Code>json &gt; compact &gt; agent &gt; ui &gt; plain &gt; colored</Code>.
+        </p>
+        <Card Class="p-0 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
+                <th class="p-3">Flag</th>
+                <th class="p-3">Constant</th>
+                <th class="p-3">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-xs">--colored</td><td class="p-3 font-mono text-xs">ModeColored</td><td class="p-3 text-xs text-muted">Default styled ANSI/Unicode terminal output</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-xs">--plain</td><td class="p-3 font-mono text-xs">ModePlain</td><td class="p-3 text-xs text-muted">Unstyled plain text without ANSI escapes or box borders</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-xs">--ui</td><td class="p-3 font-mono text-xs">ModeUI</td><td class="p-3 text-xs text-muted">Full-screen interactive terminal UI mode</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-xs">--json</td><td class="p-3 font-mono text-xs">ModeJSON</td><td class="p-3 text-xs text-muted">Deterministic machine-readable JSON on stdout</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-mono text-xs">--agent</td><td class="p-3 font-mono text-xs">ModeAgent</td><td class="p-3 text-xs text-muted">Compact deterministic output for automated agents</td></tr>
+              <tr><td class="p-3 font-mono text-xs">--compact</td><td class="p-3 font-mono text-xs">ModeCompact</td><td class="p-3 text-xs text-muted">Concise low-noise output for humans and automated tools</td></tr>
+            </tbody>
+          </table>
+        </Card>
+      </section>
+
+      <section id="components" class="scroll-mt-20 flex flex-col gap-4">
+        <h2 class="text-2xl font-black tracking-tight m-0">Components &amp; Helpers</h2>
         <Card Class="p-0 overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-border text-left text-xs uppercase tracking-wider text-muted">
                 <th class="p-3">Category</th>
-                <th class="p-3">Components</th>
-                <th class="p-3">Use Case</th>
+                <th class="p-3">APIs</th>
+                <th class="p-3">Package</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="border-b border-border"><td class="p-3 font-bold">Layout</td><td class="p-3 font-mono text-xs">Box, Stack, Grid, Viewport</td><td class="p-3 text-xs text-muted">Borders, padding, responsive splits, scrollable panes</td></tr>
-              <tr class="border-b border-border"><td class="p-3 font-bold">Data Display</td><td class="p-3 font-mono text-xs">Table, List, Stat, Badge</td><td class="p-3 text-xs text-muted">Structured command output and live dashboards</td></tr>
-              <tr class="border-b border-border"><td class="p-3 font-bold">Feedback</td><td class="p-3 font-mono text-xs">Spinner, Progress, Alert</td><td class="p-3 text-xs text-muted">Long-running builds, migrations, and status reporting</td></tr>
-              <tr><td class="p-3 font-bold">Input</td><td class="p-3 font-mono text-xs">Prompt, Select, Confirm, TextInput</td><td class="p-3 text-xs text-muted">Interactive CLI wizards with keyboard navigation</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">Feedback</td><td class="p-3 font-mono text-xs">Info, Warning, Warn, Success, Error, StatusBadge</td><td class="p-3 font-mono text-xs text-muted">ui/tui/core/prompt</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">Banners</td><td class="p-3 font-mono text-xs">Intro, Outro, Note, Divider</td><td class="p-3 font-mono text-xs text-muted">ui/tui/core/prompt</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">Prompts</td><td class="p-3 font-mono text-xs">Text, Password, Confirm, Select, MultiSelect, Spinner, Progress</td><td class="p-3 font-mono text-xs text-muted">ui/tui/core/prompt</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">Display</td><td class="p-3 font-mono text-xs">Badge, Cards, KeyValues, BarChart, Panel, Table, StyledTable</td><td class="p-3 font-mono text-xs text-muted">ui/tui/core/prompt</td></tr>
+              <tr class="border-b border-border"><td class="p-3 font-bold">Styling &amp; Media</td><td class="p-3 font-mono text-xs">Paint, PaintRGB, Sanitize, PillBadge, GradientText, Sparkline, BrailleCanvas</td><td class="p-3 font-mono text-xs text-muted">ui/tui/term</td></tr>
+              <tr><td class="p-3 font-bold">Full-Screen</td><td class="p-3 font-mono text-xs">Screen, Cell, DrawBox, DrawText, DrawProgressBar, ReadEvent</td><td class="p-3 font-mono text-xs text-muted">ui/tui/screen</td></tr>
             </tbody>
           </table>
         </Card>
+      </section>
+
+      <section id="guides" class="scroll-mt-20 flex flex-col gap-4">
+        <h2 class="text-2xl font-black tracking-tight m-0">Documentation</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="/tui/overview" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Overview</h3><p class="text-xs text-muted m-0">Package structure and quick start example.</p></Card></a>
+          <a href="/tui/output-modes" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Output Modes</h3><p class="text-xs text-muted m-0">--colored, --plain, --ui, --json, --agent, --compact.</p></Card></a>
+          <a href="/tui/prompts-and-feedback" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Prompts &amp; Feedback</h3><p class="text-xs text-muted m-0">Info, Warning, Success, Error, Confirm, Select, Spinner.</p></Card></a>
+          <a href="/tui/display-components" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Display Components</h3><p class="text-xs text-muted m-0">Badge, Cards, KeyValues, BarChart, Panel, Table.</p></Card></a>
+          <a href="/tui/terminal-and-styling" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Terminal &amp; Styling</h3><p class="text-xs text-muted m-0">ANSI/TrueColor, Sanitize, wrapping, and graphics.</p></Card></a>
+          <a href="/tui/screen-engine" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">Screen Engine</h3><p class="text-xs text-muted m-0">Double-buffered alt-screen canvas and input events.</p></Card></a>
+          <a href="/tui/cli-app-model" class="no-underline text-fg"><Card Class="p-5 h-full flex flex-col gap-1.5 hover:border-primary"><h3 class="text-sm font-bold m-0">CLI App Model</h3><p class="text-xs text-muted m-0">App, Command, help groups, Suggest, and Env.</p></Card></a>
+        </div>
       </section>
 
       <section id="example" class="scroll-mt-20 flex flex-col gap-4">
@@ -76,20 +124,23 @@ layout: App
         <CodeWindow title="cmd/cli/main.go">package main
 
 import (
-    "pkg.krewire.com/go/app"
-    "pkg.krewire.com/go/app/term"
-    "github.com/krewire/ui/tui"
+    "flag"
+    "os"
+
+    tui "github.com/krewire/ui/tui/core"
+    "github.com/krewire/ui/tui/core/prompt"
 )
 
 func main() &#123;
-    a := app.New(app.WithName("mycli"))
-    r := term.NewRunner(
-        term.Command("status", "Show service status", func(ctx *term.Context) error &#123;
-            tui.Println(tui.Badge("healthy", tui.VariantSuccess))
-            return nil
-        &#125;),
-    )
-    a.Run(r)
+    app := tui.NewApp("mycli", "1.0.0")
+    app.Command(tui.NewCommand("status", "Show service status", tui.RegisterOutputFlags, func(fs *flag.FlagSet) tui.ExitCode &#123;
+        mode := tui.ResolveOutputMode(fs)
+        p := &amp;prompt.IO&#123;Out: os.Stdout, Plain: mode == tui.ModePlain&#125;
+        p.Info("Checking services...")
+        p.Success("All services healthy.")
+        return tui.ExitCodeSuccess
+    &#125;))
+    os.Exit(int(app.Run(os.Args[1:])))
 &#125;</CodeWindow>
       </section>
   </div>
