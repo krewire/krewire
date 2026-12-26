@@ -4,24 +4,23 @@ description: "Documentation for Krewire Terminal UI (github.com/krewire/ui/tui) 
 layout: App
 ---
 
-<div class="container py-8">
-  <div class="grid grid-cols-1 lg:grid-cols-[14rem_minmax(0,1fr)] gap-8 items-start">
-    <aside class="lg:sticky lg:top-20 flex flex-col gap-5 text-sm">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Terminal UI</div>
-        <nav class="flex flex-col gap-1" aria-label="Terminal UI sections">
-          <a href="#architecture" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Architecture</a>
-          <a href="#widgets" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Widgets</a>
-          <a href="#example" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Quick Example</a>
-        </nav>
-      </div>
+<div class="container layout">
+  <Sidebar title="Terminal UI">
+    <div class="flex flex-col gap-5 text-sm">
+      <nav class="flex flex-col gap-1" aria-label="Terminal UI sections">
+        <a href="#architecture" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Architecture</a>
+        <a href="#widgets" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Widgets</a>
+        <a href="#example" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Quick Example</a>
+      </nav>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
         <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Web UI →</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
         <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
       </div>
-    </aside>
+    </div>
+  </Sidebar>
 
-    <div class="flex flex-col gap-12 min-w-0">
+  <div class="flex flex-col gap-12 min-w-0">
       <header class="pb-8 border-b border-border">
         <Badge Variant="neutral" Size="sm" Class="mb-3">ui.krewire.com/tui/</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Terminal UI</h1>
@@ -93,6 +92,5 @@ func main() &#123;
     a.Run(r)
 &#125;</CodeWindow>
       </section>
-    </div>
   </div>
 </div>

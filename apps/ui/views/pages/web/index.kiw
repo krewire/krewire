@@ -4,17 +4,14 @@ description: "Interactive playground, reactive directives, animate:* transitions
 layout: App
 ---
 
-<div class="container py-8" data="{ tab: 0, count: 1, name: 'Krewire', showPanel: true, role: 'builder', agreed: true, filter: 'all' }">
-  <div class="grid grid-cols-1 lg:grid-cols-[14rem_minmax(0,1fr)] gap-8 items-start">
-    <aside class="lg:sticky lg:top-20 flex flex-col gap-5 text-sm">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Web UI</div>
-        <nav class="flex flex-col gap-1" aria-label="Web UI sections">
-          <a href="#reactivity" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Reactivity Lab</a>
-          <a href="#animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Animations</a>
-          <a href="#dsl" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">DSL Syntax</a>
-        </nav>
-      </div>
+<div class="container layout" data="{ tab: 0, count: 1, name: 'Krewire', showPanel: true, role: 'builder', agreed: true, filter: 'all' }">
+  <Sidebar title="Web UI">
+    <div class="flex flex-col gap-5 text-sm">
+      <nav class="flex flex-col gap-1" aria-label="Web UI sections">
+        <a href="#reactivity" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Reactivity Lab</a>
+        <a href="#animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Animations</a>
+        <a href="#dsl" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">DSL Syntax</a>
+      </nav>
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">Components</div>
         <nav class="flex flex-col gap-1" aria-label="Components">
@@ -32,9 +29,10 @@ layout: App
         <a href="/css/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">KrewireCSS →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
-    </aside>
+    </div>
+  </Sidebar>
 
-    <div class="flex flex-col gap-12 min-w-0">
+  <div class="flex flex-col gap-12 min-w-0">
       <header class="pb-8 border-b border-border">
         <Badge Variant="primary" Size="sm" Class="mb-3">ui.krewire.com/web/</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">Krewire Web UI</h1>
@@ -153,6 +151,5 @@ rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;
         <ComponentPreview name="Tabs" slug="tabs" docs="/web/components/tabs" description="Accessible tab list with keyboard navigation." />
         <ComponentPreview name="Alert" slug="alert" docs="/web/components/alert" description="Inline feedback banner for info, success, warning, and error messages." />
       </section>
-    </div>
   </div>
 </div>

@@ -4,26 +4,25 @@ description: "Reference for KrewireCSS semantic color tokens, typography scale, 
 layout: App
 ---
 
-<div class="container py-8">
-  <div class="grid grid-cols-1 lg:grid-cols-[14rem_minmax(0,1fr)] gap-8 items-start">
-    <aside class="lg:sticky lg:top-20 flex flex-col gap-5 text-sm">
-      <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">KrewireCSS</div>
-        <nav class="flex flex-col gap-1" aria-label="KrewireCSS sections">
-          <a href="#colors" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Semantic Colors</a>
-          <a href="#typography" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Typography</a>
-          <a href="#spacing" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Spacing &amp; Grid</a>
-          <a href="#radius" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Border Radius</a>
-          <a href="#elevation" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Elevation &amp; Glass</a>
-        </nav>
-      </div>
+<div class="container layout">
+  <Sidebar title="KrewireCSS">
+    <div class="flex flex-col gap-5 text-sm">
+      <nav class="flex flex-col gap-1" aria-label="KrewireCSS sections">
+        <a href="#colors" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Semantic Colors</a>
+        <a href="#typography" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Typography</a>
+        <a href="#spacing" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Spacing &amp; Grid</a>
+        <a href="#radius" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Border Radius</a>
+        <a href="#elevation" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Elevation &amp; Glass</a>
+      </nav>
       <div class="pt-4 border-t border-border flex flex-col gap-1 text-xs">
         <a href="/web/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Web UI →</a>
+        <a href="/web/components/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-primary font-semibold">Component Docs →</a>
         <a href="/tui/" class="px-2.5 py-1 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">Terminal UI →</a>
       </div>
-    </aside>
+    </div>
+  </Sidebar>
 
-    <div class="flex flex-col gap-12 min-w-0">
+  <div class="flex flex-col gap-12 min-w-0">
       <header class="pb-8 border-b border-border">
         <Badge Variant="info" Size="sm" Class="mb-3">ui.krewire.com/css/</Badge>
         <h1 class="text-3xl sm:text-4xl font-black tracking-tight m-0 mb-3">KrewireCSS</h1>
@@ -119,6 +118,5 @@ layout: App
           <Card Class="p-6 backdrop-blur-md text-center">backdrop-blur-md</Card>
         </div>
       </section>
-    </div>
   </div>
 </div>
