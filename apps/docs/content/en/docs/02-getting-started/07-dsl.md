@@ -160,7 +160,7 @@ To collapse verbose conditional modifier blocks inside class attributes without 
 
 ```html
 <!-- Composes base token + conditional modifiers + trailing class props -->
-<a href="{href}" class="{{class "btn" .Variant "primary" .Size "md" .Class}}">
+<a href="{href}" class="{class("btn", variant: "primary", size: "md", class)}">
   {body}
 </a>
 ```
@@ -168,19 +168,19 @@ To collapse verbose conditional modifier blocks inside class attributes without 
 The `class` helper automatically handles prefix resolution (e.g. `btn-primary`, `btn-md`), falls back to defaults when props are empty or omitted, collapses whitespace, and returns a plain string so standard `html/template` attribute-context escaping is strictly preserved.
 
 #### Layout Content Injection
-In layout components (`layouts/*.kiw`), the page's rendered body is injected using the `{{.Content}}` directive:
+In layout components (`layouts/*.kiw`), the page's rendered body is injected using the `{content}` directive:
 
 ```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>{{.Title}}</title>
+  <title>{title}</title>
 </head>
 <body>
   <header><Header /></header>
   <main id="main">
-    {{.Content}}
+    {content}
   </main>
   <footer><Footer /></footer>
 </body>
@@ -207,7 +207,7 @@ Components can be instantiated dynamically inside any page, layout, or component
 <Alert Type="warning" Message="System update in progress" />
 ```
 
-The equivalent Go template helper is `{{component "ComponentName" .}}`; both forms produce the exact same component tree.
+Use PascalCase component tags (e.g., `<ComponentName />`) for all child components.
 
 ### 4.1 Compound Components (Dotted Notation)
 
@@ -445,7 +445,7 @@ Krewire provides built-in template helper functions:
 | Helper | Syntax | Description |
 | :--- | :--- | :--- |
 | Component tags | `<Name />` | Renders a child component using JSX-like syntax. |
-| `component` | `{{component "Name" .}}` | Compatible template-helper form for rendering a child component with context or dict props. |
+| `<ComponentName />` | `<Button variant="primary" />` | Renders a child component with typed attributes and optional slots. |
 | `url` | `{url('docs', '/start')}` / `{url('/about')}` | Resolves external URLs, base-path-aware local paths, or configured service URLs (`<SERVICE>_URL`, `APP_URL`, `APP_BASE_DOMAIN`). Rejects unsafe schemes (`javascript:`, `data:`, `vbscript:`). |
 | `asset` | `{asset('app.js')}` | Resolves a logical asset path against the build manifest, normalizes leading `/` or `assets/`, and respects `ASSET_URL`/`ASSETS_URL` or `BasePath`. |
 | `route` | `{route('blog.post', 'slug', 'hello')}` | Expands a named route pattern (`{param}` or `:param`), preserves query/fragment suffixes, and applies `BasePath`. |

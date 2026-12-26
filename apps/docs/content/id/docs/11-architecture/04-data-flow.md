@@ -90,12 +90,12 @@ title: Posts
 layout: Base
 tagline: "Notes from the build pipeline"
 ---
-<h1>{{.Title}}</h1>
-<p>{{.tagline}} · site version {version}</p>
+<h1>{title}</h1>
+<p>{tagline} · site version {version}</p>
 <ul>
-  {{range .Collections.posts}}
-  <li><a href="/posts/{{.Slug}}">{{.Title}}</a> — {{.Date.Format "2 Jan 2006"}}</li>
-  {{end}}
+  <for post in={collections.posts}>
+  <li><a href="/posts/{post.slug}">{post.title}</a> — {post.date.Format("2 Jan 2006")}</li>
+  </for>
 </ul>
 ```
 
@@ -104,8 +104,8 @@ tagline: "Notes from the build pipeline"
 layout: Base
 ---
 <article>
-  <h1>{{.Title}}</h1>
-  <div>{{.Content}}</div>
+  <h1>{title}</h1>
+  <div>{content}</div>
 </article>
 ```
 
@@ -121,7 +121,7 @@ Jika disimpan sebagai `pages/posts.kiw` dan `pages/posts/[slug].kiw`, `krew buil
 
 Tiga detail yang menghemat waktu debugging:
 
-- Singkatan `{name}` mengubah huruf pertama menjadi kapital (`{tagline}` → `.Tagline`). Data yang dimuat dari YAML mempertahankan ejaannya sendiri, jadi gunakan bentuk eksplisit `{{.tagline}}` dan `{{range .Collections.posts}}` untuk kunci frontmatter dan nama koleksi.
+- Ekspresi kurung kurawal tunggal (`{tagline}`, `{collections.posts}`) otomatis dikompilasi ke lookup template dan perulangan `<for ... in={...}>`.
 - Situs yang memiliki folder `content/` juga akan diproses oleh pipeline book saat Anda menjalankan `krew build` biasa. Gunakan `krew build --target site` jika `content/` hanya berisi koleksi.
 - Tidak ada apa pun di sisi ini yang berjalan saat request. Untuk menampilkan data yang berubah di antara build, lakukan build ulang (misalnya secara terjadwal di CI) atau ambil datanya dari peramban (bagian 5).
 

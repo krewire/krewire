@@ -90,12 +90,12 @@ title: Posts
 layout: Base
 tagline: "Notes from the build pipeline"
 ---
-<h1>{{.Title}}</h1>
-<p>{{.tagline}} · site version {version}</p>
+<h1>{title}</h1>
+<p>{tagline} · site version {version}</p>
 <ul>
-  {{range .Collections.posts}}
-  <li><a href="/posts/{{.Slug}}">{{.Title}}</a> — {{.Date.Format "2 Jan 2006"}}</li>
-  {{end}}
+  <for post in={collections.posts}>
+  <li><a href="/posts/{post.slug}">{post.title}</a> — {post.date.Format("2 Jan 2006")}</li>
+  </for>
 </ul>
 ```
 
@@ -104,8 +104,8 @@ tagline: "Notes from the build pipeline"
 layout: Base
 ---
 <article>
-  <h1>{{.Title}}</h1>
-  <div>{{.Content}}</div>
+  <h1>{title}</h1>
+  <div>{content}</div>
 </article>
 ```
 
@@ -121,7 +121,7 @@ Saved as `pages/posts.kiw` and `pages/posts/[slug].kiw`, `krew build --target si
 
 Three details that save debugging time:
 
-- The `{name}` shorthand capitalizes the first letter (`{tagline}` → `.Tagline`). Data loaded from YAML keeps its own spelling, so use the explicit `{{.tagline}}` and `{{range .Collections.posts}}` forms for frontmatter keys and collection names.
+- Single-brace expressions (`{tagline}`, `{collections.posts}`) automatically compile to typed template lookups and `<for ... in={...}>` loops.
 - A site with a `content/` folder is also picked up by the book pipeline when you run plain `krew build`. Use `krew build --target site` when `content/` only holds collections.
 - Nothing on this side runs at request time. To show data that changes between builds, either rebuild (for example on a schedule in CI) or fetch it from the browser (section 5).
 

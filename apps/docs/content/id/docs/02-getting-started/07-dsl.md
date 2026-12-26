@@ -160,7 +160,7 @@ Untuk meringkas blok modifikasi bersyarat yang panjang di dalam atribut class ta
 
 ```html
 <!-- Mengomposisikan token dasar + modifier bersyarat + prop class tambahan -->
-<a href="{href}" class="{{class "btn" .Variant "primary" .Size "md" .Class}}">
+<a href="{href}" class="{class("btn", variant: "primary", size: "md", class)}">
   {body}
 </a>
 ```
@@ -168,19 +168,19 @@ Untuk meringkas blok modifikasi bersyarat yang panjang di dalam atribut class ta
 Helper `class` secara otomatis menangani resolusi prefix (misalnya `btn-primary`, `btn-md`), kembali ke nilai default saat props kosong atau diabaikan, merapikan spasi (whitespace), dan mengembalikan string polos sehingga escaping atribut standar `html/template` tetap terjaga dengan ketat.
 
 #### Injeksi Konten Layout
-Pada komponen layout (`layouts/*.kiw`), konten halaman yang telah dirender diinjeksikan menggunakan direktif `{{.Content}}`:
+Pada komponen layout (`layouts/*.kiw`), konten halaman yang telah dirender diinjeksikan menggunakan direktif `{content}`:
 
 ```html
 <!doctype html>
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <title>{{.Title}}</title>
+  <title>{title}</title>
 </head>
 <body>
   <header><Header /></header>
   <main id="main">
-    {{.Content}}
+    {content}
   </main>
   <footer><Footer /></footer>
 </body>
@@ -201,7 +201,7 @@ Komponen dapat diinstansiasi secara dinamis di dalam halaman, layout, atau kompo
 <Alert Type="warning" Message="Pembaruan sistem sedang berlangsung" />
 ```
 
-Bentuk ekuivalen menggunakan helper template Go adalah `{{component "ComponentName" .}}`; kedua bentuk ini menghasilkan pohon komponen yang persis sama.
+Gunakan tag komponen PascalCase (misal: `<ComponentName />`) untuk seluruh komponen turunan.
 
 ### 4.1 Komponen Majemuk (Notasi Titik / Compound)
 
@@ -439,7 +439,7 @@ Krewire menyediakan fungsi-fungsi helper template bawaan:
 | Helper | Sintaksis | Deskripsi |
 | :--- | :--- | :--- |
 | Tag Komponen | `<Name />` | Me-render komponen turunan menggunakan sintaksis mirip JSX. |
-| `component` | `{{component "Name" .}}` | Bentuk helper template yang kompatibel untuk me-render komponen turunan dengan konteks atau props dict. |
+| `<ComponentName />` | `<Button variant="primary" />` | Me-render komponen turunan dengan atribut bertipe dan slot opsional. |
 | `url` | `{url('docs', '/start')}` / `{url('/about')}` | Menyelesaikan URL eksternal, path lokal sadar `BasePath`, atau URL layanan terkonfigurasi (`<SERVICE>_URL`, `APP_URL`, `APP_BASE_DOMAIN`). Menolak skema tidak aman (`javascript:`, `data:`, `vbscript:`). |
 | `asset` | `{asset('app.js')}` | Menyelesaikan path aset terhadap manifest build, menormalisasi awalan `/` atau `assets/`, dan menghormati `ASSET_URL`/`ASSETS_URL` atau `BasePath`. |
 | `route` | `{route('blog.post', 'slug', 'hello')}` | Memperluas pola route bernama (`{param}` atau `:param`), mempertahankan query/fragment, dan menerapkan `BasePath`. |
