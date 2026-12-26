@@ -118,7 +118,16 @@ layout: App
           </button>
         </div>
         <div show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220" class="mb-5">
-          <Alert Variant="info">Animated via <Code>show="showPanel" animate:enter="enter" animate:enter.duration="320" animate:leave="leave" animate:leave.duration="220"</Code>.</Alert>
+          <Alert Variant="info" title="Enter &amp; leave transition active">
+            <p class="text-xs m-0 mb-2">Toggle the button above to trigger smooth enter and leave animations using these directives:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <Code variant="primary">show="showPanel"</Code>
+              <Code>animate:enter="enter"</Code>
+              <Code>animate:enter.duration="320"</Code>
+              <Code>animate:leave="leave"</Code>
+              <Code>animate:leave.duration="220"</Code>
+            </div>
+          </Alert>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <Card Class="p-4" animate:onscroll="fade-in" animate:onscroll.duration="450" animate:onscroll.delay="0"><Badge Variant="neutral" Size="sm">fade-in</Badge><p class="text-xs text-muted m-0 mt-2">0ms delay</p></Card>
