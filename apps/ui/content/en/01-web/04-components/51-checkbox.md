@@ -12,6 +12,12 @@ High-contrast accessible checkbox input with custom pop-border styling.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Checkbox" data-slug="checkbox"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Checkbox />` directly within your `.kiw` page or layout templates:

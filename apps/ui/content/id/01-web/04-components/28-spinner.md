@@ -12,6 +12,12 @@ Pemutar loader SVG teranimasi yang aksesibel untuk operasi yang sedang berjalan.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Spinner" data-slug="spinner"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Spinner />` langsung di dalam halaman `.kiw` atau template tata letak:

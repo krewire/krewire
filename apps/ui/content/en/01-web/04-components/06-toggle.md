@@ -12,6 +12,12 @@ Binary toggle switch for instant setting changes.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Toggle" data-slug="toggle"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Toggle />` directly within your `.kiw` page or layout templates:

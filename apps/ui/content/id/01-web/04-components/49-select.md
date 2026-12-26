@@ -12,6 +12,12 @@ Kolom pilihan dropdown select bergaya native.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Select" data-slug="select"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Select />` langsung di dalam halaman `.kiw` atau template tata letak:

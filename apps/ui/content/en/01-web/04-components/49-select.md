@@ -12,6 +12,12 @@ Native styled dropdown select input.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Select" data-slug="select"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Select />` directly within your `.kiw` page or layout templates:

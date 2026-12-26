@@ -12,6 +12,12 @@ Sakelar toggle biner untuk pengubahan pengaturan secara langsung.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Toggle" data-slug="toggle"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Toggle />` langsung di dalam halaman `.kiw` atau template tata letak:

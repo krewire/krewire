@@ -1,0 +1,42 @@
+---
+title: "Avatar preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Avatar" data-pv-axes="size,shape">
+  <div class="pv" data-pv data-size="sm" data-shape="circle">
+    <div class="pv-stage">
+      <Avatar size="sm" shape="circle" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="sm" shape="circle" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="md" data-shape="circle" data-default>
+    <div class="pv-stage">
+      <Avatar size="md" shape="circle" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="md" shape="circle" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="lg" data-shape="circle">
+    <div class="pv-stage">
+      <Avatar size="lg" shape="circle" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="lg" shape="circle" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="sm" data-shape="rounded">
+    <div class="pv-stage">
+      <Avatar size="sm" shape="rounded" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="sm" shape="rounded" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="md" data-shape="rounded">
+    <div class="pv-stage">
+      <Avatar size="md" shape="rounded" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="md" shape="rounded" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="lg" data-shape="rounded">
+    <div class="pv-stage">
+      <Avatar size="lg" shape="rounded" initials="KR" alt="Krewire" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Avatar size="lg" shape="rounded" initials="KR" alt="Krewire" /&gt;</pre>
+  </div>
+</div>

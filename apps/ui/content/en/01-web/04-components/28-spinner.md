@@ -12,6 +12,12 @@ Accessible animated SVG loader spinner for pending operations.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Spinner" data-slug="spinner"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Spinner />` directly within your `.kiw` page or layout templates:

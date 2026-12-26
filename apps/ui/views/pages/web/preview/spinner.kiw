@@ -1,0 +1,24 @@
+---
+title: "Spinner preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Spinner" data-pv-axes="size">
+  <div class="pv" data-pv data-size="sm">
+    <div class="pv-stage">
+      <Spinner size="sm" label="Loading" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Spinner size="sm" label="Loading" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="md" data-default>
+    <div class="pv-stage">
+      <Spinner size="md" label="Loading" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Spinner size="md" label="Loading" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-size="lg">
+    <div class="pv-stage">
+      <Spinner size="lg" label="Loading" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Spinner size="lg" label="Loading" /&gt;</pre>
+  </div>
+</div>

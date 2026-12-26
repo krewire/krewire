@@ -12,6 +12,12 @@ Kotak catatan berbingkai untuk tips, peringatan, dan catatan dokumentasi.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Callout" data-slug="callout"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Callout />` langsung di dalam halaman `.kiw` atau template tata letak:

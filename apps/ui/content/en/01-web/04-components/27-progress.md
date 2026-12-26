@@ -12,6 +12,12 @@ Determinate and indeterminate progress bar indicator.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Progress" data-slug="progress"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Progress />` directly within your `.kiw` page or layout templates:

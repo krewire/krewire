@@ -12,6 +12,12 @@ Indikator bilah progres kemajuan berstatus pasti maupun indeterminat.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Progress" data-slug="progress"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Progress />` langsung di dalam halaman `.kiw` atau template tata letak:

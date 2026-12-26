@@ -1,0 +1,24 @@
+---
+title: "Toggle preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Toggle" data-pv-axes="state">
+  <div class="pv" data-pv data-state="off" data-default>
+    <div class="pv-stage">
+      <Toggle name="alerts" label="Enable alerts" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Toggle name="alerts" label="Enable alerts" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="on">
+    <div class="pv-stage">
+      <Toggle name="alerts" label="Enable alerts" checked=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Toggle name="alerts" label="Enable alerts" checked=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="disabled">
+    <div class="pv-stage">
+      <Toggle name="alerts" label="Disabled toggle" disabled=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Toggle name="alerts" label="Disabled toggle" disabled=true /&gt;</pre>
+  </div>
+</div>

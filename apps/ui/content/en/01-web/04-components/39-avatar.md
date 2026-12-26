@@ -12,6 +12,12 @@ User profile avatar displaying image with automatic fallback initials.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Avatar" data-slug="avatar"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Avatar />` directly within your `.kiw` page or layout templates:

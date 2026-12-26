@@ -1,0 +1,42 @@
+---
+title: "Progress preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Progress" data-pv-axes="variant,size">
+  <div class="pv" data-pv data-variant="primary" data-size="sm">
+    <div class="pv-stage">
+      <Progress variant="primary" size="sm" value="65" label="Uploading" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="primary" size="sm" value="65" label="Uploading" showValue=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="primary" data-size="md" data-default>
+    <div class="pv-stage">
+      <Progress variant="primary" size="md" value="65" label="Uploading" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="primary" size="md" value="65" label="Uploading" showValue=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="primary" data-size="lg">
+    <div class="pv-stage">
+      <Progress variant="primary" size="lg" value="65" label="Uploading" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="primary" size="lg" value="65" label="Uploading" showValue=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="success" data-size="md">
+    <div class="pv-stage">
+      <Progress variant="success" size="md" value="100" label="Complete" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="success" size="md" value="100" label="Complete" showValue=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="warning" data-size="md">
+    <div class="pv-stage">
+      <Progress variant="warning" size="md" value="45" label="Pending" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="warning" size="md" value="45" label="Pending" showValue=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="error" data-size="md">
+    <div class="pv-stage">
+      <Progress variant="error" size="md" value="20" label="Retrying" showValue=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Progress variant="error" size="md" value="20" label="Retrying" showValue=true /&gt;</pre>
+  </div>
+</div>

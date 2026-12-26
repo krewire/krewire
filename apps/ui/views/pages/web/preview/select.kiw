@@ -1,0 +1,32 @@
+---
+title: "Select preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Select" data-pv-axes="state">
+  <div class="pv" data-pv data-state="default" data-default>
+    <div class="pv-stage">
+      <Select name="region" label="Region">
+        <option value="sgp">Singapore (sgp)</option>
+        <option value="iad">Virginia (iad)</option>
+        <option value="fra">Frankfurt (fra)</option>
+      </Select>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Select name="region" label="Region"&gt;&lt;option value="sgp"&gt;Singapore (sgp)&lt;/option&gt;&lt;/Select&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="disabled">
+    <div class="pv-stage">
+      <Select name="region" label="Region" disabled=true>
+        <option value="sgp">Singapore (sgp)</option>
+      </Select>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Select name="region" label="Region" disabled=true&gt;&lt;option value="sgp"&gt;Singapore (sgp)&lt;/option&gt;&lt;/Select&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="error">
+    <div class="pv-stage">
+      <Select name="region" label="Region" error="Please select a region.">
+        <option value="">Choose region…</option>
+      </Select>
+    </div>
+    <pre class="pv-usage" hidden>&lt;Select name="region" label="Region" error="Please select a region."&gt;&lt;/Select&gt;</pre>
+  </div>
+</div>

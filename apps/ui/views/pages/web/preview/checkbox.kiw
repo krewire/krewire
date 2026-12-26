@@ -1,0 +1,24 @@
+---
+title: "Checkbox preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Checkbox" data-pv-axes="state">
+  <div class="pv" data-pv data-state="unchecked" data-default>
+    <div class="pv-stage">
+      <Checkbox name="remember" label="Remember me" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Checkbox name="remember" label="Remember me" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="checked">
+    <div class="pv-stage">
+      <Checkbox name="remember" label="Remember me" checked=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Checkbox name="remember" label="Remember me" checked=true /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-state="disabled">
+    <div class="pv-stage">
+      <Checkbox name="remember" label="Disabled option" disabled=true />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Checkbox name="remember" label="Disabled option" disabled=true /&gt;</pre>
+  </div>
+</div>

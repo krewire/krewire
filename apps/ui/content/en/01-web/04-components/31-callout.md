@@ -12,6 +12,12 @@ Bordered callout container for documentation tips, warnings, and notes.
 
 ---
 
+## Live Preview
+
+<div data-component-preview="Callout" data-slug="callout"></div>
+
+---
+
 ## Basic Usage
 
 Use `<Callout />` directly within your `.kiw` page or layout templates:

@@ -1,0 +1,30 @@
+---
+title: "Callout preview"
+layout: Preview
+---
+<div class="pv-grid" data-pv-component="Callout" data-pv-axes="variant">
+  <div class="pv" data-pv data-variant="info" data-default>
+    <div class="pv-stage">
+      <Callout variant="info" title="Tip" message="Use tokens so light and dark modes stay balanced." />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Callout variant="info" title="Tip" message="Use tokens so light and dark modes stay balanced." /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="success">
+    <div class="pv-stage">
+      <Callout variant="success" title="Published" message="All checks passed and assets were hashed." />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Callout variant="success" title="Published" message="All checks passed and assets were hashed." /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="warning">
+    <div class="pv-stage">
+      <Callout variant="warning" title="Heads up" message="Review environment variables before deploying." />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Callout variant="warning" title="Heads up" message="Review environment variables before deploying." /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="error">
+    <div class="pv-stage">
+      <Callout variant="error" title="Action required" message="Required configuration key is missing." />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Callout variant="error" title="Action required" message="Required configuration key is missing." /&gt;</pre>
+  </div>
+</div>

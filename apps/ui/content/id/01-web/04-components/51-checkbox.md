@@ -12,6 +12,12 @@ Kotak centang aksesibel berkontras tinggi dengan gaya pop-border kaku.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Checkbox" data-slug="checkbox"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Checkbox />` langsung di dalam halaman `.kiw` atau template tata letak:

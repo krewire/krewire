@@ -12,6 +12,12 @@ Avatar profil pengguna yang menampilkan gambar dengan inisial cadangan otomatis.
 
 ---
 
+## Pratinjau Langsung
+
+<div data-component-preview="Avatar" data-slug="avatar"></div>
+
+---
+
 ## Contoh Penggunaan Dasar
 
 Gunakan `<Avatar />` langsung di dalam halaman `.kiw` atau template tata letak:
