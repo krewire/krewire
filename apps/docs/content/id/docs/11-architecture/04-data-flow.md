@@ -176,7 +176,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/krewire/ui/kiw"
+	"pkg.krewire.com/go/kiw"
 	"pkg.krewire.com/go/security/validation"
 	"pkg.krewire.com/go/web"
 	"pkg.krewire.com/go/web/server/ssg"

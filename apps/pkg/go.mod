@@ -26,7 +26,7 @@ require (
 	pkg.krewire.com/go/security v0.1.0 // indirect
 	github.com/krewire/ui/tui v0.1.0 // indirect
 	github.com/krewire/ui/css v0.1.0 // indirect
-	github.com/krewire/ui/kiw v0.1.0 // indirect
+	pkg.krewire.com/go/kiw v0.1.0 // indirect
 	github.com/krewire/ui/ts v0.1.0 // indirect
 	github.com/krewire/ui/web v0.1.0 // indirect
 )
@@ -47,7 +47,7 @@ replace (
 	pkg.krewire.com/go/testing => ../../../go/testing
 	github.com/krewire/ui/tui => ../../../ui/tui
 	github.com/krewire/ui/css => ../../../ui/css
-	github.com/krewire/ui/kiw => ../../../ui/kiw
+	pkg.krewire.com/go/kiw => ../../../go/kiw
 	github.com/krewire/ui/ts => ../../../ui/ts
 	github.com/krewire/ui/web => ../../../ui/web
 	pkg.krewire.com/go/web => ../../../go/web
