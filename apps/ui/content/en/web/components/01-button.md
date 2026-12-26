@@ -42,9 +42,11 @@ The frames above load the real `Button.kiw` from Krewire UI, prebuilt by `krew b
 ### Sizing Scale
 
 ```html
+<Button variant="primary" size="xs">Extra Small (xs)</Button>
 <Button variant="primary" size="sm">Small (sm)</Button>
 <Button variant="primary" size="md">Medium (md - default)</Button>
 <Button variant="primary" size="lg">Large (lg)</Button>
+<Button variant="primary" size="xl">Extra Large (xl)</Button>
 ```
 
 ### With Icons and Links
@@ -63,7 +65,7 @@ The frames above load the real `Button.kiw` from Krewire UI, prebuilt by `krew b
 
 ```html
 <Button variant="primary" disabled=true>Disabled State</Button>
-<Button variant="accent" onClick="handleDeleteEnvironment()">Delete</Button>
+<Button variant="error" onClick="handleDeleteEnvironment()">Delete</Button>
 ```
 
 ---
@@ -71,7 +73,7 @@ The frames above load the real `Button.kiw` from Krewire UI, prebuilt by `krew b
 ## Supported Props
 
 - `variant`: Button style variant (`primary`, `secondary`, `accent`, `info`, `warning`, `success`, `error`, `neutral`, `muted`, `outline`, `ghost`, `disabled`, default: `primary`).
-- `size`: Sizing token (`sm`, `md`, `lg`, default: `md`).
+- `size`: Sizing token (`xs`, `sm`, `md`, `lg`, `xl`, default: `md`).
 - `href`: When provided, renders an accessible `<a>` tag with button styling.
 - `target`: Target frame when `href` is present (e.g. `_blank`).
 - `icon`: Prepend icon or emoji string.

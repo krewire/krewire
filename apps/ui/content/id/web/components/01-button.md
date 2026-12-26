@@ -42,9 +42,11 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 ### Skala Ukuran
 
 ```html
+<Button variant="primary" size="xs">Ekstra Kecil (xs)</Button>
 <Button variant="primary" size="sm">Kecil (sm)</Button>
 <Button variant="primary" size="md">Sedang (md - standar)</Button>
 <Button variant="primary" size="lg">Besar (lg)</Button>
+<Button variant="primary" size="xl">Ekstra Besar (xl)</Button>
 ```
 
 ### Dengan Ikon dan Tautan
@@ -63,7 +65,7 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 
 ```html
 <Button variant="primary" disabled=true>Status Nonaktif</Button>
-<Button variant="accent" onClick="handleDeleteEnvironment()">Hapus</Button>
+<Button variant="error" onClick="handleDeleteEnvironment()">Hapus</Button>
 ```
 
 ---
@@ -71,7 +73,7 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 ## Properti & Atribut
 
 - `variant`: Gaya tampilan tombol (`primary`, `secondary`, `accent`, `info`, `warning`, `success`, `error`, `neutral`, `muted`, `outline`, `ghost`, `disabled`, default: `primary`).
-- `size`: Token ukuran tombol (`sm`, `md`, `lg`, default: `md`).
+- `size`: Token ukuran tombol (`xs`, `sm`, `md`, `lg`, `xl`, default: `md`).
 - `href`: Jika diisi, merender tag `<a>` aksesibel dengan gaya tombol.
 - `target`: Target tautan saat `href` digunakan (misal `_blank`).
 - `icon`: Ikon atau teks emoji di sebelah kiri teks.

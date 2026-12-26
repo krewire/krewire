@@ -3,6 +3,12 @@ title: "Button preview"
 layout: Preview
 ---
 <div class="pv-grid" data-pv-component="Button" data-pv-axes="variant,size">
+  <div class="pv" data-pv data-variant="primary" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="primary" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="primary" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="primary" data-size="sm">
     <div class="pv-stage">
       <Button variant="primary" size="sm" text="Save changes" />
@@ -20,6 +26,18 @@ layout: Preview
       <Button variant="primary" size="lg" text="Save changes" />
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="primary" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="primary" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="primary" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="primary" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="secondary" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="secondary" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="secondary" size="xs" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="secondary" data-size="sm">
     <div class="pv-stage">
@@ -39,6 +57,18 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="secondary" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="secondary" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="secondary" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="secondary" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="accent" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="accent" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="accent" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="accent" data-size="sm">
     <div class="pv-stage">
       <Button variant="accent" size="sm" text="Save changes" />
@@ -56,6 +86,18 @@ layout: Preview
       <Button variant="accent" size="lg" text="Save changes" />
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="accent" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="accent" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="accent" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="accent" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="info" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="info" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="info" size="xs" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="info" data-size="sm">
     <div class="pv-stage">
@@ -75,6 +117,18 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="info" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="info" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="info" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="info" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="warning" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="warning" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="warning" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="warning" data-size="sm">
     <div class="pv-stage">
       <Button variant="warning" size="sm" text="Save changes" />
@@ -92,6 +146,18 @@ layout: Preview
       <Button variant="warning" size="lg" text="Save changes" />
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="warning" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="warning" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="warning" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="warning" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="success" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="success" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="success" size="xs" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="success" data-size="sm">
     <div class="pv-stage">
@@ -111,6 +177,18 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="success" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="success" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="success" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="success" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="error" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="error" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="error" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="error" data-size="sm">
     <div class="pv-stage">
       <Button variant="error" size="sm" text="Save changes" />
@@ -128,6 +206,18 @@ layout: Preview
       <Button variant="error" size="lg" text="Save changes" />
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="error" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="error" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="error" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="error" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="neutral" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="neutral" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="neutral" size="xs" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="neutral" data-size="sm">
     <div class="pv-stage">
@@ -147,6 +237,18 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="neutral" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="neutral" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="neutral" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="neutral" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="muted" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="muted" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="muted" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="muted" data-size="sm">
     <div class="pv-stage">
       <Button variant="muted" size="sm" text="Save changes" />
@@ -164,6 +266,18 @@ layout: Preview
       <Button variant="muted" size="lg" text="Save changes" />
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="muted" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="muted" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="muted" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="muted" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="outline" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="outline" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="outline" size="xs" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="outline" data-size="sm">
     <div class="pv-stage">
@@ -183,6 +297,18 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="outline" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="outline" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="outline" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="outline" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="ghost" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="ghost" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="ghost" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="ghost" data-size="sm">
     <div class="pv-stage">
       <Button variant="ghost" size="sm" text="Save changes" />
@@ -201,22 +327,40 @@ layout: Preview
     </div>
     <pre class="pv-usage" hidden>&lt;Button variant="ghost" size="lg" text="Save changes" /&gt;</pre>
   </div>
+  <div class="pv" data-pv data-variant="ghost" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="ghost" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="ghost" size="xl" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="disabled" data-size="xs">
+    <div class="pv-stage">
+      <Button variant="disabled" size="xs" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="xs" text="Save changes" /&gt;</pre>
+  </div>
   <div class="pv" data-pv data-variant="disabled" data-size="sm">
     <div class="pv-stage">
-      <Button variant="disabled" size="sm" disabled=true text="Disabled" />
+      <Button variant="disabled" size="sm" text="Save changes" />
     </div>
-    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="sm" disabled=true text="Disabled" /&gt;</pre>
+    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="sm" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="disabled" data-size="md">
     <div class="pv-stage">
-      <Button variant="disabled" size="md" disabled=true text="Disabled" />
+      <Button variant="disabled" size="md" text="Save changes" />
     </div>
-    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="md" disabled=true text="Disabled" /&gt;</pre>
+    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="md" text="Save changes" /&gt;</pre>
   </div>
   <div class="pv" data-pv data-variant="disabled" data-size="lg">
     <div class="pv-stage">
-      <Button variant="disabled" size="lg" disabled=true text="Disabled" />
+      <Button variant="disabled" size="lg" text="Save changes" />
     </div>
-    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="lg" disabled=true text="Disabled" /&gt;</pre>
+    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="lg" text="Save changes" /&gt;</pre>
+  </div>
+  <div class="pv" data-pv data-variant="disabled" data-size="xl">
+    <div class="pv-stage">
+      <Button variant="disabled" size="xl" text="Save changes" />
+    </div>
+    <pre class="pv-usage" hidden>&lt;Button variant="disabled" size="xl" text="Save changes" /&gt;</pre>
   </div>
 </div>
