@@ -1,6 +1,6 @@
 ---
 title: "Button"
-description: "Tombol interaktif inti dengan varian primary, secondary, accent, outline, dan ghost."
+description: "Tombol interaktif inti dengan varian primary, secondary, accent, info, warning, success, error, neutral, muted, outline, ghost, dan disabled."
 date: "2026-11-09"
 ---
 
@@ -27,9 +27,16 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 ```html
 <Button variant="primary">Aksi Utama</Button>
 <Button variant="secondary">Aksi Sekunder</Button>
-<Button variant="accent">Aksi Peringatan</Button>
+<Button variant="accent">Aksen Merek</Button>
+<Button variant="info">Info</Button>
+<Button variant="warning">Peringatan</Button>
+<Button variant="success">Berhasil</Button>
+<Button variant="error">Hapus</Button>
+<Button variant="neutral">Netral</Button>
+<Button variant="muted">Redup (Muted)</Button>
 <Button variant="outline">Garis Tepi (Outline)</Button>
 <Button variant="ghost">Tombol Polos (Ghost)</Button>
+<Button variant="disabled" disabled=true>Nonaktif</Button>
 ```
 
 ### Skala Ukuran
@@ -63,7 +70,7 @@ Bingkai di atas memuat `Button.kiw` asli dari Krewire UI, yang sudah di-render o
 
 ## Properti & Atribut
 
-- `variant`: Gaya tampilan tombol (`primary`, `secondary`, `accent`, `outline`, `ghost`, default: `primary`).
+- `variant`: Gaya tampilan tombol (`primary`, `secondary`, `accent`, `info`, `warning`, `success`, `error`, `neutral`, `muted`, `outline`, `ghost`, `disabled`, default: `primary`).
 - `size`: Token ukuran tombol (`sm`, `md`, `lg`, default: `md`).
 - `href`: Jika diisi, merender tag `<a>` aksesibel dengan gaya tombol.
 - `target`: Target tautan saat `href` digunakan (misal `_blank`).

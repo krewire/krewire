@@ -1,6 +1,6 @@
 ---
 title: "Button"
-description: "Core interactive button component supporting primary, secondary, accent, outline, and ghost variants."
+description: "Core interactive button component supporting primary, secondary, accent, info, warning, success, error, neutral, muted, outline, ghost, and disabled variants."
 date: "2026-11-09"
 ---
 
@@ -27,9 +27,16 @@ The frames above load the real `Button.kiw` from Krewire UI, prebuilt by `krew b
 ```html
 <Button variant="primary">Primary Action</Button>
 <Button variant="secondary">Secondary Action</Button>
-<Button variant="accent">Destructive Accent</Button>
+<Button variant="accent">Brand Accent</Button>
+<Button variant="info">Info</Button>
+<Button variant="warning">Warning</Button>
+<Button variant="success">Success</Button>
+<Button variant="error">Delete</Button>
+<Button variant="neutral">Neutral</Button>
+<Button variant="muted">Muted</Button>
 <Button variant="outline">Outline Border</Button>
 <Button variant="ghost">Ghost Button</Button>
+<Button variant="disabled" disabled=true>Disabled</Button>
 ```
 
 ### Sizing Scale
@@ -63,7 +70,7 @@ The frames above load the real `Button.kiw` from Krewire UI, prebuilt by `krew b
 
 ## Supported Props
 
-- `variant`: Button style variant (`primary`, `secondary`, `accent`, `outline`, `ghost`, default: `primary`).
+- `variant`: Button style variant (`primary`, `secondary`, `accent`, `info`, `warning`, `success`, `error`, `neutral`, `muted`, `outline`, `ghost`, `disabled`, default: `primary`).
 - `size`: Sizing token (`sm`, `md`, `lg`, default: `md`).
 - `href`: When provided, renders an accessible `<a>` tag with button styling.
 - `target`: Target frame when `href` is present (e.g. `_blank`).
