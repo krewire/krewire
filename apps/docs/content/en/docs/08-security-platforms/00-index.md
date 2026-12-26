@@ -99,7 +99,7 @@ Security and distributed intelligence are foundational pillars of the Krewire ec
       </h3>
     </div>
     <p class="chapter-card-desc">
-      Autonomous AI agent engine: in-process Go embedding (ai/embed), multi-turn ReAct reasoning loop, tool sandboxes, unified CLI commands (krew chat, krew agent), and native Model Context Protocol (MCP) server.
+      Autonomous AI agent engine: in-process Go embedding (pkg.krewire.com/go/ai/core), multi-turn ReAct reasoning loop, tool sandboxes, unified CLI commands (krew chat, krew agent), and native Model Context Protocol (MCP) server.
     </p>
   </div>
 

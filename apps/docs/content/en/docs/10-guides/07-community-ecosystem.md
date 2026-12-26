@@ -28,7 +28,7 @@ Manage installed plugins with `krew plugin list` and `krew plugin remove hello`.
 
 ### Hub Port & Adapter Modules
 
-Third-party database drivers, cache backends, and frontend bridges implement core interfaces (such as `orm.DB`, `cache.Driver`, or `storage.Provider`) and follow the `pkg.krewire.com/go/core/plugin` contract. Community authors can publish Go modules in their own repositories and register them in the ecosystem index.
+Third-party database drivers, cache backends, and frontend bridges implement core interfaces (such as `data.DB`, `cache.Driver`, or `storage.Provider`) and follow the `pkg.krewire.com/go/core/plugin` contract. Community authors can publish Go modules in their own repositories and register them in the ecosystem index.
 
 ### `.kiw` UI Packages & Starter Templates
 

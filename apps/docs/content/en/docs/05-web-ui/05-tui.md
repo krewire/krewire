@@ -44,4 +44,4 @@ func main() {
 	p := tui.NewProgram(appModel{})
 	p.Start()
 }
-```\n
+```

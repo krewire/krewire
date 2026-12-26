@@ -32,7 +32,7 @@ import (
 )
 
 type User struct {
-    orm.BaseModel // Embeds ID (int64), Timestamps (CreatedAt, UpdatedAt), and SoftDeletes (DeletedAt)
+    data.BaseModel // Embeds ID (int64), Timestamps (CreatedAt, UpdatedAt), and SoftDeletes (DeletedAt)
 
     Name     string `json:"name" orm:"column:name"`
     Email    string `json:"email" orm:"column:email;unique"`
@@ -116,7 +116,7 @@ import (
 )
 
 func init() {
-    migrate.RegisterGo(migrate.GoMigration{
+    migrate.Register(&migrate.GoMigration{
         Version: "20261111100000",
         Name:    "create_products_table",
         Up: func(ctx context.Context, s *schema.Builder) error {
@@ -132,7 +132,7 @@ func init() {
             })
         },
         Down: func(ctx context.Context, s *schema.Builder) error {
-            return s.DropTableIfExists("products")
+            return s.DropIfExists("products")
         },
     })
 }
@@ -146,7 +146,7 @@ krew migrate redo     # Re-apply the last migration atomically
 krew migrate status   # Inspect migration states
 ```
 
-## Faker Engine (`orm/faker`)
+## Faker Engine (`data/faker`)
 
 A Go-first, deterministic, thread-safe fake data generator for testing and seeding:
 
@@ -165,7 +165,7 @@ price    := f.Price(5.0, 250.0)
 uuid     := f.UUID()
 ```
 
-## Seeder & Model Factory Engine (`orm/seeder`)
+## Seeder & Model Factory Engine (`data/seeder`)
 
 Create reproducible test datasets and initial system state using generic model factories and seeders:
 
@@ -181,7 +181,7 @@ import (
     "my-app/models"
 )
 
-func UserFactory(db *orm.DB) *seeder.Factory[models.User] {
+func UserFactory(db *data.DB) *seeder.Factory[models.User] {
     return seeder.NewFactory(db, func(f *faker.Faker) *models.User {
         return &models.User{
             Name:     f.Name(),
@@ -225,7 +225,7 @@ func init() {
 
 type DatabaseSeeder struct{}
 
-func (DatabaseSeeder) Run(ctx context.Context, db *orm.DB) error {
+func (DatabaseSeeder) Run(ctx context.Context, db *data.DB) error {
     _, err := factories.UserFactory(db).Count(25).CreateMany(ctx)
     return err
 }
@@ -235,10 +235,9 @@ Run seeders via the CLI:
 ```bash
 krew seed                      # runs DatabaseSeeder
 krew seed --class UserSeeder   # runs a specific seeder
-krew seed                   # Laravel-compatible alias
 ```
 
-## Generic Repository Pattern (`orm/repository`)
+## Generic Repository Pattern (`data/repository`)
 
 Krewire provides a type-safe generic Repository pattern (`Repository[T any]`) that decouples persistence concerns from domain services and provides transaction safety:
 
@@ -261,7 +260,7 @@ type userRepositoryImpl struct {
     *repository.BaseRepository[models.User]
 }
 
-func NewUserRepository(db *orm.DB) UserRepository {
+func NewUserRepository(db *data.DB) UserRepository {
     return &userRepositoryImpl{
         BaseRepository: repository.New[models.User](db),
     }
@@ -282,7 +281,7 @@ err = repo.Save(ctx, user) // Inserts if ID==0, updates if ID>0
 err = repo.Delete(ctx, 1)
 
 // Pagination with navigation metadata
-page, err := repo.Paginate(ctx, 1, 10, func(q *orm.Query) *orm.Query {
+page, err := repo.Paginate(ctx, 1, 10, func(q *data.Query) *data.Query {
     return q.Where("is_active", "=", 1).OrderBy("id", "DESC")
 })
 // page.Items, page.Total, page.TotalPages, page.HasNext, page.HasPrev

@@ -117,7 +117,7 @@ type Repository struct {
 	*repository.BaseRepository[Task]
 }
 
-func NewRepository(db *orm.DB) *Repository {
+func NewRepository(db *data.DB) *Repository {
 	return &Repository{
 		BaseRepository: repository.New[Task](db, tasksTable),
 	}
@@ -182,7 +182,7 @@ Tambahkan query khusus tugas pada `app/modules/tasks/repository.go`:
 
 ```go
 func (r *Repository) List(ctx context.Context) ([]*Task, error) {
-	return r.FindWhere(ctx, func(q *orm.Query) *orm.Query {
+	return r.FindWhere(ctx, func(q *data.Query) *data.Query {
 		return q.OrderBy("done", "ASC").OrderBy("id", "DESC")
 	})
 }

@@ -1,7 +1,7 @@
 ---
 title: "Authentication Primitives"
 description: "Cryptographic JWT signing and verification, HTTP Basic Authentication with constant-time password comparison in auth."
-date: "2026-10-25"
+date: "2026-12-26"
 ---
 
 # Authentication Primitives (`auth`)
@@ -20,6 +20,8 @@ Sign, parse, and verify cryptographically signed JSON Web Tokens using HMAC-SHA2
 package main
 
 import (
+	"crypto/subtle"
+	"os"
 	"time"
 
 	"pkg.krewire.com/go/security/auth"
@@ -27,30 +29,26 @@ import (
 )
 
 func main() {
-	secretKey := "my-secret-key"
+	secret := []byte(os.Getenv("JWT_SECRET"))
 
-	// Sign token
-	token, err := auth.SignJWT(auth.Claims{
-		Subject:   "user_123",
-		ExpiresAt: time.Now().Add(24 * time.Hour),
-	}, []byte(secretKey))
+	// Sign token (auth.Claims is map[string]any)
+	token, err := auth.SignJWT(secret, auth.Claims{
+		"sub": "user_123",
+		"exp": time.Now().Add(24 * time.Hour).Unix(),
+	})
+	_ = token
+	_ = err
 
 	// Middleware verification
 	router := web.NewRouter()
-	router.Use(auth.JWTAuth(auth.JWTConfig{
-		Secret: []byte(secretKey),
+	router.Use(auth.JWTAuth(secret))
+
+	// HTTP Basic Authentication with constant-time verification
+	expectedPass := []byte(os.Getenv("ADMIN_PASSWORD"))
+	router.Use(auth.BasicAuth("AdminRealm", func(user, pass string) bool {
+		return user == "admin" && subtle.ConstantTimeCompare([]byte(pass), expectedPass) == 1
 	}))
 }
 ```
 
----
-
-## Basic Authentication
-
-RFC 7617 HTTP Basic Authentication with constant-time password comparison to prevent timing attacks:
-
-```go
-router.Use(auth.BasicAuth("AdminRealm", map[string]string{
-    "admin": os.Getenv("ADMIN_PASSWORD"),
-}))
-```\n
+Use `auth.ParseJWT(secret, token)` when verifying tokens directly outside middleware.

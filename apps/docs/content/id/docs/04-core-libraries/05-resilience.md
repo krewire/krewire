@@ -53,4 +53,4 @@ cb := resilience.NewCircuitBreaker(resilience.CircuitBreakerConfig{
 err := cb.Execute(func() error {
     return queryMicroservice()
 })
-```\n
+```

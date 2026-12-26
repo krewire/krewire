@@ -28,7 +28,7 @@ Kelola plugin terpasang dengan `krew plugin list` dan `krew plugin remove hello`
 
 ### Modul Port & Adapter Hub
 
-Driver database pihak ketiga, backend cache, dan bridge frontend mengimplementasikan interface inti (seperti `orm.DB`, `cache.Driver`, atau `storage.Provider`) serta mengikuti kontrak `pkg.krewire.com/go/core/plugin`. Author komunitas dapat mempublikasikan modul Go di repositori mereka sendiri dan mendaftarkannya ke indeks ekosistem.
+Driver database pihak ketiga, backend cache, dan bridge frontend mengimplementasikan interface inti (seperti `data.DB`, `cache.Driver`, atau `storage.Provider`) serta mengikuti kontrak `pkg.krewire.com/go/core/plugin`. Author komunitas dapat mempublikasikan modul Go di repositori mereka sendiri dan mendaftarkannya ke indeks ekosistem.
 
 ### Paket UI `.kiw` & Template Starter
 

@@ -32,7 +32,7 @@ import (
 )
 
 type User struct {
-    orm.BaseModel // Menyematkan ID (int64), Timestamps (CreatedAt, UpdatedAt), dan SoftDeletes (DeletedAt)
+    data.BaseModel // Menyematkan ID (int64), Timestamps (CreatedAt, UpdatedAt), dan SoftDeletes (DeletedAt)
 
     Name     string `json:"name" orm:"column:name"`
     Email    string `json:"email" orm:"column:email;unique"`
@@ -116,7 +116,7 @@ import (
 )
 
 func init() {
-    migrate.RegisterGo(migrate.GoMigration{
+    migrate.Register(&migrate.GoMigration{
         Version: "20261111100000",
         Name:    "create_products_table",
         Up: func(ctx context.Context, s *schema.Builder) error {
@@ -132,7 +132,7 @@ func init() {
             })
         },
         Down: func(ctx context.Context, s *schema.Builder) error {
-            return s.DropTableIfExists("products")
+            return s.DropIfExists("products")
         },
     })
 }
@@ -146,7 +146,7 @@ krew migrate redo     # Jalankan ulang migrasi terakhir secara atomik
 krew migrate status   # Periksa status seluruh berkas migrasi
 ```
 
-## Faker Engine (`orm/faker`)
+## Faker Engine (`data/faker`)
 
 Generator data tiruan (*fake data*) deterministik dan aman terhadap goroutine (*thread-safe*) berbasis Go murni:
 
@@ -165,7 +165,7 @@ price    := f.Price(5.0, 250.0)
 uuid     := f.UUID()
 ```
 
-## Seeder & Model Factory Engine (`orm/seeder`)
+## Seeder & Model Factory Engine (`data/seeder`)
 
 Buat dataset pengujian yang konsisten dan inisialisasi status sistem menggunakan Model Factory generik dan Seeder:
 
@@ -181,7 +181,7 @@ import (
     "my-app/models"
 )
 
-func UserFactory(db *orm.DB) *seeder.Factory[models.User] {
+func UserFactory(db *data.DB) *seeder.Factory[models.User] {
     return seeder.NewFactory(db, func(f *faker.Faker) *models.User {
         return &models.User{
             Name:     f.Name(),
@@ -225,7 +225,7 @@ func init() {
 
 type DatabaseSeeder struct{}
 
-func (DatabaseSeeder) Run(ctx context.Context, db *orm.DB) error {
+func (DatabaseSeeder) Run(ctx context.Context, db *data.DB) error {
     _, err := factories.UserFactory(db).Count(25).CreateMany(ctx)
     return err
 }
@@ -238,7 +238,7 @@ krew seed --class UserSeeder   # Menjalankan seeder tertentu
 krew seed                   # Alias kompatibel dengan Laravel
 ```
 
-## Generic Repository Pattern (`orm/repository`)
+## Generic Repository Pattern (`data/repository`)
 
 Pola generic Repository (`Repository[T any]`) memisahkan urusan persistensi data dari logika bisnis domain dengan keamanan transaksi database penuh:
 
@@ -261,7 +261,7 @@ type userRepositoryImpl struct {
     *repository.BaseRepository[models.User]
 }
 
-func NewUserRepository(db *orm.DB) UserRepository {
+func NewUserRepository(db *data.DB) UserRepository {
     return &userRepositoryImpl{
         BaseRepository: repository.New[models.User](db),
     }
@@ -282,7 +282,7 @@ err = repo.Save(ctx, user) // Insert jika ID==0, Update jika ID>0
 err = repo.Delete(ctx, 1)
 
 // Paginasi dengan metadata navigasi
-page, err := repo.Paginate(ctx, 1, 10, func(q *orm.Query) *orm.Query {
+page, err := repo.Paginate(ctx, 1, 10, func(q *data.Query) *data.Query {
     return q.Where("is_active", "=", 1).OrderBy("id", "DESC")
 })
 // page.Items, page.Total, page.TotalPages, page.HasNext, page.HasPrev

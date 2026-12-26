@@ -110,4 +110,4 @@ err := version.CheckEcosystemCompatibility(required, actual)
 
 // Watermark build yang dicetak oleh `krew version`.
 sig := version.BuildSignature()
-```\n
+```

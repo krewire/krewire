@@ -112,4 +112,4 @@ err := version.CheckEcosystemCompatibility(required, actual)
 
 // Build watermark printed by `krew version`.
 sig := version.BuildSignature()
-```\n
+```
