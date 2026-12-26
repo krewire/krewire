@@ -21,11 +21,19 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(staticDir, "index.html"), []byte("<h1>pkg-site</h1>"), 0o644); err != nil {
 		t.Fatal(err)
 	}
+	uiDistDir := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(uiDistDir, "dist"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.WriteFile(filepath.Join(uiDistDir, "package.json"), []byte(`{"name":"@krewire/ui","version":"0.2.0"}`), 0o644)
+	_ = os.WriteFile(filepath.Join(uiDistDir, "dist", "krewire.css"), []byte(".btn{}"), 0o644)
+	_ = os.WriteFile(filepath.Join(uiDistDir, "dist", "krewire.js"), []byte("console.log('ui');"), 0o644)
 
 	cfg := pkgcfg.ServerConfig{
 		Addr:      ":0",
 		Domain:    "pkg.krewire.com",
 		StaticDir: staticDir,
+		UIDistDir: uiDistDir,
 	}
 
 	a := providers.NewApp(cfg)
@@ -55,6 +63,8 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 		{"/healthz", `"status":"ok"`},
 		{"/v1/index.json", "pkg.krewire.com/go/app"},
 		{"/go/app?go-get=1", "go-import"},
+		{"/npm/@krewire/ui", `"latest":"0.2.0"`},
+		{"/npm/@krewire%2fui", `"integrity":"sha512-`},
 		{"/rs/index/config.json", "pkg.krewire.com"},
 		{"/php/packages.json", "krewire/php"},
 		{"/py/simple/", "krewire"},
@@ -72,5 +82,12 @@ func TestNewApp_BootAndRoutes(t *testing.T) {
 		if !strings.Contains(rec.Body.String(), tc.want) {
 			t.Errorf("GET %s body missing %q: %s", tc.path, tc.want, rec.Body.String())
 		}
+	}
+
+	// Verify tarball download endpoint
+	tgzRec := httptest.NewRecorder()
+	a.ServeHTTP(tgzRec, httptest.NewRequest(http.MethodGet, "/npm/@krewire/ui/-/ui-0.2.0.tgz", nil))
+	if tgzRec.Code != http.StatusOK || tgzRec.Header().Get("Content-Type") != "application/gzip" || tgzRec.Body.Len() == 0 {
+		t.Fatalf("GET tarball failed: code=%d ct=%q len=%d", tgzRec.Code, tgzRec.Header().Get("Content-Type"), tgzRec.Body.Len())
 	}
 }

@@ -12,5 +12,7 @@ FROM alpine:3.21
 RUN apk add --no-cache ca-certificates wget
 COPY --from=builder /bin/krewire-pkg /usr/local/bin/krewire-pkg
 COPY --from=builder /workspace/krewire/apps/pkg/.krewire/build/prod /srv/pkg-site
+COPY ui/package.json ui/README.md ui/LICENSE /srv/ui-dist/
+COPY ui/dist /srv/ui-dist/dist
 EXPOSE 8096
 ENTRYPOINT ["/usr/local/bin/krewire-pkg"]

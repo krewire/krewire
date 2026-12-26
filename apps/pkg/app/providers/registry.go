@@ -6,6 +6,9 @@ package providers
 import (
 	"context"
 	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
 
 	pkgcfg "github.com/krewire/krewire/apps/pkg/app/config"
 	pkgreg "github.com/krewire/krewire/apps/pkg/app/modules/registry"
@@ -30,6 +33,7 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 	})
 
 	var regHandler *registry.Server
+	var uiTarball *pkgreg.NPMTarball
 	fileServer := http.FileServer(http.Dir(cfg.StaticDir))
 
 	a.Use(app.AppProvider{
@@ -50,9 +54,27 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 			},
 		},
 		OnRegister: func(a *app.Application) error {
+			pkgs := pkgreg.DefaultPackages(cfg.Domain)
+			if strings.TrimSpace(cfg.UIDistDir) != "" {
+				if tb, err := pkgreg.BuildNPMTarball(cfg.UIDistDir); err == nil {
+					uiTarball = tb
+					for i := range pkgs {
+						if pkgs[i].Lang == "npm" && pkgs[i].Name == tb.Name {
+							pkgs[i].Version = tb.Version
+							pkgs[i].TarballURL = "https://" + cfg.Domain + "/npm/" + tb.Name + "/-/" + tb.Filename
+							pkgs[i].Shasum = tb.Shasum
+							pkgs[i].Integrity = tb.Integrity
+							break
+						}
+					}
+					a.Logger().Info("packaged @krewire/ui npm tarball", "version", tb.Version, "bytes", len(tb.Bytes))
+				} else {
+					a.Logger().Warn("ui npm tarball unavailable", "dir", cfg.UIDistDir, "err", err)
+				}
+			}
 			regHandler = registry.NewServer(registry.Config{
 				Domain:   cfg.Domain,
-				Packages: pkgreg.DefaultPackages(cfg.Domain),
+				Packages: pkgs,
 			})
 			a.Bind("registry_config", cfg)
 			a.Bind("registry_server", regHandler)
@@ -61,6 +83,9 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 		Routes: []func(r *router.Router){
 			func(r *router.Router) {
 				regRoute := func(w http.ResponseWriter, req *http.Request, _ router.Params) {
+					if uiTarball != nil && serveTarballIfMatch(w, req, uiTarball) {
+						return
+					}
 					regHandler.ServeHTTP(w, req)
 				}
 				r.GET("/v1/index.json").Name("pkg.index").Handle(regRoute)
@@ -78,4 +103,29 @@ func NewApp(cfg pkgcfg.ServerConfig) *app.Application {
 
 	a.UseRunner(a.DefaultHTTPRunner())
 	return a
+}
+
+func serveTarballIfMatch(w http.ResponseWriter, req *http.Request, tb *pkgreg.NPMTarball) bool {
+	rawPath := req.URL.EscapedPath()
+	if rawPath == "" {
+		rawPath = req.URL.Path
+	}
+	if !strings.HasPrefix(rawPath, "/npm/") {
+		return false
+	}
+	trimmed := strings.TrimPrefix(rawPath, "/npm/")
+	unescaped, err := url.PathUnescape(trimmed)
+	if err != nil {
+		return false
+	}
+	want := tb.Name + "/-/" + tb.Filename
+	if unescaped != want {
+		return false
+	}
+	w.Header().Set("Content-Type", "application/gzip")
+	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	w.Header().Set("Content-Length", strconv.Itoa(len(tb.Bytes)))
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(tb.Bytes)
+	return true
 }

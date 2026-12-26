@@ -12,6 +12,7 @@ type ServerConfig struct {
 	Addr           string   `yaml:"addr" env:"KREWIRE_PKG_ADDR"`
 	Domain         string   `yaml:"domain" env:"KREWIRE_PKG_DOMAIN"`
 	StaticDir      string   `yaml:"static_dir" env:"KREWIRE_PKG_STATIC_DIR"`
+	UIDistDir      string   `yaml:"ui_dist_dir" env:"KREWIRE_PKG_UI_DIST_DIR"`
 	Environment    string   `yaml:"env" env:"APP_ENV"`
 	TrustedProxies []string `yaml:"trusted_proxies"`
 }
@@ -22,6 +23,7 @@ func Defaults() ServerConfig {
 		Addr:        ":8096",
 		Domain:      "pkg.krewire.com",
 		StaticDir:   "/srv/pkg-site",
+		UIDistDir:   "/srv/ui-dist",
 		Environment: "production",
 		TrustedProxies: []string{
 			"127.0.0.1/32",
