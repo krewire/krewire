@@ -112,7 +112,7 @@ Add a package, plugin, or copy Krewire UI components into `./components`:
 
 ```bash
 krew add ui/button ui:minimal      # Install components into ./components/
-krew add pkg.krewire.com/go/ui     # Add Go UI component package
+krew add github.com/krewire/ui     # Add Go UI component package
 ```
 
 ### `krew dash` (alias: `krew dashboard`)
@@ -338,6 +338,21 @@ krew self-update --force  # Force reinstall the latest version
 ---
 
 ## 4. Build & Preview
+
+### `krew asset`
+
+Manage, categorize, fingerprint, and verify static, media, document, font, and 3D assets (default output: `.krewire/dist/assets/`):
+
+```bash
+krew asset                                  # Collect all assets into .krewire/dist/assets/ with manifest.json
+krew asset --hash --group                   # Fingerprint filenames and group into category subdirectories
+krew asset list [--type 3d] [--json]        # List discovered assets (css, js, svg, image, video, audio, 3d, font, document, data, wasm, other)
+krew asset info <path>                      # Inspect category, MIME type, size, and SHA-256 checksum
+krew asset verify [--json]                  # Verify built files against manifest.json
+krew asset clean [--dry-run]                # Remove generated assets from the output directory
+```
+
+Flags: `--output`/`-o` (default `.krewire/dist/assets`), `--source`/`-s` (comma-separated, default auto-detects `resources`, `public`, `assets`), `--type`/`--category`, `--hash`, `--group`, `--clean`, `--dry-run`, `--json`, `--no-manifest`. Alias: `krew assets`.
 
 ### `krew bundle`
 

@@ -30,7 +30,7 @@ krew version
 Setiap pustaka di `go/` adalah modul Go independen dengan `go.mod` sendiri. Perbarui hanya modul yang benar-benar diimpor aplikasi Anda:
 
 ```bash
-go get -u pkg.krewire.com/go/app@latest pkg.krewire.com/go/ui@latest pkg.krewire.com/go/data@latest
+go get -u pkg.krewire.com/go/app@latest github.com/krewire/ui@latest pkg.krewire.com/go/data@latest
 go mod tidy
 ```
 

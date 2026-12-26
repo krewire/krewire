@@ -23,9 +23,9 @@ Contributions to **Krewire** (`https://github.com/krewire`) follow clean module 
 1. **One manifest per module:** Keep `<lang>/<module>/<submodule>/` clean with one `go.mod` or `package.json` per module. Multi-module repos use `go.work` and no root `go.mod`.
 2. **Downward-only dependencies:** Libraries (`go/`, `ts/`) never import `krew/` or product apps (`auth/`, `cloud/`, `dash/`, `course/`, `krewire.com/`).
 3. **Zero lateral peer imports:** Products communicate via API, OIDC, or events — never direct peer imports.
-4. **Polyglot ownership:** Browser TypeScript/JS lives in `ts/ui/`; Go (`go/ui/`) handles `.kiw` parsing, SSR, CSS bundling, and asset embedding.
+4. **Polyglot ownership:** Browser TypeScript/JS lives in `ts/ui/`; Go (`ui/`) handles `.kiw` parsing, SSR, CSS bundling, and asset embedding.
 5. **No hardcoding:** Never hardcode secrets, URLs, ports, or duplicate inline `<style>` / `<script>` blocks.
-6. **Prefix-free CSS:** Use prefix-free class names and canonical tokens from `go/ui/styles/src/tokens.css`.
+6. **Prefix-free CSS:** Use prefix-free class names and canonical tokens from `ui/css/src/tokens.css`.
 
 ---
 

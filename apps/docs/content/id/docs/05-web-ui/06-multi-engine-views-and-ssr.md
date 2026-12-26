@@ -17,9 +17,9 @@ Aplikasi berbasis `pkg.krewire.com/go/app` memisahkan logika domain dari mesin r
 | Engine ID | Ekstensi | Adapter | Mode Rendering Default |
 | :--- | :--- | :--- | :--- |
 | `kiw` | `.kiw` | `app.KiwRenderer` | Server-side HTML native dengan injeksi token CSRF otomatis |
-| `go` | `.go` | `app.GoUIRenderer` | Tree komponen Go deklaratif (`pkg.krewire.com/go/ui/node`) |
+| `go` | `.go` | `app.GoUIRenderer` | Tree komponen Go deklaratif (`github.com/krewire/ui/web/node`) |
 | `md` | `.md`, `.markdown` | `app.MarkdownRenderer` | Rendering Markdown-ke-HTML ter-sanitasi (`pkg.krewire.com/go/web/markdown`) |
-| `tui` | `.tui`, `.term` | `app.TUIRenderer` | Rendering layar terminal dan output perintah (`pkg.krewire.com/go/tui`) |
+| `tui` | `.tui`, `.term` | `app.TUIRenderer` | Rendering layar terminal dan output perintah (`github.com/krewire/ui/tui`) |
 | `vue` | `.vue` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="vue">` |
 | `jsx` | `.jsx` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="jsx">` |
 | `tsx` | `.tsx` | `app.IslandRenderer` | Adapter SSR bila terpasang, atau envelope `<krewire-island data-engine="tsx">` |
@@ -136,6 +136,6 @@ Kewajiban `APP_KEY` berlaku untuk aplikasi `app.TargetWeb` (untuk sesi dan prote
 
 Gunakan paket pustaka mandiri secara langsung bila Anda hanya memerlukan satu kapabilitas, dan komposisikan melalui `pkg.krewire.com/go/app/*` saat membangun aplikasi penuh:
 
-- **Presentasi view:** `pkg.krewire.com/go/ui` menyediakan parsing `.kiw`, JIT CSS, dan primitif komponen; `pkg.krewire.com/go/app/view` mengintegrasikannya dengan siklus hidup view dan registri SSR aplikasi.
-- **Terminal / CLI:** `pkg.krewire.com/go/tui` menyediakan routing terminal, prompt, dan widget layar penuh; `pkg.krewire.com/go/app/term` mengadaptasinya ke kontrak kernel dan runner aplikasi.
+- **Presentasi view:** `github.com/krewire/ui` menyediakan parsing `.kiw`, JIT CSS, dan primitif komponen; `pkg.krewire.com/go/app/view` mengintegrasikannya dengan siklus hidup view dan registri SSR aplikasi.
+- **Terminal / CLI:** `github.com/krewire/ui/tui` menyediakan routing terminal, prompt, dan widget layar penuh; `pkg.krewire.com/go/app/term` mengadaptasinya ke kontrak kernel dan runner aplikasi.
 - **Scaffolding proyek:** Jalankan `krew new`, `krew init`, dan `krew make` melalui CLI pengembang `krew` untuk membuat aplikasi dan modul domain baru.

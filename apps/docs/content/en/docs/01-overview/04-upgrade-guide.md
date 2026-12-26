@@ -30,7 +30,7 @@ krew version
 Each library in `go/` is an independent Go module with its own `go.mod`. Update only the modules your application imports:
 
 ```bash
-go get -u pkg.krewire.com/go/app@latest pkg.krewire.com/go/ui@latest pkg.krewire.com/go/data@latest
+go get -u pkg.krewire.com/go/app@latest github.com/krewire/ui@latest pkg.krewire.com/go/data@latest
 go mod tidy
 ```
 

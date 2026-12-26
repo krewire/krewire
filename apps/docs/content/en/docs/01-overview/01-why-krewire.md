@@ -42,10 +42,10 @@ Every capability below is implemented and used in production across Krewire's ow
 | :--- | :--- | :--- |
 | **Static Docs & Books** | `krew build --target book` (`pkg.krewire.com/go/web/docs`) | Markdown chapters, bilingual i18n, search index, nav manifest, reading progress, and automatic SHA-256 asset hashing (`?v=<hash>`). |
 | **Static Sites & SSR** | `krew build` (`pkg.krewire.com/go/web/http`, `router`, `server`) | `.kiw` templates, server-side rendering, radix routing, and static asset bundling via `krew bundle`. |
-| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **102 `.kiw` components**, modular CSS tokens & glassmorphism (`go/ui/styles/src/`), and pure TypeScript browser modules (`go/ui/ts/embedded/`). |
+| **UI Library** | `github.com/krewire/ui` + `@krewire/ui` | **102 `.kiw` components**, modular CSS tokens & glassmorphism (`ui/css/src/`), and pure TypeScript browser modules (`ui/ts/embedded/`). |
 | **Application Runtime** | `pkg.krewire.com/go/app` + `@krewire/app` | Dependency container, typed config, HTTP/data/mail/worker wiring, security helpers, and scaffold utilities. |
 | **Database & ORM** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`) | One query & migration workflow (`krew migrate`, `krew seed`) with swappable database and cache drivers. |
-| **TUI Library** | `pkg.krewire.com/go/tui` + `@krewire/tui` | Reactive terminal components and CLI prompt tooling. |
+| **TUI Library** | `github.com/krewire/ui/tui` + `@krewire/tui` | Reactive terminal components and CLI prompt tooling. |
 | **Testing Library** | `pkg.krewire.com/go/app/testkit` + `@krewire/test` | Reusable test harnesses alongside standard `go test` and `krew test`. |
 | **WebAssembly** | `krew build --target wasm` (`pkg.krewire.com/go/runtime`) | Compile interactive Go modules directly to WASM when needed. |
 | **AI & MCP** | `pkg.krewire.com/go/mcp`, `pkg.krewire.com/go/ai`, `krew mcp` | Built-in Model Context Protocol server and agent tooling for coding assistants. |
@@ -90,7 +90,7 @@ Each module owns its own `go.mod` or `package.json`. If you only need `go/data/o
 Start with the smallest module you need and add capabilities only when requirements justify them:
 
 1. **Docs / Static site:** `go/web/docs` or `krew build` → `.krewire/build/` with hashed `krewire.css` & `krewire.js`.
-2. **Interactive UI:** Add `.kiw` components from `go/ui/components` and TypeScript behaviors from `@krewire/ui` (or `krew build --target wasm`).
+2. **Interactive UI:** Add `.kiw` components from `ui/web/components` and TypeScript behaviors from `@krewire/ui` (or `krew build --target wasm`).
 3. **Fullstack app:** Compose `go/app`, `go/web`, and `go/data` into one Go binary with SQLite or PostgreSQL and `krew migrate`.
 4. **Distributed services:** Add `go/async`, `go/messaging`, `go/observability`, `go/cloud`, and `krew worker` / `krew gateway` as traffic grows.
 

@@ -14,10 +14,10 @@ Krewire menggunakan **satu CLI (`krew`)** dan **pustaka modular independen** (`p
 
 | Workload | Kegunaan Utama | Perintah CLI | Modul Utama |
 | :--- | :--- | :--- | :--- |
-| **`app`** | Aplikasi web fullstack, SSR, API JSON, sesi, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `go/ui` |
-| **`cli`** | Perkakas command-line dan antarmuka terminal interaktif | `krew run`, `krew new my-cli --cli` | `go/tui`, `go/core` |
-| **`site`** | Landing page statis, situs pemasaran, portofolio | `krew dev`, `krew build` | `go/ui`, `go/web`, `@krewire/ui` |
-| **`book`** | Dokumentasi Markdown multi-bab & manual dwibahasa | `krew build --target book` | `go/web/docs`, `go/ui` |
+| **`app`** | Aplikasi web fullstack, SSR, API JSON, sesi, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `ui` |
+| **`cli`** | Perkakas command-line dan antarmuka terminal interaktif | `krew run`, `krew new my-cli --cli` | `ui/tui`, `go/core` |
+| **`site`** | Landing page statis, situs pemasaran, portofolio | `krew dev`, `krew build` | `ui`, `go/web`, `@krewire/ui` |
+| **`book`** | Dokumentasi Markdown multi-bab & manual dwibahasa | `krew build --target book` | `go/web/docs`, `ui` |
 | **`worker`** | Background job, antrean, retry, tugas terjadwal | `krew worker` | `go/async`, `go/messaging`, `go/app/worker` |
 | **`service`** | Microservice HTTP/API dengan tracing dan resiliensi | `krew run` | `go/api`, `go/cloud`, `go/observability` |
 | **`gateway`** | Reverse proxy & pintu masuk routing API | `krew gateway` | `go/web`, `go/cloud` |
@@ -31,7 +31,7 @@ Menghasilkan binary statis Go mandiri (`CGO_ENABLED=0`) dengan template `.kiw`, 
 
 - **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
 - **Persistensi:** `pkg.krewire.com/go/data` dengan driver yang bisa ditukar (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
-- **UI Library:** 105 komponen `.kiw` (`pkg.krewire.com/go/ui/components`) dengan CSS tanpa prefix dan token glassmorphism.
+- **UI Library:** 105 komponen `.kiw` (`github.com/krewire/ui/web/components`) dengan CSS tanpa prefix dan token glassmorphism.
 - **CLI Database:** `krew migrate` dan `krew seed`.
 
 ```bash
@@ -45,7 +45,7 @@ krew build
 
 ## 2. Terminal CLI & TUI (`cli`)
 
-Membangun perkakas command-line Go dan antarmuka terminal interaktif menggunakan **TUI Library** (`pkg.krewire.com/go/tui`, `@krewire/tui`).
+Membangun perkakas command-line Go dan antarmuka terminal interaktif menggunakan **TUI Library** (`github.com/krewire/ui/tui`, `@krewire/tui`).
 
 ```bash
 krew new my-cli --cli

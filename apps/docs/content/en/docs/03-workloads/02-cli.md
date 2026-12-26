@@ -55,8 +55,8 @@ import (
 	"fmt"
 	"os"
 
-	"pkg.krewire.com/go/tui/term"
-	tui "pkg.krewire.com/go/tui/core"
+	"github.com/krewire/ui/tui/term"
+	tui "github.com/krewire/ui/tui/core"
 )
 
 type model struct {

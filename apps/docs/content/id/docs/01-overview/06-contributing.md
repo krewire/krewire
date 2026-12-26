@@ -23,9 +23,9 @@ Kontribusi ke **Krewire** (`https://github.com/krewire`) mengikuti batas modul y
 1. **Satu manifest per modul:** Pertahankan struktur `<lang>/<module>/<submodule>/` dengan satu `go.mod` atau `package.json` per modul. Repositori multi-modul memakai `go.work` tanpa `go.mod` di root.
 2. **Dependensi satu arah ke bawah:** Pustaka (`go/`, `ts/`) tidak pernah mengimpor `krew/` atau produk (`auth/`, `cloud/`, `dash/`, `course/`, `krewire.com/`).
 3. **Tanpa impor lateral antar produk:** Produk berkomunikasi lewat API, OIDC, atau events — bukan impor langsung antar repo produk.
-4. **Kepemilikan poliglot:** TypeScript/JS browser berada di `ts/ui/`; Go (`go/ui/`) menangani parsing `.kiw`, SSR, bundling CSS, dan penyematan aset.
+4. **Kepemilikan poliglot:** TypeScript/JS browser berada di `ts/ui/`; Go (`ui/`) menangani parsing `.kiw`, SSR, bundling CSS, dan penyematan aset.
 5. **Tanpa hardcoding:** Jangan hardcode secret, URL, port, atau duplikasi blok `<style>` / `<script>` inline.
-6. **CSS tanpa prefix:** Gunakan nama kelas tanpa prefix dan token kanonik dari `go/ui/styles/src/tokens.css`.
+6. **CSS tanpa prefix:** Gunakan nama kelas tanpa prefix dan token kanonik dari `ui/css/src/tokens.css`.
 
 ---
 

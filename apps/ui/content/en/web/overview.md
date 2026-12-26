@@ -19,14 +19,14 @@ It combines clean, modern visual styling (subtle 1px borders, layered multi-stop
 Krewire UI is engineered for clarity, speed, and long-term sustainability:
 
 1. **KrewireCSS Utility & Token Engine**:
-   - Utility styling and design tokens are compiled natively by `pkg.krewire.com/go/ui/styles` with tree-shaking.
+   - Utility styling and design tokens are compiled natively by `github.com/krewire/ui/css` with tree-shaking.
    - Standard utility classes (`p-4`, `flex`, `items-center`, `rounded-xl`, `grid`, `gap-4`) work seamlessly across all components.
    - Glassmorphic card surfaces, subtle borders, layered elevation shadows, and light/dark themes are driven by CSS custom properties.
 2. **Dual Authoring Surfaces (Go & .kiw)**:
    - Declarative Single-File Components (`.kiw`) compile directly into standard Go `html/template` renderers with fast build speeds.
-   - Programmatic, type-safe Go widgets (`pkg.krewire.com/go/ui/widget`) allow backend services to compose layouts directly in Go.
+   - Programmatic, type-safe Go widgets (`github.com/krewire/ui/web/widget`) allow backend services to compose layouts directly in Go.
 3. **Package-Based Distribution**:
-   - Distributed as standard Go modules (`pkg.krewire.com/go/ui/components`, `pkg.krewire.com/go/ui/styles`) embedded via Go `embed.FS`.
+   - Distributed as standard Go modules (`github.com/krewire/ui/web/components`, `github.com/krewire/ui/css`) embedded via Go `embed.FS`.
    - Use `krew add ui/<Component>` when you want local source ownership for custom styling or markup.
 4. **Clean Separation**:
    - Backend APIs and workers never pull in UI assets unless explicitly imported.
@@ -55,7 +55,7 @@ Krewire UI is engineered for clarity, speed, and long-term sustainability:
 Add Krewire UI to your project using `krew add`:
 
 ```bash
-krew add pkg.krewire.com/go/ui
+krew add github.com/krewire/ui
 ```
 
 ### Method B: Using Components in `.kiw` Templates
@@ -91,8 +91,8 @@ package main
 import (
 	"fmt"
 
-	"pkg.krewire.com/go/ui/components"
-	"pkg.krewire.com/go/ui/styles"
+	"github.com/krewire/ui/web/components"
+	"github.com/krewire/ui/css"
 )
 
 func main() {
@@ -411,7 +411,7 @@ package main
 import (
 	"fmt"
 
-	ui "pkg.krewire.com/go/ui/core"
+	ui "github.com/krewire/ui/web/core"
 )
 
 func main() {

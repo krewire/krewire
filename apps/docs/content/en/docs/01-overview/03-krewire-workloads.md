@@ -14,10 +14,10 @@ Krewire uses **one CLI (`krew`)** and **independent modular libraries** (`pkg.kr
 
 | Workload | Primary Use Case | CLI Command | Key Modules |
 | :--- | :--- | :--- | :--- |
-| **`app`** | Fullstack web apps, SSR, JSON APIs, sessions, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `go/ui` |
-| **`cli`** | Command-line tools and interactive terminal UIs | `krew run`, `krew new my-cli --cli` | `go/tui`, `go/core` |
-| **`site`** | Static landing pages, marketing sites, portfolios | `krew dev`, `krew build` | `go/ui`, `go/web`, `@krewire/ui` |
-| **`book`** | Multi-chapter Markdown docs & bilingual manuals | `krew build --target book` | `go/web/docs`, `go/ui` |
+| **`app`** | Fullstack web apps, SSR, JSON APIs, sessions, database | `krew dev`, `krew run`, `krew build` | `go/app`, `go/web`, `go/data`, `ui` |
+| **`cli`** | Command-line tools and interactive terminal UIs | `krew run`, `krew new my-cli --cli` | `ui/tui`, `go/core` |
+| **`site`** | Static landing pages, marketing sites, portfolios | `krew dev`, `krew build` | `ui`, `go/web`, `@krewire/ui` |
+| **`book`** | Multi-chapter Markdown docs & bilingual manuals | `krew build --target book` | `go/web/docs`, `ui` |
 | **`worker`** | Background jobs, queues, retries, scheduled tasks | `krew worker` | `go/async`, `go/messaging`, `go/app/worker` |
 | **`service`** | HTTP/API microservices with tracing and resilience | `krew run` | `go/api`, `go/cloud`, `go/observability` |
 | **`gateway`** | Reverse proxy & API routing front door | `krew gateway` | `go/web`, `go/cloud` |
@@ -31,7 +31,7 @@ Builds a self-contained static Go binary (`CGO_ENABLED=0`) with embedded `.kiw` 
 
 - **Routing & SSR:** `pkg.krewire.com/go/web/http`, `router`, `server`.
 - **Persistence:** `pkg.krewire.com/go/data` with swappable drivers (`sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`).
-- **UI Library:** 102 `.kiw` components (`pkg.krewire.com/go/ui/components`) with prefix-free CSS and glassmorphism tokens.
+- **UI Library:** 102 `.kiw` components (`github.com/krewire/ui/web/components`) with prefix-free CSS and glassmorphism tokens.
 - **Database CLI:** `krew migrate` and `krew seed`.
 
 ```bash
@@ -45,7 +45,7 @@ krew build
 
 ## 2. Terminal CLI & TUI (`cli`)
 
-Builds Go command-line utilities and interactive terminal interfaces using the **TUI Library** (`pkg.krewire.com/go/tui`, `@krewire/tui`).
+Builds Go command-line utilities and interactive terminal interfaces using the **TUI Library** (`github.com/krewire/ui/tui`, `@krewire/tui`).
 
 ```bash
 krew new my-cli --cli

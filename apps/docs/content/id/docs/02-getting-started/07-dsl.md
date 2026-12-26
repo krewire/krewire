@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-**DSL Komponen `.kiw`** (`go/ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern langsung ke ekosistem Go tanpa kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`go/ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`go/ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
+**DSL Komponen `.kiw`** (`ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern langsung ke ekosistem Go tanpa kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
 
 Setiap berkas `.kiw` merangkum metadata, markup, scoped style, dan interaksi sisi klien di dalam satu berkas yang mudah dibaca, yang dikompilasi menjadi pohon template Go berkinerja tinggi serta aset statis hanya dalam hitungan milidetik.
 
@@ -193,7 +193,7 @@ Tidak diperlukan tag `<link>` atau `<script>` manual untuk CSS/JS situs: setiap 
 
 ## 4. Komposisi Komponen yang Dapat Digunakan Kembali
 
-Komponen dapat diinstansiasi secara dinamis di dalam halaman, layout, atau komponen lainnya menggunakan tag komponen kustom. Sumbernya mencakup file lokal di `components/`, paket mandiri yang dipasang di `./.krewire/`, dan komponen yang diimpor sebagai modul Go (misalnya `pkg.krewire.com/go/ui`, tersedia sebagai `@krewire/ui`):
+Komponen dapat diinstansiasi secara dinamis di dalam halaman, layout, atau komponen lainnya menggunakan tag komponen kustom. Sumbernya mencakup file lokal di `components/`, paket mandiri yang dipasang di `./.krewire/`, dan komponen yang diimpor sebagai modul Go (misalnya `github.com/krewire/ui`, tersedia sebagai `@krewire/ui`):
 
 ```html
 <!-- Pemanggilan berbasis tag dengan atribut sebagai props -->
@@ -428,7 +428,7 @@ Untuk bagian yang berfokus pada konten tekstual, Anda dapat menulis Markdown nat
 </section>
 ```
 
-Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan `go/ui/kiw` dan `markdown`.
+Kompiler Krewire secara otomatis mengonversi blok Markdown menjadi HTML yang bersih dan tersanitasi pada waktu build menggunakan `ui/kiw` dan `markdown`.
 
 ---
 

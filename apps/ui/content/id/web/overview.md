@@ -19,14 +19,14 @@ Pustaka ini menggabungkan gaya visual modern yang bersih (border halus 1px, baya
 Krewire UI dirancang untuk kejelasan, kecepatan, dan keberlanjutan jangka panjang:
 
 1. **Mesin Utilitas & Token KrewireCSS**:
-   - Utility styling dan design token dikompilasi secara native oleh `pkg.krewire.com/go/ui/styles` dengan tree-shaking.
+   - Utility styling dan design token dikompilasi secara native oleh `github.com/krewire/ui/css` dengan tree-shaking.
    - Kelas utilitas standar (`p-4`, `flex`, `items-center`, `rounded-xl`, `grid`, `gap-4`) bekerja harmonis di seluruh komponen.
    - Permukaan kartu glassmorphism, border halus, bayangan elevasi bertingkat, serta tema terang/gelap dikendalikan oleh variabel CSS.
 2. **Dukungan Penulisan Ganda (Go & .kiw)**:
    - Single-File Component deklaratif (`.kiw`) dikompilasi langsung menjadi template Go standar.
-   - Widget Go programatik bertipe aman (`pkg.krewire.com/go/ui/widget`) memungkinkan layanan backend menyusun layout langsung di Go.
+   - Widget Go programatik bertipe aman (`github.com/krewire/ui/web/widget`) memungkinkan layanan backend menyusun layout langsung di Go.
 3. **Distribusi Berbasis Paket**:
-   - Didistribusikan sebagai Go module standar (`pkg.krewire.com/go/ui/components`, `pkg.krewire.com/go/ui/styles`) via `embed.FS`.
+   - Didistribusikan sebagai Go module standar (`github.com/krewire/ui/web/components`, `github.com/krewire/ui/css`) via `embed.FS`.
    - Gunakan `krew add ui/<Komponen>` bila memerlukan kepemilikan sumber lokal untuk kustomisasi markup atau gaya.
 4. **Pemisahan yang Bersih**:
    - Layanan API atau worker tidak pernah memuat aset UI kecuali diimpor secara eksplisit.
@@ -54,7 +54,7 @@ Krewire UI dirancang untuk kejelasan, kecepatan, dan keberlanjutan jangka panjan
 Tambahkan Krewire UI ke proyek Anda menggunakan `krew add`:
 
 ```bash
-krew add pkg.krewire.com/go/ui
+krew add github.com/krewire/ui
 ```
 
 ### Metode B: Menggunakan Komponen di Template `.kiw`
@@ -90,8 +90,8 @@ package main
 import (
 	"fmt"
 
-	"pkg.krewire.com/go/ui/components"
-	"pkg.krewire.com/go/ui/styles"
+	"github.com/krewire/ui/web/components"
+	"github.com/krewire/ui/css"
 )
 
 func main() {
@@ -410,7 +410,7 @@ package main
 import (
 	"fmt"
 
-	ui "pkg.krewire.com/go/ui/core"
+	ui "github.com/krewire/ui/web/core"
 )
 
 func main() {

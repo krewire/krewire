@@ -6,7 +6,7 @@ date: "2026-10-25"
 
 # Terminal UI Toolkit (`tui`)
 
-Import path: `pkg.krewire.com/go/tui`
+Import path: `github.com/krewire/ui/tui`
 
 The `tui` package powers interactive terminal user interfaces across the `krew` CLI and developer tools using an Elm/Bubble Tea architecture.
 
@@ -18,8 +18,8 @@ The `tui` package powers interactive terminal user interfaces across the `krew` 
 package main
 
 import (
-	"pkg.krewire.com/go/tui/term"
-	tui "pkg.krewire.com/go/tui/core"
+	"github.com/krewire/ui/tui/term"
+	tui "github.com/krewire/ui/tui/core"
 )
 
 type appModel struct {

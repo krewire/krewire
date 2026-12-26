@@ -124,7 +124,7 @@ Import components by name:
 Import the components package:
 
 ```go
-import "pkg.krewire.com/go/ui/components"
+import "github.com/krewire/ui/web/components"
 ```
 
 ### Local Customization (Opt-in)

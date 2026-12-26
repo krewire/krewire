@@ -15,7 +15,7 @@ Instead of bundling everything into one monolithic package, Krewire gives you **
 - **Web & Docs:** `.kiw` templates, SSR, radix routing, Markdown documentation (`krew build --target book`).
 - **UI Library:** 102 `.kiw` components, modular prefix-free CSS with glassmorphism, and pure TypeScript browser modules.
 - **App & Data:** Dependency container, typed config, ORM & migrations (`sqlite`, `postgres`, `mysql`), cache (`redis`), search, and storage.
-- **TUI, Testing & AI:** Reactive terminal UI (`go/tui`), test harnesses (`go/app/testkit`, `@krewire/test`), and MCP/AI tooling (`krew mcp`).
+- **TUI, Testing & AI:** Reactive terminal UI (`ui/tui`), test harnesses (`go/app/testkit`, `@krewire/test`), and MCP/AI tooling (`krew mcp`).
 
 ---
 
@@ -119,7 +119,7 @@ Everything below is implemented and actively used to run Krewire's own portals (
 | :--- | :--- | :--- |
 | **Go Libraries (16 modules)** | `pkg.krewire.com/go/*` (`ai`, `api`, `app`, `async`, `cloud`, `core`, `data`, `devtools`, `mcp`, `messaging`, `observability`, `runtime`, `security`, `tui`, `ui`, `web`) | Independent `go.mod` per module; import only what you use. |
 | **TypeScript Packages (9)** | `@krewire/*` (`ai`, `app`, `core`, `mcp`, `security`, `test`, `tui`, `ui`, `web`) | Browser reactivity, DOM behaviors, and JS/TS integration. |
-| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | 102 `.kiw` components, prefix-free CSS (`go/ui/styles/src/`), glassmorphism tokens, pure `.ts` browser modules (`go/ui/ts/embedded/`). |
+| **UI Library** | `github.com/krewire/ui` + `@krewire/ui` | 102 `.kiw` components, prefix-free CSS (`ui/css/src/`), glassmorphism tokens, pure `.ts` browser modules (`ui/ts/embedded/`). |
 | **Docs & Static Sites** | `pkg.krewire.com/go/web/docs` + `krew build --target book` | Bilingual Markdown chapters (142 EN + 142 ID), search index, nav manifest, reading progress, and automatic SHA-256 asset hashing (`?v=<hash>`). |
 | **Data & Storage** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`, `file`) | Swappable drivers behind a shared query and migration workflow (`krew migrate`, `krew seed`). |
 | **Single CLI** | `krew` | `new`, `init`, `dev`, `build`, `bundle`, `serve`, `run`, `test`, `verify`, `vet`, `fmt`, `migrate`, `seed`, `deploy`, `worker`, `gateway`, `mcp`, `compact`, `doctor`, `release`, `auth`. |

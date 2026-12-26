@@ -42,10 +42,10 @@ Setiap kemampuan berikut sudah diimplementasikan dan dipakai langsung di portal 
 | :--- | :--- | :--- |
 | **Dokumentasi & Buku Statis** | `krew build --target book` (`pkg.krewire.com/go/web/docs`) | Bab Markdown, i18n dwibahasa, indeks pencarian, manifest navigasi, progres belajar, dan *content-hash* otomatis SHA-256 (`?v=<hash>`). |
 | **Situs Statis & SSR** | `krew build` (`pkg.krewire.com/go/web/http`, `router`, `server`) | Template `.kiw`, *server-side rendering*, routing radix, dan bundling aset statis via `krew bundle`. |
-| **UI Library** | `pkg.krewire.com/go/ui` + `@krewire/ui` | **105 komponen `.kiw`**, token CSS modular & glassmorphism (`go/ui/styles/src/`), serta modul browser TypeScript murni (`go/ui/ts/embedded/`). |
+| **UI Library** | `github.com/krewire/ui` + `@krewire/ui` | **105 komponen `.kiw`**, token CSS modular & glassmorphism (`ui/css/src/`), serta modul browser TypeScript murni (`ui/ts/embedded/`). |
 | **Runtime Aplikasi** | `pkg.krewire.com/go/app` + `@krewire/app` | Container dependensi, konfigurasi bertipe, wiring HTTP/data/mail/worker, utilitas keamanan, dan scaffolding. |
 | **Database & ORM** | `pkg.krewire.com/go/data` (`orm`, `db`, `sqlite`, `postgres`, `mysql`, `redis`, `cache`, `search`, `storage`, `fs`) | Satu alur query & migrasi (`krew migrate`, `krew seed`) dengan driver database dan cache yang dapat ditukar. |
-| **TUI Library** | `pkg.krewire.com/go/tui` + `@krewire/tui` | Komponen terminal reaktif dan prompt CLI. |
+| **TUI Library** | `github.com/krewire/ui/tui` + `@krewire/tui` | Komponen terminal reaktif dan prompt CLI. |
 | **Testing Library** | `pkg.krewire.com/go/app/testkit` + `@krewire/test` | Harness pengujian siap pakai berdampingan dengan `go test` standar dan `krew test`. |
 | **WebAssembly** | `krew build --target wasm` (`pkg.krewire.com/go/runtime`) | Kompilasi modul Go interaktif ke WASM saat dibutuhkan. |
 | **AI & MCP** | `pkg.krewire.com/go/mcp`, `pkg.krewire.com/go/ai`, `krew mcp` | Server Model Context Protocol bawaan dan perkakas agen untuk asisten coding. |
@@ -90,7 +90,7 @@ Setiap modul memiliki `go.mod` atau `package.json` sendiri. Jika Anda hanya memb
 Mulai dari modul terkecil yang Anda butuhkan, lalu tambah kapabilitas hanya saat kebutuhan bisnis menuntutnya:
 
 1. **Dokumentasi / situs statis:** `go/web/docs` atau `krew build` → `.krewire/build/` lengkap dengan hash `krewire.css` & `krewire.js`.
-2. **UI interaktif:** Tambahkan komponen `.kiw` dari `go/ui/components` dan behavior TypeScript dari `@krewire/ui` (atau `krew build --target wasm`).
+2. **UI interaktif:** Tambahkan komponen `.kiw` dari `ui/web/components` dan behavior TypeScript dari `@krewire/ui` (atau `krew build --target wasm`).
 3. **Aplikasi fullstack:** Komposisikan `go/app`, `go/web`, dan `go/data` menjadi satu binary Go dengan SQLite atau PostgreSQL serta `krew migrate`.
 4. **Layanan terdistribusi:** Tambahkan `go/async`, `go/messaging`, `go/observability`, `go/cloud`, dan `krew worker` / `krew gateway` seiring skala meningkat.
 

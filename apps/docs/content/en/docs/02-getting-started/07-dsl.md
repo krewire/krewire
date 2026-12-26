@@ -6,7 +6,7 @@ date: "2026-09-29"
 
 # DSL (.kiw)
 
-The **`.kiw` Component DSL** (`go/ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics directly to the Go ecosystem without JavaScript build fatigue. Paired with **KrewireCSS** (`go/ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`go/ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
+The **`.kiw` Component DSL** (`ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics directly to the Go ecosystem without JavaScript build fatigue. Paired with **KrewireCSS** (`ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
 
 Every `.kiw` file encapsulates its metadata, markup, scoped styles, and client interactions in a single, readable file that compiles down to high-performance Go template trees and static assets in milliseconds.
 
@@ -199,7 +199,7 @@ injection off or exclude specific files.
 
 ## 4. Reusable Component Composition
 
-Components can be instantiated dynamically inside any page, layout, or component using custom component tags. Sources include local files in `components/`, standalone packages installed into `./.krewire/`, and components imported as Go modules (for example `pkg.krewire.com/go/ui`, available as `@krewire/ui`):
+Components can be instantiated dynamically inside any page, layout, or component using custom component tags. Sources include local files in `components/`, standalone packages installed into `./.krewire/`, and components imported as Go modules (for example `github.com/krewire/ui`, available as `@krewire/ui`):
 
 ```html
 <!-- Tag-based invocation with attributes as props -->
@@ -434,7 +434,7 @@ For content-heavy sections, you can write native Markdown directly within your `
 </section>
 ```
 
-The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using `go/ui/kiw` and `markdown`.
+The Krewire compiler automatically converts the Markdown block to clean, sanitized HTML at build time using `ui/kiw` and `markdown`.
 
 ---
 

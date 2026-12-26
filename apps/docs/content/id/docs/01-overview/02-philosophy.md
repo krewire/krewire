@@ -37,7 +37,7 @@ Daripada mencampur empat build tool untuk satu produk, Krewire memusatkan alur k
 Utamakan interface eksplisit, error terstruktur, dan standard library Go (`net/http`, `html/template`, `context`, `log/slog`, `testing`) dibanding *reflection magic* atau state global tersembunyi. Rekan baru harus bisa membaca satu paket dari atas ke bawah tanpa menebak perilaku tersembunyi.
 
 ### 5. Pustaka Modular, Bukan Lock-In Monolitik
-Anda memegang `main.go` dan mengomposisikan hanya pustaka yang dibutuhkan — baik `go/web/docs` untuk dokumentasi, `go/ui` untuk komponen, `go/data/orm` untuk SQL, maupun `go/app` untuk wiring aplikasi fullstack. Pustaka tidak pernah mengimpor `krew` atau aplikasi produk.
+Anda memegang `main.go` dan mengomposisikan hanya pustaka yang dibutuhkan — baik `go/web/docs` untuk dokumentasi, `ui` untuk komponen, `go/data/orm` untuk SQL, maupun `go/app` untuk wiring aplikasi fullstack. Pustaka tidak pernah mengimpor `krew` atau aplikasi produk.
 
 ### 6. Batas Poliglot yang Bersih
 Setiap bahasa berada di tempat terkuatnya tanpa duplikasi:

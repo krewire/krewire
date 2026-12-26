@@ -1,6 +1,7 @@
 FROM golang:1.27-alpine AS builder
 WORKDIR /workspace
 COPY go/ ./go/
+COPY ui/ ./ui/
 COPY krew/ ./krew/
 COPY krewire/apps/docs/ ./krewire/apps/docs/
 RUN cd /workspace/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew

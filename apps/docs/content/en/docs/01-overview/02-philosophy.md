@@ -37,7 +37,7 @@ Instead of mixing four build tools for one product, Krewire standardizes on one 
 Prefer explicit interfaces, structured errors, and Go's standard library (`net/http`, `html/template`, `context`, `log/slog`, `testing`) over clever reflection or hidden global state. A new teammate should be able to read a package top to bottom without decoding framework magic.
 
 ### 5. Modular Libraries, Never a Monolithic Lock-In
-You own `main.go` and compose only the libraries you need — whether that is `go/web/docs` for documentation, `go/ui` for components, `go/data/orm` for SQL, or `go/app` for fullstack wiring. Libraries never import `krew` or product applications.
+You own `main.go` and compose only the libraries you need — whether that is `go/web/docs` for documentation, `ui` for components, `go/data/orm` for SQL, or `go/app` for fullstack wiring. Libraries never import `krew` or product applications.
 
 ### 6. Clean Polyglot Boundaries
 Each language stays where it is strongest, without duplication:

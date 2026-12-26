@@ -112,7 +112,7 @@ Menambahkan modul Go, plugin eksternal, atau menyalin komponen Krewire UI ke `./
 
 ```bash
 krew add ui/button ui:minimal      # Memasang komponen ke dalam ./components/
-krew add pkg.krewire.com/go/ui     # Menambahkan paket komponen UI Go
+krew add github.com/krewire/ui     # Menambahkan paket komponen UI Go
 ```
 
 ### `krew dash` (alias: `krew dashboard`)
@@ -338,6 +338,21 @@ krew self-update --force  # Memaksa pemasangan ulang versi terbaru
 ---
 
 ## 4. Kompilasi & Server
+
+### `krew asset`
+
+Kelola, kategorikan, beri fingerprint, dan verifikasi aset statis, media, dokumen, font, serta 3D (output default: `.krewire/dist/assets/`):
+
+```bash
+krew asset                                  # Kumpulkan semua aset ke .krewire/dist/assets/ beserta manifest.json
+krew asset --hash --group                   # Tambahkan hash pada nama file dan kelompokkan per kategori
+krew asset list [--type 3d] [--json]        # Tampilkan daftar aset (css, js, svg, image, video, audio, 3d, font, document, data, wasm, other)
+krew asset info <path>                      # Periksa kategori, MIME type, ukuran, dan checksum SHA-256
+krew asset verify [--json]                  # Verifikasi file hasil build terhadap manifest.json
+krew asset clean [--dry-run]                # Hapus aset hasil generate dari direktori output
+```
+
+Flag: `--output`/`-o` (default `.krewire/dist/assets`), `--source`/`-s` (dipisahkan koma, default mendeteksi otomatis `resources`, `public`, `assets`), `--type`/`--category`, `--hash`, `--group`, `--clean`, `--dry-run`, `--json`, `--no-manifest`. Alias: `krew assets`.
 
 ### `krew bundle`
 
