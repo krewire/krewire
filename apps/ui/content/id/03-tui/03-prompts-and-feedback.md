@@ -20,6 +20,37 @@ p := &prompt.IO{
 
 ---
 
+## Pratinjau Output Langsung
+
+```text
+ ╭─────────────────╮
+ │ ◈ Krewire Setup │
+ ╰─────────────────╯
+ ╭─ Langkah Berikutnya
+ │ Pastikan variabel environment sudah dikonfigurasi.
+ ╰─
+ ── Verifikasi ─────────────────────────────────────────
+ ◈ Memuat konfigurasi...
+ ▲ Direktori cache kosong; membangun ulang.
+ ✓ Build selesai dalam 1.4d.
+ ✖ Flag wajib belum diisi: --env
+ ▸ database [CONNECTED]
+ ▸ Nama proyek (default: my-service): my-app
+ ▸ Terapkan migrasi yang tertunda? (Y/n): y
+ ◈ Environment tujuan
+  ● 1) Development
+  ○ 2) Staging
+  ○ 3) Production
+   Select [1-3]: 1
+ ◈ Mengunggah bundle [━━━━━━━━━━━━━━━━────────]  70%
+ ◌ Mengompilasi aset...
+ ✔ Mengompilasi aset
+
+ ✦ Setup selesai.
+```
+
+---
+
 ## Helper Status & Umpan Balik
 
 | Method | Signature | Deskripsi |

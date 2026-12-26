@@ -12,6 +12,14 @@ Import path: `github.com/krewire/ui/tui/term`
 
 ---
 
+## Visual Output Preview
+
+```text
+Krewire TUI    ▂▄▃▆█▆▇    READY    [ LIVE ]
+```
+
+---
+
 ## Terminal Detection & Streams
 
 ```go

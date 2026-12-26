@@ -20,6 +20,37 @@ p := &prompt.IO{
 
 ---
 
+## Live Output Preview
+
+```text
+ ╭─────────────────╮
+ │ ◈ Krewire Setup │
+ ╰─────────────────╯
+ ╭─ Next Steps
+ │ Ensure your environment variables are configured.
+ ╰─
+ ── Verification ───────────────────────────────────────
+ ◈ Loading configuration...
+ ▲ Cache directory is empty; rebuilding.
+ ✓ Build completed in 1.4s.
+ ✖ Missing required flag: --env
+ ▸ database [CONNECTED]
+ ▸ Project name (default: my-service): my-app
+ ▸ Apply pending migrations? (Y/n): y
+ ◈ Target environment
+  ● 1) Development
+  ○ 2) Staging
+  ○ 3) Production
+   Select [1-3]: 1
+ ◈ Uploading bundle [━━━━━━━━━━━━━━━━────────]  70%
+ ◌ Compiling assets...
+ ✔ Compiling assets
+
+ ✦ Setup complete.
+```
+
+---
+
 ## Status & Feedback Helpers
 
 | Method | Signature | Description |

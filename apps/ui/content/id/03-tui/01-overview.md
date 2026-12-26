@@ -26,6 +26,19 @@ Mode output universal (`--colored`, `--plain`, `--ui`, `--json`, `--agent`, `--c
 
 ---
 
+## Pratinjau Terminal
+
+```text
+ ╭──────────────────╮
+ │ ◈ Deploy Service │
+ ╰──────────────────╯
+ ◈ Memeriksa environment tujuan...
+ ▸ Lanjutkan deployment? (Y/n): y
+ ✓ Layanan berhasil di-deploy.
+```
+
+---
+
 ## Mulai Cepat
 
 ```go

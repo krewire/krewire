@@ -12,6 +12,14 @@ Jalur impor: `github.com/krewire/ui/tui/term`
 
 ---
 
+## Pratinjau Output Visual
+
+```text
+Krewire TUI    ▂▄▃▆█▆▇    READY    [ LIVE ]
+```
+
+---
+
 ## Deteksi Terminal & Stream
 
 ```go

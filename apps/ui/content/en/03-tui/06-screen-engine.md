@@ -12,6 +12,21 @@ Import path: `github.com/krewire/ui/tui/screen`
 
 ---
 
+## Rendered Frame Preview
+
+```text
+  ╭─ Service Monitor ──────────────────────────────╮
+  │                                                │
+  │ Status: Healthy                                │
+  │                                                │
+  │ ████████████████████████████░░░░░░░░░░░░       │
+  │                                                │
+  │ [↑/↓] Navigate   [r] Refresh   [q] Quit        │
+  ╰────────────────────────────────────────────────╯
+```
+
+---
+
 ## Lifecycle
 
 ```go

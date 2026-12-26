@@ -31,6 +31,56 @@ json > compact > agent > ui > plain > colored
 
 ---
 
+## Live Output Mode Preview
+
+Switch between the 6 universal output modes to compare how the same command renders:
+
+<div class="card" data="{ mode: 'colored' }">
+<div class="card-body">
+<div class="flex flex-wrap gap-1.5">
+<button type="button" class="btn btn-sm" :class="mode === 'colored' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'colored'">--colored</button>
+<button type="button" class="btn btn-sm" :class="mode === 'plain' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'plain'">--plain</button>
+<button type="button" class="btn btn-sm" :class="mode === 'ui' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'ui'">--ui</button>
+<button type="button" class="btn btn-sm" :class="mode === 'json' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'json'">--json</button>
+<button type="button" class="btn btn-sm" :class="mode === 'agent' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'agent'">--agent</button>
+<button type="button" class="btn btn-sm" :class="mode === 'compact' ? 'btn-primary' : 'btn-outline'" on:click="mode = 'compact'">--compact</button>
+</div>
+<div class="code-block-wrapper m-0" show="mode === 'colored'"><pre><code> ╭──────────────────╮
+ │ ◈ Service Status │
+ ╰──────────────────╯
+ ✓ api     [UP]      latency=12ms
+ ▲ worker  [WARN]    queue=18
+ ✖ cache   [DEGRADED] hit_rate=61%</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'plain'"><pre><code>Service Status
+api     UP        latency=12ms
+worker  WARN      queue=18
+cache   DEGRADED  hit_rate=61%</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'ui'"><pre><code> ╭─ Service Monitor ────────────────────────────────────╮
+ │ api     ━━━━━━━━━━━━  UP       12ms                  │
+ │ worker  ━━━━━━━━────  WARN     queue=18              │
+ │ cache   ━━━━━━──────  DEGRADED 61%                   │
+ │ [↑/↓] Select   [r] Refresh   [q] Quit                │
+ ╰──────────────────────────────────────────────────────╯</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'json'"><pre><code>{
+  "ok": true,
+  "data": {
+    "services": [
+      { "name": "api", "status": "up", "latency_ms": 12 },
+      { "name": "worker", "status": "warn", "queue": 18 },
+      { "name": "cache", "status": "degraded", "hit_rate": 61 }
+    ]
+  }
+}</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'agent'"><pre><code>OK services=3 warn=1 degraded=1
+api=up latency_ms=12
+worker=warn queue=18
+cache=degraded hit_rate=61</code></pre></div>
+<div class="code-block-wrapper m-0" show="mode === 'compact'"><pre><code>api=up(12ms) · worker=warn(q=18) · cache=degraded(61%)</code></pre></div>
+</div>
+</div>
+
+---
+
 ## Registering & Resolving Flags
 
 ```go

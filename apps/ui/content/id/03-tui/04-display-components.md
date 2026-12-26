@@ -12,6 +12,38 @@ Semua komponen tampilan menyesuaikan lebar terminal secara otomatis dan turun ke
 
 ---
 
+## Pratinjau Hasil Render
+
+```text
+ ╭────────────╮ ╭──────────╮ ╭──────────╮
+ │ Tests      │ │ Warnings │ │ Duration │
+ │ 148 passed │ │ 0        │ │ 1.2s     │
+ ╰────────────╯ ╰──────────╯ ╰──────────╯
+
+ Service │ krewire-ui
+ Version │ 1.0.0
+ Mode    │ colored
+
+ Passed   ████████████████████░░░░   42  (84%)
+ Skipped  ███░░░░░░░░░░░░░░░░░░░░░    6  (12%)
+ Failed   █░░░░░░░░░░░░░░░░░░░░░░░    2  ( 4%)
+
+ ╭─ Ringkasan Deployment ──╮
+ │ Target: production      │
+ │ Commit: 56f7946         │
+ │ Status: ready           │
+ ╰─────────────────────────╯
+
+ ╭────────┬──────────┬──────╮
+ │ Service│ Status   │ Port │
+ ├────────┼──────────┼──────┤
+ │ web    │  UP      │ 8090 │
+ │ worker │  WARN    │ 8091 │
+ ╰────────┴──────────┴──────╯
+```
+
+---
+
 ## `Badge`
 
 ```go

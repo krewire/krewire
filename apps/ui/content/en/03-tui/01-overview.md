@@ -26,6 +26,19 @@ The universal output modes (`--colored`, `--plain`, `--ui`, `--json`, `--agent`,
 
 ---
 
+## Terminal Preview
+
+```text
+ ╭──────────────────╮
+ │ ◈ Deploy Service │
+ ╰──────────────────╯
+ ◈ Checking target environment...
+ ▸ Continue deployment? (Y/n): y
+ ✓ Service deployed.
+```
+
+---
+
 ## Quick Start
 
 ```go

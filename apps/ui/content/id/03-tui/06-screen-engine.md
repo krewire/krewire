@@ -12,6 +12,21 @@ Jalur impor: `github.com/krewire/ui/tui/screen`
 
 ---
 
+## Pratinjau Frame Render
+
+```text
+  ╭─ Service Monitor ──────────────────────────────╮
+  │                                                │
+  │ Status: Healthy                                │
+  │                                                │
+  │ ████████████████████████████░░░░░░░░░░░░       │
+  │                                                │
+  │ [↑/↓] Navigasi   [r] Muat ulang   [q] Keluar   │
+  ╰────────────────────────────────────────────────╯
+```
+
+---
+
 ## Siklus Hidup
 
 ```go
