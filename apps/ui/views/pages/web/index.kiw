@@ -10,7 +10,7 @@ layout: App
       <nav class="flex flex-col gap-1" aria-label="Web UI sections">
         <a href="#reactivity" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Reactivity Lab</a>
         <a href="#animations" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">Animations</a>
-        <a href="#dsl" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-fg">DSL Syntax</a>
+        <a href="https://docs.krewire.com/getting-started/dsl" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-md hover:bg-subtle no-underline text-muted hover:text-fg">.kiw DSL Docs ↗</a>
       </nav>
       <div>
         <div class="text-xs font-bold uppercase tracking-wider text-muted mb-2">UI Catalog (66)</div>
@@ -126,21 +126,6 @@ layout: App
           <Card Class="p-4" animate:onscroll="slide-left" animate:onscroll.duration="450" animate:onscroll.delay="160"><Badge Variant="warning" Size="sm">slide-left</Badge><p class="text-xs text-muted m-0 mt-2">160ms delay</p></Card>
           <Card Class="p-4" animate:onscroll="slide-right" animate:onscroll.duration="450" animate:onscroll.delay="240"><Badge Variant="success" Size="sm">slide-right</Badge><p class="text-xs text-muted m-0 mt-2">240ms delay</p></Card>
         </div>
-      </section>
-
-      <section id="dsl" class="scroll-mt-20">
-        <div class="mb-6">
-          <Badge Variant="neutral" Size="sm" Class="mb-2">.kiw DSL</Badge>
-          <h2 class="text-2xl font-black tracking-tight m-0">Canonical DSL Syntax</h2>
-        </div>
-        <CodeWindow title="example.kiw">class="&#123;class(&quot;btn&quot;, variant: &quot;primary&quot;, size: &quot;md&quot;, class)&#125;"
-&#123;title ?? "Untitled"&#125;
-&#123;course.Lessons[0].Slug&#125;
-rel?=&#123;rel ? rel : target ? 'noopener' : ''&#125;
-
-&lt;if=&#123;user != nil &amp;&amp; count &gt; -1&#125;&gt;
-  &lt;Badge Variant="success"&gt;Active&lt;/Badge&gt;
-&lt;/if&gt;</CodeWindow>
       </section>
 
       <section id="components" class="scroll-mt-20 flex flex-col gap-8">

@@ -1,12 +1,12 @@
 ---
 title: "DSL (.kiw)"
-description: "In-depth guide to the .kiw component templating language: YAML frontmatter, Go html/template expressions, scoped CSS, client scripts, and embedded Markdown."
+description: "In-depth guide to the .kiw component templating language: YAML frontmatter, canonical expressions, control flow, scoped CSS, client scripts, and embedded Markdown."
 date: "2026-09-29"
 ---
 
 # DSL (.kiw)
 
-The **`.kiw` Component DSL** (`ui/kiw`) is Krewire's unified, file-based component templating language. It brings modern Single-File Component (SFC) ergonomics directly to the Go ecosystem without JavaScript build fatigue. Paired with **KrewireCSS** (`ui/styles`, prefix-free utilities and design tokens) and **KrewireTS** (`ui/ts`, zero-dependency `data-kui-*` reactivity, enter/leave transitions, and scroll-reveal), `.kiw` components cover both static rendering and lightweight client interactivity.
+The **`.kiw` Component DSL** (`pkg.krewire.com/go/kiw`) is owned by Krewire Libraries (`go/kiw`). It brings Single-File Component (SFC) ergonomics directly to the Go ecosystem without JavaScript build fatigue. **Krewire UI** builds its component library on top of this view renderer and `.kiw` DSL, paired with **KrewireCSS** (`github.com/krewire/ui/css`, prefix-free utilities and design tokens) and **KrewireTS** (`github.com/krewire/ui/ts`, zero-dependency prefix-free reactive directives, enter/leave transitions, and scroll-reveal).
 
 Every `.kiw` file encapsulates its metadata, markup, scoped styles, and client interactions in a single, readable file that compiles down to high-performance Go template trees and static assets in milliseconds.
 
@@ -24,10 +24,10 @@ layout: Base
 roles: ["admin", "editor"]
 ---
 
-<!-- 2. Template Body (Go html/template) -->
+<!-- 2. Template Body (.kiw DSL) -->
 <article class="profile-card">
-  <h2>{{.Title}}</h2>
-  <p>Status: <span class="badge">Active</span></p>
+  <h2>{title}</h2>
+  <p>Status: <Badge Variant="primary">Active</Badge></p>
 
   <!-- 3. Embedded Markdown (Optional) -->
   <markdown>
@@ -92,7 +92,31 @@ author:
 | `draft` | When set to `true`, the page is excluded from production builds. | `pages/` |
 | `date` | ISO 8601 publication or modification timestamp. | `pages/`, `content/` |
 
-All custom keys declared in frontmatter are exposed directly inside template expressions via the root context: `{{.Title}}`, `{{.Tags}}`, `{{.Author.Name}}`.
+All custom keys declared in frontmatter are exposed directly inside template expressions: `{title}`, `{tags}`, `{author.Name}`.
+
+### Canonical `.kiw` Expressions &amp; Control Flow
+
+```html
+<!-- Dynamic class merging with named defaults -->
+<a class="{class("btn", variant: "primary", size: "md", class)}"
+   rel?={rel ? rel : target ? 'noopener' : ''}>
+  {title ?? "Untitled"}
+</a>
+
+<!-- Bracket indexing & nullish coalescing -->
+<a href="/courses/{course.Lessons[0].Slug}">Start course</a>
+
+<!-- Tag-based conditionals & loops -->
+<if={user != nil && count > -1}>
+  <Badge Variant="success">Active</Badge>
+<else>
+  <Badge Variant="neutral">Guest</Badge>
+</if>
+
+<for item in={items}>
+  <li>{item.Name}</li>
+</for>
+```
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 title: "DSL (.kiw)"
-description: "Panduan mendalam tentang bahasa templating komponen .kiw: YAML frontmatter, ekspresi Go html/template, CSS ber-scope, skrip klien, dan Markdown tersemat."
+description: "Panduan mendalam tentang bahasa templating komponen .kiw: YAML frontmatter, ekspresi kanonikal, control flow, CSS ber-scope, skrip klien, dan Markdown tersemat."
 date: "2026-09-29"
 ---
 
 # DSL (.kiw)
 
-**DSL Komponen `.kiw`** (`ui/kiw`) adalah bahasa templating komponen berbasis berkas terpadu milik Krewire. Bahasa ini menghadirkan ergonomi Single-File Component (SFC) modern langsung ke ekosistem Go tanpa kerumitan build JavaScript. Dipadukan dengan **KrewireCSS** (`ui/styles`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`ui/ts`, reaktivitas `data-kui-*` tanpa dependensi, transisi enter/leave, dan scroll-reveal), komponen `.kiw` mencakup rendering statis maupun interaktivitas klien yang ringan.
+**DSL Komponen `.kiw`** (`pkg.krewire.com/go/kiw`) dimiliki oleh Krewire Libraries (`go/kiw`). Bahasa ini menghadirkan ergonomi Single-File Component (SFC) langsung ke ekosistem Go tanpa kerumitan build JavaScript. **Krewire UI** dibangun di atas view renderer dan DSL `.kiw` ini, dipadukan dengan **KrewireCSS** (`github.com/krewire/ui/css`, utilitas tanpa prefiks dan design tokens) serta **KrewireTS** (`github.com/krewire/ui/ts`, direktif reaktif tanpa prefiks dan dependensi, transisi enter/leave, serta scroll-reveal).
 
 Setiap berkas `.kiw` merangkum metadata, markup, scoped style, dan interaksi sisi klien di dalam satu berkas yang mudah dibaca, yang dikompilasi menjadi pohon template Go berkinerja tinggi serta aset statis hanya dalam hitungan milidetik.
 
@@ -24,10 +24,10 @@ layout: Base
 roles: ["admin", "editor"]
 ---
 
-<!-- 2. Body Template (Go html/template) -->
+<!-- 2. Body Template (.kiw DSL) -->
 <article class="profile-card">
-  <h2>{{.Title}}</h2>
-  <p>Status: <span class="badge">Active</span></p>
+  <h2>{title}</h2>
+  <p>Status: <Badge Variant="primary">Active</Badge></p>
 
   <!-- 3. Markdown Tersemat (Opsional) -->
   <markdown>
@@ -92,7 +92,31 @@ author:
 | `draft` | Jika disetel ke `true`, halaman tidak akan dimasukkan ke dalam build produksi. | `pages/` |
 | `date` | Timestamp publikasi atau modifikasi berformat ISO 8601. | `pages/`, `content/` |
 
-Semua kunci kustom yang dideklarasikan dalam frontmatter dapat diakses langsung di dalam ekspresi template melalui root context: `{{.Title}}`, `{{.Tags}}`, `{{.Author.Name}}`.
+Semua kunci kustom yang dideklarasikan dalam frontmatter dapat diakses langsung di dalam ekspresi template: `{title}`, `{tags}`, `{author.Name}`.
+
+### Ekspresi &amp; Control Flow Kanonikal `.kiw`
+
+```html
+<!-- Penggabungan class dinamis dengan default bernama -->
+<a class="{class("btn", variant: "primary", size: "md", class)}"
+   rel?={rel ? rel : target ? 'noopener' : ''}>
+  {title ?? "Untitled"}
+</a>
+
+<!-- Bracket indexing & nullish coalescing -->
+<a href="/courses/{course.Lessons[0].Slug}">Mulai kursus</a>
+
+<!-- Kondisional & loop berbasis tag -->
+<if={user != nil && count > -1}>
+  <Badge Variant="success">Active</Badge>
+<else>
+  <Badge Variant="neutral">Guest</Badge>
+</if>
+
+<for item in={items}>
+  <li>{item.Name}</li>
+</for>
+```
 
 ---
 
