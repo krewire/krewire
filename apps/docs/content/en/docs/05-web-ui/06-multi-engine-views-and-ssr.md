@@ -31,7 +31,7 @@ Applications built on `pkg.krewire.com/go/app` decouple domain logic from presen
 
 ## 2. View Lifecycle & Refresh Strategies
 
-Both Go (`pkg.krewire.com/go/app/ui`) and TypeScript (`@krewire/ui/runtime`) share the same six-phase view lifecycle and three refresh modes:
+Both Go (`pkg.krewire.com/go/app/view`) and TypeScript (`@krewire/ui/runtime`) share the same six-phase view lifecycle and three refresh modes:
 
 - **Lifecycle phases:** `mount` → `boot` → `hydrate` → `before_update` → `on_update` → `after_update`
 - **Refresh modes:** `full` (full-page SSR navigation), `partial` (targeted fragment or island update), `stream` (progressive streamed update)

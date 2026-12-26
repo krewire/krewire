@@ -31,7 +31,7 @@ Aplikasi berbasis `pkg.krewire.com/go/app` memisahkan logika domain dari mesin r
 
 ## 2. Siklus Hidup View & Strategi Refresh
 
-Go (`pkg.krewire.com/go/app/ui`) dan TypeScript (`@krewire/ui/runtime`) berbagi enam fase siklus hidup dan tiga mode refresh yang sama:
+Go (`pkg.krewire.com/go/app/view`) dan TypeScript (`@krewire/ui/runtime`) berbagi enam fase siklus hidup dan tiga mode refresh yang sama:
 
 - **Fase siklus hidup:** `mount` → `boot` → `hydrate` → `before_update` → `on_update` → `after_update`
 - **Mode refresh:** `full` (navigasi penuh SSR), `partial` (pembaruan fragmen/island), `stream` (pembaruan progresif/streaming)
