@@ -29,7 +29,7 @@ func main() {
 	fileServer := http.FileServer(http.Dir(cfg.StaticDir))
 
 	r := web.NewRouter()
-	r.Use(web.RequestID(), web.SecurityHeaders(), web.Compress())
+	r.Use(web.TrustProxies("127.0.0.1/32", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"), web.RequestID(), web.SecurityHeaders(), web.Compress())
 
 	regRoute := func(w http.ResponseWriter, req *http.Request, _ web.Params) {
 		regHandler.ServeHTTP(w, req)

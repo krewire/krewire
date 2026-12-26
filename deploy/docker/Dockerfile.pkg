@@ -1,5 +1,15 @@
+FROM golang:1.27-alpine AS builder
+WORKDIR /workspace
+COPY go/ ./go/
+COPY krew/ ./krew/
+COPY krewire/apps/pkg/ ./krewire/apps/pkg/
+RUN cd /workspace/krew && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krew ./cmd/krew
+RUN cd /workspace/krewire/apps/pkg && GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -buildid=" -o /bin/krewire-pkg ./cmd/krewire-pkg
+RUN cd /workspace/krewire/apps/pkg && /bin/krew build --env production
+
 FROM alpine:3.21
-COPY apps/pkg/.krewire/build/bin/krewire-pkg /usr/local/bin/krewire-pkg
-COPY apps/pkg/.krewire/build /srv/pkg-site
+RUN apk add --no-cache ca-certificates wget
+COPY --from=builder /bin/krewire-pkg /usr/local/bin/krewire-pkg
+COPY --from=builder /workspace/krewire/apps/pkg/.krewire/build/production /srv/pkg-site
 EXPOSE 8096
 ENTRYPOINT ["/usr/local/bin/krewire-pkg"]
