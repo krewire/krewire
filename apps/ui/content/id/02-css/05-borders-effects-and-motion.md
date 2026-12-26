@@ -44,7 +44,7 @@ Tombol menghitung radius sudut secara proporsional dari padding, ukuran font, da
 | `--ease-out` | `cubic-bezier(0, 0, 0.2, 1)` |
 | `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` |
 
-Keyframe bawaan: `fade-in`, `fade-out`, `zoom-in`, `zoom-out`, `pop-in`, `pop-out`, `pulse`, dan `spin`. Lihat [1.2 Animasi & Transisi](/id/web/animations) untuk `animate:enter`, `animate:leave`, `animate:onscroll`, `animate:delay`, dan `animate:repeat`.
+Keyframe bawaan: `fade-in`, `fade-out`, `zoom-in`, `zoom-out`, `pop-in`, `pop-out`, `pulse`, dan `spin`. Lihat [1.3 Animasi & Transisi](/id/web/animations) untuk `animate:enter`, `animate:leave`, `animate:onscroll`, `animate:delay`, dan `animate:repeat`.
 
 ---
 

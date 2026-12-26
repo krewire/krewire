@@ -44,7 +44,7 @@ Buttons compute their radius proportionally from padding, font size, and line he
 | `--ease-out` | `cubic-bezier(0, 0, 0.2, 1)` |
 | `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` |
 
-Built-in keyframes: `fade-in`, `fade-out`, `zoom-in`, `zoom-out`, `pop-in`, `pop-out`, `pulse`, and `spin`. See [1.2 Animations & Transitions](/web/animations) for `animate:enter`, `animate:leave`, `animate:onscroll`, `animate:delay`, and `animate:repeat`.
+Built-in keyframes: `fade-in`, `fade-out`, `zoom-in`, `zoom-out`, `pop-in`, `pop-out`, `pulse`, and `spin`. See [1.3 Animations & Transitions](/web/animations) for `animate:enter`, `animate:leave`, `animate:onscroll`, `animate:delay`, and `animate:repeat`.
 
 ---
 
