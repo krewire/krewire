@@ -6,6 +6,11 @@
     <meta name="color-scheme" content="light dark">
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
   </head>
   <body class="bg-bg text-fg min-h-screen flex flex-col">
     <header class="sticky top-0 z-40 bg-bg border-b border-border">
@@ -21,7 +26,7 @@
         </div>
         <div class="flex items-center gap-2">
           <ThemeSwitch />
-          <Button Variant="outline" Size="sm" Href="https://github.com/krewire/go" Target="_blank">GitHub</Button>
+          <Button Variant="outline" Size="sm" Href="https://github.com/krewire/ui" Target="_blank">GitHub</Button>
         </div>
       </div>
     </header>
