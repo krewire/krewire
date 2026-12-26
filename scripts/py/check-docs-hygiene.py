@@ -20,6 +20,10 @@ CHECKS = [
         ),
     ),
     ("escaped-eof-fence", re.compile(r"```\\n")),
+    (
+        "competitor-name",
+        re.compile(r"\b(?:Laravel|Eloquent|Next\.js|Tailwind(?: CSS)?|PostCSS|Webpack|Prisma|Astro|Django)\b", re.IGNORECASE),
+    ),
 ]
 
 

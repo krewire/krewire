@@ -18,7 +18,7 @@ Stack web modern umumnya terpecah menjadi banyak toolchain begitu proyek berkemb
 
 ```text
 Proyek Multi-Stack Umum:
-├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js
+├── Web Frontend:    Runtime JS, bundler, dan framework SPA terpisah
 ├── Backend API:     Go / Python / Node + setup ORM & auth terpisah
 ├── Situs Docs:      Docusaurus / MkDocs / Hugo
 ├── Background Jobs: Celery + Redis atau BullMQ

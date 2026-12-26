@@ -112,7 +112,6 @@ Add a package, plugin, or copy Krewire UI components into `./components`:
 
 ```bash
 krew add ui/button ui:minimal      # Install components into ./components/
-krew add twcss                     # Enable Tailwind CSS compiler runner
 krew add pkg.krewire.com/go/ui     # Add Go UI component package
 ```
 

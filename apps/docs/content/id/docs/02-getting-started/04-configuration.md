@@ -167,7 +167,7 @@ Aset **tidak** diinjeksikan secara alfabetis — urutan alfabetis dapat memuat k
 | Layer | Memuat |
 | :--- | :--- |
 | `scoped` | style yang dihasilkan dari `<style>` dalam komponen/layout |
-| `vendor` | output pihak ketiga seperti CSS plugin (Tailwind) |
+| `vendor` | output pihak ketiga seperti CSS plugin |
 | `component` | styling pustaka komponen (Krewire UI) |
 | `theme` | variabel tema dan penimpaan desain last-mile |
 | `book` | styling pipeline konten (book) |

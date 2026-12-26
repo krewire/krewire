@@ -20,7 +20,7 @@ Powered by `web/ssg` and the `.kiw` DSL, the `site` compiler transforms Single-F
    - `pages/blog/[slug].kiw` → Dynamic slug generation from Markdown frontmatter.
 2. **Compile-Time Scoped CSS:** Styles declared in `<style>` blocks are automatically hashed and scoped with `data-kui-component` attributes. No CSS collisions or complex naming conventions needed.
 3. **No Build Step Bloat:** Compiles dozens of pages in under 15ms using Go-first. No Node.js or `node_modules` required.
-4. **Tailwind CSS Plugin:** Native integration with Tailwind CSS: when `tailwind.config.js` exists, `krew` automatically triggers minified utility generation.
+4. **KrewireCSS Bundling:** Tree-shaken utility CSS and design tokens generated automatically at build time.
 
 ---
 
@@ -47,7 +47,7 @@ my-site/
 │   ├── favicon.svg
 │   └── robots.txt
 └── assets/
-    └── tailwind.css      # Optional Tailwind stylesheet
+    └── app.css           # Optional custom stylesheet
 ```
 
 ---

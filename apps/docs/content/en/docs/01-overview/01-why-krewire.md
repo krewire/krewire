@@ -18,7 +18,7 @@ A typical web stack splits into disconnected toolchains as soon as a project gro
 
 ```text
 Typical Multi-Stack Project:
-├── Web Frontend:    Node.js + npm + Vite/Webpack + React/Next.js
+├── Web Frontend:    Separate JS runtime, bundler, and SPA framework
 ├── Backend API:     Go / Python / Node + separate ORM & auth setup
 ├── Docs Site:       Docusaurus / MkDocs / Hugo
 ├── Background Jobs: Celery + Redis or BullMQ
